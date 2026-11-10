@@ -1,0 +1,429 @@
+{
+ "created_at": "2026-11-10 23:56:41",
+ "correction": "APP-098 三.4",
+ "criterion": "每语种：MT 译文非空且 != 原文；TTS wav ≥ 2 且时长 > 0；译文语言自检（脚本/特征字符）",
+ "note": "译文取自 `subtitles.mt.txt`（真实 App 链路）；⚠️ `app415` 的 summary.json 里 translations 取的是 `subtitles.txt`（= 原文）⇒ 此处更正",
+ "langs": {
+  "zh": {
+   "lang": "zh",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "[会议句 idx 290]。 [会议句 idx 505]。",
+    "[会议句 idx 215]。 [会议句 idx 430]。 [会议句 idx 473]。",
+    "[会议句 idx 293]。 人们工作结束后应该。"
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 3,
+   "translation_script_hint": "[一-鿿]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 541484,
+     "sr": 24000,
+     "samples": 270720,
+     "dur_s": 11.28,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\zh\\zh_00_00.wav",
+     "file": "zh_00_00.wav"
+    },
+    {
+     "bytes": 829484,
+     "sr": 24000,
+     "samples": 414720,
+     "dur_s": 17.28,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\zh\\zh_01_00.wav",
+     "file": "zh_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 28.56,
+   "ok": true
+  },
+  "en": {
+   "lang": "en",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "[会议句 idx 84]. [会议句 idx 154].",
+    "[会议句 idx 99]. [会议句 idx 97]. [会议句 idx 48].",
+    "[会议句 idx 29]. [会议句 idx 116]."
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 3,
+   "translation_script_hint": "[a-zA-Z]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 449324,
+     "sr": 24000,
+     "samples": 224640,
+     "dur_s": 9.36,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\en\\en_00_00.wav",
+     "file": "en_00_00.wav"
+    },
+    {
+     "bytes": 871724,
+     "sr": 24000,
+     "samples": 435840,
+     "dur_s": 18.16,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\en\\en_01_00.wav",
+     "file": "en_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 27.52,
+   "ok": true
+  },
+  "ja": {
+   "lang": "ja",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "2分しかかからない。[会议句 idx 213]。 [会议句 idx 212]。",
+    "意志力は必要ありません。[会议句 idx 457]。 [会议句 idx 488]。[会议句 idx 209]。 [会议句 idx 211]。",
+    "[会议句 idx 210]。 [会议句 idx 231]。"
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 3,
+   "translation_script_hint": "[぀-ヿ]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 610604,
+     "sr": 24000,
+     "samples": 305280,
+     "dur_s": 12.72,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ja\\ja_00_00.wav",
+     "file": "ja_00_00.wav"
+    },
+    {
+     "bytes": 1098284,
+     "sr": 24000,
+     "samples": 549120,
+     "dur_s": 22.88,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ja\\ja_01_00.wav",
+     "file": "ja_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 35.6,
+   "ok": true
+  },
+  "ko": {
+   "lang": "ko",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "[会议句 idx 1]. [会议句 idx 566].",
+    "[会议句 idx 570]. [会议句 idx 569]. [会议句 idx 571]. [会议句 idx 565].",
+    "[会议句 idx 568]. [会议句 idx 567]."
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 3,
+   "translation_script_hint": "[가-힯]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 652844,
+     "sr": 24000,
+     "samples": 326400,
+     "dur_s": 13.6,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ko\\ko_00_00.wav",
+     "file": "ko_00_00.wav"
+    },
+    {
+     "bytes": 925484,
+     "sr": 24000,
+     "samples": 462720,
+     "dur_s": 19.28,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ko\\ko_01_00.wav",
+     "file": "ko_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 32.88,
+   "ok": true
+  },
+  "de": {
+   "lang": "de",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "[会议句 idx 107]. [会议句 idx 42].",
+    "[会议句 idx 47]. [会议句 idx 93]. [会议句 idx 82].",
+    "[会议句 idx 41]. [会议句 idx 94]."
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 2,
+   "translation_script_hint": "[äöüß]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 599084,
+     "sr": 24000,
+     "samples": 299520,
+     "dur_s": 12.48,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\de\\de_00_00.wav",
+     "file": "de_00_00.wav"
+    },
+    {
+     "bytes": 937004,
+     "sr": 24000,
+     "samples": 468480,
+     "dur_s": 19.52,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\de\\de_01_00.wav",
+     "file": "de_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 32.0,
+   "ok": true
+  },
+  "fr": {
+   "lang": "fr",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "[会议句 idx 68]. [会议句 idx 85].",
+    "[会议句 idx 69]. [会议句 idx 102]. [会议句 idx 36].",
+    "[会议句 idx 34]. [会议句 idx 90]."
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 3,
+   "translation_script_hint": "[àâçéèêëîïôùûœ]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 610604,
+     "sr": 24000,
+     "samples": 305280,
+     "dur_s": 12.72,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\fr\\fr_00_00.wav",
+     "file": "fr_00_00.wav"
+    },
+    {
+     "bytes": 933164,
+     "sr": 24000,
+     "samples": 466560,
+     "dur_s": 19.44,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\fr\\fr_01_00.wav",
+     "file": "fr_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 32.16,
+   "ok": true
+  },
+  "es": {
+   "lang": "es",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "[会议句 idx 141]. [会议句 idx 45].",
+    "[会议句 idx 98]. [会议句 idx 95]. [会议句 idx 33].",
+    "[会议句 idx 118]. [会议句 idx 86]."
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 3,
+   "translation_script_hint": "[áéíóúñ¿¡]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 695084,
+     "sr": 24000,
+     "samples": 347520,
+     "dur_s": 14.48,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\es\\es_00_00.wav",
+     "file": "es_00_00.wav"
+    },
+    {
+     "bytes": 841004,
+     "sr": 24000,
+     "samples": 420480,
+     "dur_s": 17.52,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\es\\es_01_00.wav",
+     "file": "es_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 32.0,
+   "ok": true
+  },
+  "pt": {
+   "lang": "pt",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "[会议句 idx 142]. [会议句 idx 121]. [会议句 idx 109].",
+    "[会议句 idx 108]. [会议句 idx 3]. [会议句 idx 168].",
+    "[会议句 idx 119]. [会议句 idx 27]."
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 3,
+   "translation_script_hint": "[ãõáéíóúç]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 595244,
+     "sr": 24000,
+     "samples": 297600,
+     "dur_s": 12.4,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\pt\\pt_00_00.wav",
+     "file": "pt_00_00.wav"
+    },
+    {
+     "bytes": 890924,
+     "sr": 24000,
+     "samples": 445440,
+     "dur_s": 18.56,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\pt\\pt_01_00.wav",
+     "file": "pt_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 30.96,
+   "ok": true
+  },
+  "it": {
+   "lang": "it",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "[会议句 idx 28]. [会议句 idx 70].",
+    "[会议句 idx 100]. [会议句 idx 87]. [会议句 idx 110].",
+    "[会议句 idx 117]. [会议句 idx 89]."
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 3,
+   "translation_script_hint": "[àèéìòù]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 587564,
+     "sr": 24000,
+     "samples": 293760,
+     "dur_s": 12.24,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\it\\it_00_00.wav",
+     "file": "it_00_00.wav"
+    },
+    {
+     "bytes": 875564,
+     "sr": 24000,
+     "samples": 437760,
+     "dur_s": 18.24,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\it\\it_01_00.wav",
+     "file": "it_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 30.48,
+   "ok": true
+  },
+  "ru": {
+   "lang": "ru",
+   "n_source_sentences": 5,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "n_translations": 3,
+   "translations": [
+    "[会议句 idx 207]. [会议句 idx 202]. [会议句 idx 208].",
+    "[会议句 idx 205]. [会议句 idx 204]. [会议句 idx 201].",
+    "[会议句 idx 206]. [会议句 idx 203]."
+   ],
+   "n_translation_same_as_source": 0,
+   "translation_script_hits": 3,
+   "translation_script_hint": "[Ѐ-ӿ]",
+   "n_wavs": 2,
+   "wavs": [
+    {
+     "bytes": 794924,
+     "sr": 24000,
+     "samples": 397440,
+     "dur_s": 16.56,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ru\\ru_00_00.wav",
+     "file": "ru_00_00.wav"
+    },
+    {
+     "bytes": 1056044,
+     "sr": 24000,
+     "samples": 528000,
+     "dur_s": 22.0,
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ru\\ru_01_00.wav",
+     "file": "ru_01_00.wav"
+    }
+   ],
+   "wav_total_dur_s": 38.56,
+   "ok": true
+  }
+ },
+ "verdict": "PASS",
+ "source_en_n": 15,
+ "source_en_first5": [
+  "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+  "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+  "I write down three things I want to finish before lunch.",
+  "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+  "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+ ],
+ "n_langs": 10,
+ "n_langs_ok": 10
+}

@@ -1,0 +1,325 @@
+{
+ "created_at": "2026-11-10 23:49:39",
+ "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.0-rc6",
+ "device": "NPU",
+ "n_sent": 2,
+ "criterion": "APP-097 §2-3 同款口径：直接调 tts_engine.stream()（map_language → language_supported → split_long_text → clamp_max_new_tokens → estimate_sec → stream）",
+ "per_lang": {
+  "zh": {
+   "lang": "zh",
+   "exit_code": 0,
+   "seconds": 35.2,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\zh\\zh_00_00.wav",
+     "sr": 24000,
+     "samples": 270720,
+     "dur_s": 11.28,
+     "text": "[会议句 idx 290]。 [会议句 idx 505]。",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\zh\\zh_01_00.wav",
+     "sr": 24000,
+     "samples": 414720,
+     "dur_s": 17.28,
+     "text": "[会议句 idx 215]。 [会议句 idx 430]。 [会议句 idx 473]。",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\zh\\wavs.json"
+  },
+  "en": {
+   "lang": "en",
+   "exit_code": 0,
+   "seconds": 34.4,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\en\\en_00_00.wav",
+     "sr": 24000,
+     "samples": 224640,
+     "dur_s": 9.36,
+     "text": "[会议句 idx 84]. [会议句 idx 154].",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\en\\en_01_00.wav",
+     "sr": 24000,
+     "samples": 435840,
+     "dur_s": 18.16,
+     "text": "[会议句 idx 99]. [会议句 idx 97]. [会议句 idx 48].",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\en\\wavs.json"
+  },
+  "ja": {
+   "lang": "ja",
+   "exit_code": 0,
+   "seconds": 45.0,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ja\\ja_00_00.wav",
+     "sr": 24000,
+     "samples": 305280,
+     "dur_s": 12.72,
+     "text": "2分しかかからない。 [会议句 idx 213]。 [会议句 idx 212]。",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ja\\ja_01_00.wav",
+     "sr": 24000,
+     "samples": 549120,
+     "dur_s": 22.88,
+     "text": "意志力は必要ありません。 [会议句 idx 457]。 [会议句 idx 488]。 [会议句 idx 209]。 [会议句 idx 211]。",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ja\\wavs.json"
+  },
+  "ko": {
+   "lang": "ko",
+   "exit_code": 0,
+   "seconds": 39.8,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ko\\ko_00_00.wav",
+     "sr": 24000,
+     "samples": 326400,
+     "dur_s": 13.6,
+     "text": "[会议句 idx 1]. [会议句 idx 566].",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ko\\ko_01_00.wav",
+     "sr": 24000,
+     "samples": 462720,
+     "dur_s": 19.28,
+     "text": "[会议句 idx 570]. [会议句 idx 569]. [会议句 idx 571]. [会议句 idx 565].",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ko\\wavs.json"
+  },
+  "de": {
+   "lang": "de",
+   "exit_code": 0,
+   "seconds": 38.8,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\de\\de_00_00.wav",
+     "sr": 24000,
+     "samples": 299520,
+     "dur_s": 12.48,
+     "text": "[会议句 idx 107]. [会议句 idx 42].",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\de\\de_01_00.wav",
+     "sr": 24000,
+     "samples": 468480,
+     "dur_s": 19.52,
+     "text": "[会议句 idx 47]. [会议句 idx 93]. [会议句 idx 82].",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\de\\wavs.json"
+  },
+  "fr": {
+   "lang": "fr",
+   "exit_code": 0,
+   "seconds": 38.9,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\fr\\fr_00_00.wav",
+     "sr": 24000,
+     "samples": 305280,
+     "dur_s": 12.72,
+     "text": "[会议句 idx 68]. [会议句 idx 85].",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\fr\\fr_01_00.wav",
+     "sr": 24000,
+     "samples": 466560,
+     "dur_s": 19.44,
+     "text": "[会议句 idx 69]. [会议句 idx 102]. [会议句 idx 36].",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\fr\\wavs.json"
+  },
+  "es": {
+   "lang": "es",
+   "exit_code": 0,
+   "seconds": 38.7,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\es\\es_00_00.wav",
+     "sr": 24000,
+     "samples": 347520,
+     "dur_s": 14.48,
+     "text": "[会议句 idx 141]. [会议句 idx 45].",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\es\\es_01_00.wav",
+     "sr": 24000,
+     "samples": 420480,
+     "dur_s": 17.52,
+     "text": "[会议句 idx 98]. [会议句 idx 95]. [会议句 idx 33].",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\es\\wavs.json"
+  },
+  "pt": {
+   "lang": "pt",
+   "exit_code": 0,
+   "seconds": 37.5,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\pt\\pt_00_00.wav",
+     "sr": 24000,
+     "samples": 297600,
+     "dur_s": 12.4,
+     "text": "[会议句 idx 142]. [会议句 idx 121]. [会议句 idx 109].",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\pt\\pt_01_00.wav",
+     "sr": 24000,
+     "samples": 445440,
+     "dur_s": 18.56,
+     "text": "[会议句 idx 108]. [会议句 idx 3]. [会议句 idx 168].",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\pt\\wavs.json"
+  },
+  "it": {
+   "lang": "it",
+   "exit_code": 0,
+   "seconds": 37.0,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\it\\it_00_00.wav",
+     "sr": 24000,
+     "samples": 293760,
+     "dur_s": 12.24,
+     "text": "[会议句 idx 28]. [会议句 idx 70].",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\it\\it_01_00.wav",
+     "sr": 24000,
+     "samples": 437760,
+     "dur_s": 18.24,
+     "text": "[会议句 idx 100]. [会议句 idx 87]. [会议句 idx 110].",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\it\\wavs.json"
+  },
+  "ru": {
+   "lang": "ru",
+   "exit_code": 0,
+   "seconds": 45.7,
+   "n_wav": 2,
+   "wavs": [
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ru\\ru_00_00.wav",
+     "sr": 24000,
+     "samples": 397440,
+     "dur_s": 16.56,
+     "text": "[会议句 idx 207]. [会议句 idx 202]. [会议句 idx 208].",
+     "end_reason": null
+    },
+    {
+     "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ru\\ru_01_00.wav",
+     "sr": 24000,
+     "samples": 528000,
+     "dur_s": 22.0,
+     "text": "[会议句 idx 205]. [会议句 idx 204]. [会议句 idx 201].",
+     "end_reason": null
+    }
+   ],
+   "end_reasons": [
+    null,
+    null
+   ],
+   "n_sent_used": 2,
+   "json_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app418_rc6_tts_direct\\ru\\wavs.json"
+  }
+ },
+ "verdict": "PASS",
+ "mt_sentences_found": {
+  "zh": 3,
+  "en": 3,
+  "ja": 3,
+  "ko": 3,
+  "de": 3,
+  "fr": 3,
+  "es": 3,
+  "pt": 3,
+  "it": 3,
+  "ru": 3
+ },
+ "lock": "app 3916 2026-11-10 23:49:39 rc6_tts_direct",
+ "n_langs": 10,
+ "n_langs_ok": 10
+}

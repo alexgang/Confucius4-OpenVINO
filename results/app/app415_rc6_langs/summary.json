@@ -1,0 +1,233 @@
+{
+ "created_at": "2026-11-10 23:41:04",
+ "pkg": "C:/Users/Trekker-PTL/Confucius4_LiveCaption_MiniMVP_v1.0-rc6",
+ "langs": [
+  "zh",
+  "en",
+  "ja",
+  "ko",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "it",
+  "ru"
+ ],
+ "sentences_source": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app333_en_sents.json",
+ "per_lang": {
+  "zh": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [],
+   "n_wavs": 0
+  },
+  "en": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [
+    "seg_0_0001.wav",
+    "seg_0_0002_acc107.wav"
+   ],
+   "n_wavs": 2
+  },
+  "ja": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [
+    "seg_0_0001.wav",
+    "seg_0_0002_acc106.wav"
+   ],
+   "n_wavs": 2
+  },
+  "ko": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [
+    "seg_0_0001.wav",
+    "seg_0_0002_acc106.wav"
+   ],
+   "n_wavs": 2
+  },
+  "de": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [],
+   "n_wavs": 0
+  },
+  "fr": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [
+    "seg_0_0001.wav",
+    "seg_0_0002_acc105.wav"
+   ],
+   "n_wavs": 2
+  },
+  "es": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [
+    "seg_0_0001.wav",
+    "seg_0_0002_acc106.wav"
+   ],
+   "n_wavs": 2
+  },
+  "pt": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [
+    "seg_0_0001.wav",
+    "seg_0_0002_acc106.wav"
+   ],
+   "n_wavs": 2
+  },
+  "it": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [
+    "seg_0_0001.wav",
+    "seg_0_0002_acc106.wav"
+   ],
+   "n_wavs": 2
+  },
+  "ru": {
+   "n_source_sentences": 5,
+   "n_source_tts_sentences": 2,
+   "source_en": [
+    "Welcome back to the show. Today we are talking about how small habits can change the way we work. Thanks for having me.",
+    "I think most people underestimate how much a tiny routine in the morning can shape the whole day. Can you give us an example? Sure.",
+    "I write down three things I want to finish before lunch.",
+    "It takes two minutes, and it keeps me focused when the emails start coming in. I tried something like that last year, but I kept forgetting to do it after the first week. That happens to almost everyone.",
+    "The trick is to attach the new habit to [会议片段] coffee. So the coffee becomes the reminder. Exactly."
+   ],
+   "translations": [
+    "[会议句 idx 290]。[会议句 idx 505]。",
+    "[会议句 idx 215]。[会议句 idx 430]。[会议句 idx 473]。",
+    "[会议句 idx 293]。人们工作结束后应该。"
+   ],
+   "n_translations": 3,
+   "wavs": [
+    "seg_0_0001.wav",
+    "seg_0_0002_acc106.wav"
+   ],
+   "n_wavs": 2
+  }
+ }
+}
