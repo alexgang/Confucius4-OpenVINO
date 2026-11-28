@@ -1,0 +1,81 @@
+{
+  "file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\status\\app\\STATUS_APP.md",
+  "bytes": 33377,
+  "sha256": "38552333cb6941f7727300f3cd02173dafe7fb7764e838d796174331e85a1161",
+  "n_lines": 100,
+  "baseline": "STATUS_APP.md.bak_app255_append",
+  "n_checks": 7,
+  "n_pass": 7,
+  "n_fail": 0,
+  "checks": [
+    {
+      "name": "restore_equals_baseline_byte_for_byte",
+      "pass": true,
+      "detail": {
+        "restored_bytes": 32120,
+        "baseline_bytes": 32120,
+        "restored_sha256": "14e721bead4ab1a2038235d8f2a3fd2e2f1898ef76eddb84eeeceef2ad9bd397",
+        "baseline_sha256": "14e721bead4ab1a2038235d8f2a3fd2e2f1898ef76eddb84eeeceef2ad9bd397",
+        "delta_bytes": 1257
+      }
+    },
+    {
+      "name": "last_ack_unchanged_APP158",
+      "pass": true,
+      "detail": {
+        "last_ack": "APP-158（＋LOCK-002）"
+      }
+    },
+    {
+      "name": "sec255_present_unique",
+      "pass": true,
+      "detail": {
+        "n_sections": 19,
+        "last3": [
+          "253",
+          "254",
+          "255"
+        ],
+        "count_255": 1
+      }
+    },
+    {
+      "name": "line_endings_preserved",
+      "pass": true,
+      "detail": {
+        "crlf_now": 76,
+        "crlf_base": 76,
+        "lf_only_now": 24,
+        "lf_only_base": 22,
+        "block_lf": 2
+      }
+    },
+    {
+      "name": "size_limits",
+      "pass": true,
+      "detail": {
+        "bytes": 33377,
+        "limit_bytes": 40000,
+        "lines": 100,
+        "limit_lines": 300
+      }
+    },
+    {
+      "name": "companion_detail_exists",
+      "pass": true,
+      "detail": {
+        "bytes": 16743,
+        "sha256": "d3b3c9c770575627a909cc5657e4e7ea7451055da2a362adf7ad616b184fc733"
+      }
+    },
+    {
+      "name": "negative_control_detects_tampered_baseline",
+      "pass": true,
+      "detail": {
+        "tampered_baseline_differs": true,
+        "restore_vs_tampered_differs": true,
+        "len_differs": false
+      }
+    }
+  ]
+}

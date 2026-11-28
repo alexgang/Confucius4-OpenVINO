@@ -1,0 +1,41 @@
+{
+  "message_id": "msg_ArJE6b8qKFKDGol0IiY1u35w3X80CSahKsJHxgVkxVVrvQ",
+  "marks_source": "env APP254_MARKS",
+  "marks_labels": [
+    "首",
+    "中",
+    "尾"
+  ],
+  "disk_file": "_app254_email_body.txt",
+  "bytes_disk": 8343,
+  "bytes_sent_html": 12062,
+  "byte_identical": true,
+  "prose_equivalent": true,
+  "len_disk_norm": 3272,
+  "len_sent_norm": 3272,
+  "sha256_disk_norm": "3feecbbb71f211fd33e75803a505e986bcfb2e128a0d3cc30fe7fa88222626a2",
+  "sha256_sent_norm": "3feecbbb71f211fd33e75803a505e986bcfb2e128a0d3cc30fe7fa88222626a2",
+  "marks": [
+    {
+      "tag": "首",
+      "hit": true
+    },
+    {
+      "tag": "中",
+      "hit": true
+    },
+    {
+      "tag": "尾",
+      "hit": true
+    }
+  ],
+  "all_marks_hit": true,
+  "negative_control": {
+    "case_tamper_detected": true,
+    "length_tamper_detected": true,
+    "length_tamper_content_detected": true,
+    "whole_swap_detected": true
+  },
+  "negative_control_has_discrimination": true,
+  "verdict": "PASS"
+}
