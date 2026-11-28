@@ -1,0 +1,67 @@
+{
+  "app": 256,
+  "correction": "APP-159",
+  "target": "status/app/STATUS_APP.md",
+  "bytes": 39419,
+  "lf": 142,
+  "crlf": 76,
+  "lines": 142,
+  "sha256": "de9065f059d32729a32a7a41b59e62d51dfc257dd79ef8b338e607a7ac09056f",
+  "mtime": "2026-11-29 07:29:26",
+  "backup_sha256": "38552333cb6941f7727300f3cd02173dafe7fb7764e838d796174331e85a1161",
+  "backup_bytes": 33377,
+  "n_checks": 12,
+  "n_pass": 12,
+  "n_fail": 0,
+  "checks": [
+    {
+      "check": "1 strict-UTF-8 decodable",
+      "pass": true
+    },
+    {
+      "check": "2 no U+FFFD anywhere in file",
+      "pass": true
+    },
+    {
+      "check": "3 pre-§256 backup byte-identical to open-time original (33377 B / sha 38552333…)",
+      "pass": true
+    },
+    {
+      "check": "4 new == original + 2 header swaps + appended §256 block (exact rebuild)",
+      "pass": true
+    },
+    {
+      "check": "5 'last_ack: APP-159（＋LOCK-002）' occurs exactly once",
+      "pass": true
+    },
+    {
+      "check": "6 old 'last_ack: APP-158…' gone",
+      "pass": true
+    },
+    {
+      "check": "7 更新时间 = 2026-11-29 07:28 (unique, old gone)",
+      "pass": true
+    },
+    {
+      "check": "8 CRLF count unchanged = 76 (mixed endings preserved)",
+      "pass": true
+    },
+    {
+      "check": "9 LF count 142 = 100 + 42 new section lines",
+      "pass": true
+    },
+    {
+      "check": "10 '## §256 ' unique and positioned after §255",
+      "pass": true
+    },
+    {
+      "check": "11 old body after header byte-identical (no old text touched)",
+      "pass": true
+    },
+    {
+      "check": "12 within APP-052④ limits (bytes<=40000, lines<=300): 39419 B / 142 lines",
+      "pass": true
+    }
+  ],
+  "verdict": "PASS"
+}
