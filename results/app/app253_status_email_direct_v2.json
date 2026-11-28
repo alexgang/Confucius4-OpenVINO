@@ -1,0 +1,12 @@
+{
+ "script": "_app253_send_email.py",
+ "endpoint": "https://api.mail.qq.com/mcp",
+ "to": "alexchen7694@agent.qq.com",
+ "bytes_sent": 7338,
+ "sha256_body_sent": "d3d1cd183610d1e946b0ead4f98af340c3a1df2da796c679f48c763fc6ab7b81",
+ "subject": "[C4][A][STATUS][APP] §253 完成（第 2 封·更正）—— 六通道复核无新 App 纠偏(last_ack 仍 APP-158) + 独立复核 §252 全通过 + 修掉 3 处真缺陷 + STATUS 限额压缩",
+ "queued": true,
+ "body_read_from_disk": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\_app253_email_body_v2.txt",
+ "body_file": "_app253_email_body_v2.txt",
+ "response_head": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"data\\\":{\\\"queued\\\":true,\\\"_hints\\\":{\\\"self\\\":\\\"POST /v1/aliases/alias_GYygHm59UPtt4Fs11qwcrpkWgT32/messages/send\\\",\\\"actions\\\":[{\\\"name\\\":\\\"list_messages\\\",\\\"method\\\":1,\\\"href\\\":\\\"/v1/aliases/alias_GYygHm59UPtt4Fs11qwcrpkWgT32/messages\\\",\\\"requires_scope\\\":\\\"mail:read\\\"}],\\\"suggested_action\\\":\\\"list_messages\\\"}},\\\"rsp_headers\\\":{}}\"}]}}"
+}

@@ -1,0 +1,19 @@
+{
+  "message_id": "msg_0noN6_pKFUOGcjg5dHPbXsNFVINvpQCrVlHWJ07RfG8yWQ",
+  "subject": "[C4][A][STATUS][APP] §253 完成 —— 六通道复核无新 App 纠偏(last_ack 仍 APP-158) + 独立复核 §252 全通过 + 修掉 3 处真缺陷(发信证据未入库/判据假 FAIL/字节相同不成立) + STATUS 限额压缩",
+  "created_at": "2026-11-28T17:55:35Z",
+  "body_format": "HTML",
+  "body_len_html": 7284,
+  "to": [
+    {
+      "email": "alexchen7694@agent.qq.com",
+      "name": "alexchen7694"
+    }
+  ],
+  "from": {
+    "email": "1985197690@qq.com",
+    "name": "1985197690"
+  },
+  "has_attachments": false,
+  "fetched_by": "_app253_verify_sent.py"
+}

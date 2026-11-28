@@ -1,0 +1,53 @@
+{
+  "sec253": {
+    "label": "sec253",
+    "byte_identical": true,
+    "prose_equivalent": true,
+    "len_disk_norm": 2783,
+    "len_sent_norm": 2783,
+    "sha256_disk_norm": "11e4413f635447825d3271270f7352e7434f599914f8783131f499d308d9704e",
+    "sha256_sent_norm": "11e4413f635447825d3271270f7352e7434f599914f8783131f499d308d9704e",
+    "marks": [
+      {
+        "tag": "首",
+        "hit": true
+      },
+      {
+        "tag": "中",
+        "hit": true
+      },
+      {
+        "tag": "尾",
+        "hit": true
+      }
+    ],
+    "all_marks_hit": true,
+    "negative_control_has_discrimination": true
+  },
+  "sec252_regression": {
+    "label": "sec252",
+    "byte_identical": false,
+    "prose_equivalent": true,
+    "len_disk_norm": 3385,
+    "len_sent_norm": 3385,
+    "sha256_disk_norm": "bb1afcec72bde2e1b1ceed106bbfd6b8f6fdba256cddb54058a2e7224481a35f",
+    "sha256_sent_norm": "bb1afcec72bde2e1b1ceed106bbfd6b8f6fdba256cddb54058a2e7224481a35f",
+    "marks": [
+      {
+        "tag": "首",
+        "hit": false
+      },
+      {
+        "tag": "中",
+        "hit": false
+      },
+      {
+        "tag": "尾",
+        "hit": false
+      }
+    ],
+    "all_marks_hit": false,
+    "negative_control_has_discrimination": true
+  },
+  "verdict": "PASS"
+}

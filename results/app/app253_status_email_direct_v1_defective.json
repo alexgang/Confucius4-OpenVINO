@@ -1,0 +1,12 @@
+{
+ "script": "_app253_send_email.py",
+ "endpoint": "https://api.mail.qq.com/mcp",
+ "to": "alexchen7694@agent.qq.com",
+ "bytes_sent": 6810,
+ "sha256_body_sent": "a40443543099c30d7e1326555fba9942fc75fd16e1e97841063e52301d69bd37",
+ "subject": "[C4][A][STATUS][APP] §253 完成 —— 六通道复核无新 App 纠偏(last_ack 仍 APP-158) + 独立复核 §252 全通过 + 修掉 3 处真缺陷(发信证据未入库/判据假 FAIL/字节相同不成立) + STATUS 限额压缩",
+ "queued": true,
+ "body_read_from_disk": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\_app253_email_body.txt",
+ "response_head": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"data\\\":{\\\"queued\\\":true,\\\"_hints\\\":{\\\"self\\\":\\\"POST /v1/aliases/alias_GYygHm59UPtt4Fs11qwcrpkWgT32/messages/send\\\",\\\"actions\\\":[{\\\"name\\\":\\\"list_messages\\\",\\\"method\\\":1,\\\"href\\\":\\\"/v1/aliases/alias_GYygHm59UPtt4Fs11qwcrpkWgT32/messages\\\",\\\"requires_scope\\\":\\\"mail:read\\\"}],\\\"suggested_action\\\":\\\"list_messages\\\"}},\\\"rsp_headers\\\":{}}\"}]}}",
+ "queued_detect_note": "响应 JSON 内嵌在 content[0].text 里 ⇒ 引号被转义成 \\\" ⇒ 朴素匹配漏判（首次误记 False）；本字段按转义还原后重算 ⇒ True"
+}

@@ -79,7 +79,6 @@
 - **修法**：改成 `re.sub(r'<br\s*/?>', '\n', h, flags=re.I)`（**容忍空格数差异**）⇒ 换行正确还原。**已就地修 `_app252_verify_email.py`**（§252 判据本身保持原样，只修这一处缺陷）。
 
 ### §3.3 🔴 缺陷 ③：**「实发件＝入库件逐字节相同」这个说法不成立**（真差异，且是**发出前**产生的）
-
 - **修好判据后，仍有 9 处真实差异**（逐处定位，`results/app/app253_email_body_diff.json`）：
   | # | 位置 | 磁盘 | 实发 | 类别 |
   |---|---|---|---|---|
@@ -168,6 +167,21 @@
 | `results/app/_app253_status_verify.py` ／ `app253_status_verify.json` | **写后独立复核 10/10 PASS**（含「旧正文逐字未变」的反向还原证明） |
 | `status/archive/STATUS_APP_sec229_237_block_20261129.md` | **§229–§237 标题行＋指针行整块逐字归档**（**原文一字未删、未改**） |
 | `results/app/app252_status_email_body.txt` ／ `app252_status_email_sent.html` ／ `app252_status_email_sent.json` ／ `app252_status_email_subject.txt` | **§252 发信记录四件套入库**（§251 同款口径）⇒ 闭合 §222「发信记录＝实发那版」 |
+| `results/app/_app253_send_email.py` ／ `_app253_fix_queued_flag.py` | **直连 API 发信**（正文从磁盘读 ⇒ 无转写环节）＋ `queued` 标志的**转义还原**更正（§4bis） |
+| `results/app/_app253_verify_sent.py` ／ `app253_sent_body_verify_v2.json` | **实发件逐字节核对固化脚本**（取回 ⇒ 两层核对 ＋ 三地标 ＋ 反证组 ＋ **§252 回测**）⇒ §253 第 2 封 **byte_identical = True** ⇒ PASS |
+| `results/app/_app253_email_body_v2.txt` ／ `_app253_email_subject_v2.txt` ／ `app253_status_email_sent_v2.html` ／ `app253_status_email_sent_v2.json` ／ `app253_status_email_direct_v2.json` | **第 2 封（更正版）**的发信记录（正文 `<` 计数 = 0 ⇒ 不被服务端吞） |
+| `results/app/*_v1_defective.*` | 🔴 **第 1 封缺陷版的审计线索**（正文少 40 字符）⇒ **保留不删** |
 | `results/app/_app252_verify_email.py` | 🔴 **已修**：`<br  />` 判据缺陷 ＋ 改读仓库内证据（不再依赖 `C:\Temp`） |
 
 🔴 **不入库**（含会议原句／原始键，按 RULES §0 与 §252 口径）：`results/app/app158_idxmap.json`（编号表原样键）｜`results/app/app155_desens_ground_truth.json`｜`results/app/app158_removed_bak/`｜`results/app/app158_desen_lib.py.bak_pre_app252`｜`results/app/_app252_desen_lib_selftest_v{1,2}.py`（旧版备份）｜`C:\Temp\app252_sent_body.html`（**临时区副本**；权威副本已入库）。
+
+---
+
+## §4bis 🔴 本轮**自己也踩了同一个坑**并当场修掉：**邮件正文里的字面尖括号被服务端当成 HTML 标签吞掉**
+
+- **事实**：本轮第 1 封 STATUS 邮件（`msg_0noN6_pKFUOGcjg5dHPbXsNFVINvpQCrVlHWJ07RfG8yWQ`，11-28 17:55:35Z）正文里有 **4 处字面尖括号**（`zip <-> 目录`、两处 `<br />`、一处 `<=`）⇒ **被邮件服务端当成 HTML 标签解析并吞掉** ⇒ 实发件比入库件**少 40 个字符**（3 807 → 3 734 字符）⇒ **那一封的正文不完整**。
+- 🔴 **根因**：`body_format=PLAIN` 时服务端仍按 HTML 解析 ⇒ **正文里不能出现字面 `<…>`**。
+- 🟢 **修法**：第 2 封（`msg_VrKRtcYLaNudI8AZui_1cglaEPFXWmDsO72HMLcOhwizkQ`，17:57:05Z）把**全部尖括号改成文字表述**（实测正文 `<` 计数 = **0**）⇒ **实发件与入库件逐字节相同**（`byte_identical = True`，规范化后 2783 == 2783，**首/中/尾三地标全中**）。
+- 🔴 **两封都留着，不删**：第 1 封的缺陷版正文与证据已另存为 `*_v1_defective.*`（审计线索）⇒ 🔴 **这是「§252 判据 ① 的同一个教训」**：**发出去的东西必须能逐字节核对**，本轮把它**固化成了脚本**（`_app253_verify_sent.py`：取回 ⇒ 落盘 ⇒ 两层核对 ＋ 反证组 ＋ **§252 回测**）。
+- 🟢 **同判据回测 §252**：`byte_identical = False`（§252 的真实状况被如实复现）＋ `prose_equivalent = True` ⇒ **本轮的新判据对 §252 同样成立**，不是只对新邮件成立的特判。
+
