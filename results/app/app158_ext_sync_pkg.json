@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-11-28 20:52:05",
+  "repo": "C:\\Users\\Trekker-PTL\\live_dub_ext",
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.1",
+  "ext_repo_commit": "4868a29",
+  "player_js_before": {
+    "bytes": 203894,
+    "u_fffd": 3
+  },
+  "player_js_after": {
+    "bytes": 203888,
+    "u_fffd": 0,
+    "sha256": "aca38e993c2e82200a82df55bfbcadfe166ab66be1b279e65a2d0966608e6314"
+  },
+  "n_bridge_identical": 25,
+  "bridge_diff": [],
+  "bridge_missing": [],
+  "manifest_release": true,
+  "capture_modes": [
+    "tabCapture"
+  ],
+  "dev_manifest_release": false,
+  "release_json_ext": "0.4.25",
+  "package_profile_ext": "0.4.25",
+  "junk": [],
+  "ok": true
+}
