@@ -1,0 +1,113 @@
+App §254 完成 —— 待命轮：六通道复核无新 App 纠偏(last_ack 仍 APP-158) + 独立复核交付件 7/7 PASS + 定位 §251 系统性缺口仍未闭合(闸门不查 U+FFFD)
+
+last_ack: APP-158（无新纠偏 => 不变）
+
+== 一、结论 ==
+
+1. **无新 reviewer 纠偏** ⇒ `last_ack` 保持 **APP-158** 不变（待命轮不改 last_ack）。
+2. **独立复核已交付的 MiniMVP v1.2.1 zip**：7 项判据 **7 PASS**（不采信 §252 自证）。
+3. **新事实**：交付 zip 内 `ext/extension/player.js` 与 EXT 修复提交 `4868a29`
+   **逐字节相同** ⇒ §251 的「3xU+FFFD 乱码」缺陷**不在客户件里**
+   （此前只是断言，本轮首次给出字节级证据）。
+4. **缺口仍在（§251 提出，本轮定位到根因）**：45 项出包闸门**不查 U+FFFD**，
+   且 §251 那个缺陷文件 `ext/extension/player.js` **恰在闸门逐字节比对范围之外**
+   ⇒ 建议加第 46 项。**本轮未擅自改出包流程**（等你的裁定）。
+
+== 二、六通道复核：确无新 App 纠偏 ==
+
+- **局域网 status/app/CORRECTIONS_APP.md**：全文正则扫 `## APP-xxx` ⇒
+  **15 条 / max APP-157** ⇒ 无 APP-158 及以上条目
+  （APP-158 是**只在邮件通道下发、从未落本地文件**的一条 ⇒ 必须邮件＋本地两条都看）。
+  指纹：**46 642 B** / sha256 `cc1067b7c4908e1583d7b6537f4f1c6e01b8a3831f1996f7272c0682f517ebae`
+  / mtime **2026-11-27 15:08:17**（**收尾四项指纹与开工时逐字一致，零改动**）。
+- **QQ 收件箱**：最新一封 = **T-011**（FQ/B 线程，与 App 无关）；
+  App 侧最新仍是 **APP-158 的两封**（12:17:35Z 正文 ＋ 12:46:46Z 催办）。
+  以 `after=2026-11-28T18:00:00Z` 再查一次 ⇒ **返回空** ⇒ §253 之后无任何新邮件。
+- **QQ 垃圾箱 0 封；回收站 1 封**（11-13 给 alexgang.chen 的 MiniMVP rc9 报告，与 App 无关）。
+- **agent-mail 通道**：实测 **not_bound**（Agent 邮箱未开通）⇒ 该通道不可用（与 §253 一致）。
+- **全库检索新编号** `APP-159 及以上` ⇒ 命中全是本模块 §249-§253 的记忆/证据文件与
+  `results/app/app158_*.py`（自己产物）⇒ 无新编号。
+- **reviewer 其它落点**：`.collab/`（tasks/REVIEW.md）不存在；`shared/` 下无新 APP 编号。
+
+== 三、独立复核交付件（7/7 PASS）==
+
+证据：`results/app/app254_standby_verify.py` ⇒ `results/app/app254_standby_verify.json`
+
+被检对象：`C:\Users\Trekker-PTL\LiveCaption_MiniMVP_v1.2.1.zip`
+（**5 323 331 425 B** / sha256 `a1eab692ed756a08b5e6c36154c4fb99bc544ba72c72207e5b0f122d654a4b29`
+/ mtime **2026-11-28 21:00:42**）；目录 mtime **2026-11-28 20:49:20**。
+
+1. **zip 与目录一致**：zip 文件条目 **12 448** ＝ 目录文件 **12 448**；
+   only_in_zip **0** / only_in_dir **0** / size_differs **0**。
+2. **前缀与 .bak 卫生**：无顶层前缀条目 **0**；`.bak` 条目 **0**。
+3. **player.js 无乱码**：`ext/extension/player.js` **203 888 B** / **U+FFFD = 0** /
+   「算出」**9** 处 / 「算准」**0** 处。
+4. **README 滞后数字是区间**：`README_zh.md` **31 812 B**、区间写法 **10** 处、
+   含 **3–41 s** 与 **12–74 s**；`README_en.md` **34 843 B**、区间 **10** 处、同含两数；
+   两者 U+FFFD **0** / 内部编号 **0** / 开发机路径 **0**。
+5. **release.json 无泄漏**：`version = 1.2.1`，内部编号 **0** / 开发机路径 **0**。
+6. **纠偏文件只读指纹**：与开工时逐字一致。
+7. **反证组鉴别力 5/5**：A 注入 1 个 U+FFFD 被识破；B README 改成单值写法被识破；
+   C 目录多 1 个文件且改 1 个大小被识破；D 造无前缀条目与 .bak 条目被识破；
+   E release.json 注入 APP-158 被识破。
+
+  说明：本轮**第一版反证组写错了**（把「探针文件是否在目录里」当判据 ⇒ 恒假 ⇒ 假 FAIL），
+  已改成调用**同一个 compare() 比较函数**喂人为做坏的输入 ⇒ 判据确实报出差异。
+  这条也写进 §254，避免以后把假 FAIL 当真缺陷。
+
+== 四、缺口定位（§251 提出，本轮仍未闭合）==
+
+| 项 | 实测 | 判读 |
+|---|---|---|
+| 闸门脚本是否查 U+FFFD / 乱码 | `app157_zip_gate.py` 与 `app158_zip_gate.py` 里 `ufffd/FFFD/replacement/mojibake/乱码` 命中数 **各 0** | 闸门**没有任何一条判据查编码完整性** |
+| 闸门的逐字节比覆盖哪 | 第 ⑰ 项：参照源 `live_dub_ext/ext` 对 包内 `ext/bridge` | **只覆盖 ext/bridge** |
+| §251 缺陷文件在哪 | 包内 `ext/extension/player.js` ↔ 源 `live_dub_ext/extension/player.js` | **恰在 ⑰ 覆盖范围之外** ⇒ 即使 EXT 回归成乱码，**45 项闸门仍全绿** |
+| 闸门对 ext/extension 的其它接触 | 只有 manifest.json / popup.* / guide.* / USER_GUIDE.md 的 confucius 与 APP-xxx 扫描 | **不含 player.js，也不含编码检查** |
+
+结论：**本轮交付件是干净的，但「干净」是「EXT 源恰好被修好了」的副产物，不是闸门的功劳**
+⇒ §251 指出的系统性缺口原样还在：下一次出包若 EXT 源回归出乱码，闸门不会拦。
+
+**建议（等你裁定，本轮未擅自改）**：
+(1) **加第 46 项**：包内全部文本文件（沿用 TEXT_EXT 白名单 ＋ 显式纳入 ext/extension/ 与
+ext/bridge/ 两个目录）**严格 UTF-8 解码**（errors=strict）**＋ U+FFFD 计数 = 0**
+⇒ 命中即 FAIL 并点名文件与行号；
+(2) **把 ⑰ 的逐字节比扩到 `live_dub_ext/extension` 对 包内 `ext/extension`**
+（§251 缺陷文件正落在此处）⇒ EXT 一旦不同步就红。
+
+为什么不直接改：改出包闸门 = 改出包流程，§251 已把它记为「待裁定」⇒ 未放行不擅自改。
+
+== 五、纪律与未做 ==
+
+- **本轮零推理、零计时、零 GPU/NPU** ⇒ **未取 MACHINE_LOCK**（收尾实测 status = FREE）。
+- **未调 MiniMax；未连 B 机；未出包**（你的长期规则：不通知 => 不打包）；
+  **未改任何客户包**（v1.2.1 zip / 目录、v2.6 目录、旧 zip 的 mtime 全部与 §252/§253 记录逐字一致）。
+- **git**：本节产物（§254 章节 ＋ 正文 companion ＋ 证据脚本/JSON ＋ 本邮件正文）
+  已随本轮提交并推送 origin/main（fast-forward，无 force）⇒ **未推送提交为空**；
+  **App 侧源码零未提交改动**；工作区 tracked 改动只剩 reviewer 独占的
+  **CORRECTIONS_APP.md**（从不 add）；远端 live-dub-ext 仍是 **4868a29** 未被改动。
+- **历史未跟踪产物**（口径写明，只报稳定可复现的子计数，不报会漂移的仓库级总数）：
+  · `results/app/app526_app107_rc11_acceptance`（旧验收产物）下未跟踪文件
+    **11 362** 个（口径：`git ls-files --others --exclude-standard` 限定该目录）；
+  · `.tmp_recover_app`（旧会话残留）磁盘实存 **577** 个文件、共 **130 MB**
+    （口径：`find .tmp_recover_app -type f` ＋ `du -sh`）。
+  ⇒ **历史遗留，本轮不删不提交**（删 `.tmp_recover_app/` 属破坏性动作，
+    且含旧会话取证材料 ⇒ 留待用户/裁定）。
+- 本地 `claude-clone` 分支被**另一个 worktree** `C:\Users\Trekker-PTL\clone_dev` 占用
+  ⇒ 本轮不动它（删分支会影响那个目录）。
+- **§219/§218 目标机三件套**（删 zip 授权 / 实机 check / 两端 SHA256 对账）仍卡在
+  「A 机须回到 192.168.2.0/24」这个前置条件 ⇒ 本轮未连、未拷贝、未对账。
+
+== 六、待你裁定 ==
+
+1. **§251 系统性缺口**：是否按上面 (1)(2) 加第 46 项 ＋ 扩 ⑰ 覆盖 ext/extension。
+2. **客户手上那一份 v1.2.1 zip**：若是 11-27 16:34 的 defective 版，则需要换发
+   （本轮**已独立证明**11-28 21:00 那一版含 EXT 修复）⇒ 是否发由你定，本轮未主动发。
+3. **MiniMVP 出包闸门其余 45 项**是否也要加固。
+
+证据清单：
+- results/app/app254_standby_verify.py ＋ app254_standby_verify.json（7/7）
+- results/app/_app254_status_append.py ＋ _app254_status_verify.py
+  ＋ app254_status_verify.json（7/7，含还原式复核与反证组）
+- status/app/STATUS_APP_sec254_detail_20261129.md（本节正文全文）
+- status/app/STATUS_APP.md 追加 §254（32 120 B / 98 行，限额内；
+  旧正文除「更新时间」外逐字未变）

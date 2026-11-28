@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-11-29 06:13:43",
+  "zip": {
+    "sha256": "a1eab692ed756a08b5e6c36154c4fb99bc544ba72c72207e5b0f122d654a4b29",
+    "bytes": 5323331425,
+    "mtime": "2026-11-28 21:00:42"
+  },
+  "dir_mtime": "2026-11-28 20:49:20",
+  "n_checks": 7,
+  "n_pass": 7,
+  "n_fail": 0,
+  "checks": [
+    {
+      "name": "zip_entries_vs_dir_files",
+      "pass": true,
+      "detail": {
+        "zip_file_entries": 12448,
+        "dir_files": 12448,
+        "zip_total_infolist": 12448,
+        "only_in_zip": [],
+        "n_only_in_zip": 0,
+        "only_in_dir": [],
+        "n_only_in_dir": 0,
+        "size_differs": [],
+        "n_size_differs": 0
+      }
+    },
+    {
+      "name": "prefix_and_bak_hygiene",
+      "pass": true,
+      "detail": {
+        "n_entries_without_prefix": 0,
+        "no_prefix_sample": [],
+        "n_bak_entries": 0,
+        "bak_sample": []
+      }
+    },
+    {
+      "name": "player_js_no_mojibake",
+      "pass": true,
+      "detail": {
+        "present": true,
+        "n_replacement_char": 0,
+        "bytes": 203888,
+        "n_calc_chuan": 0,
+        "n_calc_chu": 9
+      }
+    },
+    {
+      "name": "readme_lag_numbers_are_ranges",
+      "pass": true,
+      "detail": {
+        "README_zh.md": {
+          "present": true,
+          "bytes": 31812,
+          "n_fffd": 0,
+          "n_range_like": 10,
+          "range_samples": [
+            "1–3 分钟",
+            "5–10 秒",
+            "2–3 秒",
+            "5–10 秒",
+            "2–3 秒",
+            "5~6 s",
+            "3–41 s",
+            "12–74 s",
+            "1–3.5 分钟",
+            "1.5–5 分钟"
+          ],
+          "has_3_41s": true,
+          "has_12_74s": true,
+          "n_dev_path": 0,
+          "n_internal_id": 0
+        },
+        "README_en.md": {
+          "present": true,
+          "bytes": 34843,
+          "n_fffd": 0,
+          "n_range_like": 10,
+          "range_samples": [
+            "1–3 min",
+            "5–10 s",
+            "2–3 s",
+            "5–10 s",
+            "2–3 s",
+            "3–41 s",
+            "12–74 s",
+            "1–3.5 min",
+            "1.5–5 min",
+            "5~6 s"
+          ],
+          "has_3_41s": true,
+          "has_12_74s": true,
+          "n_dev_path": 0,
+          "n_internal_id": 0
+        }
+      }
+    },
+    {
+      "name": "release_json_clean",
+      "pass": true,
+      "detail": {
+        "version": "1.2.1",
+        "n_internal_id": 0,
+        "n_dev_path": 0,
+        "n_fffd": 0
+      }
+    },
+    {
+      "name": "corrections_file_readonly_fingerprint",
+      "pass": true,
+      "detail": {
+        "sha256": "cc1067b7c4908e1583d7b6537f4f1c6e01b8a3831f1996f7272c0682f517ebae",
+        "bytes": 46642,
+        "mtime": "2026-11-27 15:08:17",
+        "n_entries": 15,
+        "max_id": "APP-157"
+      }
+    },
+    {
+      "name": "negative_control_discriminates",
+      "pass": true,
+      "detail": {
+        "A_player_js_mojibake_detected": true,
+        "B_single_value_readme_rejected": true,
+        "C_zip_dir_mismatch_detected": true,
+        "D_prefix_bak_detected": true,
+        "E_internal_id_leak_detected": true,
+        "all_detected": true
+      }
+    }
+  ]
+}
