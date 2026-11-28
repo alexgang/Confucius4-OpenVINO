@@ -1,0 +1,12 @@
+{
+ "script": "_app253_send_email.py",
+ "endpoint": "https://api.mail.qq.com/mcp",
+ "to": "alexchen7694@agent.qq.com",
+ "bytes_sent": 1629,
+ "sha256_body_sent": "b71796d804118f3640b5083ad75de21f114fea8dca18ba327ec3b69039a74ce4",
+ "subject": "[C4][A][STATUS][APP] §256 完成 —— 执行 APP-159：last_ack APP-158 → APP-159，新纪律（待命轮只写一行）已采纳；未打包、未改客户包、零推理零计时",
+ "queued": true,
+ "body_read_from_disk": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\_app256_email_body.txt",
+ "body_file": "_app256_email_body.txt",
+ "response_head": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"data\\\":{\\\"queued\\\":true,\\\"_hints\\\":{\\\"self\\\":\\\"POST /v1/aliases/alias_GYygHm59UPtt4Fs11qwcrpkWgT32/messages/send\\\",\\\"actions\\\":[{\\\"name\\\":\\\"list_messages\\\",\\\"method\\\":1,\\\"href\\\":\\\"/v1/aliases/alias_GYygHm59UPtt4Fs11qwcrpkWgT32/messages\\\",\\\"requires_scope\\\":\\\"mail:read\\\"}],\\\"suggested_action\\\":\\\"list_messages\\\"}},\\\"rsp_headers\\\":{}}\"}]}}"
+}
