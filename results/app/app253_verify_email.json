@@ -1,0 +1,56 @@
+{
+  "layer_A_prose_equivalent": {
+    "len_disk_norm": 3385,
+    "len_sent_norm": 3385,
+    "sha256_disk_norm": "bb1afcec72bde2e1b1ceed106bbfd6b8f6fdba256cddb54058a2e7224481a35f",
+    "sha256_sent_norm": "bb1afcec72bde2e1b1ceed106bbfd6b8f6fdba256cddb54058a2e7224481a35f",
+    "identical": true,
+    "meaning": "reviewer 收到的正文与入库件在内容上完全相同 ⇒ 无正文丢失"
+  },
+  "layer_B_byte_identical": {
+    "len_disk_bytes": 8341,
+    "len_sent_bytes": 8323,
+    "sha256_disk": "328a590955b669e2ca1ac6074e0f592ec29fc01525dd09ce8f53496e07c516ec",
+    "sha256_sent": "8198d47f9e2c532feb8c4573dce0318c97f5b3286796bc107e007b67343f4e64",
+    "identical": false,
+    "meaning": "如实报告：字节层**不相同**（差异为字形/装饰层）"
+  },
+  "layer_C_landmarks": {
+    "marks": [
+      {
+        "tag": "首",
+        "mark": "App §252 完成",
+        "in_disk": true,
+        "in_sent": true,
+        "hit": true
+      },
+      {
+        "tag": "中",
+        "mark": "本轮查出并修掉 5 个真缺陷",
+        "in_disk": true,
+        "in_sent": true,
+        "hit": true
+      },
+      {
+        "tag": "尾",
+        "mark": "复核证据：results/app/app158_rewrite_verify.json",
+        "in_disk": true,
+        "in_sent": true,
+        "hit": true
+      }
+    ],
+    "all_hit": true,
+    "meaning": "首/中/尾全中 ⇒ 没有中段截断（§224）"
+  },
+  "layer_D_negative_control": {
+    "still_equal_after_tamper": false,
+    "has_discrimination": true,
+    "meaning": "篡改一个字后 A 层不再相等 ⇒ A 层判据有鉴别力"
+  },
+  "server_side_control": {
+    "sec251_byte_identical": true,
+    "sec251_emoji_preserved": true,
+    "note": "服务端**不**删 emoji、**不**转带圈数字（§251 实测）⇒ §252 的 9 处差异是**发出前**产生的，不是服务端渲染"
+  },
+  "verdict": "PASS"
+}

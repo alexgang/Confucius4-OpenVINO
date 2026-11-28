@@ -1,0 +1,128 @@
+{
+  "n_diff_ops": 9,
+  "n_known_transforms": 8,
+  "n_unknown_ops": 1,
+  "unknown_ops": [
+    {
+      "tag": "delete",
+      "pos": 4909,
+      "shape_disk": "NL",
+      "shape_sent": ""
+    }
+  ],
+  "ops": [
+    {
+      "tag": "delete",
+      "pos_disk": 3000,
+      "len_disk": 2,
+      "len_sent": 0,
+      "bytes_disk": 5,
+      "bytes_sent": 0,
+      "shape_disk": "EMOJISP",
+      "shape_sent": "",
+      "kind": "EMOJI_DROP"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3031,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED",
+      "shape_sent": "OTHEROTHER",
+      "kind": "CIRCLED_TO_ASCII"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3176,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED",
+      "shape_sent": "OTHEROTHER",
+      "kind": "CIRCLED_TO_ASCII"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3215,
+      "len_disk": 1,
+      "len_sent": 1,
+      "bytes_disk": 3,
+      "bytes_sent": 1,
+      "shape_disk": "CIRCLED",
+      "shape_sent": "OTHER",
+      "kind": "CIRCLED_TO_ASCII"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3229,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED",
+      "shape_sent": "OTHEROTHER",
+      "kind": "CIRCLED_TO_ASCII"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3277,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED",
+      "shape_sent": "OTHEROTHER",
+      "kind": "CIRCLED_TO_ASCII"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3471,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED",
+      "shape_sent": "OTHEROTHER",
+      "kind": "CIRCLED_TO_ASCII"
+    },
+    {
+      "tag": "delete",
+      "pos_disk": 3704,
+      "len_disk": 2,
+      "len_sent": 0,
+      "bytes_disk": 5,
+      "bytes_sent": 0,
+      "shape_disk": "EMOJISP",
+      "shape_sent": "",
+      "kind": "EMOJI_DROP"
+    },
+    {
+      "tag": "delete",
+      "pos_disk": 4909,
+      "len_disk": 1,
+      "len_sent": 0,
+      "bytes_disk": 1,
+      "bytes_sent": 0,
+      "shape_disk": "NL",
+      "shape_sent": "",
+      "kind": "UNKNOWN"
+    }
+  ],
+  "len_disk_bytes": 8341,
+  "len_sent_bytes": 8323,
+  "len_disk_chars": 4910,
+  "len_sent_chars": 4910,
+  "sha256_disk": "328a590955b669e2ca1ac6074e0f592ec29fc01525dd09ce8f53496e07c516ec",
+  "sha256_sent": "8198d47f9e2c532feb8c4573dce0318c97f5b3286796bc107e007b67343f4e64",
+  "sha256_rebuilt": "969388b885ce1bbf670de4d3a9ac759429d0304ce776f8090b657228dcfc8830",
+  "rebuilt_equals_sent": false,
+  "prose_lost": true,
+  "negative_control": {
+    "still_equal_after_tamper": false,
+    "has_discrimination": true
+  },
+  "verdict": "FAIL"
+}

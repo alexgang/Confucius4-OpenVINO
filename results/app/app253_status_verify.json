@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "name": "limit_bytes",
+      "pass": true,
+      "detail": "31148 B (limit 40000)"
+    },
+    {
+      "name": "limit_lines",
+      "pass": true,
+      "detail": "96 行 (limit 300)"
+    },
+    {
+      "name": "old_body_verbatim",
+      "pass": true,
+      "detail": "反向还原（§253 块＋§229–§237 指针行→原块）＋还原时间戳后 == 追加前基线：True"
+    },
+    {
+      "name": "archive_verbatim",
+      "pass": true,
+      "detail": "归档件逐字含备份里的 21 行 ⇒ True"
+    },
+    {
+      "name": "archive_write_once_size",
+      "pass": true,
+      "detail": "归档件 10256 B > 块 9956 B（含头）"
+    },
+    {
+      "name": "sec253_present",
+      "pass": true,
+      "detail": "§253 标题行存在"
+    },
+    {
+      "name": "last_ack_unchanged",
+      "pass": true,
+      "detail": "last_ack 仍为 APP-158（无新纠偏 ⇒ 不改）"
+    },
+    {
+      "name": "sec253_detail_ref",
+      "pass": true,
+      "detail": "§253 指针行指向 companion"
+    },
+    {
+      "name": "corrections_zero_change",
+      "pass": true,
+      "detail": "46642 B / cc1067b7c4908e15 / 15 条"
+    },
+    {
+      "name": "sec253_detail_nonempty",
+      "pass": true,
+      "detail": "17602 B"
+    }
+  ],
+  "verdict": "PASS"
+}

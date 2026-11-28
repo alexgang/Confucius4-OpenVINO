@@ -1,0 +1,117 @@
+{
+  "len_disk_chars": 4910,
+  "len_sent_chars": 4910,
+  "len_disk_bytes": 8341,
+  "len_sent_bytes": 8323,
+  "n_ops": 9,
+  "ops": [
+    {
+      "tag": "delete",
+      "pos_disk": 3000,
+      "len_disk": 2,
+      "len_sent": 0,
+      "bytes_disk": 5,
+      "bytes_sent": 0,
+      "shape_disk": "EMOJISP",
+      "shape_sent": "",
+      "ctx_before_sha8": "7a843fc7"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3031,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED_DIGIT",
+      "shape_sent": "OTHEROTHER",
+      "ctx_before_sha8": "bc5a2caf"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3176,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED_DIGIT",
+      "shape_sent": "OTHEROTHER",
+      "ctx_before_sha8": "fc4792ac"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3215,
+      "len_disk": 1,
+      "len_sent": 1,
+      "bytes_disk": 3,
+      "bytes_sent": 1,
+      "shape_disk": "CIRCLED_DIGIT",
+      "shape_sent": "OTHER",
+      "ctx_before_sha8": "380d383e"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3229,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED_DIGIT",
+      "shape_sent": "OTHEROTHER",
+      "ctx_before_sha8": "c23c568f"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3277,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED_DIGIT",
+      "shape_sent": "OTHEROTHER",
+      "ctx_before_sha8": "872b4414"
+    },
+    {
+      "tag": "replace",
+      "pos_disk": 3471,
+      "len_disk": 1,
+      "len_sent": 2,
+      "bytes_disk": 3,
+      "bytes_sent": 2,
+      "shape_disk": "CIRCLED_DIGIT",
+      "shape_sent": "OTHEROTHER",
+      "ctx_before_sha8": "6f8db73e"
+    },
+    {
+      "tag": "delete",
+      "pos_disk": 3704,
+      "len_disk": 2,
+      "len_sent": 0,
+      "bytes_disk": 5,
+      "bytes_sent": 0,
+      "shape_disk": "EMOJISP",
+      "shape_sent": "",
+      "ctx_before_sha8": "e3338700"
+    },
+    {
+      "tag": "delete",
+      "pos_disk": 4909,
+      "len_disk": 1,
+      "len_sent": 0,
+      "bytes_disk": 1,
+      "bytes_sent": 0,
+      "shape_disk": "NL",
+      "shape_sent": "",
+      "ctx_before_sha8": "12641941"
+    }
+  ],
+  "canon_identical": false,
+  "canon_len_disk": 4668,
+  "canon_len_sent": 4683,
+  "canon_sha256_disk": "24cd126be229817a36865af5fc59af40d5fa83bcecb2d873ac403d43c7d3f9be",
+  "canon_sha256_sent": "a6e39e61529c4608baab40b54a5e3211b317ae1cd7deaaa4403aa631f347a94c",
+  "emoji_disk": 2,
+  "emoji_sent": 0,
+  "circled_disk": 11,
+  "circled_sent": 6
+}

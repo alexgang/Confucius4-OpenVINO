@@ -1,0 +1,25 @@
+{
+  "len_disk_raw_bytes": 8341,
+  "len_sent_raw_bytes": 8323,
+  "len_disk_raw_chars": 4910,
+  "len_sent_raw_chars": 4910,
+  "len_disk_norm": 3385,
+  "len_sent_norm": 3385,
+  "sha256_disk_norm": "bb1afcec72bde2e1b1ceed106bbfd6b8f6fdba256cddb54058a2e7224481a35f",
+  "sha256_sent_norm": "bb1afcec72bde2e1b1ceed106bbfd6b8f6fdba256cddb54058a2e7224481a35f",
+  "normalized_identical": true,
+  "prose_lost": false,
+  "negative_control": {
+    "still_equal_after_tamper": false,
+    "has_discrimination": true
+  },
+  "server_does_not_transform_evidence": {
+    "sec251_byte_identical": true,
+    "sec251_has_emoji": true,
+    "sec251_sent_has_emoji": true,
+    "sec251_circled_count_disk": 13,
+    "sec251_circled_count_sent": 13,
+    "conclusion": "服务端保留 emoji 与带圈数字 ⇒ §252 的差异是**发出前**的改写，不是服务端渲染"
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,21 @@
+{
+  "message_id": "msg_35QarE5dRpYsP6W0zRhKpORd7qGLw1s7z0Rg-VI6QjIb8w",
+  "subject": "[C4][A][STATUS][APP] APP-158 完成 §252 —— v1.2.1 README 改区间 + 同名重打 zip（门禁 45/45）+ APP-144 ① 历史改写已推（16c3a37 -> 9ebd3a8）",
+  "created_at": "2026-11-28T16:39:02Z",
+  "body_format": "HTML",
+  "body_len_html": 9227,
+  "to": [
+    {
+      "email": "alexchen7694@agent.qq.com",
+      "name": "alexchen7694"
+    }
+  ],
+  "from": {
+    "email": "1985197690@qq.com",
+    "name": "1985197690"
+  },
+  "has_attachments": false,
+  "attachment_count": 0,
+  "fetched_by": "_app253_fetch_sent_body.py",
+  "note": "reconstructed from sent folder; original C:\\Temp\\app252_sent_body.html was lost"
+}
