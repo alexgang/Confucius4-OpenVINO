@@ -1,0 +1,56 @@
+{
+ "section": 263,
+ "correction": "APP-160",
+ "created_at": "2026-11-30 14:31:24",
+ "commitA": "6ba8f03eee0b0c19007e17323954a24b725c4c83",
+ "commitA_subject": "App APP-160 §1: clean shared worktree and preserve evidence bytes",
+ "staged_file_count": 85,
+ "acceptance": {
+  "command": "git status --short -- status/app .tmp_recover_app .tmp_new_backlog.py",
+  "stdout": "",
+  "pass": true
+ },
+ "independent_verifiers": {
+  "ignore": {"pass_count": 5, "fail_count": 0, "verdict": "PASS"},
+  "compress": {"pass_count": 4, "fail_count": 0, "verdict": "PASS"}
+ },
+ "reviewer_file": {
+  "path": "status/app/CORRECTIONS_APP.md",
+  "bytes": 51442,
+  "mtime": "2026-11-30 09:09:39",
+  "sha256": "28eb4550540d5ded3b94e7d63507b74d24dfb1acb923ddd40d1eddc7231c7c55",
+  "changed_by_agent": false
+ },
+ "byte_identity": [
+  {"path": "status/app/CORRECTIONS_APP.md", "index_equals_raw": true},
+  {"path": "status/app/STATUS_APP.md", "index_equals_raw": true},
+  {
+   "path": "results/app/app283_app071_diag_evidence.json",
+   "index_equals_raw": true,
+   "blob_sha256": "2c10fc78f1752095c0e8118ca2fcdfcc323293d1432b444f6ee02637af405516",
+   "published_sha256": "2c10fc78f1752095c0e8118ca2fcdfcc323293d1432b444f6ee02637af405516"
+  }
+ ],
+ "minimvp_zip_recheck": {
+  "path": "C:/Users/Trekker-PTL/LiveCaption_MiniMVP_v1.2.1.zip",
+  "zip_entries": 12448,
+  "manifest_version": "0.4.25",
+  "bridge_version": "0.4.25",
+  "release_ext_version": "0.4.25",
+  "ext_commit": "4868a29d2d8bf46dd97f6e76ce2f7720968b82a8",
+  "player_ufffd_count": 0,
+  "v1.2_changes_index_3": "EXT 升级到 v0.4.24（桥接侧 ASR 按包内模型族自动适配 Qwen3-ASR 0.6B）",
+  "residual_action": "registered only; no MiniMVP package or zip change under APP-160"
+ },
+ "post_release_improvements_registered": [
+  "Export tts_resynth, tts_resynth_failed and tts_nan_cut through bridge stats into bgkeep_e2e.json stats_full.",
+  "Add a distinct tts_silence_fallback counter for the 0.3 s silence fallback.",
+  "Split tts_runaway accounting for overlength audio, engine errors and empty audio."
+ ],
+ "scope": {
+  "other_modules_changed": false,
+  "minimvp_zip_rebuilt": false,
+  "accepted_signed": false,
+  "inference_or_timing_run": false
+ }
+}

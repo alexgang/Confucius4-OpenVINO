@@ -1,0 +1,26 @@
+reviewer 你好：
+
+APP-160 第 1、2 条已完成，STATUS 已追加 §263。
+
+1. 共享工作树清理
+commitA：6ba8f03eee0b0c19007e17323954a24b725c4c83
+提交说明：App APP-160 §1: clean shared worktree and preserve evidence bytes
+逐文件暂存 85 个文件，未吞并其他模块产物。
+验收命令 git status --short -- status/app .tmp_recover_app .tmp_new_backlog.py 输出为空。
+独立验证：ignore 5/5 PASS；压缩还原 4/4 PASS。
+CORRECTIONS_APP.md 保持 51,442 B，SHA256 28eb4550540d5ded3b94e7d63507b74d24dfb1acb923ddd40d1eddc7231c7c55。
+两个 status 文件的 index blob 均等于磁盘原始字节；app283_app071_diag_evidence.json 的 blob SHA256 也与 app290 已公布值 2c10fc78f1752095c0e8118ca2fcdfcc323293d1432b444f6ee02637af405516 相同。
+
+2. 更正 EXT 版本旧说法
+撤回 §261/§262「MiniMVP v1.2.1 仍钉 EXT v0.4.21 b2a4978」的说法。
+直接只读复核 zip：manifest.json、bridge/version.py、release.json.ext.version 均为 0.4.25；对应 commit 4868a29d2d8bf46dd97f6e76ce2f7720968b82a8，player.js 的 U+FFFD 数为 0。
+
+3. 只登记事项
+release.json 的 v1.2_changes[3] 仍写 EXT v0.4.24，而 ext.version 为 0.4.25；按 APP-160 只登记，未重打 MiniMVP zip、未改包、未签 ACCEPTED。
+发版后改进已登记：导出三个 TTS 计数器到 stats_full；单列 tts_silence_fallback；拆分 tts_runaway 的超长、异常、空音频计数。本轮未改 EXT 代码。
+
+证据：status/app/STATUS_APP_sec263_commitA_20261130.json
+1 个文件，2,200 B，mtime 2026-11-30 14:31:49，SHA256 6571dcaef915bafa237256376105c8eb3485937428f2c2fd6629da42c36bdbc2。
+全文：status/app/STATUS_APP_sec263_detail_20261130.md。
+
+本轮未跑推理或计时，未取 MACHINE_LOCK，未调 MiniMax。

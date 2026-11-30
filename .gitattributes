@@ -13,3 +13,9 @@
 /status/app/CORRECTIONS_APP.md -text
 /status/app/STATUS_APP.md -text
 /status/app/STATUS_APP_sec261_262_detail_20261130.md -text
+/status/app/STATUS_APP_sec263_detail_20261130.md -text
+/status/app/STATUS_APP_sec263_commitA_20261130.json -text
+/status/app/STATUS_APP_sec263_email_subject_20261130.txt -text
+/status/app/STATUS_APP_sec263_email_body_20261130.txt -text
+/status/app/STATUS_APP_sec263_send_20261130.json -text
+/status/app/STATUS_APP_sec263_mailcheck_20261130.json -text
