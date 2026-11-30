@@ -1,0 +1,52 @@
+{
+ "verdict": "PASS",
+ "created_at": "2026-11-30 15:21:59",
+ "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6",
+ "zip": "C:\\Users\\Trekker-PTL\\shared\\specialmvp\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6.zip",
+ "zip_bytes": 14244768228,
+ "zip_mtime": "2026-11-30 15:20:06",
+ "zip_sha256": "9844cb0bc0691ff8dd8794ff624204e8b9d3aefea9fc6364eef7c20b9d165794",
+ "dir_files": 41376,
+ "dir_bytes": 14232303114,
+ "zip_entries": 41376,
+ "zip_crc_first_bad": null,
+ "two_pass_sizes": [
+  14244768228,
+  14244768228
+ ],
+ "release_version": "1.0-sp6",
+ "ext_version": "0.4.25",
+ "source_repo_head": "31facb6c3f7cc8a31ce6dd0ea889da800c599ba9",
+ "ext_commit": "4868a29d2d8bf46dd97f6e76ce2f7720968b82a8",
+ "acceptance_tree_digest": "cf03ab5cde3c16aeecfac7f100d62580f2b2eab66659c422c0fb17ae88295eec",
+ "binding_mismatches": [],
+ "old_sp1_zip": {
+  "path": "C:\\Users\\Trekker-PTL\\shared\\specialmvp\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp1.zip",
+  "bytes": 14244490059,
+  "mtime": "2026-11-13 21:24:59"
+ },
+ "checks": {
+  "zip_exists_and_nonempty": true,
+  "zip_crc_test_none": true,
+  "zip_entry_count_matches_dir": true,
+  "zip_name_set_matches_dir": true,
+  "two_pass_sizes_converged": true,
+  "zip_report_bytes_match": true,
+  "release_version_sp6": true,
+  "ext_version_0425": true,
+  "player_js_ufffd_zero": true,
+  "readme_zh_has_final_zip_bytes": true,
+  "readme_en_no_pending_zip": true,
+  "acceptance_binding_unchanged": true,
+  "no_pyc_in_zip": true,
+  "no_bridge_token_or_pid_in_zip": true,
+  "sp5_metadata_unchanged": true,
+  "old_sp1_zip_metadata_unchanged": true,
+  "new_zip_path_distinct_from_old": true
+ },
+ "limitations": [
+  "Static package verification only; no device inference, timing, or end-to-end smoke.",
+  "No ACCEPTED signature; runtime smoke remains an open issue."
+ ],
+ "producer": "results/app/specialmvp_sp6_verify_zip.py"
+}

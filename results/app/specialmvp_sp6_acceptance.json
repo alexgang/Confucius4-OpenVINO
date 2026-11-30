@@ -1,0 +1,166 @@
+{
+ "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6",
+ "pkg_name": "Confucius4_LiveCaption_SpecialMVP_v1.0-sp6",
+ "version": "1.0-sp6",
+ "verdict": "PASS（静态包内容验收；未跑设备推理/计时）",
+ "open_issues": [
+  {
+   "id": "NO_RUNTIME_SMOKE",
+   "detail": "No device-level runtime, timing, or end-to-end smoke was run; no MACHINE_LOCK and no ACCEPTED signature."
+  }
+ ],
+ "checks": [
+  {
+   "name": "release_version_sp6",
+   "verdict": "PASS",
+   "detail": "1.0-sp6"
+  },
+  {
+   "name": "profile_specialmvp_cuda",
+   "verdict": "PASS",
+   "detail": {
+    "profile": "specialmvp",
+    "allow_cuda": true,
+    "allow_clone_voice": false,
+    "target_langs": 10,
+    "note": "用户 2026-11-13 决定：**包内自带 NV5050 的 PyTorch+CUDA 环境** ⇒ 语音输出（TTS）用**真 CUDA** 推理；**ASR 走 iGPU（GPU.0）**、**翻译走 NPU（Hy-MT2 INT8-CW）**。🔴 与 MiniMVP/完整版的区别：那两个包**不带** CUDA 运行时、TTS 走 OpenVINO（OV 官方发行版**不含** CUDA plugin ⇒ NVIDIA 卡只能是 Intel GPU plugin 枚举到的 GPU.1，不是真 CUDA 后端）。⚠️ 本包**不提供音色克隆**（与 MiniMVP 同）。"
+   }
+  },
+  {
+   "name": "ext_v0425_commit",
+   "verdict": "PASS",
+   "detail": {
+    "bridge": "0.4.25",
+    "manifest": "0.4.25",
+    "commit": "4868a29d2d8bf46dd97f6e76ce2f7720968b82a8"
+   }
+  },
+  {
+   "name": "engine_runtime_lf_equivalent",
+   "verdict": "PASS",
+   "detail": "c9e2a4fe56f27fd7d95faa82d919da87004febf4235f50570b19a022eb89d3e1"
+  },
+  {
+   "name": "player_js_ufffd_zero",
+   "verdict": "PASS",
+   "detail": 0
+  },
+  {
+   "name": "all_text_ufffd_zero",
+   "verdict": "PASS",
+   "detail": 0
+  },
+  {
+   "name": "speed_cap_1_70",
+   "verdict": "PASS",
+   "detail": {
+    "LAG_DEADZONE_S": 3.0,
+    "SPEED_PER_LAG_S": 0.025,
+    "SPEED_MIN": 1.0,
+    "SPEED_MAX": 1.7,
+    "LAG_HYSTERESIS_S": 2.0,
+    "MAX_STEP_CHANGE": 0.1,
+    "ZH_SPEED_MIN": 1.1,
+    "ZH_SPEED_MAX": 1.7
+   }
+  },
+  {
+   "name": "queue_no_time_drop",
+   "verdict": "PASS",
+   "detail": null
+  },
+  {
+   "name": "app_dev_sync_zero_mismatch",
+   "verdict": "PASS",
+   "detail": 10
+  },
+  {
+   "name": "model_binding_96",
+   "verdict": "PASS",
+   "detail": {
+    "n_models": 8,
+    "n_registered": 96,
+    "n_actual": 96,
+    "missing": [],
+    "unregistered": [],
+    "content_mismatches": [],
+    "ok": true
+   }
+  },
+  {
+   "name": "no_pyc_or_blacklist",
+   "verdict": "PASS",
+   "detail": {
+    "pyc": 0,
+    "blacklist": 0
+   }
+  },
+  {
+   "name": "sp5_metadata_unchanged",
+   "verdict": "PASS",
+   "detail": {
+    "n_files": 46334,
+    "bytes": 14352095018,
+    "metadata_sha256": "24e9de08426ee5bfe5ecef05fd58bebd9e4d510017159bf52620df6831607f53"
+   }
+  },
+  {
+   "name": "old_sp1_zip_unchanged",
+   "verdict": "PASS",
+   "detail": [
+    14244490059,
+    1794576299540022700
+   ]
+  }
+ ],
+ "pkg_content": {
+  "n_files": 38,
+  "files": {
+   "app/asr06b_stateful_backend.py": "af698418acb9d5e3e2de2172974f9267267c1e9b25f7613072e9a7289d75d8ec",
+   "app/audio_source.py": "92671ddade41708dc77458625ad556c6cf775d59ff86f94b86a286ad43327e74",
+   "app/backends.py": "e6dbeb5d103c3d56db5b9ec18c919a4f2acef1a9c514bb05c5edabbeeed576fb",
+   "app/caption_render.py": "be9e1d43918424c3bdbda5d512f7a567bb6a783887b744f530d0c5006975064c",
+   "app/clone_collector.py": "f1a0f0bc8f5e7a3a8465576b5d4b51780fe570348740877a8de1bfb337cfd34a",
+   "app/device_config.py": "8292d1be46361d8ca2990f5e55ab6451533b686500b37323162a64340bbc0692",
+   "app/gui_status.py": "c78813b5bdb6e99ef0b8843824c8a59c05d2f4a355cd5ff0911d49f7646de494",
+   "app/live_caption_app.py": "87d26b505e3cf65a142d99ee42c3c61b6b96fc766aa3854d4ad78bc874c35a79",
+   "app/npu_delivery_backend.py": "356422f67bad4662956f89e0966f5ba6770f37fcee328f3234c5a4f25fe4a89e",
+   "app/npu_embeds_backend.py": "a33c8e7a0e4a728997e2bfa22fbc6dfb24c1284fdd87a2bd6fe6ad743af770bc",
+   "app/offline_reader.py": "94e0c839d05c2fe58d8695859af08d394a5e2a72d4d1f700c2aa06d7bdea8b4b",
+   "app/offline_reader_gui.py": "a442b45a2e717dcba01cf22c0b119b6d185f843ec26e8e7c3d4b27b12ffa3db9",
+   "app/package_profile.py": "22de563d784b1628b5863a59ae8afc8f2b7625b6438db02bb046738f0ebdb4ad",
+   "app/seg_stream.py": "9d006500793139f5e76b4c906bcf6a9a78b65cac9bc03b84c683d74e127c8edc",
+   "app/segment_encoder_backend.py": "c2c701dd928cff61b76df78f2b5b01e343871347a849924f73bbf99e50c0123a",
+   "app/speaker_assets.py": "f39137277b8f27699a926291379cfe1d7b5c57bd7fc70baa73f457f5270ad0de",
+   "app/speaker_tracker.py": "6c8719c3f454cbe682f1f16ec33c2c15844ea5274942ef6ec03dc2428f303a20",
+   "app/speaker_voice.py": "0da76b62278789df3867bfb9d340d398df5d921c0d050cec03009fa3d7c0c55b",
+   "app/streaming_asr.py": "a807635124607361afa0ce334ed964a6aea1d531da17cabd4c358ec73f6f4e39",
+   "app/time_stretch.py": "3e4c7ebef54fca5f10048a1950f2e78949041ffa45d3d201e80e0023cdbf2037",
+   "app/translator.py": "f6b9d89ec08c49e5a9e7e06986f6ecb9a2352e4cb1bec3ada89e7378f582b1ed",
+   "app/tts_cuda.py": "7fe6e44cc34bc56f19e701b15ea5bd11f8f5e665a95c783ad95e89ed76e4cac3",
+   "app/tts_cuda_sidecar.py": "cf4841b74b5e69f7e72a76290ff6cd9e600261947711d8b60d199d0585d132cd",
+   "app/tts_engine.py": "113e6938f211e1d1b4e434c1a4047a5a34f7464b6d3cb6ffe6696a3f33f4ad4f",
+   "app/tts_engine_patch.py": "3b8281ab992a9f6aba82e6e5508dfa1d8f177c7684f16d0774ea2ad8c15ebecb",
+   "app/tts_service.py": "66d841888be3ad819edcc18517423698073caa55f4b1fbc9d87d3be1f1cd5b91",
+   "app/tts_worker.py": "8efd010df6b4529b328aaafd3e680aec51e52108b9f501751b4b3a3fc2eb8961",
+   "app/win_clickthrough.py": "db376c52bfe20f2665954bee133a3f20e325d0916559083884b8e6d50ab3e9d1",
+   "release.json": "ca4ae80d87c974870237420f4b72b2dc4b10ad6d42295943bf20b61380201d51",
+   "package_profile.json": "7420c83fc02c70fd384ed34b4ca76887c43dcfa1f743502f2ded7b8a9ec3b454",
+   "app/MANIFEST.json": "4f870345b90f3022c5425651dc322df305eae6e7ce4d3c71ad240417f7f480ce",
+   "ext/bridge/version.py": "5caf09e9ab259203f4c61c52b2bee922be83e1302c4c850a24de51ff2f85e3b2",
+   "ext/bridge/engine_runtime.py": "c9e2a4fe56f27fd7d95faa82d919da87004febf4235f50570b19a022eb89d3e1",
+   "ext/extension/manifest.json": "0e1907ae2f3953f0b1f1926a4bebbf9c86795f864ba3351b83f9e5b0a5700101",
+   "ext/extension/player.js": "aca38e993c2e82200a82df55bfbcadfe166ab66be1b279e65a2d0966608e6314",
+   "ext/release.json": "b19175d8169fae7b010fb70c36c0b47149b1c758f1f51f0bb56be14840a0bcf6",
+   "ext/USER_GUIDE.md": "b6a5785f1554081e1540e64754b9ac03759dfa13e9f11f4e6f63b030d296470e",
+   "cuda_env/pyvenv.cfg": "7a247773f996e6042564952e75d1a4aff6457ba39964989f56e5e18b50dede1e"
+  },
+  "tree_digest": "cf03ab5cde3c16aeecfac7f100d62580f2b2eab66659c422c0fb17ae88295eec"
+ },
+ "source_repo_head": "31facb6c3f7cc8a31ce6dd0ea889da800c599ba9",
+ "ext_commit": "4868a29d2d8bf46dd97f6e76ce2f7720968b82a8",
+ "sp5_untouched_metadata_sha256": "24e9de08426ee5bfe5ecef05fd58bebd9e4d510017159bf52620df6831607f53",
+ "n_files_dir": 41376,
+ "dir_bytes": 14232303132,
+ "finished": "2026-11-30 15:08:25"
+}

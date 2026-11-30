@@ -1,0 +1,162 @@
+{
+ "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6",
+ "from_pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5",
+ "version": "1.0-sp6",
+ "pkg_name": "Confucius4_LiveCaption_SpecialMVP_v1.0-sp6",
+ "started": "2026-11-30 15:05:01",
+ "actions": [
+  "robocopy sp5->sp6 rc=1, /E only, no deletion",
+  "EXT v0.4.16 -> v0.4.25 (4868a29), 46 files copied, shims kept",
+  "tracked dev app sync: 10 rewritten, 18 already same, 0 kept"
+ ],
+ "gates": {
+  "release_version": "1.0-sp6",
+  "profile": "specialmvp",
+  "allow_cuda": true,
+  "pyvenv_has_sp6": true,
+  "pyvenv_has_sp5": false,
+  "manifest_has_sp6": true,
+  "manifest_has_sp5": false,
+  "speed_max_ok": true,
+  "gain_curve_unchanged": true,
+  "queue_no_time_drop": true,
+  "n_pyc": 0,
+  "n_blacklist": 0,
+  "n_ufffd": 0,
+  "model_binding": {
+   "n_models": 8,
+   "n_registered": 96,
+   "n_actual": 96,
+   "missing": [],
+   "unregistered": [],
+   "content_mismatches": [],
+   "ok": true
+  },
+  "sp5_metadata_unchanged": true,
+  "sp1_zip_metadata_unchanged": true,
+  "n_files": 41376,
+  "dir_bytes": 14232303132
+ },
+ "scope": {
+  "models_unchanged": true,
+  "factory_devices_unchanged": true,
+  "tts_backend_unchanged": true,
+  "ext_uncommitted_work_excluded": true,
+  "inference_or_timing": false
+ },
+ "ext_commit_full": "4868a29d2d8bf46dd97f6e76ce2f7720968b82a8",
+ "repo_head": "31facb6c3f7cc8a31ce6dd0ea889da800c599ba9",
+ "sp5_before": {
+  "n_files": 46334,
+  "bytes": 14352095018,
+  "metadata_sha256": "24e9de08426ee5bfe5ecef05fd58bebd9e4d510017159bf52620df6831607f53"
+ },
+ "old_sp1_zip_before": [
+  14244490059,
+  1794576299540022700
+ ],
+ "path_repoint": [
+  {
+   "file": "cuda_env/pyvenv.cfg",
+   "n_replaced": 4
+  },
+  {
+   "file": "app/MANIFEST.json",
+   "n_replaced": 1
+  }
+ ],
+ "ext": {
+  "version": "0.4.25",
+  "commit": "4868a29d2d8bf46dd97f6e76ce2f7720968b82a8",
+  "n_zip_entries_copied": 46,
+  "new_files_vs_sp5": [
+   "ext/bridge/bg_separator.py",
+   "ext/bridge/tts_cuda_sidecar_ext.py"
+  ],
+  "engine_lf_hash": "c9e2a4fe56f27fd7d95faa82d919da87004febf4235f50570b19a022eb89d3e1",
+  "player_ufffd": 0,
+  "n_ext_files_final": 50
+ },
+ "app_sync": {
+  "synced": [
+   {
+    "file": "app/asr06b_stateful_backend.py",
+    "dev_sha256": "af698418acb9d5e3e2de2172974f9267267c1e9b25f7613072e9a7289d75d8ec",
+    "pkg_sha256_after": "af698418acb9d5e3e2de2172974f9267267c1e9b25f7613072e9a7289d75d8ec",
+    "bytes": 35462
+   },
+   {
+    "file": "app/device_config.py",
+    "dev_sha256": "8292d1be46361d8ca2990f5e55ab6451533b686500b37323162a64340bbc0692",
+    "pkg_sha256_after": "8292d1be46361d8ca2990f5e55ab6451533b686500b37323162a64340bbc0692",
+    "bytes": 48841
+   },
+   {
+    "file": "app/live_caption_app.py",
+    "dev_sha256": "87d26b505e3cf65a142d99ee42c3c61b6b96fc766aa3854d4ad78bc874c35a79",
+    "pkg_sha256_after": "87d26b505e3cf65a142d99ee42c3c61b6b96fc766aa3854d4ad78bc874c35a79",
+    "bytes": 533969
+   },
+   {
+    "file": "app/npu_delivery_backend.py",
+    "dev_sha256": "356422f67bad4662956f89e0966f5ba6770f37fcee328f3234c5a4f25fe4a89e",
+    "pkg_sha256_after": "356422f67bad4662956f89e0966f5ba6770f37fcee328f3234c5a4f25fe4a89e",
+    "bytes": 10166
+   },
+   {
+    "file": "app/package_profile.py",
+    "dev_sha256": "22de563d784b1628b5863a59ae8afc8f2b7625b6438db02bb046738f0ebdb4ad",
+    "pkg_sha256_after": "22de563d784b1628b5863a59ae8afc8f2b7625b6438db02bb046738f0ebdb4ad",
+    "bytes": 9177
+   },
+   {
+    "file": "app/translator.py",
+    "dev_sha256": "f6b9d89ec08c49e5a9e7e06986f6ecb9a2352e4cb1bec3ada89e7378f582b1ed",
+    "pkg_sha256_after": "f6b9d89ec08c49e5a9e7e06986f6ecb9a2352e4cb1bec3ada89e7378f582b1ed",
+    "bytes": 99732
+   },
+   {
+    "file": "app/tts_engine.py",
+    "dev_sha256": "113e6938f211e1d1b4e434c1a4047a5a34f7464b6d3cb6ffe6696a3f33f4ad4f",
+    "pkg_sha256_after": "113e6938f211e1d1b4e434c1a4047a5a34f7464b6d3cb6ffe6696a3f33f4ad4f",
+    "bytes": 127442
+   },
+   {
+    "file": "app/tts_engine_patch.py",
+    "dev_sha256": "3b8281ab992a9f6aba82e6e5508dfa1d8f177c7684f16d0774ea2ad8c15ebecb",
+    "pkg_sha256_after": "3b8281ab992a9f6aba82e6e5508dfa1d8f177c7684f16d0774ea2ad8c15ebecb",
+    "bytes": 27099
+   },
+   {
+    "file": "app/tts_service.py",
+    "dev_sha256": "66d841888be3ad819edcc18517423698073caa55f4b1fbc9d87d3be1f1cd5b91",
+    "pkg_sha256_after": "66d841888be3ad819edcc18517423698073caa55f4b1fbc9d87d3be1f1cd5b91",
+    "bytes": 144080
+   },
+   {
+    "file": "app/tts_worker.py",
+    "dev_sha256": "8efd010df6b4529b328aaafd3e680aec51e52108b9f501751b4b3a3fc2eb8961",
+    "pkg_sha256_after": "8efd010df6b4529b328aaafd3e680aec51e52108b9f501751b4b3a3fc2eb8961",
+    "bytes": 292462
+   }
+  ],
+  "n_same": 18,
+  "kept_without_tracked_dev": [],
+  "mismatch": []
+ },
+ "docs": {
+  "README_zh.md": {
+   "bytes": 5704,
+   "eol": "LF"
+  },
+  "README_en.md": {
+   "bytes": 3290,
+   "eol": "LF"
+  }
+ },
+ "verdict": "PASS",
+ "acceptance": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\specialmvp_sp6_acceptance.json",
+ "acceptance_tree_digest": "cf03ab5cde3c16aeecfac7f100d62580f2b2eab66659c422c0fb17ae88295eec",
+ "finished": "2026-11-30 15:08:25",
+ "elapsed_s": 204.0
+}

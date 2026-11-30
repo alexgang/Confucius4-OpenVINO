@@ -38,3 +38,11 @@
 
 # ── APP-160 §1 提交前复核：已入库 app290 公布了本文件的磁盘原始 SHA256 ──
 /app283_app071_diag_evidence.json -text
+
+# ── SpecialMVP sp6 静态验收证据（新版本包，2026-11-30）──
+/specialmvp_sp6_build.json -text
+/specialmvp_sp6_acceptance.json -text
+/specialmvp_sp6_zip_verify.json -text
+/specialmvp_sp6_zip.json -text
+/specialmvp_sp6_build.py -text
+/specialmvp_sp6_verify_zip.py -text
