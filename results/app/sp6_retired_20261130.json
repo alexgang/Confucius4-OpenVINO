@@ -1,0 +1,47 @@
+{
+  "verdict": "PASS",
+  "retired_at": "2026-11-30 16:42:19",
+  "user_instruction": "2026-11-30 16:21 「sp6删除，重新打包」；历史已打包的包不动，只约束后续新包。",
+  "reversible": true,
+  "method_note": "sp6 zip 用 Win32 SHFileOperationW + FOF_ALLOWUNDO 移入回收站（$I 记录已验证）；sp6 目录因同一 API 对 41,376 文件 8 分钟无任何进展（进程 CPU 持续但无 $I/$R 产出）⇒ 按纪律中止卡住的操作，改用同分区 rename 隔离到 _RETIRED_sp6_bad_20261130/，瞬时且完全可逆（改回名字即恢复）。未做物理删除。",
+  "items": [
+    {
+      "item": "sp6 zip",
+      "path": "C:\\Users\\Trekker-PTL\\shared\\specialmvp\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6.zip",
+      "bytes_before": 14244768228,
+      "n_files_before": null,
+      "rc": 0,
+      "aborted": false,
+      "original_path_gone": true,
+      "recycle_marker_found": true,
+      "recycle_marker_sample": [
+        "C:\\Users\\Trekker-PTL\\shared\\specialmvp\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6.zip\u0000"
+      ],
+      "elapsed_s": 62.2,
+      "method": "recycle_bin"
+    },
+    {
+      "item": "sp6 dir",
+      "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6",
+      "bytes_before": 14232303114,
+      "n_files_before": 41376,
+      "rc": null,
+      "aborted": null,
+      "original_path_gone": true,
+      "recycle_marker_found": false,
+      "isolation_path": "C:\\Users\\Trekker-PTL\\_RETIRED_sp6_bad_20261130\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6",
+      "isolated_files": 41376,
+      "isolated_bytes": 14232303114,
+      "elapsed_s": 0.0,
+      "method": "isolating_rename"
+    }
+  ],
+  "lightweight_snapshot": "results/app/sp6_defect_snapshot_20261130/snapshot_manifest.json",
+  "rebuild_sources": [
+    "Confucius4_LiveCaption_SpecialMVP_v1.0-sp7/ (sp6 的全部代码与资产，除 MT2 目录)",
+    "hy_bench/ov/mt2-int8sym-cw-q/ (MT2 源，12 文件)",
+    "Confucius4_LiveCaption_SpecialMVP_v1.0-sp5/ (只读基线)",
+    "results/app/specialmvp_sp6_build.py + specialmvp_sp6_build.json"
+  ],
+  "sp7_replaces_sp6": true
+}

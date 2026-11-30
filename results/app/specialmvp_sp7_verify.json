@@ -1,0 +1,78 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2026-11-30 16:29:31",
+  "package": "Confucius4_LiveCaption_SpecialMVP_v1.0-sp7",
+  "n_checks": 33,
+  "n_pass": 33,
+  "checks": {
+    "default_variant_is_mt3": true,
+    "chosen_dir_exists": true,
+    "no_old_variant_dir": true,
+    "mt_subdirs_exactly_one": true,
+    "manifest_mt_key_matches": true,
+    "manifest_n_models_is_7": true,
+    "manifest_all_match": true,
+    "bin_sha_is_mt3": true,
+    "bin_sha_not_old": true,
+    "manifest_12_files_sha_match": true,
+    "no_old_literal/README_zh.md": true,
+    "no_old_literal/README_en.md": true,
+    "no_old_literal/README_perftest.txt": true,
+    "no_old_literal/THIRD_PARTY.md": true,
+    "no_old_literal/package_profile.json": true,
+    "manifest_no_old_model_key": true,
+    "manifest_no_old_dir_literal": true,
+    "release_legacy_no_old_literal": true,
+    "release_version_is_sp7": true,
+    "release_has_sp7_changes": true,
+    "package_profile_unchanged_shape": true,
+    "expected_model_n_files": true,
+    "no_pyc_in_package": true,
+    "pkg_models_root_points_to_sp7": true,
+    "mt3_dir_bytes": true,
+    "sp6_release_still_sp6": true,
+    "sp6_mt2_dir_kept": true,
+    "sp5_release_still_sp5": true,
+    "sp1_zip_exists": true,
+    "sp6_zip_exists": true,
+    "counter/sp6_detected_as_defective": true,
+    "counter/wrong_expected_sha_rejected": true,
+    "counter/tampered_manifest_sha_rejected": true
+  },
+  "failed": [],
+  "mt_expectation_from_ast": {
+    "default_variant": "mt3",
+    "dir_pair": [
+      "mt3-int8sym-cw-q",
+      "mt2-int8sym-cw-q"
+    ],
+    "chosen_dir": "mt3-int8sym-cw-q"
+  },
+  "mt_subdirs": [
+    "mt3-int8sym-cw-q"
+  ],
+  "model_inventory": {
+    "n_files": 96,
+    "bytes": 8443082412
+  },
+  "counter_evidence": {
+    "sp6_detected_as_defective": true,
+    "sp6_failed_checks": [
+      "bin_sha_is_mt3",
+      "bin_sha_not_old",
+      "chosen_dir_exists",
+      "manifest_12_files_sha_match",
+      "manifest_mt_key_matches",
+      "manifest_n_models_is_7",
+      "mt_subdirs_exactly_one",
+      "no_old_variant_dir"
+    ],
+    "wrong_expected_sha_rejected": true,
+    "tampered_manifest_sha_rejected": true,
+    "sp6_chosen_dir": "mt3-int8sym-cw-q",
+    "sp6_actual_mt_subdirs": [
+      "mt2-int8sym-cw-q"
+    ]
+  },
+  "elapsed_s": 5.1
+}

@@ -1,0 +1,74 @@
+{
+  "verdict": "PASS",
+  "version": "1.0-sp7",
+  "built_at": "2026-11-30 16:18:23",
+  "repo_head": "495437231b3ab93757fdf5075229b0a9fd30ed4c",
+  "baseline": "Confucius4_LiveCaption_SpecialMVP_v1.0-sp6 (read-only)",
+  "free_gib_before": 96.4,
+  "n_files": 41376,
+  "dir_bytes": 14232310246,
+  "mt3_dir_bytes": 1812128076,
+  "mt3_bin_sha256": "ce1911275929d30612cddbde27f707aac8498f58df9f1c47dcf38d2ca5db1285",
+  "mt2_bin_sha256_excluded": "a9956484ceba95a892c05fbd6f86aae5b93b147ccabcfc6ce6fe83e8cfc27c36",
+  "actions": [
+    {
+      "step": "robocopy sp6->sp7 /E /XD mt2",
+      "rc": 1,
+      "excluded": "models/mt/mt2-int8sym-cw-q"
+    },
+    {
+      "step": "copy MT3 12 files",
+      "bytes": 1812128076,
+      "bin_sha256": "ce1911275929d30612cddbde27f707aac8498f58df9f1c47dcf38d2ca5db1285",
+      "models_mt_subdirs": [
+        "mt3-int8sym-cw-q"
+      ]
+    },
+    {
+      "step": "precise text/json edits",
+      "edits": [
+        {
+          "file": "app/MANIFEST.json",
+          "bytes": 46028,
+          "changed_paths": 6
+        },
+        {
+          "file": "release.json",
+          "bytes": 10704,
+          "changed_paths": 6
+        },
+        {
+          "file": "README_zh.md",
+          "bytes": 5686,
+          "rules": 6,
+          "restore_ok": true
+        },
+        {
+          "file": "README_en.md",
+          "bytes": 3290,
+          "rules": 4,
+          "restore_ok": true
+        },
+        {
+          "file": "README_perftest.txt",
+          "bytes": 4670,
+          "rules": 3,
+          "restore_ok": true
+        },
+        {
+          "file": "THIRD_PARTY.md",
+          "bytes": 3786,
+          "rules": 1,
+          "restore_ok": true
+        },
+        {
+          "file": "package_profile.json",
+          "bytes": 596,
+          "rules": 1,
+          "restore_ok": true
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 176.3
+}

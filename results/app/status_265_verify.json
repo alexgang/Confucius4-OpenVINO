@@ -1,0 +1,28 @@
+{
+  "verdict": "PASS",
+  "status_bytes": 37568,
+  "status_lines": 124,
+  "status_sha256": "cbd257b029c7e36d82ad98efd3f0140fe51f82207608b49673872ac5c0855d27",
+  "backup_bytes": 36892,
+  "companion_bytes": 5604,
+  "companion_sha256": "d753aaa29e61b64b5f89c747a0bee4092e93514fa046c524e7c830fa7c962d73",
+  "n_checks": 14,
+  "n_pass": 14,
+  "checks": {
+    "old_body_restored_byte_identical": true,
+    "last_ack_unique_and_unchanged": true,
+    "section_265_unique": true,
+    "section_264_still_present": true,
+    "byte_limit_40000": true,
+    "line_limit_300": true,
+    "companion_exists": true,
+    "companion_pointer_in_status": true,
+    "companion_has_user_decisions": true,
+    "companion_has_mt3_sha": true,
+    "companion_has_sp6_defect": true,
+    "companion_has_recycle": true,
+    "companion_has_zip_sha": true,
+    "status_block_reports_pass": true
+  },
+  "failed": []
+}

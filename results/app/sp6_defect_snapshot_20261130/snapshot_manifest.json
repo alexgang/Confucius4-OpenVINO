@@ -1,0 +1,117 @@
+{
+  "snapshot_at": "2026-11-30 16:26:29",
+  "reason": "用户 2026-11-30 16:21 指令「sp6删除，重新打包」；sp6 为坏包（代码默认 mt3 但包内只有 mt2 资产）。",
+  "sp6_dir": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6",
+  "sp6_dir_files": 41376,
+  "sp6_dir_bytes": 14232303114,
+  "sp6_zip": "C:\\Users\\Trekker-PTL\\shared\\specialmvp\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6.zip",
+  "sp6_zip_bytes": 14244768228,
+  "sp6_zip_mtime": "2026-11-30 15:20:06",
+  "sp6_zip_sha256_known": "9844cb0bc0691ff8dd8794ff624204e8b9d3aefea9fc6364eef7c20b9d165794",
+  "defect": "app/translator.py 默认 _MT_DIR=mt3-int8sym-cw-q，但 models/mt/ 只有 mt2-int8sym-cw-q ⇒ DEFAULT_MODEL 不存在、mt_available(auto)=False。参见 results/app/specialmvp_sp7_verify.json 反证组。",
+  "kept_files": [
+    {
+      "path": "app/translator.py",
+      "bytes": 99732,
+      "sha256": "f6b9d89ec08c49e5a9e7e06986f6ecb9a2352e4cb1bec3ada89e7378f582b1ed",
+      "snapshot": "results/app/sp6_defect_snapshot_20261130/app__translator.py"
+    },
+    {
+      "path": "app/MANIFEST.json",
+      "bytes": 46792,
+      "sha256": "4f870345b90f3022c5425651dc322df305eae6e7ce4d3c71ad240417f7f480ce",
+      "snapshot": "results/app/sp6_defect_snapshot_20261130/app__MANIFEST.json"
+    },
+    {
+      "path": "release.json",
+      "bytes": 9399,
+      "sha256": "ca4ae80d87c974870237420f4b72b2dc4b10ad6d42295943bf20b61380201d51",
+      "snapshot": "results/app/sp6_defect_snapshot_20261130/release.json"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 5686,
+      "sha256": "2c1d55054330903b2e7ee95625176fca24e22bf45d9a043f2b3d72f466e8bced",
+      "snapshot": "results/app/sp6_defect_snapshot_20261130/README_zh.md"
+    },
+    {
+      "path": "README_en.md",
+      "bytes": 3290,
+      "sha256": "9085b3cedb4d43482bea52d2f1881349e2b26fe082a8a31aeab918b1c03ca397",
+      "snapshot": "results/app/sp6_defect_snapshot_20261130/README_en.md"
+    },
+    {
+      "path": "package_profile.json",
+      "bytes": 596,
+      "sha256": "7420c83fc02c70fd384ed34b4ca76887c43dcfa1f743502f2ded7b8a9ec3b454",
+      "snapshot": "results/app/sp6_defect_snapshot_20261130/package_profile.json"
+    }
+  ],
+  "models_mt_inventory": [
+    {
+      "path": "mt2-int8sym-cw-q/chat_template.jinja",
+      "bytes": 654,
+      "sha256": "b7491ec0e9c869dfce20f2176758099bf248d979dd05530ede99deb21698acee"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/config.json",
+      "bytes": 1402,
+      "sha256": "04db81009c0a04c7e89d4186a7e76f1894fc93110724f0001c8ecf35998296b5"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/generation_config.json",
+      "bytes": 221,
+      "sha256": "0e28667f1cb4c7b880b9223b2d87978f88e79ed7ae037de1021f826c18d4ed6f"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/openvino_detokenizer.bin",
+      "bytes": 1817980,
+      "sha256": "aed86402f658d488d2d83ac790dd759733639b88755715a6960a0249931d7d23"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/openvino_detokenizer.xml",
+      "bytes": 9266,
+      "sha256": "c4a750f4d581b96f36a4747966fc75a57657508539a32cd1cd285796c2d49ee9"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/openvino_model.bin",
+      "bytes": 1792991738,
+      "sha256": "a9956484ceba95a892c05fbd6f86aae5b93b147ccabcfc6ce6fe83e8cfc27c36"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/openvino_model.xml",
+      "bytes": 2958965,
+      "sha256": "0963454f9ed5ab4c84258a575736a645bf5470d9ee6d2c9fea600fbec1173740"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/openvino_tokenizer.bin",
+      "bytes": 4620103,
+      "sha256": "9f35d0a39c7f66dfec379a7b9908531bf7d5302383affdda079eefc5f3e38ad1"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/openvino_tokenizer.xml",
+      "bytes": 27568,
+      "sha256": "cb02ae4683b3ad6d24e130a83cb97202926712a24ce8dced7208ef57d004aba8"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/special_tokens_map.json",
+      "bytes": 488,
+      "sha256": "bb9f59990034dae326581b9c62471523975417869f78a244b7ae2ce8cbb085eb"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/tokenizer.json",
+      "bytes": 9527287,
+      "sha256": "b475bbef1b0b2fd57dcb865332b546475bd1ede2deb3bb91bafd0c047a8a530a"
+    },
+    {
+      "path": "mt2-int8sym-cw-q/tokenizer_config.json",
+      "bytes": 165815,
+      "sha256": "53bd8581b601a8ee9caefeb988207de50b3fc0b733295bdf5ad68dec4cc0b07c"
+    }
+  ],
+  "rebuild_sources": [
+    "Confucius4_LiveCaption_SpecialMVP_v1.0-sp5/ (只读基线)",
+    "results/app/specialmvp_sp6_build.py",
+    "results/app/specialmvp_sp6_build.json"
+  ]
+}

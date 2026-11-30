@@ -1,0 +1,429 @@
+{
+ "sp6": {
+  "text_files_scanned": 151,
+  "hits": {
+   "package_profile.json": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "README_en.md": {
+    "mt2": 4,
+    "mt3": 0
+   },
+   "README_perftest.txt": {
+    "mt2": 5,
+    "mt3": 0
+   },
+   "README_zh.md": {
+    "mt2": 6,
+    "mt3": 0
+   },
+   "release.json": {
+    "mt2": 4,
+    "mt3": 0
+   },
+   "THIRD_PARTY.md": {
+    "mt2": 3,
+    "mt3": 0
+   },
+   "app/device_config.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "app/live_caption_app.py": {
+    "mt2": 2,
+    "mt3": 3
+   },
+   "app/MANIFEST.json": {
+    "mt2": 19,
+    "mt3": 0
+   },
+   "app/package_profile.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "app/translator.py": {
+    "mt2": 46,
+    "mt3": 19
+   },
+   "ext/bridge/bridge.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "ext/bridge/engines.py": {
+    "mt2": 5,
+    "mt3": 0
+   },
+   "ext/bridge/engine_runtime.py": {
+    "mt2": 27,
+    "mt3": 18
+   },
+   "ext/bridge/pipeline.py": {
+    "mt2": 1,
+    "mt3": 0
+   }
+  }
+ },
+ "v2.6": {
+  "text_files_scanned": 225,
+  "hits": {
+   "README_en.md": {
+    "mt2": 14,
+    "mt3": 0
+   },
+   "README_zh.md": {
+    "mt2": 15,
+    "mt3": 0
+   },
+   "THIRD_PARTY.md": {
+    "mt2": 3,
+    "mt3": 0
+   },
+   "app/device_config.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "app/live_caption_app.py": {
+    "mt2": 5,
+    "mt3": 0
+   },
+   "app/MANIFEST.json": {
+    "mt2": 29,
+    "mt3": 0
+   },
+   "app/package_profile.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "app/translator.py": {
+    "mt2": 36,
+    "mt3": 0
+   },
+   "ext/bridge/bridge.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "ext/bridge/engines.py": {
+    "mt2": 5,
+    "mt3": 0
+   },
+   "ext/bridge/engine_runtime.py": {
+    "mt2": 21,
+    "mt3": 0
+   },
+   "ext/bridge/pipeline.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "results/mt2_accuracy.md": {
+    "mt2": 2,
+    "mt3": 0
+   }
+  }
+ },
+ "dev": {
+  "text_files_scanned": 532,
+  "hits": {
+   "compress_c171_app049_status.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "device_config.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_cache_evict.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_final_view.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_gui_render.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_oracle_delta.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_oracle_delta_v3.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "diag_c111_pend_limit_patch.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_ref_bf16.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_ref_bf16_spe.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "diag_c111_revert_verify.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_sent_unit.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_tokenizer_regex.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "diag_c111_unit_big.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_unit_seg.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_unit_verify.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_v21_eval.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_v37_eval.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_v3_verify.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_v4_eval.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_v7_tts_chain.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_v7_verify.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_variant.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_variants.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "diag_c111_variants2.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "diag_c111_variant_v4.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "gen_c172_app049_status_slim.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "live_caption_app.py": {
+    "mt2": 2,
+    "mt3": 3
+   },
+   "manifest_gen.py": {
+    "mt2": 7,
+    "mt3": 0
+   },
+   "mt_model_identity.py": {
+    "mt2": 9,
+    "mt3": 15
+   },
+   "package_profile.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "package_profiles.py": {
+    "mt2": 4,
+    "mt3": 3
+   },
+   "sync_c134_to_pkg.py": {
+    "mt2": 29,
+    "mt3": 0
+   },
+   "sync_c135_to_pkg.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "sync_c143_to_pkg.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "translator.py": {
+    "mt2": 46,
+    "mt3": 19
+   },
+   "_app106_write_status.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "_app118_model_identity.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "_app120_accept_v11.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "_app120_build_minimvp_v11.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "_app120_model_identity_v11.py": {
+    "mt2": 5,
+    "mt3": 0
+   },
+   "_app120_sec220_body.py": {
+    "mt2": 2,
+    "mt3": 0
+   },
+   "_app120_sign_accepted_v11.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "_app120_write_readme.py": {
+    "mt2": 7,
+    "mt3": 0
+   },
+   "_app120_zip_v11.py": {
+    "mt2": 7,
+    "mt3": 0
+   },
+   "_app121_sign_accepted_v111.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "_app121_update_meta.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "_app121_write_readme.py": {
+    "mt2": 7,
+    "mt3": 0
+   },
+   "_app121_zip_v111.py": {
+    "mt2": 7,
+    "mt3": 0
+   },
+   "_app129_write_status.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "_app135_greedy_test.py": {
+    "mt2": 0,
+    "mt3": 8
+   },
+   "_app135_mt3_manifest_patch.py": {
+    "mt2": 32,
+    "mt3": 42
+   },
+   "_app135_mt3_patch.py": {
+    "mt2": 47,
+    "mt3": 43
+   },
+   "_app135_probe_gencfg.py": {
+    "mt2": 0,
+    "mt3": 4
+   },
+   "_app137_build_minimvp_v12.py": {
+    "mt2": 4,
+    "mt3": 2
+   },
+   "_app137_candidate_check.py": {
+    "mt2": 5,
+    "mt3": 1
+   },
+   "_app137_profile_behavior_test.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "_app137_profile_patch.py": {
+    "mt2": 6,
+    "mt3": 4
+   },
+   "_app143c_email_body.py": {
+    "mt2": 3,
+    "mt3": 4
+   },
+   "_app143c_email_body.txt": {
+    "mt2": 2,
+    "mt3": 3
+   },
+   "_app143c_email_body_subject.txt": {
+    "mt2": 1,
+    "mt3": 1
+   },
+   "_app146_rebuild_candidate.py": {
+    "mt2": 21,
+    "mt3": 39
+   },
+   "_app146_rewrite_readme.py": {
+    "mt2": 5,
+    "mt3": 11
+   },
+   "_app146_run_three_arms.py": {
+    "mt2": 0,
+    "mt3": 1
+   },
+   "_app146_update_docs.py": {
+    "mt2": 2,
+    "mt3": 12
+   },
+   "_app148_mt3_weight_check.py": {
+    "mt2": 25,
+    "mt3": 46
+   },
+   "_app150_zip_whitelist.py": {
+    "mt2": 0,
+    "mt3": 2
+   },
+   "_app151_app_mt3_check.py": {
+    "mt2": 0,
+    "mt3": 1
+   },
+   "_app151_sync_app_py.py": {
+    "mt2": 1,
+    "mt3": 10
+   },
+   "_app217_write_status.py": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "_app238_append_status.py": {
+    "mt2": 3,
+    "mt3": 3
+   },
+   "_app245_gate_metrics.py": {
+    "mt2": 0,
+    "mt3": 1
+   },
+   "_app247_sign_accepted_v12.py": {
+    "mt2": 2,
+    "mt3": 6
+   },
+   "_status49_body.md": {
+    "mt2": 1,
+    "mt3": 0
+   },
+   "_tmp_check/translator_C.py": {
+    "mt2": 34,
+    "mt3": 0
+   }
+  }
+ }
+}

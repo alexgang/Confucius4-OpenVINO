@@ -1,0 +1,99 @@
+{
+ "release": true,
+ "asr_model": "Qwen3-ASR-0.6B",
+ "asr_recipe": "stateful INT8 with KV cache (NPUW_LLM on NPU); decoder bin SHA 0059531a…d6a3",
+ "asr_engines": [
+  "gpu_int8",
+  "npu_int8"
+ ],
+ "version": "1.0-sp6",
+ "corrections": [
+  "APP-096",
+  "APP-098",
+  "APP-099",
+  "APP-100",
+  "APP-101",
+  "APP-102",
+  "APP-103",
+  "APP-104",
+  "APP-105",
+  "APP-106",
+  "APP-107",
+  "APP-108",
+  "APP-109",
+  "APP-110",
+  "APP-111",
+  "APP-113",
+  "APP-114"
+ ],
+ "package_profile": "package_profile.json",
+ "ext": {
+  "version": "0.4.25",
+  "commit": "4868a29d2d8bf46dd97f6e76ce2f7720968b82a8",
+  "note": "EXT v0.4.25 automatically adapts to the shipped Qwen3-ASR 0.6B model family"
+ },
+ "rc9_changes": [
+  "APP-104 §1 残留旧配置的出厂默认迁移（profile + defaults_version）",
+  "APP-104 §2 三份 README 由打包脚本按实际文件生成",
+  "APP-104 §3 EXT 启动件进包（tools/ext_launcher.py + Start_Bridge.bat）",
+  "APP-104 §4 cp_prefill/cp_decode 日志文案改为「未迁到 NPU」"
+ ],
+ "rc10_changes": [
+  "APP-105 §7 出厂默认第 2 代：ASR=GPU.0 / MT=GPU.0 / TTS=NPU（defaults_version 8→9）",
+  "APP-105 §1 Start_Bridge.bat 改 CRLF + ASCII；打包闸门：所有 *.bat 必须 CRLF + ASCII",
+  "APP-105 §2 不带 bridge_token.txt（黑名单：bridge_token* / *.pid / *.log）",
+  "APP-105 §3 README 与 USER_GUIDE 如实写明 EXT 的 ASR 在本版不可用",
+  "APP-105 §4 README 文字修正（已知问题口径 / %LOCALAPPDATA% 反斜杠 / README_en 表格英文同源生成）"
+ ],
+ "rc11_changes": [
+  "APP-107 §1.1 翻译模型换 INT8-CW：models/mt/ 下只放 mt2-int8sym-cw-q（拷贝源 hy_bench\\ov\\mt2-int8sym-cw-q，12 文件 / 1 812 121 487 B），不再带 INT4（rc10 是 1 040 491 337 B）",
+  "APP-107 §1.2 MiniMVP 默认 / 「自动」档 = INT8-CW（行为级断言）",
+  "APP-107 §1.3 MANIFEST 增加 mt/mt2-int8sym-cw-q 条目（拷贝源路径 + 逐文件 SHA256 + hidden_size 2048 / num_hidden_layers 32 + INT8_SYM 按通道）",
+  "APP-106 §2 README「A 机实测」每个数字注明设备组合 + 补本包出厂默认下的整链 ASR RTF 与 TTS 提交/播完/丢弃（数字从验收 json 生成）",
+  "APP-107 §1.5 EXT 仍嵌 v0.4.8（照旧注明在 MiniMVP 里不可用）"
+ ],
+ "product_line": "SpecialMVP",
+ "specialmvp_changes": [
+  "用户 2026-11-13 决定：**TTS 仅用 CUDA**（NV5050）——**包内自带** cuda_env/（torch 2.11.0+cu128 + faster_qwen3_tts 0.5.4，**可搬迁**：pyvenv.cfg 的 home 指向包内 python/）",
+  "**ASR = Intel 集显 GPU.0**（OV INT8 stateful 0.6B）；**MT = Intel NPU**（Hy-MT2 1.8B INT8-CW）；**TTS = CUDA**（Qwen3-TTS-12Hz-0.6B-Base，bfloat16，**不走 OV**）",
+  "新增 app/tts_cuda.py + app/tts_cuda_sidecar.py（PyTorch+CUDA 边车）",
+  "新增 models/tts_cuda/（12 文件 / 2.52 GB，随包离线可用）",
+  "新增第三种包形态 profile=specialmvp（allow_cuda=True ⇒ CUDA 档可选）",
+  "实测（A 机 RTX 5050 Laptop GPU，sm_120）：模型加载 28.5 s、warmup 1.95 s、首包 **1.67 s**、整句 3.52 s / 3.84 s 音频（**RTF ≈ 0.92**）、显存峰值 **2.57 GB**"
+ ],
+ "sp2_changes": [
+  "APP-108 §2 **真缺陷修复**：`device_config.current_profile()` 原来只返回 'minimvp'/'full' ⇒ **Special MVP 被当成完整版** ⇒ `stale_device_keys()` 从不忽略旧配置里的设备项 ⇒ 客户机上残留的 59 B 旧 3 键配置（asr/mt/tts 全 GPU.0）**覆盖了出厂默认的 MT=NPU**（实测：sp1 上 `get_devices()` 解析出 GPU.0/GPU.0/GPU.0，并打印「ASR 与 MT 都放在 GPU.0」告警）。⇒ 现在如实返回 'specialmvp'，并按 **profile + 代次**（specialmvp = 第 10 代）判定「旧配置」⇒ profile 不同 ⇒ **不沿用**。",
+  "APP-108 §2：`save_config()` 写 `defaults_version` 时改用**当前包形态的代次**（specialmvp=10／minimvp=9）⇒ 不会把 specialmvp 的选择盖成 minimvp 的代次。",
+  "APP-108 §2：「ASR 与 MT 同在 GPU」那句文案改按**是否 stateful 解码器**判定（specialmvp 与 minimvp 都是 stateful ⇒ 旧「会 CL_OUT_OF_RESOURCES」文案对 specialmvp 同样不成立）⇒ `device_config.uses_stateful_asr_decoder()`。",
+  "APP-109 ①：Special MVP **允许带 CUDA TTS 路径**（用户 11-13/11-14 决定）⇒ 本包的 `allow_cuda=True` 保留，**其余打包规则不变**。",
+  "APP-109 ②：**APP-108 §1（GitHub 上的明文口令）已被 reviewer 撤回** ⇒ 本版**未改动**任何含口令的文件。",
+  "README_en.md 的「Package size (measured)」行原是 **MiniMVP rc11 的数字**（10,629 files / 6,694,657,456 B / zip 6,697,683,352 B）—— 与本包无关 ⇒ 本版**按实测值改正**（zip 字段待打包后回填）。"
+ ],
+ "sp3_changes": [
+  "APP-111 §1（用户 2026-11-15 决定）：**TTS 跳句阈值 6.0 s → 0.0 s** ⇒ 语义是「**0 = 关闭跳句，一句都不丢**」（取代 APP-092 §2 的 6.0 s 阈值）。⚠️ 实现侧保证「阈值 ≤ 0 ⇒ 绝不跳句」（`tts_worker` 的 `self._late_drop_sec > 0.0` 守卫短路），**不是**「晚 >0 s 就跳」。",
+  "APP-111 §1（用户 2026-11-15 决定）：**自适应语速上限 1.5× → 2.0×**（中文目标；`tts_speed_max_zh` 与 `time_stretch.ZH_SPEED_MAX`）。⚠️ **只放开上限**：滞后→倍率的增益曲线不变（死区 3.0 s / 每秒 0.025 / 滞回 2.0 s / 步长 ±0.1 全部照旧）；**非中文目标**仍是 1.0–1.30×（10-29 原口径，不变）。",
+  "APP-110 §0：sp2 **冻结**（本包基于 sp2 复制，**sp2 目录一字未动**）；sp3 的 zip **等验收通过后再打**（本轮只出包目录）。"
+ ],
+ "sp4_changes": [
+  "APP-113 §1（用户 2026-11-16 决定，方案 B）：**TTS 就绪前不再跳句** ⇒ 定稿译文**进队列等待**，就绪后按 FIFO 原样补发（`TtsReadyQueue`）⇒ **不丢句**（取代 APP-069④/070② A 的「未就绪即丢弃」）。⚠️ 队列有**上限保护**：120 s 仍未就绪 ⇒ 按最旧优先丢弃并计数 `n_drop_not_ready_overflow`（GUI/日志明示）；正常冷启动（≤60 s）一句不丢。",
+  "APP-113 §2（用户 2026-11-16 决定）：**ASR 与 TTS 并行加载** ⇒ TTS 档位为 **CUDA**（本包出厂默认）时，**启动时同时拉起 CUDA 边车**（独立进程；不与 ASR 抢 GPU.0），MT 照旧。⚠️ **只并行 CUDA 边车这一路**：TTS 档位是 GPU.0/NPU（非 CUDA）时**保持原来的串行顺序**（沿用「auto=False 防 GPU 编译死锁」）。",
+  "APP-113 §3（用户 2026-11-16 决定）：**非中文目标语言的语速上限 1.30× → 2.0×** ⇒ 与中文目标一致（`time_stretch.SPEED_MAX = 2.00`）。⚠️ **只放开上限**：滞后→倍率的增益曲线不变（死区 3.0 s / 每秒 0.025 / 滞回 2.0 s / 步长 ±0.1 全部照旧）；非中文目标的下限仍是 1.00。",
+  "APP-113 §4：sp3 **冻结**（本包基于 sp3 复制，**sp3 目录一字未动**）；sp4 的 zip **等验收通过后再打**（本轮只出包目录）。"
+ ],
+ "sp5_changes": [
+  "APP-114 §1（用户 2026-11-16 22:20 决定「2.0 速度还是太快了听上去不舒服，最高速度调整到 1.7x」）：**语速上限 2.00× → 1.70×**（**所有目标语言**：`time_stretch.SPEED_MAX = 1.70`、`ZH_SPEED_MAX = 1.70`、`tts_worker.py` 两处兜底 `(1.0, 2.00)` → `(1.0, 1.70)`、`device_config.tts_speed_max_zh` 2.00 → 1.70）。⚠️ **只改上限**：增益曲线不变（死区 3.0 s / 每秒 0.025 / 滞回 2.0 s / 步长 ±0.1 全部照旧）；中文下限 1.10 不变；丢句阈值 0 不变；视频速度不变。",
+  "APP-114 §2.1：**就绪前队列取消「按时间丢弃」**（旧 120 s 阈值删除，§212 冷启动实测 TTS 就绪 120.1 s 正好压线 ⇒ 必然丢句）⇒ **只有 TTS worker 明确失败/退出才清空队列**（计数 `n_drop_worker_failed` + GUI 明示）；正常加载慢**一律不丢句**。",
+  "APP-114 §2.2/§2.4：验收产物**带时间戳/run 编号**（禁止同名覆盖）＋ 结果 json 附**逐句倍率直方图**与排序前 15。",
+  "APP-114 §3：**sp4 冻结、逐字节不动** ⇒ 本包为 **sp5**（基于 sp4 复制）；内嵌 EXT 由 **v0.4.8 升到 v0.4.16**（commit 7a92f12）。",
+  "APP-114 §4：**验收通过前不打 zip** ⇒ 本轮只出包目录。"
+ ],
+ "source_repo_head": "31facb6c3f7cc8a31ce6dd0ea889da800c599ba9",
+ "sp6_changes": [
+  "用户 2026-11-30 要求 SpecialMVP 按最新已落盘改动出新版本：基于 sp5 复制到全新的 v1.0-sp6 目录，sp5 及旧 zip 不覆盖、不删除、不原地修改。",
+  "同步 10 个已跟踪且有包内对应文件的 dev app Python 文件（仓库 HEAD 31facb6）；不加入未跟踪诊断脚本。",
+  "内嵌 EXT 由 v0.4.16（7a92f12）升到经 reviewer 从 v1.2.1 zip 复核的 v0.4.25（4868a29）；engine_runtime.py 与提交源码 LF 归一化后逐字节一致，player.js 的 U+FFFD 数为 0。",
+  "README 中残留的 sp4/MiniMVP rc11 版本身份、EXT v0.4.8 以及「EXT ASR 不支持 0.6B」旧说明已按 v0.4.25 更正。",
+  "模型资产、出厂默认设备（ASR=GPU.0 / MT=NPU / TTS=CUDA）与 CUDA PyTorch TTS 后端均保持不变；未纳入 EXT v0.4.26/0.4.27 未验收工作。",
+  "本版只做静态包内容与哈希验收，未跑设备推理、计时或整链冒烟，未取 MACHINE_LOCK，未签 ACCEPTED。"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "profile": "specialmvp",
+ "allow_cuda": true,
+ "allow_clone_voice": false,
+ "target_langs": 10,
+ "note": "用户 2026-11-13 决定：**包内自带 NV5050 的 PyTorch+CUDA 环境** ⇒ 语音输出（TTS）用**真 CUDA** 推理；**ASR 走 iGPU（GPU.0）**、**翻译走 NPU（Hy-MT2 INT8-CW）**。🔴 与 MiniMVP/完整版的区别：那两个包**不带** CUDA 运行时、TTS 走 OpenVINO（OV 官方发行版**不含** CUDA plugin ⇒ NVIDIA 卡只能是 Intel GPU plugin 枚举到的 GPU.1，不是真 CUDA 后端）。⚠️ 本包**不提供音色克隆**（与 MiniMVP 同）。"
+}

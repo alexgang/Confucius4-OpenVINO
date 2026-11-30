@@ -46,3 +46,36 @@
 /specialmvp_sp6_zip.json -text
 /specialmvp_sp6_build.py -text
 /specialmvp_sp6_verify_zip.py -text
+
+# ── SpecialMVP sp7（MT3 全线替换）与 sp6 退役证据（2026-11-30）──
+/mt3_scan_20261130.json -text
+/sp6_retired_20261130.json -text
+/sp6_defect_snapshot_20261130/snapshot_manifest.json -text
+/specialmvp_sp7_build.json -text
+/specialmvp_sp7_build.py -text
+/specialmvp_sp7_verify.json -text
+/specialmvp_sp7_verify.py -text
+/specialmvp_sp7_acceptance.json -text
+/specialmvp_sp7_zip.json -text
+/specialmvp_sp7_zip_verify.json -text
+/specialmvp_sp7_verify_zip.py -text
+/status_265_verify.json -text
+
+/stage_265_inventory_20261130.json -text
+/stage_265_inventory.py -text
+/stage_265_gitattributes.py -text
+/status_265_append.py -text
+/_mt3_scan_20261130.py -text
+/_sp6_recycle_probe.py -text
+/_sp6_retire.py -text
+/_sp6_retire_fallback.py -text
+/_sp6_retire_snapshot.py -text
+/_sp7_check_substitutions.py -text
+/_sp7_fix_acceptance.py -text
+/_verify_status_265.py -text
+/sp6_defect_snapshot_20261130/README_en.md -text
+/sp6_defect_snapshot_20261130/README_zh.md -text
+/sp6_defect_snapshot_20261130/app__MANIFEST.json -text
+/sp6_defect_snapshot_20261130/app__translator.py -text
+/sp6_defect_snapshot_20261130/package_profile.json -text
+/sp6_defect_snapshot_20261130/release.json -text

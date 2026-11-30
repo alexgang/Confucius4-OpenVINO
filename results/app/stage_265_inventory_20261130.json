@@ -1,0 +1,314 @@
+{
+  "generated_utc": "2026-11-30T09:02:03Z",
+  "purpose": "pre-commit inventory for STATUS §265 / sp6 retire / SpecialMVP sp7",
+  "repo_head_at_start": "495437231b3ab93757fdf5075229b0a9fd30ed4c",
+  "n_tracked_modified": 3,
+  "n_new_files": 31,
+  "append_script_copy": {
+    "ignored_original": "results/app/_append_status_265.py",
+    "committed_copy": "results/app/status_265_append.py",
+    "byte_identical": true,
+    "sha256": "9b496d7fa1472e7c9ae1bb1ceb30d9646e6b22a24f4946bc1d3d8acab7de6cba"
+  },
+  "unprotected_crlf_files": [],
+  "unprotected_evidence_files": [],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 1487,
+      "sha256": "d6592e1d62474a875bbc44a6cd2e8275fd7ec5243b9d89ab8c5325860af73399",
+      "mtime_utc": "2026-11-30T08:43:33Z",
+      "crlf": 0,
+      "lf_total": 24,
+      "text_protected": false
+    },
+    {
+      "path": "results/app/.gitattributes",
+      "bytes": 4007,
+      "sha256": "2ca6632ae98ff1c950658633f4fc5f7f438edd6b4d239ca26d65458b89f62949",
+      "mtime_utc": "2026-11-30T09:02:02Z",
+      "crlf": 0,
+      "lf_total": 81,
+      "text_protected": false
+    },
+    {
+      "path": "status/app/STATUS_APP.md",
+      "bytes": 37568,
+      "sha256": "cbd257b029c7e36d82ad98efd3f0140fe51f82207608b49673872ac5c0855d27",
+      "mtime_utc": "2026-11-30T08:51:34Z",
+      "crlf": 76,
+      "lf_total": 124,
+      "text_protected": true
+    },
+    {
+      "path": "status/app/STATUS_APP_sec265_detail_20261130.md",
+      "bytes": 5604,
+      "sha256": "d753aaa29e61b64b5f89c747a0bee4092e93514fa046c524e7c830fa7c962d73",
+      "mtime_utc": "2026-11-30T08:51:34Z",
+      "crlf": 0,
+      "lf_total": 47,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/mt3_scan_20261130.json",
+      "bytes": 7232,
+      "sha256": "4ddb1c2c7ffeb309f935788b5860635b3ffa032933a72bef35a22c482205d083",
+      "mtime_utc": "2026-11-30T08:06:27Z",
+      "crlf": 428,
+      "lf_total": 428,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/_mt3_scan_20261130.py",
+      "bytes": 2038,
+      "sha256": "68ef5334bb20706e473baae67a231304f2b5e84a397c0c54400656d1b461de31",
+      "mtime_utc": "2026-11-30T08:06:15Z",
+      "crlf": 0,
+      "lf_total": 49,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/_sp6_recycle_probe.py",
+      "bytes": 1367,
+      "sha256": "809002e733650eac2a7f891c00cb72d546dd48ceac673dffc636089cb181545f",
+      "mtime_utc": "2026-11-30T08:30:05Z",
+      "crlf": 0,
+      "lf_total": 47,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/_sp6_retire.py",
+      "bytes": 4999,
+      "sha256": "091e1d5dfbc405d16d6ba7a288dd1a2b62c80739d31e0cabe5ea6b08a6243333",
+      "mtime_utc": "2026-11-30T08:31:30Z",
+      "crlf": 0,
+      "lf_total": 134,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/_sp6_retire_fallback.py",
+      "bytes": 4357,
+      "sha256": "7f25359776fb86bc05357cf584fe3219d52be7edea6cdc25290f6f257fae299f",
+      "mtime_utc": "2026-11-30T08:41:12Z",
+      "crlf": 0,
+      "lf_total": 97,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/_sp6_retire_snapshot.py",
+      "bytes": 2930,
+      "sha256": "cf34e02287975a01070fffc747a68421c483550fe123744c0c5405338718d0a9",
+      "mtime_utc": "2026-11-30T08:26:22Z",
+      "crlf": 0,
+      "lf_total": 67,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/sp6_retired_20261130.json",
+      "bytes": 2184,
+      "sha256": "19e59d8871662c291a84e6c8dcdf893fcbff26bddc21f53df9b0db878b067bb1",
+      "mtime_utc": "2026-11-30T08:42:19Z",
+      "crlf": 46,
+      "lf_total": 46,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/specialmvp_sp7_build.py",
+      "bytes": 14826,
+      "sha256": "e309ab594105a35cdfae6cc001e7dae86b43f626d51e7af7357261dbe69ea403",
+      "mtime_utc": "2026-11-30T08:18:17Z",
+      "crlf": 0,
+      "lf_total": 342,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/specialmvp_sp7_build.json",
+      "bytes": 1942,
+      "sha256": "7acd180c754075dfddf9160d57eb372d7cce28a971bade2e8fa38211f0a47658",
+      "mtime_utc": "2026-11-30T08:21:20Z",
+      "crlf": 73,
+      "lf_total": 73,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/_sp7_check_substitutions.py",
+      "bytes": 2742,
+      "sha256": "8edda782e4c32da4167f12342b5095d3d37e416055d993af7c5a3a38d6f5c574",
+      "mtime_utc": "2026-11-30T08:17:56Z",
+      "crlf": 0,
+      "lf_total": 63,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/specialmvp_sp7_verify.py",
+      "bytes": 11940,
+      "sha256": "d81f5dc341f03bb18030c74f6eb03cf225771f8eaec8caee1759ea8ed96c8449",
+      "mtime_utc": "2026-11-30T08:36:19Z",
+      "crlf": 0,
+      "lf_total": 263,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/specialmvp_sp7_verify.json",
+      "bytes": 2352,
+      "sha256": "e41af61069fbbdb3289d9a0bcc39fab92b1e00b68568dc5d7d73a3aa896e8037",
+      "mtime_utc": "2026-11-30T08:29:31Z",
+      "crlf": 77,
+      "lf_total": 77,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/specialmvp_sp7_acceptance.json",
+      "bytes": 19894,
+      "sha256": "30399aff4f70391137cd78b51ac13981c2fc4f43355e6f12b9c5458cc0e4fed5",
+      "mtime_utc": "2026-11-30T08:36:34Z",
+      "crlf": 0,
+      "lf_total": 202,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/_sp7_fix_acceptance.py",
+      "bytes": 1685,
+      "sha256": "e50a9a80eaadea09656917b1d38119f8644264d0ae2341cb9ac06823c496916c",
+      "mtime_utc": "2026-11-30T08:36:28Z",
+      "crlf": 0,
+      "lf_total": 42,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/specialmvp_sp7_zip.json",
+      "bytes": 2150,
+      "sha256": "30874dc5db71d86a2edfa67760da90954a6a9dd4d47e545a9d235849eba14890",
+      "mtime_utc": "2026-11-30T08:49:53Z",
+      "crlf": 51,
+      "lf_total": 51,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/specialmvp_sp7_verify_zip.py",
+      "bytes": 7143,
+      "sha256": "0cc4e71fb1c768b0de1312ca32bf369fa63230fc20cbc6555fc059f4a8ca7be8",
+      "mtime_utc": "2026-11-30T08:51:01Z",
+      "crlf": 0,
+      "lf_total": 145,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/specialmvp_sp7_zip_verify.json",
+      "bytes": 1595,
+      "sha256": "44acfd435c42a4a516416a738ac96c0c7bdb9b1562fd79b55916a0f4b89a0803",
+      "mtime_utc": "2026-11-30T08:51:27Z",
+      "crlf": 0,
+      "lf_total": 44,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/status_265_verify.json",
+      "bytes": 882,
+      "sha256": "c1af7dd3a4768994ca47227d8c08bfc8339c75637d44b58ff23150abb8ad4d5e",
+      "mtime_utc": "2026-11-30T08:51:34Z",
+      "crlf": 0,
+      "lf_total": 28,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/_verify_status_265.py",
+      "bytes": 3089,
+      "sha256": "ac6c380469b45b3f46a084f40f511b91e82ba4dbd11defeda7e86c92300be3a9",
+      "mtime_utc": "2026-11-30T08:39:10Z",
+      "crlf": 0,
+      "lf_total": 64,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/status_265_append.py",
+      "bytes": 10287,
+      "sha256": "9b496d7fa1472e7c9ae1bb1ceb30d9646e6b22a24f4946bc1d3d8acab7de6cba",
+      "mtime_utc": "2026-11-30T08:42:56Z",
+      "crlf": 0,
+      "lf_total": 155,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/sp6_defect_snapshot_20261130/README_en.md",
+      "bytes": 3290,
+      "sha256": "9085b3cedb4d43482bea52d2f1881349e2b26fe082a8a31aeab918b1c03ca397",
+      "mtime_utc": "2026-11-30T07:08:11Z",
+      "crlf": 0,
+      "lf_total": 60,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/sp6_defect_snapshot_20261130/README_zh.md",
+      "bytes": 5686,
+      "sha256": "2c1d55054330903b2e7ee95625176fca24e22bf45d9a043f2b3d72f466e8bced",
+      "mtime_utc": "2026-11-30T07:20:10Z",
+      "crlf": 0,
+      "lf_total": 73,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/sp6_defect_snapshot_20261130/app__MANIFEST.json",
+      "bytes": 46792,
+      "sha256": "4f870345b90f3022c5425651dc322df305eae6e7ce4d3c71ad240417f7f480ce",
+      "mtime_utc": "2026-11-30T07:08:05Z",
+      "crlf": 0,
+      "lf_total": 1017,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/sp6_defect_snapshot_20261130/app__translator.py",
+      "bytes": 99732,
+      "sha256": "f6b9d89ec08c49e5a9e7e06986f6ecb9a2352e4cb1bec3ada89e7378f582b1ed",
+      "mtime_utc": "2026-11-30T07:08:10Z",
+      "crlf": 0,
+      "lf_total": 1930,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/sp6_defect_snapshot_20261130/package_profile.json",
+      "bytes": 596,
+      "sha256": "7420c83fc02c70fd384ed34b4ca76887c43dcfa1f743502f2ded7b8a9ec3b454",
+      "mtime_utc": "2026-11-13T12:51:00Z",
+      "crlf": 0,
+      "lf_total": 6,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/sp6_defect_snapshot_20261130/release.json",
+      "bytes": 9399,
+      "sha256": "ca4ae80d87c974870237420f4b72b2dc4b10ad6d42295943bf20b61380201d51",
+      "mtime_utc": "2026-11-30T07:08:10Z",
+      "crlf": 0,
+      "lf_total": 99,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/sp6_defect_snapshot_20261130/snapshot_manifest.json",
+      "bytes": 4625,
+      "sha256": "59468a38c2813afde6534c5c4e3ea321602f634fc98ac9c805c4b6c9e177570f",
+      "mtime_utc": "2026-11-30T08:26:29Z",
+      "crlf": 116,
+      "lf_total": 116,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/stage_265_inventory.py",
+      "bytes": 5397,
+      "sha256": "b2ca5b39c6d7b50b61bf65b6ab6be174ddc7152df3ad9625fcd2151232a886a3",
+      "mtime_utc": "2026-11-30T09:01:59Z",
+      "crlf": 0,
+      "lf_total": 144,
+      "text_protected": true
+    },
+    {
+      "path": "results/app/stage_265_gitattributes.py",
+      "bytes": 2434,
+      "sha256": "5fcd814afb15f9b3771e1d3ab5932312dd1e1c5d297d3fb76e45406746017eb6",
+      "mtime_utc": "2026-11-30T09:01:36Z",
+      "crlf": 0,
+      "lf_total": 70,
+      "text_protected": true
+    }
+  ]
+}
