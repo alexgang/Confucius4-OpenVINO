@@ -2778,7 +2778,7 @@ class Session:
         # v0.4.9: drive = max(queue lag, lateness vs the picture slot). A late sentence also gets
         #   the rate that ends it by its own slot end, so the next one is not pushed back further.
         # v0.4.9 / v0.4.26: rate from player-queue lag + lateness vs the picture slot.
-        #   v0.4.26 (user 11-30): queue idle (caught up) => lateness ignored, slow down gradually.
+        #   v0.4.27 (user 11-30): behind the picture => never slow down; caught up with the picture => step down.
         #   Pure function: ext/adaptive_speed.queue_rate (tests/test_ext0426_queue_rate.py).
         _late0 = max(0.0, start_est - deadline)
         _avail = deadline + max(0.5, t_end - t_start) - start_est
@@ -2793,7 +2793,7 @@ class Session:
                                              avail_sec=_avail, prev_rate=_prev, base=_base)
         self._queue_rate = total_rate
         if _queue_idle and total_rate < _prev - 1e-6:
-            dec.reason = "已追上（播放队列空）⇒ 逐步降速 %.2f→%.2f×" % (_prev, total_rate)
+            dec.reason = "已追上画面 ⇒ 逐步降速 %.2f→%.2f×" % (_prev, total_rate)
         rates["total_rate"] = total_rate
         # 11-08 test 3: a dub that can only start > LATE_DROP_SEC after its picture slot is
         #   not played (subtitle only) - keeps the voice on the right picture instead of drifting.

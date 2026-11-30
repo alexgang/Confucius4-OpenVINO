@@ -253,25 +253,23 @@ def queue_rate(*, lag_est: float, late0: float, speech_sec: float, avail_sec: fl
                rate_max: float = C.ADAPT_TOTAL_RATE_MAX,
                max_step: float = C.ADAPT_MAX_STEP,
                idle_sec: float = C.ADAPT_LAG_HYST_SEC):
-    """Playback rate of one dub (the rate the bridge really applies). Returns (rate, queue_idle).
+    """Playback rate of one dub (the rate the bridge really applies). Returns (rate, caught_up).
 
     * lag_est  - player-queue lag: how much this dub is pushed back by the previous one still playing.
     * late0    - lateness vs its picture slot (start_est - deadline), >= 0.
     * avail_sec - time left in its own picture slot (deadline + slot - start_est).
 
-    v0.4.9: drive = max(queue lag, lateness); a late dub also gets the rate that ends it inside its slot.
-    Speed jumps up at once and only comes down by max_step per sentence.
-
-    v0.4.26 (user 11-30, "caught up => slow down gradually"): when the queue is idle
-    (lag_est < idle_sec) the player is only waiting for synthesis. Speeding up then cannot win back
-    lateness vs the picture (that is set by when TTS finishes); it only makes the voice fast with
-    ~1 s gaps. NPU MiniMVP v1.2.1 measured 93-99 % of sentences stuck at the 1.7x cap with player-queue
-    lag ~0, dubs 42-108 s behind the picture (synthesis-bound). => lateness is ignored while the queue
-    is idle; the rate falls by max_step per sentence down to base. If the queue builds up again,
-    lag_est grows and the rate goes back up at once.
+    Rule (user 11-30, two directives):
+      - "behind the picture => use every gap to catch up": while the dub is late vs its picture
+        (or the queue is backed up) the rate follows max(queue lag, lateness) and the slot-fit rate,
+        up to rate_max. It never slows down while behind.
+      - "caught up => slow down gradually": only when the dub is back on its picture AND the queue
+        is empty does the rate fall, by max_step per sentence, down to base.
+    v0.4.26 slowed down whenever the player queue was empty, even 16 s behind the picture
+    (user test 11-30 11:14: lag 16.5 s at 1.10x). v0.4.27 restores lateness as a driver.
     """
-    queue_idle = lag_est < idle_sec
-    late = 0.0 if queue_idle else max(0.0, late0)
+    caught_up = lag_est < idle_sec and late0 < idle_sec
+    late = max(0.0, late0)
     drive = max(lag_est, late)
     raw = 1.0 + max(0.0, drive - lag_free) * gain
     if late > lag_free and speech_sec > 0:
@@ -279,4 +277,4 @@ def queue_rate(*, lag_est: float, late0: float, speech_sec: float, avail_sec: fl
     raw = min(rate_max, max(base, raw))
     rate = raw if raw >= prev_rate else max(prev_rate - max_step, raw)
     rate = round(max(base, min(rate_max, rate)), 4)
-    return rate, queue_idle
+    return rate, caught_up
