@@ -56,7 +56,7 @@ import numpy as np
 
 from . import config as C
 from .config import normalize_lang_code
-from .adaptive_speed import combine_rates, decide_speed
+from .adaptive_speed import combine_rates, decide_speed, queue_rate
 from .duration import fit_duration
 from .pipeline import EnginePipeline, SegmentJob, _FairLock
 from .segmenter import (plan_segments, describe as describe_segmenter,
@@ -2777,24 +2777,23 @@ class Session:
         # 11-08 用户：倍率只由滞后严重程度决定，1.0×→1.5× 渐进（不再用时长适配的固定倍率）
         # v0.4.9: drive = max(queue lag, lateness vs the picture slot). A late sentence also gets
         #   the rate that ends it by its own slot end, so the next one is not pushed back further.
+        # v0.4.9 / v0.4.26: rate from player-queue lag + lateness vs the picture slot.
+        #   v0.4.26 (user 11-30): queue idle (caught up) => lateness ignored, slow down gradually.
+        #   Pure function: ext/adaptive_speed.queue_rate (tests/test_ext0426_queue_rate.py).
         _late0 = max(0.0, start_est - deadline)
-        _drive = max(lag_est, _late0)
-        _raw = 1.0 + max(0.0, _drive - C.ADAPT_LAG_FREE_SEC) * C.ADAPT_GAIN_PER_SEC
-        if _late0 > C.ADAPT_LAG_FREE_SEC and speech_sec > 0:
-            _avail = deadline + max(0.5, t_end - t_start) - start_est
-            _raw = max(_raw, speech_sec / max(0.5, _avail))
+        _avail = deadline + max(0.5, t_end - t_start) - start_est
         # 11-09 user: Chinese dubs are ~17 % longer than the English source => speed floor for zh
         try:
             _tl = str(self._effective_target_lang() or "").strip().lower()
         except Exception:
             _tl = ""
         _base = C.ZH_BASE_SPEED if (_tl.startswith("zh") or "chinese" in _tl or "中文" in _tl) else 1.0
-        _raw = min(C.ADAPT_TOTAL_RATE_MAX, max(_base, _raw))
         _prev = getattr(self, "_queue_rate", _base)
-        # v0.4.9: jump up at once when late; only slow down gradually
-        total_rate = _raw if _raw >= _prev else max(_prev - C.ADAPT_MAX_STEP, _raw)
-        total_rate = round(max(_base, min(C.ADAPT_TOTAL_RATE_MAX, total_rate)), 4)
+        total_rate, _queue_idle = queue_rate(lag_est=lag_est, late0=_late0, speech_sec=speech_sec,
+                                             avail_sec=_avail, prev_rate=_prev, base=_base)
         self._queue_rate = total_rate
+        if _queue_idle and total_rate < _prev - 1e-6:
+            dec.reason = "已追上（播放队列空）⇒ 逐步降速 %.2f→%.2f×" % (_prev, total_rate)
         rates["total_rate"] = total_rate
         # 11-08 test 3: a dub that can only start > LATE_DROP_SEC after its picture slot is
         #   not played (subtitle only) - keeps the voice on the right picture instead of drifting.
