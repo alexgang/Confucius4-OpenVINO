@@ -1,0 +1,12 @@
+{
+ "script": "_app253_send_email.py",
+ "endpoint": "https://api.mail.qq.com/mcp",
+ "to": "alexchen7694@agent.qq.com",
+ "bytes_sent": 1772,
+ "sha256_body_sent": "df989ce8b3d6b2ee34f934a26c8acb446bb3e34e3b2e9572776f0a5b6e310645",
+ "subject": "[C4][A][STATUS][APP] APP-160 第1、2条已完成 — commit 6ba8f03",
+ "queued": true,
+ "body_read_from_disk": "C:/Users/Trekker-PTL/confucius4-openvino/status/app/STATUS_APP_sec263_email_body_20261130.txt",
+ "body_file": "STATUS_APP_sec263_email_body_20261130.txt",
+ "response_head": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"data\\\":{\\\"queued\\\":true,\\\"_hints\\\":{\\\"self\\\":\\\"POST /v1/aliases/alias_GYygHm59UPtt4Fs11qwcrpkWgT32/messages/send\\\",\\\"actions\\\":[{\\\"name\\\":\\\"list_messages\\\",\\\"method\\\":1,\\\"href\\\":\\\"/v1/aliases/alias_GYygHm59UPtt4Fs11qwcrpkWgT32/messages\\\",\\\"requires_scope\\\":\\\"mail:read\\\"}],\\\"suggested_action\\\":\\\"list_messages\\\"}},\\\"rsp_headers\\\":{}}\"}]}}"
+}

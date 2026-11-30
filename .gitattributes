@@ -19,3 +19,4 @@
 /status/app/STATUS_APP_sec263_email_body_20261130.txt -text
 /status/app/STATUS_APP_sec263_send_20261130.json -text
 /status/app/STATUS_APP_sec263_mailcheck_20261130.json -text
+/status/app/STATUS_APP_sec263_readmail_20261130.py -text

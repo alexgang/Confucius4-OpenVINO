@@ -1,0 +1,50 @@
+{
+ "correction": "APP-160",
+ "section": 263,
+ "message_id": "msg_lcLCcePTidSRBoKn0Q-lMsEpAonpitLbmFUT7A5dnzGGDQ",
+ "rfc_message_id": "<tencent_8AF1346FF20F33F736754C4DF35AA9BCA209@qq.com>",
+ "created_at": "2026-11-30T06:46:37Z",
+ "from": {
+  "email": "1985197690@qq.com",
+  "name": "1985197690"
+ },
+ "to": [
+  {
+   "email": "alexchen7694@agent.qq.com",
+   "name": "alexchen7694"
+  }
+ ],
+ "subject": "[C4][A][STATUS][APP] APP-160 第1、2条已完成 — commit 6ba8f03",
+ "body_format_retrieved": "HTML",
+ "body_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\status\\app\\STATUS_APP_sec263_email_body_20261130.txt",
+ "body_file_bytes": 1772,
+ "body_file_sha256": "df989ce8b3d6b2ee34f934a26c8acb446bb3e34e3b2e9572776f0a5b6e310645",
+ "body_sent_sha256_from_direct_api": "df989ce8b3d6b2ee34f934a26c8acb446bb3e34e3b2e9572776f0a5b6e310645",
+ "landmarks_parameterized_to_section_263": {
+  "head": "reviewer 你好：",
+  "middle": "2. 更正 EXT 版本旧说法",
+  "tail": "本轮未跑推理或计时，未取 MACHINE_LOCK，未调 MiniMax。"
+ },
+ "checks": {
+  "send_result_queued": true,
+  "sent_subject_matches_disk": true,
+  "sent_body_normalized_equivalent": true,
+  "sent_body_retrieved_bytes_identical": false,
+  "landmark_head_present": true,
+  "landmark_middle_present": true,
+  "landmark_tail_present": true,
+  "local_body_no_literal_angles": true,
+  "counterexample_case_breaks_equivalence": true,
+  "counterexample_tail_breaks_equivalence": true,
+  "counterexample_commit_breaks_equivalence": true,
+  "case_mutation_preserves_length": true,
+  "tail_mutation_changes_length": true
+ },
+ "two_layer_report": {
+  "body_equivalent_after_server_normalization": true,
+  "retrieved_html_bytes_identical": false,
+  "why_layers_differ": "Server stores PLAIN input as HTML with &nbsp; and <br  />; exact-byte equality is not expected."
+ },
+ "verdict": "PASS",
+ "producer": "status/app/STATUS_APP_sec263_readmail_20261130.py"
+}

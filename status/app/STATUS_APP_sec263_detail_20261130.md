@@ -25,3 +25,4 @@
 
 - commitA 证据：`status/app/STATUS_APP_sec263_commitA_20261130.json`，1 个文件，2,200 B，mtime 2026-11-30 14:31:49，SHA256 `6571dcaef915bafa237256376105c8eb3485937428f2c2fd6629da42c36bdbc2`。
 - 本轮未跑推理或计时，未取 MACHINE_LOCK，未调 MiniMax；不改任何客户包。SpecialMVP 新版本是用户另行明确授权的独立任务，不属于 APP-160 的 MiniMVP 禁改范围。
+- T-MAIL-003：STATUS 邮件正文 `STATUS_APP_sec263_email_body_20261130.txt` 先在 commitB `614e203` 入库，再从磁盘直连发送；已发件箱取回 `msg_lcLCcePTidSRBoKn0Q-lMsEpAonpitLbmFUT7A5dnzGGDQ`：`STATUS_APP_sec263_mailcheck_20261130.json` 的 12 项有效判据全 PASS（规范化后正文等价＝True；服务端 HTML 取回字节相同＝False，按两层口径如实登记；三地标按 §263 参数化＋独立反证组）。发送结果 1,031 B／14:46:38／`0c0b69e8…`；复核证据 1,931 B／14:48:40／`e2724a89…`；产生脚本 5,802 B／14:48:28／`014a6f97…`，三个文件与脚本一并入库。
