@@ -1,0 +1,514 @@
+{
+  "ts": "2026-11-20 18:19:47",
+  "zh": [
+    "今天天气很好，我们去公园里走一走吧。",
+    "这份报告需要在本周五之前完成提交。",
+    "会议将在下午三点开始，请提前十分钟到场。",
+    "人工智能正在改变我们的日常工作方式。",
+    "请把文件保存到桌面上，然后发送给我。",
+    "他去年去了欧洲旅行，学习了很多语言。",
+    "这家餐厅的特色菜是红烧肉和清蒸鱼。",
+    "实时字幕功能可以帮助听障人士更好地获取信息。",
+    "我们需要在下个月之前完成产品的测试工作。",
+    "窗外下起了大雨，街上的人都在匆忙赶路。"
+  ],
+  "en": [
+    "The weather is very nice today, let us take a walk in the park.",
+    "This report needs to be submitted before the end of this week.",
+    "The meeting will start at three in the afternoon, please arrive early.",
+    "Artificial intelligence is changing the way we work every day.",
+    "Please save the file to the desktop and then send it to me.",
+    "He traveled to Europe last year and learned many languages.",
+    "The specialty dishes here are braised pork and steamed fish.",
+    "The live caption feature can help people with hearing impairment.",
+    "We need to finish testing the product before next month.",
+    "It started raining heavily outside and everyone was rushing home."
+  ],
+  "voices": {
+    "A": {
+      "n_wav": 20,
+      "dump_dir": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A",
+      "jsonl": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\synth_A.jsonl",
+      "sent_wavs": {
+        "1": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_1_0001.wav",
+        "2": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_2_0003.wav",
+        "3": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_3_0005.wav",
+        "4": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_4_0007.wav",
+        "5": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_5_0009.wav",
+        "6": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_6_0011.wav",
+        "7": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_7_0013.wav",
+        "8": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_8_0015.wav",
+        "9": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_9_0017.wav",
+        "10": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_10_0019.wav",
+        "11": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_11_0021.wav",
+        "12": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_12_0022.wav",
+        "13": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_13_0023.wav",
+        "14": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_14_0024.wav",
+        "15": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_15_0025.wav",
+        "16": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_16_0026.wav",
+        "17": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_17_0027.wav",
+        "18": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_18_0028.wav",
+        "19": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_19_0029.wav",
+        "20": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_20_0030.wav"
+      },
+      "synth_ok": true,
+      "asr": {
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_10_0019.wav": "窗外下起了大雨，街上的人都在匆忙赶路。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_11_0021.wav": "The weather is very nice today. Let us take a walk in the park.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_12_0022.wav": "This report needs to be submitted before the end of this week.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_13_0023.wav": "The meeting will start at three in the afternoon. Please arrive early.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_14_0024.wav": "Artificial intelligence is changing the way we work every day.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_15_0025.wav": "Please save the file to the desktop and then send it to me.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_16_0026.wav": "He traveled to Europe last year and learned many languages.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_17_0027.wav": "The specialty dishes here are braised pork and steamed fish.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_18_0028.wav": "The live caption feature can help people with hearing impairment.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_19_0029.wav": "We need to finish testing the product before next month.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_1_0001.wav": "今天天气很好，我们去公园里走一走吧。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_20_0030.wav": "It started raining heavily outside, and everyone was rushing home.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_2_0003.wav": "这份报告需要在本周五之前完成提交。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_3_0005.wav": "会议将在下午三点开始，请提前十分钟到场。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_4_0007.wav": "人工智能正在改变我们的日常工作方式。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_5_0009.wav": "请把文件保存到桌面上，然后发送给我。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_6_0011.wav": "他去年去了欧洲旅行，学习了很多语言。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_7_0013.wav": "这家餐厅的特色菜是红烧肉和清蒸鱼。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_8_0015.wav": "实时字幕功能可以帮助听障人士更好的获取信息。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_9_0017.wav": "我们需要在下个月之前完成产品的测试工作。"
+      },
+      "per_sentence": [
+        {
+          "id": 1,
+          "lang": "zh",
+          "ref": "今天天气很好，我们去公园里走一走吧。",
+          "hyp": "今天天气很好，我们去公园里走一走吧。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_1_0001.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 2,
+          "lang": "zh",
+          "ref": "这份报告需要在本周五之前完成提交。",
+          "hyp": "这份报告需要在本周五之前完成提交。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_2_0003.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 3,
+          "lang": "zh",
+          "ref": "会议将在下午三点开始，请提前十分钟到场。",
+          "hyp": "会议将在下午三点开始，请提前十分钟到场。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_3_0005.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 4,
+          "lang": "zh",
+          "ref": "人工智能正在改变我们的日常工作方式。",
+          "hyp": "人工智能正在改变我们的日常工作方式。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_4_0007.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 5,
+          "lang": "zh",
+          "ref": "请把文件保存到桌面上，然后发送给我。",
+          "hyp": "请把文件保存到桌面上，然后发送给我。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_5_0009.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 6,
+          "lang": "zh",
+          "ref": "他去年去了欧洲旅行，学习了很多语言。",
+          "hyp": "他去年去了欧洲旅行，学习了很多语言。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_6_0011.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 7,
+          "lang": "zh",
+          "ref": "这家餐厅的特色菜是红烧肉和清蒸鱼。",
+          "hyp": "这家餐厅的特色菜是红烧肉和清蒸鱼。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_7_0013.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 8,
+          "lang": "zh",
+          "ref": "实时字幕功能可以帮助听障人士更好地获取信息。",
+          "hyp": "实时字幕功能可以帮助听障人士更好的获取信息。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_8_0015.wav",
+          "err_rate": 0.0476
+        },
+        {
+          "id": 9,
+          "lang": "zh",
+          "ref": "我们需要在下个月之前完成产品的测试工作。",
+          "hyp": "我们需要在下个月之前完成产品的测试工作。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_9_0017.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 10,
+          "lang": "zh",
+          "ref": "窗外下起了大雨，街上的人都在匆忙赶路。",
+          "hyp": "窗外下起了大雨，街上的人都在匆忙赶路。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_10_0019.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 11,
+          "lang": "en",
+          "ref": "The weather is very nice today, let us take a walk in the park.",
+          "hyp": "The weather is very nice today. Let us take a walk in the park.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_11_0021.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 12,
+          "lang": "en",
+          "ref": "This report needs to be submitted before the end of this week.",
+          "hyp": "This report needs to be submitted before the end of this week.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_12_0022.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 13,
+          "lang": "en",
+          "ref": "The meeting will start at three in the afternoon, please arrive early.",
+          "hyp": "The meeting will start at three in the afternoon. Please arrive early.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_13_0023.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 14,
+          "lang": "en",
+          "ref": "Artificial intelligence is changing the way we work every day.",
+          "hyp": "Artificial intelligence is changing the way we work every day.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_14_0024.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 15,
+          "lang": "en",
+          "ref": "Please save the file to the desktop and then send it to me.",
+          "hyp": "Please save the file to the desktop and then send it to me.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_15_0025.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 16,
+          "lang": "en",
+          "ref": "He traveled to Europe last year and learned many languages.",
+          "hyp": "He traveled to Europe last year and learned many languages.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_16_0026.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 17,
+          "lang": "en",
+          "ref": "The specialty dishes here are braised pork and steamed fish.",
+          "hyp": "The specialty dishes here are braised pork and steamed fish.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_17_0027.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 18,
+          "lang": "en",
+          "ref": "The live caption feature can help people with hearing impairment.",
+          "hyp": "The live caption feature can help people with hearing impairment.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_18_0028.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 19,
+          "lang": "en",
+          "ref": "We need to finish testing the product before next month.",
+          "hyp": "We need to finish testing the product before next month.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_19_0029.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 20,
+          "lang": "en",
+          "ref": "It started raining heavily outside and everyone was rushing home.",
+          "hyp": "It started raining heavily outside, and everyone was rushing home.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_A\\seg_20_0030.wav",
+          "err_rate": 0.0
+        }
+      ],
+      "cer_zh": 0.0048,
+      "wer_en": 0.0,
+      "n_scored": 20
+    },
+    "B": {
+      "n_wav": 20,
+      "dump_dir": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B",
+      "jsonl": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\synth_B.jsonl",
+      "sent_wavs": {
+        "1": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_1_0001.wav",
+        "2": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_2_0003.wav",
+        "3": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_3_0005.wav",
+        "4": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_4_0007.wav",
+        "5": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_5_0009.wav",
+        "6": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_6_0011.wav",
+        "7": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_7_0013.wav",
+        "8": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_8_0015.wav",
+        "9": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_9_0017.wav",
+        "10": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_10_0019.wav",
+        "11": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_11_0021.wav",
+        "12": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_12_0022.wav",
+        "13": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_13_0023.wav",
+        "14": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_14_0024.wav",
+        "15": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_15_0025.wav",
+        "16": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_16_0026.wav",
+        "17": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_17_0027.wav",
+        "18": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_18_0028.wav",
+        "19": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_19_0029.wav",
+        "20": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_20_0030.wav"
+      },
+      "synth_ok": true,
+      "asr": {
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_10_0019.wav": "窗外下起了大雨，街上的人都在匆忙赶路。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_11_0021.wav": "The weather is very nice today. Let us take a walk in the park.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_12_0022.wav": "This report needs to be submitted before the end of this week.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_13_0023.wav": "The meeting will start at three in the afternoon. Please arrive early.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_14_0024.wav": "Artificial intelligence is changing the way we work every day.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_15_0025.wav": "Please save the file to the desktop and then send it to me.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_16_0026.wav": "He traveled to Europe last year and learned many languages.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_17_0027.wav": "The specialty dishes here are braised pork and steamed fish.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_18_0028.wav": "The live caption feature can help people with hearing impairment.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_19_0029.wav": "We need to finish testing the product before next month.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_1_0001.wav": "今天天气很好，我们去公园里走一走吧。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_20_0030.wav": "It started raining heavily outside, and everyone was rushing home.",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_2_0003.wav": "这份报告需要在本周五之前完成提交。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_3_0005.wav": "会议将在下午三点开始，请提前十分钟到场。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_4_0007.wav": "人工智能正在改变我们的日常工作方式。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_5_0009.wav": "请把文件保存到桌面上，然后发送给我。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_6_0011.wav": "他去年去了欧洲旅行，学习了很多语言。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_7_0013.wav": "这家餐厅的特色菜是红烧肉和清蒸鱼。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_8_0015.wav": "实时字幕功能可以帮助听障人士更好的获取信息。",
+        "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_9_0017.wav": "我们需要在下个月之前完成产品的测试工作。"
+      },
+      "per_sentence": [
+        {
+          "id": 1,
+          "lang": "zh",
+          "ref": "今天天气很好，我们去公园里走一走吧。",
+          "hyp": "今天天气很好，我们去公园里走一走吧。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_1_0001.wav",
+          "err_rate": 0.0,
+          "listen_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_b_listen\\presetB_zh_01.wav"
+        },
+        {
+          "id": 2,
+          "lang": "zh",
+          "ref": "这份报告需要在本周五之前完成提交。",
+          "hyp": "这份报告需要在本周五之前完成提交。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_2_0003.wav",
+          "err_rate": 0.0,
+          "listen_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_b_listen\\presetB_zh_02.wav"
+        },
+        {
+          "id": 3,
+          "lang": "zh",
+          "ref": "会议将在下午三点开始，请提前十分钟到场。",
+          "hyp": "会议将在下午三点开始，请提前十分钟到场。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_3_0005.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 4,
+          "lang": "zh",
+          "ref": "人工智能正在改变我们的日常工作方式。",
+          "hyp": "人工智能正在改变我们的日常工作方式。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_4_0007.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 5,
+          "lang": "zh",
+          "ref": "请把文件保存到桌面上，然后发送给我。",
+          "hyp": "请把文件保存到桌面上，然后发送给我。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_5_0009.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 6,
+          "lang": "zh",
+          "ref": "他去年去了欧洲旅行，学习了很多语言。",
+          "hyp": "他去年去了欧洲旅行，学习了很多语言。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_6_0011.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 7,
+          "lang": "zh",
+          "ref": "这家餐厅的特色菜是红烧肉和清蒸鱼。",
+          "hyp": "这家餐厅的特色菜是红烧肉和清蒸鱼。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_7_0013.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 8,
+          "lang": "zh",
+          "ref": "实时字幕功能可以帮助听障人士更好地获取信息。",
+          "hyp": "实时字幕功能可以帮助听障人士更好的获取信息。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_8_0015.wav",
+          "err_rate": 0.0476
+        },
+        {
+          "id": 9,
+          "lang": "zh",
+          "ref": "我们需要在下个月之前完成产品的测试工作。",
+          "hyp": "我们需要在下个月之前完成产品的测试工作。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_9_0017.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 10,
+          "lang": "zh",
+          "ref": "窗外下起了大雨，街上的人都在匆忙赶路。",
+          "hyp": "窗外下起了大雨，街上的人都在匆忙赶路。",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_10_0019.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 11,
+          "lang": "en",
+          "ref": "The weather is very nice today, let us take a walk in the park.",
+          "hyp": "The weather is very nice today. Let us take a walk in the park.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_11_0021.wav",
+          "err_rate": 0.0,
+          "listen_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_b_listen\\presetB_en_11.wav"
+        },
+        {
+          "id": 12,
+          "lang": "en",
+          "ref": "This report needs to be submitted before the end of this week.",
+          "hyp": "This report needs to be submitted before the end of this week.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_12_0022.wav",
+          "err_rate": 0.0,
+          "listen_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_b_listen\\presetB_en_12.wav"
+        },
+        {
+          "id": 13,
+          "lang": "en",
+          "ref": "The meeting will start at three in the afternoon, please arrive early.",
+          "hyp": "The meeting will start at three in the afternoon. Please arrive early.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_13_0023.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 14,
+          "lang": "en",
+          "ref": "Artificial intelligence is changing the way we work every day.",
+          "hyp": "Artificial intelligence is changing the way we work every day.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_14_0024.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 15,
+          "lang": "en",
+          "ref": "Please save the file to the desktop and then send it to me.",
+          "hyp": "Please save the file to the desktop and then send it to me.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_15_0025.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 16,
+          "lang": "en",
+          "ref": "He traveled to Europe last year and learned many languages.",
+          "hyp": "He traveled to Europe last year and learned many languages.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_16_0026.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 17,
+          "lang": "en",
+          "ref": "The specialty dishes here are braised pork and steamed fish.",
+          "hyp": "The specialty dishes here are braised pork and steamed fish.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_17_0027.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 18,
+          "lang": "en",
+          "ref": "The live caption feature can help people with hearing impairment.",
+          "hyp": "The live caption feature can help people with hearing impairment.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_18_0028.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 19,
+          "lang": "en",
+          "ref": "We need to finish testing the product before next month.",
+          "hyp": "We need to finish testing the product before next month.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_19_0029.wav",
+          "err_rate": 0.0
+        },
+        {
+          "id": 20,
+          "lang": "en",
+          "ref": "It started raining heavily outside and everyone was rushing home.",
+          "hyp": "It started raining heavily outside, and everyone was rushing home.",
+          "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_20_0030.wav",
+          "err_rate": 0.0
+        }
+      ],
+      "cer_zh": 0.0048,
+      "wer_en": 0.0,
+      "n_scored": 20
+    }
+  },
+  "summary": {
+    "A": {
+      "cer_zh": 0.0048,
+      "wer_en": 0.0,
+      "n_scored": 20
+    },
+    "B": {
+      "cer_zh": 0.0048,
+      "wer_en": 0.0,
+      "n_scored": 20
+    }
+  },
+  "listen_dir": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_b_listen",
+  "picked": [
+    {
+      "id": 1,
+      "lang": "zh",
+      "ref": "今天天气很好，我们去公园里走一走吧。",
+      "hyp": "今天天气很好，我们去公园里走一走吧。",
+      "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_1_0001.wav",
+      "err_rate": 0.0,
+      "listen_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_b_listen\\presetB_zh_01.wav"
+    },
+    {
+      "id": 2,
+      "lang": "zh",
+      "ref": "这份报告需要在本周五之前完成提交。",
+      "hyp": "这份报告需要在本周五之前完成提交。",
+      "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_2_0003.wav",
+      "err_rate": 0.0,
+      "listen_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_b_listen\\presetB_zh_02.wav"
+    },
+    {
+      "id": 11,
+      "lang": "en",
+      "ref": "The weather is very nice today, let us take a walk in the park.",
+      "hyp": "The weather is very nice today. Let us take a walk in the park.",
+      "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_11_0021.wav",
+      "err_rate": 0.0,
+      "listen_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_b_listen\\presetB_en_11.wav"
+    },
+    {
+      "id": 12,
+      "lang": "en",
+      "ref": "This report needs to be submitted before the end of this week.",
+      "hyp": "This report needs to be submitted before the end of this week.",
+      "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_eval\\dump_B\\seg_12_0022.wav",
+      "err_rate": 0.0,
+      "listen_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app116_preset_b_listen\\presetB_en_12.wav"
+    }
+  ]
+}

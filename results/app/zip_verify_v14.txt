@@ -1,0 +1,31 @@
+testzip      : Everything is Ok
+MANIFEST ver : 1.4 files= 13977 bytes= 13667856211
+files_ok     : True (13977 vs 13977)
+bytes_ok     : True
+--- 必须存在 ---
+  [OK] app/translator.py
+  [OK] app/live_caption_app.py
+  [OK] app/tts_service.py
+  [OK] app/win_clickthrough.py
+  [OK] app/device_config.py
+  [OK] app/audio_source.py
+  [OK] app/tts_worker.py
+  [OK] models/qwen3tts/int8/talker.xml
+  [OK] models/qwen3tts/voices/preset_A.wav
+  [OK] models/mt/mt2-int8sym-cw-q/openvino_model.bin
+  [OK] README_zh.md
+  [OK] README_en.md
+  [OK] NOTICE
+--- 必须不存在 ---
+  [已移除] models/mt/int4sym-cw-q/openvino_model.bin
+  [已移除] models/mt/int8sym-cw-q/openvino_model.bin
+  [已移除] models/qwen3tts/voices/preset_B
+  [已移除] models/qwen3tts/voices/preset_C
+  [已移除] models/qwen3tts/voices/clone_
+  [已移除] results/mt2_memory.json
+  [已移除] app/ov_cache/
+  [已移除] app/npu_cache/
+  [已移除] app/mt_cache/
+  [已移除] app/tts_npu_cache/
+--- _spoken 残留 ---
+  命中 0 []

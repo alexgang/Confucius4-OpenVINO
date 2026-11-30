@@ -1,0 +1,398 @@
+{
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.1",
+  "n_total": 63,
+  "n_files": 18,
+  "by_cat": {
+    "legacy_asr": 3,
+    "cache_dir": 35,
+    "pkg_prefix": 18,
+    "legacy_engine": 6,
+    "other": 1
+  },
+  "reason": {
+    "cache_dir": "LOCALAPPDATA 下的缓存目录名（App/EXT 的日志、编译缓存、克隆音色、device_config.json、npu_cache、tts_npu_cache、tts_anomaly、tts_speakers、session 日志都落在这里）⇒ **改名会让升级后的旧缓存、旧设置、旧克隆音色全部失效**（APP-154 §2 明确「不改」）。",
+    "pkg_prefix": "旧包目录名前缀（`Confucius4_LiveCaption_v*`）仍需被 `app_root.py` 与 `tts_cuda*.py` 识别 ⇒ 兼容**已装旧包的用户**；新前缀 `LiveCaption_MiniMVP_v*` 已**并列**加进白名单（v0.4.25）。",
+    "legacy_engine": "已删除的旧引擎「Confucius4-TTS」的**历史叙述**（代码注释里说明该回落路径已整段删除）⇒ 改写会丢失「不要复活旧引擎」的提示。",
+    "legacy_asr": "旧 ASR 引擎的**历史叙述**（注释里说明本文件是从它抄来的）⇒ 改写会丢失出处标注。"
+  },
+  "rows": [
+    {
+      "file": "app/backends.py",
+      "line": 5,
+      "cat": "legacy_asr",
+      "text": "（C-001：原样抄自 third_party/Confucius4-R2T2/r2t2/r2t2_asr.py 第 302-578 行）"
+    },
+    {
+      "file": "app/clone_voice.py",
+      "line": 169,
+      "cat": "cache_dir",
+      "text": "#   （`%LOCALAPPDATA%\\Confucius4LiveCaption\\clone_voices`"
+    },
+    {
+      "file": "app/clone_voice.py",
+      "line": 174,
+      "cat": "cache_dir",
+      "text": "#     `Confucius4LiveCaption/clone_voices`"
+    },
+    {
+      "file": "app/clone_voice.py",
+      "line": 175,
+      "cat": "cache_dir",
+      "text": "#     ⇒ 实际落在 `<env>/Confucius4LiveCaption/clone_voices`"
+    },
+    {
+      "file": "app/clone_voice.py",
+      "line": 178,
+      "cat": "cache_dir",
+      "text": "#     没给才用默认的 `%LOCALAPPDATA%\\Confucius4LiveCaption\\clone_voices`。"
+    },
+    {
+      "file": "app/clone_voice.py",
+      "line": 185,
+      "cat": "cache_dir",
+      "text": "\"Confucius4LiveCaption\", \"clone_voices\")"
+    },
+    {
+      "file": "app/clone_voice.py",
+      "line": 294,
+      "cat": "cache_dir",
+      "text": "> （`%LOCALAPPDATA%\\\\Confucius4LiveCaption\\\\clone_voices` 或"
+    },
+    {
+      "file": "app/device_config.py",
+      "line": 38,
+      "cat": "cache_dir",
+      "text": "优先 ``%LOCALAPPDATA%\\\\Confucius4LiveCaption``；"
+    },
+    {
+      "file": "app/device_config.py",
+      "line": 42,
+      "cat": "cache_dir",
+      "text": "d = os.path.join(base, 'Confucius4LiveCaption')"
+    },
+    {
+      "file": "app/device_config.py",
+      "line": 138,
+      "cat": "cache_dir",
+      "text": "#   ``%LOCALAPPDATA%\\Confucius4LiveCaption\\device_config.json``"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 112,
+      "cat": "cache_dir",
+      "text": "'Confucius4LiveCaption')"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 856,
+      "cat": "cache_dir",
+      "text": "d = os.path.join(root, 'Confucius4LiveCaption', name)"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 1268,
+      "cat": "pkg_prefix",
+      "text": "⇒ 客户包 `Confucius4_LiveCaption_v*/app/` 下**有**它（实测 v2.2 有）"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 1324,
+      "cat": "cache_dir",
+      "text": "\"\"\"TTS 故障日志的落盘目录（`%LOCALAPPDATA%\\\\Confucius4LiveCaption`）。"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 1330,
+      "cat": "cache_dir",
+      "text": "return os.path.join(base, 'Confucius4LiveCaption')"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 1347,
+      "cat": "legacy_engine",
+      "text": "'旧的 Confucius4-TTS 动态形状 IR 无法在 NPU 上编译（该回落路径已删除）'),"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 3062,
+      "cat": "legacy_asr",
+      "text": "#   （reviewer 原文：「窗口标题现在是『Confucius4-R2T2 实时字幕 · 多后端测试』，"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 3323,
+      "cat": "cache_dir",
+      "text": "#     （实测 11-20 09:12：`%LOCALAPPDATA%\\Confucius4LiveCaption\\"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 3927,
+      "cat": "cache_dir",
+      "text": "> （`%LOCALAPPDATA%\\\\Confucius4LiveCaption\\\\clone_voices` 或"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 4298,
+      "cat": "cache_dir",
+      "text": "`%LOCALAPPDATA%\\Confucius4LiveCaption\\session_YYYYMMDD_HHMMSS.log`"
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "line": 9218,
+      "cat": "legacy_engine",
+      "text": "#     「缺它」的后果**极其严重** —— 旧实现会回落 Confucius4-TTS 旧引擎，"
+    },
+    {
+      "file": "app/npu_delivery_backend.py",
+      "line": 72,
+      "cat": "cache_dir",
+      "text": "'Confucius4LiveCaption', 'npu_cache')"
+    },
+    {
+      "file": "app/npu_embeds_backend.py",
+      "line": 106,
+      "cat": "cache_dir",
+      "text": "cache_dir = os.path.join(cache_root, 'Confucius4LiveCaption', 'npu_cache')"
+    },
+    {
+      "file": "app/speaker_assets.py",
+      "line": 320,
+      "cat": "cache_dir",
+      "text": "LOG_DIR_NAME = 'Confucius4LiveCaption'"
+    },
+    {
+      "file": "app/streaming_asr.py",
+      "line": 3,
+      "cat": "legacy_asr",
+      "text": "主循环原样抄自 `third_party/Confucius4-R2T2/r2t2/r2t2_asr.py` 第 302-578 行"
+    },
+    {
+      "file": "app/translator.py",
+      "line": 922,
+      "cat": "cache_dir",
+      "text": "cache_dir = os.path.join(cache_root, 'Confucius4LiveCaption', 'mt_cache')"
+    },
+    {
+      "file": "app/tts_cuda.py",
+      "line": 84,
+      "cat": "cache_dir",
+      "text": "'Confucius4LiveCaption', 'tts_cuda_trace.log')"
+    },
+    {
+      "file": "app/tts_cuda.py",
+      "line": 184,
+      "cat": "pkg_prefix",
+      "text": "3. 在**扫描根**里挑**版本号最大**且含 `models/` 的 `Confucius4_LiveCaption_v*`。"
+    },
+    {
+      "file": "app/tts_cuda.py",
+      "line": 207,
+      "cat": "pkg_prefix",
+      "text": "if not name.startswith('Confucius4_LiveCaption_v'):"
+    },
+    {
+      "file": "app/tts_cuda.py",
+      "line": 209,
+      "cat": "pkg_prefix",
+      "text": "ver = name[len('Confucius4_LiveCaption_v'):]"
+    },
+    {
+      "file": "app/tts_cuda.py",
+      "line": 325,
+      "cat": "pkg_prefix",
+      "text": "# （§48 前这里写死 `...\\Confucius4_LiveCaption_v1.5`"
+    },
+    {
+      "file": "app/tts_cuda_sidecar.py",
+      "line": 106,
+      "cat": "pkg_prefix",
+      "text": "# 原代码写死 `...\\Confucius4_LiveCaption_v1.5`"
+    },
+    {
+      "file": "app/tts_cuda_sidecar.py",
+      "line": 148,
+      "cat": "pkg_prefix",
+      "text": "if not name.startswith('Confucius4_LiveCaption_v'):"
+    },
+    {
+      "file": "app/tts_cuda_sidecar.py",
+      "line": 150,
+      "cat": "pkg_prefix",
+      "text": "ver = name[len('Confucius4_LiveCaption_v'):]"
+    },
+    {
+      "file": "app/tts_engine.py",
+      "line": 68,
+      "cat": "cache_dir",
+      "text": "放 `%LOCALAPPDATA%\\\\Confucius4LiveCaption\\\\tts_npu_cache`，"
+    },
+    {
+      "file": "app/tts_engine.py",
+      "line": 116,
+      "cat": "cache_dir",
+      "text": "d = os.path.join(base, 'Confucius4LiveCaption', name)"
+    },
+    {
+      "file": "app/tts_engine.py",
+      "line": 1027,
+      "cat": "cache_dir",
+      "text": "库目录放 `%LOCALAPPDATA%\\\\Confucius4LiveCaption\\\\tts_speakers`"
+    },
+    {
+      "file": "app/tts_engine.py",
+      "line": 2066,
+      "cat": "other",
+      "text": "#   而 Confucius4 参照读成「五十二核心B零」「二十八核心」⇒ 回转写错误率"
+    },
+    {
+      "file": "app/tts_service.py",
+      "line": 128,
+      "cat": "cache_dir",
+      "text": "#   `%LOCALAPPDATA%\\Confucius4LiveCaption\\session_YYYYMMDD_HHMMSS.log`"
+    },
+    {
+      "file": "app/tts_service.py",
+      "line": 181,
+      "cat": "cache_dir",
+      "text": "d = os.path.join(base, 'Confucius4LiveCaption')"
+    },
+    {
+      "file": "app/tts_service.py",
+      "line": 527,
+      "cat": "cache_dir",
+      "text": "path = os.path.join(base, 'Confucius4LiveCaption',"
+    },
+    {
+      "file": "app/tts_worker.py",
+      "line": 730,
+      "cat": "legacy_engine",
+      "text": "'已不再回落旧的 Confucius4-TTS 引擎 —— 它的动态形状 IR 在 '"
+    },
+    {
+      "file": "app/tts_worker.py",
+      "line": 1432,
+      "cat": "cache_dir",
+      "text": "# 🔴 APP-030⑤：异常句落盘目录（`%LOCALAPPDATA%\\Confucius4LiveCaption\\tts_anomaly`）"
+    },
+    {
+      "file": "app/tts_worker.py",
+      "line": 1446,
+      "cat": "legacy_engine",
+      "text": "# 🔴🔴🔴 APP-023③：**旧的 Confucius4-TTS 引擎回落已整段删除**。"
+    },
+    {
+      "file": "app/tts_worker.py",
+      "line": 1540,
+      "cat": "legacy_engine",
+      "text": "⇒ 编译 **Confucius4-TTS 旧引擎**的动态形状 IR ⇒ 在 NPU 上"
+    },
+    {
+      "file": "app/tts_worker.py",
+      "line": 3161,
+      "cat": "cache_dir",
+      "text": "\"\"\"异常句目录：`%LOCALAPPDATA%\\\\Confucius4LiveCaption\\\\tts_anomaly`。"
+    },
+    {
+      "file": "app/tts_worker.py",
+      "line": 3164,
+      "cat": "cache_dir",
+      "text": "落到 `%LOCALAPPDATA%\\\\Confucius4LiveCaption\\\\tts_anomaly\\\\`"
+    },
+    {
+      "file": "app/tts_worker.py",
+      "line": 3169,
+      "cat": "cache_dir",
+      "text": "return os.path.join(base, 'Confucius4LiveCaption', 'tts_anomaly')"
+    },
+    {
+      "file": "app/tts_worker.py",
+      "line": 5006,
+      "cat": "legacy_engine",
+      "text": "#   旧 `_update_clone` 有两条路线都依赖**旧 Confucius4-TTS 引擎**"
+    },
+    {
+      "file": "app/tts_worker.py",
+      "line": 5038,
+      "cat": "cache_dir",
+      "text": "'\\\\Confucius4LiveCaption\\\\tts_npu_cache）')"
+    },
+    {
+      "file": "ext/bridge/app_root.py",
+      "line": 6,
+      "cat": "pkg_prefix",
+      "text": "`<安装目录>\\\\Confucius4_LiveCaption_v1.6`（`ext/engine_runtime.py`"
+    },
+    {
+      "file": "ext/bridge/app_root.py",
+      "line": 20,
+      "cat": "pkg_prefix",
+      "text": "2. 否则在**用户目录**下找 `Confucius4_LiveCaption_v*` / `LiveCaption_MiniMVP_v*` 目录，"
+    },
+    {
+      "file": "ext/bridge/app_root.py",
+      "line": 45,
+      "cat": "pkg_prefix",
+      "text": "_PREFIXES = (\"Confucius4_LiveCaption_v\", \"LiveCaption_MiniMVP_v\")"
+    },
+    {
+      "file": "ext/bridge/app_root.py",
+      "line": 46,
+      "cat": "pkg_prefix",
+      "text": "_VER_RE = re.compile(r\"^(?:Confucius4_LiveCaption_v|LiveCaption_MiniMVP_v)(\\d+(?:\\.\\d+)*)$\")"
+    },
+    {
+      "file": "ext/bridge/bridge.py",
+      "line": 5223,
+      "cat": "pkg_prefix",
+      "text": "而本机运行的是 ``Confucius4_LiveCaption_v2.1`` 下的"
+    },
+    {
+      "file": "ext/bridge/engine_runtime.py",
+      "line": 14,
+      "cat": "pkg_prefix",
+      "text": "`Confucius4_LiveCaption_v*/app/` 与 `.../models/` 里的原件（版本自适应）；"
+    },
+    {
+      "file": "ext/bridge/engine_runtime.py",
+      "line": 44,
+      "cat": "pkg_prefix",
+      "text": "（`Confucius4_LiveCaption_v*/python/python.exe`；目录由 `ext/app_root.py` 解析）。"
+    },
+    {
+      "file": "ext/bridge/engine_runtime.py",
+      "line": 509,
+      "cat": "cache_dir",
+      "text": "cache_root = os.path.join(os.environ.get(\"LOCALAPPDATA\", \".\"), \"Confucius4LiveCaption\")"
+    },
+    {
+      "file": "ext/bridge/engine_runtime.py",
+      "line": 643,
+      "cat": "cache_dir",
+      "text": "\"Confucius4LiveCaption\", \"ext_mt_cache\"),"
+    },
+    {
+      "file": "ext/bridge/engine_runtime.py",
+      "line": 755,
+      "cat": "cache_dir",
+      "text": "\"Confucius4LiveCaption\", \"ext_tts_cache\"),"
+    },
+    {
+      "file": "ext/bridge/tts_cuda_sidecar_ext.py",
+      "line": 108,
+      "cat": "pkg_prefix",
+      "text": "# 原代码写死 `...\\Confucius4_LiveCaption_v1.5`"
+    },
+    {
+      "file": "ext/bridge/tts_cuda_sidecar_ext.py",
+      "line": 150,
+      "cat": "pkg_prefix",
+      "text": "if not name.startswith('Confucius4_LiveCaption_v'):"
+    },
+    {
+      "file": "ext/bridge/tts_cuda_sidecar_ext.py",
+      "line": 152,
+      "cat": "pkg_prefix",
+      "text": "ver = name[len('Confucius4_LiveCaption_v'):]"
+    }
+  ]
+}

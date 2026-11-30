@@ -1,0 +1,346 @@
+{
+  "ts": "2026-11-22 14:16:09",
+  "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1",
+  "pairs": [
+    {
+      "pkg_rel": "models/asr06b-decoder-int8",
+      "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\models/asr06b-decoder-int8",
+      "n_pkg_files": 2,
+      "n_src_files": 2,
+      "n_compared": 2,
+      "n_identical": 2,
+      "mismatches": [],
+      "missing_in_pkg": [],
+      "extra_in_pkg": [],
+      "all_identical": true
+    },
+    {
+      "pkg_rel": "models/asr06b-encoder-fp16",
+      "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\models/asr06b-encoder-fp16",
+      "n_pkg_files": 2,
+      "n_src_files": 2,
+      "n_compared": 2,
+      "n_identical": 2,
+      "mismatches": [],
+      "missing_in_pkg": [],
+      "extra_in_pkg": [],
+      "all_identical": true
+    },
+    {
+      "pkg_rel": "models/asr06b-tokenizer",
+      "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\models/asr06b-tokenizer",
+      "n_pkg_files": 7,
+      "n_src_files": 7,
+      "n_compared": 7,
+      "n_identical": 7,
+      "mismatches": [],
+      "missing_in_pkg": [],
+      "extra_in_pkg": [],
+      "all_identical": true
+    },
+    {
+      "pkg_rel": "models/embed_tokens_06b_f16.npy",
+      "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\models/embed_tokens_06b_f16.npy",
+      "n_pkg_files": 1,
+      "n_src_files": 1,
+      "n_compared": 1,
+      "n_identical": 1,
+      "mismatches": [],
+      "missing_in_pkg": [],
+      "extra_in_pkg": [],
+      "all_identical": true
+    },
+    {
+      "pkg_rel": "models/mt/mt2-int8sym-cw-q",
+      "src": "C:\\Users\\Trekker-PTL\\hy_bench\\ov\\mt2-int8sym-cw-q",
+      "n_pkg_files": 12,
+      "n_src_files": 12,
+      "n_compared": 12,
+      "n_identical": 12,
+      "mismatches": [],
+      "missing_in_pkg": [],
+      "extra_in_pkg": [],
+      "all_identical": true
+    },
+    {
+      "pkg_rel": "models/qwen3tts/int8",
+      "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\models/qwen3tts/int8",
+      "n_pkg_files": 18,
+      "n_src_files": 18,
+      "n_compared": 18,
+      "n_identical": 18,
+      "mismatches": [],
+      "missing_in_pkg": [],
+      "extra_in_pkg": [],
+      "all_identical": true
+    },
+    {
+      "pkg_rel": "models/qwen3tts/weights",
+      "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\models/qwen3tts/weights",
+      "n_pkg_files": 37,
+      "n_src_files": 37,
+      "n_compared": 37,
+      "n_identical": 37,
+      "mismatches": [],
+      "missing_in_pkg": [],
+      "extra_in_pkg": [],
+      "all_identical": true
+    },
+    {
+      "pkg_rel": "models/qwen3tts/tokenizer",
+      "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\models/qwen3tts/tokenizer",
+      "n_pkg_files": 4,
+      "n_src_files": 4,
+      "n_compared": 4,
+      "n_identical": 4,
+      "mismatches": [],
+      "missing_in_pkg": [],
+      "extra_in_pkg": [],
+      "all_identical": true
+    },
+    {
+      "pkg_rel": "models/qwen3tts/voices",
+      "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\models/qwen3tts/voices",
+      "n_pkg_files": 1,
+      "n_src_files": 1,
+      "n_compared": 1,
+      "n_identical": 1,
+      "mismatches": [],
+      "missing_in_pkg": [],
+      "extra_in_pkg": [],
+      "all_identical": true
+    }
+  ],
+  "dims": [
+    {
+      "pkg_rel": "models/asr06b-decoder-int8",
+      "pkg_dims": {
+        "openvino_model.xml.dims": [
+          "1",
+          "1024",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "src_dims": {
+        "openvino_model.xml.dims": [
+          "1",
+          "1024",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "same": true
+    },
+    {
+      "pkg_rel": "models/asr06b-encoder-fp16",
+      "pkg_dims": {},
+      "src_dims": {},
+      "same": false
+    },
+    {
+      "pkg_rel": "models/asr06b-tokenizer",
+      "pkg_dims": {},
+      "src_dims": {},
+      "same": false
+    },
+    {
+      "pkg_rel": "models/embed_tokens_06b_f16.npy",
+      "pkg_dims": {},
+      "src_dims": {},
+      "same": false
+    },
+    {
+      "pkg_rel": "models/mt/mt2-int8sym-cw-q",
+      "pkg_dims": {
+        "config.json.hidden_size": 2048,
+        "config.json.num_hidden_layers": 32,
+        "config.json.num_attention_heads": 16,
+        "config.json.num_key_value_heads": 4,
+        "config.json.intermediate_size": 6144,
+        "config.json.vocab_size": 120818,
+        "config.json.max_position_embeddings": 262144,
+        "openvino_model.xml.dims": [
+          "2",
+          "1",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "src_dims": {
+        "config.json.hidden_size": 2048,
+        "config.json.num_hidden_layers": 32,
+        "config.json.num_attention_heads": 16,
+        "config.json.num_key_value_heads": 4,
+        "config.json.intermediate_size": 6144,
+        "config.json.vocab_size": 120818,
+        "config.json.max_position_embeddings": 262144,
+        "openvino_model.xml.dims": [
+          "2",
+          "1",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "same": true
+    },
+    {
+      "pkg_rel": "models/qwen3tts/int8",
+      "pkg_dims": {},
+      "src_dims": {},
+      "same": false
+    },
+    {
+      "pkg_rel": "models/qwen3tts/weights",
+      "pkg_dims": {
+        "config.json.hidden_size": 1024
+      },
+      "src_dims": {
+        "config.json.hidden_size": 1024
+      },
+      "same": true
+    },
+    {
+      "pkg_rel": "models/qwen3tts/tokenizer",
+      "pkg_dims": {},
+      "src_dims": {},
+      "same": false
+    },
+    {
+      "pkg_rel": "models/qwen3tts/voices",
+      "pkg_dims": {},
+      "src_dims": {},
+      "same": false
+    }
+  ],
+  "forbidden": [],
+  "errors": [],
+  "checks": [
+    {
+      "name": "A models/asr06b-decoder-int8 逐文件 SHA 一致（2/2）",
+      "pass": true,
+      "detail": "mismatch=[] missing=[] extra=[]"
+    },
+    {
+      "name": "A models/asr06b-encoder-fp16 逐文件 SHA 一致（2/2）",
+      "pass": true,
+      "detail": "mismatch=[] missing=[] extra=[]"
+    },
+    {
+      "name": "A models/asr06b-tokenizer 逐文件 SHA 一致（7/7）",
+      "pass": true,
+      "detail": "mismatch=[] missing=[] extra=[]"
+    },
+    {
+      "name": "A models/embed_tokens_06b_f16.npy 逐文件 SHA 一致（1/1）",
+      "pass": true,
+      "detail": "mismatch=[] missing=[] extra=[]"
+    },
+    {
+      "name": "A models/mt/mt2-int8sym-cw-q 逐文件 SHA 一致（12/12）",
+      "pass": true,
+      "detail": "mismatch=[] missing=[] extra=[]"
+    },
+    {
+      "name": "A models/qwen3tts/int8 逐文件 SHA 一致（18/18）",
+      "pass": true,
+      "detail": "mismatch=[] missing=[] extra=[]"
+    },
+    {
+      "name": "A models/qwen3tts/weights 逐文件 SHA 一致（37/37）",
+      "pass": true,
+      "detail": "mismatch=[] missing=[] extra=[]"
+    },
+    {
+      "name": "A models/qwen3tts/tokenizer 逐文件 SHA 一致（4/4）",
+      "pass": true,
+      "detail": "mismatch=[] missing=[] extra=[]"
+    },
+    {
+      "name": "A models/qwen3tts/voices 逐文件 SHA 一致（1/1）",
+      "pass": true,
+      "detail": "mismatch=[] missing=[] extra=[]"
+    },
+    {
+      "name": "B models/asr06b-decoder-int8 config 维度一致（1 字段）",
+      "pass": true,
+      "detail": "pkg={'openvino_model.xml.dims': ['1', '1024', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']} src={'openvino_model.xml.dims': ['1', '1024', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']}"
+    },
+    {
+      "name": "B models/mt/mt2-int8sym-cw-q config 维度一致（8 字段）",
+      "pass": true,
+      "detail": "pkg={'config.json.hidden_size': 2048, 'config.json.num_hidden_layers': 32, 'config.json.num_attention_heads': 16, 'config.json.num_key_value_heads': 4, 'config.json.intermediate_size': 6144, 'config.json.vocab_size': 120818, 'config.json.max_position_embeddings': 262144, 'openvino_model.xml.dims': ['2', '1', '2', '1', '1', '1', '1', '1', '1', '1', '1', '1']} src={'config.json.hidden_size': 2048, 'config.json.num_hidden_layers': 32, 'config.json.num_attention_heads': 16, 'config.json.num_key_value_heads': 4, 'config.json.intermediate_size': 6144, 'config.json.vocab_size': 120818, 'config.json.m"
+    },
+    {
+      "name": "B models/qwen3tts/weights config 维度一致（1 字段）",
+      "pass": true,
+      "detail": "pkg={'config.json.hidden_size': 1024} src={'config.json.hidden_size': 1024}"
+    },
+    {
+      "name": "C 0.6B decoder bin SHA 前缀 = 0059531a",
+      "pass": true,
+      "detail": "{\"openvino_model.bin\": \"0059531a2b4ccd4ceb3f4c1dc3519e68421a310a262baba4dc55e603b600d6a3\"}"
+    },
+    {
+      "name": "D 「不该有的东西」0 命中（扫 10904 文件）",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "E 禁止目录不存在（cuda_env, models/tts_cuda, models/spk）",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "F 关键文件齐全（12 项）",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "G 音色只有 preset_A.wav",
+      "pass": true,
+      "detail": "['preset_A.wav']"
+    }
+  ],
+  "06b_decoder_bins": {
+    "openvino_model.bin": "0059531a2b4ccd4ceb3f4c1dc3519e68421a310a262baba4dc55e603b600d6a3"
+  },
+  "voices": [
+    "preset_A.wav"
+  ],
+  "result": "PASS",
+  "n_checks": 17,
+  "n_fail": 0
+}

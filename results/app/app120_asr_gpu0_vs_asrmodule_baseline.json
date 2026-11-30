@@ -1,0 +1,34 @@
+{
+  "script": "_app120_sec220_body.py (inline)",
+  "task": "APP-120 §0④：证明 GPU.0 md5 差异与 App 接入无关（App 产出 == ASR 模块自己的 GPU.0 基准）",
+  "ts": "2026-11-22",
+  "asr_module_baseline": "qwen3asr_06b/results/asr162/_smoke_gpu (ASR-062 时代的 GPU.0 臂)",
+  "app_gpu0_dir": "C:/Users/Trekker-PTL/AppData/Local/Temp/app120/asr_3mat_GPU0",
+  "rows": [
+    {
+      "material": "spe",
+      "app_gpu0_md5": "e9f783ab391bec1190e13e5602454bd8",
+      "asr_module_gpu0_md5": "e9f783ab391bec1190e13e5602454bd8",
+      "identical": true,
+      "bytes_app": 11861,
+      "bytes_asr": 11861
+    },
+    {
+      "material": "en",
+      "app_gpu0_md5": "f8384c408fe9eea0e783689320bb9fe0",
+      "asr_module_gpu0_md5": "f8384c408fe9eea0e783689320bb9fe0",
+      "identical": true,
+      "bytes_app": 6659,
+      "bytes_asr": 6659
+    },
+    {
+      "material": "zh",
+      "app_gpu0_md5": "812873dfd2e5edad4aeb7fd2d2ac2e1a",
+      "asr_module_gpu0_md5": "812873dfd2e5edad4aeb7fd2d2ac2e1a",
+      "identical": true,
+      "bytes_app": 6211,
+      "bytes_asr": 6211
+    }
+  ],
+  "conclusion": "App 侧接入（pml=320 + 前缀左截断 + asr_enc_tiers 默认 off）后，GPU.0 三素材转写与 ASR 模块 11-19 自己的 GPU.0 基准逐字节相同 ⇒ 零回归；差异全部来自 NPU(NPUW/INT8) vs GPU.0(OV GPU/FP32) 跨加速器数值差异。"
+}

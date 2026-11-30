@@ -1,0 +1,15 @@
+# 🔴 §222/§226 **逐字节入库**：`status/app` 的两个 status 文件（APP-160 §1，2026-11-30）。
+#
+# 背景：仓库 `core.autocrlf=true` 且（此前）**根目录无 .gitattributes**
+#   ⇒ git 在 `add` 时把 CRLF 规整成 LF ⇒ **入库 blob 与磁盘原始字节逐字节不同**
+#   ⇒ 在 `core.autocrlf=false` 的机器上 clone 出来的字节，
+#     与 reviewer 公布的 SHA256（按**磁盘原始字节**算）对不上 ⇒ **假 FAIL**。
+#
+# 🔴 只列**逐文件路径**、**不用通配符** ⇒ 只影响下列文件，
+#   其余文件的入库形态**一字未动**（与 `results/app/.gitattributes` 同一做法）。
+#   `-text` = 不做行尾转换，git 按工作区字节原样入库。
+
+# ── status/app：reviewer 公布的指纹按**磁盘原始字节（CRLF/LF 混合）**计算 ──
+/status/app/CORRECTIONS_APP.md -text
+/status/app/STATUS_APP.md -text
+/status/app/STATUS_APP_sec261_262_detail_20261130.md -text

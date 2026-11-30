@@ -1,0 +1,26 @@
+{
+  "table": "C:\\Users\\Trekker-PTL\\git_backup\\app009_merged_replace_text_v3.txt",
+  "table_bytes": 1056587,
+  "table_sha256": "08d9e30eb4120bbae3c33d475f02ebb28bfe2e7e65d5eeed9a3a1298631debb5",
+  "rules": 7908,
+  "candidates_scanned": 6,
+  "skipped_binary": 0,
+  "changed_files": [
+    {
+      "file": "status/status_history.md",
+      "rules_applied": 1,
+      "hits": [
+        [
+          "gen \" software that provisions that into the client for\" / \"",
+          1
+        ]
+      ],
+      "bytes_before": 82002,
+      "bytes_after": 81904,
+      "sha256_after": "d0afe8e0fbdf23e551e7f3a757d0f0abb52b1c5abffd5b6716e814f26da0378d"
+    }
+  ],
+  "skipped_files": [
+    "reviewer/shortcut.ps1"
+  ]
+}

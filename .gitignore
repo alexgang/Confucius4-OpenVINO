@@ -153,3 +153,183 @@ _app*_msg.txt
 #   ⚠️ .gitignore 只挡新增、不动存量 ⇒ 若已入库须单独 `git rm --cached`。
 #   🔴 末尾的 `/` ⇒ **只匹配目录**（不误伤 `_app250_baseline.py` 这类脚本）。
 .tmp_recover_app/_app250_base/
+
+# 🔴🔴🔳 **APP-160 §1（2026-11-30）共享工作树清理：App 自己的临时产物**
+#   起因：reviewer 复核 `LiveCaption_MiniMVP_v1.2.1.zip` 时发现**共享工作树不干净**
+#   （2 个已跟踪文件有改动 ＋ 1682 个未跟踪文件）⇒ 要求把 App 自己的临时产物
+#   加进 `.gitignore`，**不要删文件**，**不要动其他模块的 status/asr 等**。
+#   🔴 例外：**被 `status/app` 引用的产物必须入库**（§222：引用 ⇒ 已入库）⇒
+#      本轮已把干净的那批**先入库**；.gitignore 只挡新增/未入库，不动存量。
+#   🔴 下方「放行清单」是**机器生成**的（`results/app/app160_write_ignore_full.py`）：
+#      ① §222 缺口里**干净**的文件；② **跨模块文档**引用的文件
+#      （如 `status/asr/notes/asr_s88.md` 引 `results/app/app120_asr_3mat_NPU.json`
+#        ⇒ 挡住它就是越权动别的模块的产物）；③ 本轮自己的证据文件。
+#      ⇒ **新证据入库必须先在本文件放行**（否则 `git add` 会拒）。
+
+# ── 根级临时件（reviewer 点名）──────────────────────────────────────
+.tmp_recover_app/
+.tmp_*.py
+
+# ── 根级恢复/备份临时件（App 自己）──────────────────────────────────
+_tmp_recover*.py
+_tmp_drift_list.txt
+_head_*.py
+_pre184_ref.md
+.gitignore.overwritten_*
+
+# ── App 自己的 `results/app/` 一次性脚本/中间产物（类别规则）──────
+results/app/app[0-9][0-9][0-9]_*
+results/app/_app*_*.py
+results/app/_app*_*.md
+results/app/_app*_*.txt
+results/app/_app*_*.log
+results/app/_app*_*.log.*
+results/app/_app*_*.err
+results/app/_app*_*.sh
+results/app/_app*_*.patch
+results/app/_app*_*.diff
+results/app/_app*_*.csv
+results/app/_app*_*.json
+results/app/_app*_*.prev
+results/app/_app*_*.HEADblob
+results/app/_app*_*.before_app111
+results/app/_app*_*.failed_startproc_empty
+results/app/_patch_*.py
+results/app/_probe_*
+results/app/_stub_*.py
+results/app/_stub_*.txt
+results/app/app[0-9][0-9][0-9]b_*
+results/app/_stub_*.txt
+results/app/app[0-9][0-9][0-9]b_*
+results/app/_chk_*.py
+results/app/_fix_pkg_*.py
+results/app/_make_*.py
+results/app/_dc_base_*.py
+results/app/_read_lnk_tmp.py
+results/app/_backup_*
+results/app/_bak_*
+results/app/_sec*
+results/app/_status*
+results/app/_write_status_*.py
+results/app/_upd_status_*.py
+results/app/_send_*.txt
+results/app/_seam_*.json
+results/app/_cmp/
+results/app/_evidence/*
+results/app/_dbg_shot_*.png
+results/app/_app*.pid
+results/app/_pack_*
+results/app/app*.pid
+results/app/pack_*_log.txt
+results/app/ftp_*
+results/app/png_stats.py
+results/app/sync_*
+results/app/tr_*.patch
+results/app/tts_backlog_curve.csv
+results/app/v15_zip_sha256.txt
+results/app/zip_*.txt
+results/app/app526_app107_rc11_acceptance/
+results/app/_ext_v036_stage/
+results/app/_baseline/
+results/app/_pkg_backup_app055_1515/
+results/app/pkg_backup_app_c190/
+results/app/pkg_backup_app_c190_pkg/
+results/app/_app111_backup/
+results/app/app089_before_snapshot/
+results/app/_rc5_stage/
+results/app/_cmp_c194/
+results/app/_app499_recovered/
+results/app/_pkg_backup_app059_2105/
+results/app/_app089_regress/
+results/app/app155_desens_ground_truth.json
+results/app/_dead_session_think_dump.txt
+results/app/app120_accept_v11_devswitch.json
+results/app/app155_desens_verify.json
+results/app/app158_idxmap.json
+
+# ── 放行清单（机器生成；**必须保持可见**）─────────────────────────
+#   生成器：`results/app/app160_write_ignore_full.py`（幂等，可重跑）
+!live_caption/
+!live_caption/_app069_patch_tts_worker_dump.py
+!results/
+!status/
+!results/app/
+!results/app/_app133_write_memory.py
+!results/app/_app160_verify_compress.py
+!results/app/_backup_STATUS_APP_before_193.md
+!results/app/_backup_STATUS_APP_before_194.md
+!results/app/_backup_STATUS_APP_before_203.md
+!results/app/app009_sha_map.json
+!results/app/app023_apply_to_worktree.py
+!results/app/app023_build_round2.py
+!results/app/app023_gate_check.json
+!results/app/app023_gate_check.py
+!results/app/app023_round2_verify.json
+!results/app/app023_worktree_apply.json
+!results/app/app037_cp3_abba_v15.py
+!results/app/app117_global_light_evidence_100.json
+!results/app/app117_global_light_evidence_150.json
+!results/app/app118_asr_engines_evidence.json
+!results/app/app118_assets_to_v25_evidence.json
+!results/app/app118_ext_to_v25_evidence.json
+!results/app/app118_lang10_evidence.json
+!results/app/app120_accept_v11_chain.json
+!results/app/app120_accept_v11_freshdir.json
+!results/app/app120_accept_v11_lang10.json
+!results/app/app120_accept_v11_lang10_evidence.json
+!results/app/app120_accept_v11_selfcheck.json
+!results/app/app120_asr_3mat_NPU.json
+!results/app/app120_asr_gpu0_vs_asrmodule_baseline.json
+!results/app/app120_build_minimvp_v11.json
+!results/app/app120_lang10_evidence_harnessbug_venvpython_20261122-1447.json
+!results/app/app120_model_identity_v11.json
+!results/app/app120_sign_accepted_v11_evidence.json
+!results/app/app120_zip_v11.json
+!results/app/app149_three_arms.json
+!results/app/app154_arm3.json
+!results/app/app154_arm3_drain300.json
+!results/app/app154_internal_names.json
+!results/app/app154_three_arms.json
+!results/app/app155_desens_apply.json
+!results/app/app156_check_output.txt
+!results/app/app156_ext_sync_pkg.json
+!results/app/app156_three_arms.json
+!results/app/app156_zip_whitelist.json
+!results/app/app160_cited_scan.json
+!results/app/app160_cited_scan.py
+!results/app/app160_compress_sec261_262.py
+!results/app/app160_crossmodule_scan.json
+!results/app/app160_crossmodule_scan.py
+!results/app/app160_desens_scan.json
+!results/app/app160_desens_scan.py
+!results/app/app160_write_ignore_attrs.py
+!results/app/app160_write_ignore_full.py
+!results/app/app283_app071_diag_evidence.json
+!results/app/app529_rc11_zip_pkg_halfdelivery.py
+!results/app/app591_acceptance_app118_v25_zh_run20261120-162601.json
+!results/app/app591_app115_ext_contention_forensics.json
+!results/app/ftp_stream_verify_v14.txt
+!results/app/ftp_verify_v14.txt
+!results/app/pack_v15_log.txt
+!results/app/sync_c138_report.json
+!results/app/tr_all.patch
+!results/app/tr_setdevice.patch
+!results/app/zip_verify_v14.txt
+!status/app/
+!status/app/STATUS_APP_sec243_detail_20261126.md
+!status/app/STATUS_APP_sec256_detail_20261130.md
+!status/app/STATUS_APP_sec257_260_detail_20261130.md
+!results/app/_evidence/
+!results/app/_evidence/tts_service_before_c144.py
+!results/app/app116_preset_eval/
+!results/app/app116_preset_eval/preset_eval.json
+!results/app/app253_minimvp_out/
+!results/app/app253_minimvp_out/minimvp.txt
+
+# ── `status/app` 自己的压缩中间产物（§052④ 归档时留下；**不删文件**）──
+status/app/_app*_*.md
+status/app/_app*_*.py
+status/app/_sec*_body.md
+status/app/_status_backup_before_compress.md
+status/app/_compress_sec136.py
+status/app/_sec13*_body.md

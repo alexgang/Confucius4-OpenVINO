@@ -1,0 +1,365 @@
+{
+  "pre_repo": "C:\\Users\\Trekker-PTL\\git_backup\\Confucius4-OpenVINO_20261024_pre_rewrite.git",
+  "post_repo": "C:\\Users\\Trekker-PTL\\git_verify_final",
+  "pre_head": "7cf21f71b30c7079d67fa0d5e2b0d1238741a1b5",
+  "post_head": "a565e268fd3a630f697529e469e481b42591ef07",
+  "pre_count": 69,
+  "post_count": 69,
+  "pairs": [
+    {
+      "old_sha": "445d17dd78de49cc647e122477e6b59070710cb1",
+      "new_sha": "445d17dd78de49cc647e122477e6b59070710cb1",
+      "subject": "Initial commit"
+    },
+    {
+      "old_sha": "6d8e42f52417c8882701508a29471372e458d8b1",
+      "new_sha": "5031fa75f7db4b936fa81c68be2623d4a5c30182",
+      "subject": "C-038 v2 IR + project sync to GitHub"
+    },
+    {
+      "old_sha": "fde41ee6631613df8bd56887e5f27e4f8d01d541",
+      "new_sha": "63411bbac4936e065179a7b1b31edfb2a956fc4c",
+      "subject": "C-039 to C-044: segment encoder + INT8 lm_head + teacher forcing eval"
+    },
+    {
+      "old_sha": "fb273b7ffb1cf67c53e72468c6bb29ca62cf9132",
+      "new_sha": "1dcf72a8c7aab705f8fc35080199465f189a93a9",
+      "subject": "C-045 to C-048: adaptive generation budget fixes streaming WER 17.87% -> 7.88%"
+    },
+    {
+      "old_sha": "72fb57bceff505bb1219ca56f3b5e45e2b47d540",
+      "new_sha": "7f6153203c9a2f051cf7dd4f13a96ab5c7a59e9b",
+      "subject": "Merge remote-tracking branch 'origin/c038-v2-ir' into workbuddy/c038-v2-ir-6c123954"
+    },
+    {
+      "old_sha": "c038e06bdff4a5a521d8d7914d47aa6c151a5452",
+      "new_sha": "9c5f44109aefbab9cd3c2bbdf56f46c953d94ab1",
+      "subject": "Reviewer handoff: summary brief + WAITING_REVIEW status block"
+    },
+    {
+      "old_sha": "3255fdeabfba67d2716644121e2ca701c94fd39a",
+      "new_sha": "2073369e22077d4108195ebfa8b9df7529140f92",
+      "subject": "C-049: build CN/EN long-audio test sets (60min each)"
+    },
+    {
+      "old_sha": "994a73c95eb404b9a83ce2f88f833eaa8ec1e402",
+      "new_sha": "20426c880a654b6bbec5bba45ce5aef4d766a646",
+      "subject": "C-049 closeout: finish-budget controlled experiment + rewritten reports"
+    },
+    {
+      "old_sha": null,
+      "new_sha": "7bfa0c4c99f80b3ef5e0d901f252ef19de818f38",
+      "subject": "STATUS: C-049 closeout done, WAITING_REVIEW at 20426c8"
+    },
+    {
+      "old_sha": "4c0bc675e1d9bf161edf52c2246e624b2b39d7f6",
+      "new_sha": "6d38efc551162cc2eec1e8cc5e9e5aa3133f7b02",
+      "subject": "chore: fix duplicated remote field in STATUS header"
+    },
+    {
+      "old_sha": "11746f48d2f57ce8c2bb9efd3add844a7b4593d9",
+      "new_sha": "60dff83ce220b34508fdc04fac7e5b6c2ae4a416",
+      "subject": "chore: pin remote field to the content commit to avoid drift"
+    },
+    {
+      "old_sha": "6ffa6bf456922509c23c86931e5e33803b71f6d0",
+      "new_sha": "b5914079500050a18232df74ba1d5630db1e7db7",
+      "subject": "C-050/C-051: CN/EN mixed + monolingual 60-min streaming evaluation"
+    },
+    {
+      "old_sha": "dbc8596e11c66f06ef3450e2f2949f1ae2b33b92",
+      "new_sha": "56cd8e378c7cf0dede981cba9d8d65e44faf2119",
+      "subject": "Add realtime microphone ASR desktop app (mic_asr_app.py)"
+    },
+    {
+      "old_sha": "884bfefc992c20f3857904a5d722e2375e85245c",
+      "new_sha": "9a948f7a663efda7fd63d532bf52d0875784621f",
+      "subject": "C-052 至 C-087：NPU 流式 ASR 全线收敛，含全 NPU 与 INT4×NPU 定论"
+    },
+    {
+      "old_sha": "68caf4f53b36456740bdbbf2f9becf0749f7695c",
+      "new_sha": "55a11383f4bcf9ea4e47bcb6108235db65228961",
+      "subject": "C-088 至 C-096：INT4×NPU 校准配方实验、embed npy 导出与资源占用测量"
+    },
+    {
+      "old_sha": "6e1e9444c99d9472392960cd32a2541ef5e43647",
+      "new_sha": "528dff38dc2f4cc5eed71a29dfb6361c006cf6ef",
+      "subject": "C-098~C-100: live_caption 实时字幕 App 源码入库（含 Hunyuan 实时翻译）"
+    },
+    {
+      "old_sha": "d6974fcf514fba02664870dbe2b1251921e94c23",
+      "new_sha": "78914bfabba4ad122eeab0d36485fcf21fe0fd2b",
+      "subject": "Merge origin/c038-v2-ir into c038-v2-ir: C-045~C-051 线 + live_caption 线"
+    },
+    {
+      "old_sha": "8b8e312f73ddc6368048e7eb07c686f48981b17e",
+      "new_sha": "94b5333298b52ae23af507744bc6fc57047083fe",
+      "subject": "C-101 前置：translator.py 支持客户包布局 + --out 目录自动创建"
+    },
+    {
+      "old_sha": "d54147bc1396f3afe1532697d2a3fda2e621b400",
+      "new_sha": "e7d66fe8e4a7e482785501a6e14b808b717eba4e",
+      "subject": "sync: reviewer C-102（TTS P1 早期审查：6 处计量与 golden 问题）"
+    },
+    {
+      "old_sha": "5b7aab9071bd705e9e77be2a738206dd8ba8f396",
+      "new_sha": "9cc1ac415bf1271d3f3b20b53637fe6a389599b2",
+      "subject": "C-102 完成 + 客户包 v1.3：翻译模型换 Hy-MT2、断句重写、FTP 服务、发布工具链"
+    },
+    {
+      "old_sha": "d73df3751cd7472c3e7a6ae0301269395594ab02",
+      "new_sha": "28c3111926afaaa03696ae62a492f39c722a71b8",
+      "subject": "Merge workbuddy/c038-v2-ir-6c123954: C-052~C-096 NPU 全线收敛 + INT4×NPU 校准配方"
+    },
+    {
+      "old_sha": "de85fbcf5e52cdea7bb030daef5bcc86732b021d",
+      "new_sha": "4bb31e2d24e723a65178ca1f9583e06d6f55c6e0",
+      "subject": "Merge origin/main（Initial commit 占位）到 main：统一为单一主分支"
+    },
+    {
+      "old_sha": "4dc6af9bad70aee93fd15b1a9aa32bd9c07a3ef1",
+      "new_sha": "81fa5cc86b7958afae859d7537ee922a219dd43e",
+      "subject": "H-003：翻译术语表（--mt-glossary），走 MT2 官方 Terminology 模板"
+    },
+    {
+      "old_sha": "7bbce87241a6ce946ed0072c8671b66e1aa03c48",
+      "new_sha": "8e9a48006ac68228a37cd4d2cd3efc3f5421fc03",
+      "subject": "发布工具：H-003 术语表说明入 MANIFEST + zip 内 README 增量替换脚本"
+    },
+    {
+      "old_sha": "f7286a7f55720bcddb19dd7ed2b12de3c4446a3e",
+      "new_sha": "f2336e426637c58fa89feff88d1f2a02ce7750d2",
+      "subject": "live_caption: 新增 diag_mt_e2e.py —— 量化「说话结束→译文出现」全链路延迟"
+    },
+    {
+      "old_sha": "b4bf7cf657084f97d8392f08cb60b6eb65247ac4",
+      "new_sha": "b15de9516cc1bdc95852458047ef127567bf1e1b",
+      "subject": "H-003 补充：术语表加小写条目 + 增量替换脚本通用化 + 两个定稿延迟诊断工具"
+    },
+    {
+      "old_sha": "d79e45e4afa03a55d22f8c9b46eaa4aa8853a728",
+      "new_sha": "9c593e4fec64125296f0b19e61ef7ca133cf7665",
+      "subject": "C-130 配套：切段阈值对照工具链（quality / alignment / multiset）+ 中文归一化修正"
+    },
+    {
+      "old_sha": "eb342b55de4d080344f724f834a9c057c637dddc",
+      "new_sha": "bfe4b52466c9f2512e557ec61ef9bf8a62653873",
+      "subject": "C-131：BigVGAN v2 的 α 是 log 域、1/α 数值需重算；GPU 混合精度结论不能外推到 NPU"
+    },
+    {
+      "old_sha": "cc5407362f02791b8805a3593105bfa5b110908a",
+      "new_sha": "d60cf73381917e79e3fe1611ad986c339e85223f",
+      "subject": "C-103：新增 diag_cut_latency.py —— 用真实音频测「停顿结束→定稿」延迟随阈值变化"
+    },
+    {
+      "old_sha": "dcb4cf3821daf3345e3271a33a8adb06fff7e1d9",
+      "new_sha": "e8ea0135877da430cf89a7a7c346540e45938ca7",
+      "subject": "C-103：新增 diag_hallucination.py —— 定位切段阈值触发的 ASR 重复退化"
+    },
+    {
+      "old_sha": "00006188fa54297fdb6cb8dfec20e07ff057ad4a",
+      "new_sha": "4325a3dc9e2ef06dc029c9436389ab2474544567",
+      "subject": "C-103：幻觉复现性 + 责任路径定论（收尾解码路径实测 14 段全正常）"
+    },
+    {
+      "old_sha": "aca9abd12f60341cb0d467fb357f5892f9b8c77a",
+      "new_sha": "45ad2947d464911e88328042233c759742b446e4",
+      "subject": "C-103：新增 diag_gui_latency.py —— 实测 GUI 上白字（定稿）与黄字（实时）的刷新节奏"
+    },
+    {
+      "old_sha": "14aebeb5939dfc3ba26d18b0b1c00a206ddc0133",
+      "new_sha": "90af65a218a7f8147e93c1d0c718d98daa3ba95a",
+      "subject": "C-103：量化 _finalize() 收尾解码的耗时构成与优化空间（结论：不是主因）"
+    },
+    {
+      "old_sha": "cb9ef3e2620e0e6bbbaff3dd2deb6bca6c1ce3e9",
+      "new_sha": "0a8d21b5139e1559f01a8880224a4db5e55c2aed",
+      "subject": "C-104：30 分钟长音频定稿延迟分析 —— 最长延迟根因是保护期在低能量句末失效"
+    },
+    {
+      "old_sha": "a2551d0c25d6063e4f81fda8e35b9c3de9d00ea7",
+      "new_sha": "a037e559389ab0765c8885a5e8a362ebe4e43766",
+      "subject": "C-105：保护期改用相对阈值（绝对 ∪ 相对）—— 真实录音上白字提前中位 5.76s"
+    },
+    {
+      "old_sha": "e35cdb4e7bf9500357c866a1a17c452455bfb45a",
+      "new_sha": "8e65027a5f43f3ed57bb8bf925781dbb56c9323b",
+      "subject": "C-106/C-107：语音准入门槛收紧到 -40dB + 分句算法缺陷诊断"
+    },
+    {
+      "old_sha": "a228b4b2cbe16b274d77836f2cabe013c19b3790",
+      "new_sha": "e39094ea9d588d6fd00e55d1336fedd8ece51e09",
+      "subject": "C-108：按 Qwen3-ASR-Flash-Realtime 方案改造分句定稿规则"
+    },
+    {
+      "old_sha": "4c53ac03e890cfef5d90eba4bf275895c81f8c8b",
+      "new_sha": "b0f252f618ab489e9aded375a2c6f07f1dc9c896",
+      "subject": "C-109：MIN_SEG_SEC 12s → 6s（用户决策），不做 Manual 模式"
+    },
+    {
+      "old_sha": "635853c40d20c206b816406ed64b3d6f9a1b135a",
+      "new_sha": "5ca8b9c2d732f40436cd694f87de842cadcd9a4c",
+      "subject": "C-111：翻译层「段尾半句当段即翻 + 补全后修正」"
+    },
+    {
+      "old_sha": null,
+      "new_sha": "04df4b864224064188f3fb5be4a3c54c17e4aaec",
+      "subject": "C-111：补记提交号 5ca8b9c 与交付基线产物定位（RTF/WER 已在 c086d 找到，GPU INT8 8.17% 仍待指认）"
+    },
+    {
+      "old_sha": "d42ba8038ac7f1f03646fbb60ecc03c3ffcf029d",
+      "new_sha": "e0d9c4b2d52dc2eaea464cfebd5c9b8882358168",
+      "subject": "C-111：客户包行为验证通过 + 等锁自动跑 e2e 的排队脚本"
+    },
+    {
+      "old_sha": "54799c547ca1a54112cfc2b0cfa7351ecda8ad3a",
+      "new_sha": "54e461bf4c1d2d6c8a9f4bda8cc720b22cbe5063",
+      "subject": "ASR-002 回执：§1 基线改为两列口径（目标机 7.798/7.952/0.7722 vs reviewer 8.17/8.27）+ C-111 移交说明（§6）"
+    },
+    {
+      "old_sha": "05991f34200be4c7484f9c2cfccda5c48427268f",
+      "new_sha": "e279cda6f84591344c98adfbaad5f6eda0ba824d",
+      "subject": "ASR-002：纳入本模块的纠偏文件 CORRECTIONS_ASR.md（ASR-001/ASR-002）"
+    },
+    {
+      "old_sha": "0b6167805a3b1bc7e3548e8606f855a04246a6de",
+      "new_sha": "875de86f137fbec210496a5dcc496308d72cabee",
+      "subject": "ASR-002：最近更新收敛到 15 行内并修正时间顺序"
+    },
+    {
+      "old_sha": "04d096146aec6d7986480751956f7c8ced2ad744",
+      "new_sha": "138b355b7c7a9e4674c502c41db531897b7174a8",
+      "subject": "ASR-002：最近更新去重并按时间倒序（14 行）"
+    },
+    {
+      "old_sha": "72bbaf9a51950c6fca30f8e1a5566f883a2a7b4f",
+      "new_sha": "ca29a835d8a324e25aa277e8a9734dd7d7e69276",
+      "subject": "C-133/C-134：默认 MT 改 INT8-CW（用户决定）+ 客户包瘦身 + results 内部内容隔离"
+    },
+    {
+      "old_sha": "532ccce186d9f3efba8e72c0390854a37724484a",
+      "new_sha": "18eaa58e1a937773b1c78b03d2134b5731b4c2d7",
+      "subject": "C-134：默认 MT 改 INT8-CW 的 CLI 回放实测 + STATUS §8.7 补写"
+    },
+    {
+      "old_sha": "c3b3b1cfaffe7cd13aefd53d06ac03b470a7d207",
+      "new_sha": "3a21af899310bddbf47e6fe57fe9f966d5c5dd74",
+      "subject": "ASR-003 回执：C-111 正式移交说明（§7）—— 交 App 模块合入与端到端验证，翻译逻辑由 MT 复核"
+    },
+    {
+      "old_sha": "7e88f4d2d4e203c4b0e06cd5675702440a51edbf",
+      "new_sha": "c4d6ff16d995ab6e876a581138e0c69bc9ee3be8",
+      "subject": "ASR-003：补记定期检查机制与 ASR 本职边界（待命）"
+    },
+    {
+      "old_sha": "75a304a6ad427ac38dba2c7181ecddd3b2f7a7ea",
+      "new_sha": "7e14a19a26188cd6855bd9621b9bebf0caf0cbab",
+      "subject": "ASR 诊断：定位「实时定稿间隔 >12s」根因（§8）"
+    },
+    {
+      "old_sha": "064a3161e1bfde19d4089ce1b7c03478baa75808",
+      "new_sha": "d078390703488355f01aadf92ee14a17ccacc42e",
+      "subject": "ASR 诊断 §9：修正根因——用户输入是 B 站视频（WASAPI 回环）⇒ 真实根因是「全程无静音」"
+    },
+    {
+      "old_sha": "195cf4a75b15ddb1336640bf66fbbe910664aa28",
+      "new_sha": "0ec3b43048287e22184710423d19d05b30f2ad09",
+      "subject": "APP-005①②③ + APP-006 第1~2步：内部素材脱库、打包断言改 INT8、回放语种与统计口径纠正、历史改写预备"
+    },
+    {
+      "old_sha": "1c78f5a99ad2789784c6f0f2124214fb03d86abf",
+      "new_sha": "b440d334aee65389e66717e785e84c456ff2a24e",
+      "subject": "status(asr): §10 实施 §9 三项改动（静音门限/语音守卫相对化 + 回环立体声混合）+ 真实实现 A/B"
+    },
+    {
+      "old_sha": "f1a64f5f151b3965032761ee61b18b341428a3f3",
+      "new_sha": "045cf1c0f38ffaec7e4821b4f36c7daacf8c05e4",
+      "subject": "status(asr): §11 回环补测 + 修正 §9.3 的普适性表述"
+    },
+    {
+      "old_sha": "a74bac023ebfaeaedeaca548f0aa8ab1ccb681d3",
+      "new_sha": "9f30393abb847f88c342a493e416f418be6372c9",
+      "subject": "APP §12: 无新纠偏巡检 + APP-005① 补推送关闭远端泄露 + TTS 引擎按新交接单纠正为 spkonly"
+    },
+    {
+      "old_sha": "feaa6592196e32d58245c26ac413df9d4c72fac2",
+      "new_sha": "6613cfe35d959dd9200cd3a18c56c0ec4215f07b",
+      "subject": "status(app): §12.8 补记提交/推送/机器锁释放闭环证据 + §12.5 订正 NPU 冒烟超时结论"
+    },
+    {
+      "old_sha": "57af0ada0f467a016dc046fec9f05c8cc4e665e0",
+      "new_sha": "8e29fcae5ea02af11a1488645cfa51783ef2f4a7",
+      "subject": "APP §13: 无新纠偏巡检 + TTS NPU 冒烟通过 + 修掉内置音色 ValueError + gitignore 加固"
+    },
+    {
+      "old_sha": "61f195a11fa9d1121cb77d4552be7130bab7388d",
+      "new_sha": "94a4aed21d34cd474d2eaa201cb7e66f8dc92b2b",
+      "subject": "APP: GUI 四项改造 —— 三分区配置面板 / 状态栏迁移 / 字幕两栏 / 鼠标穿透"
+    },
+    {
+      "old_sha": "b10d21e4621317bdc602d53c25a2549608a032e7",
+      "new_sha": "afe75acf84ca470a832499cbb87201e971be8f17",
+      "subject": "APP §15: 端到端 ABBA 落地 + 修掉 TTS worker 的 importlib 模块锁死锁"
+    },
+    {
+      "old_sha": "982e4d4cfa940e53b15055a5d3b3b51640bd8333",
+      "new_sha": "38d723c2c6e3a3c20687b47c592cd593ec55246d",
+      "subject": "APP §16: 修掉 v1.4 客户包「tts_worker 缺 import 死锁修复」+ 打包 dry-run 全 PASS"
+    },
+    {
+      "old_sha": "d4840e34bc53eda71435551dce0b1a0a10444182",
+      "new_sha": "b57fd1cff503d226c9bac54777353caa59047c9f",
+      "subject": "APP §16.6: 订正「远端 CORRECTIONS_APP.md」口径歧义 + 复查历史素材仍在远端"
+    },
+    {
+      "old_sha": "b0b8220d2f7e4c5627a9555231890cff5c412bf0",
+      "new_sha": "60d2f81cee457e1afa05879c3d83794ec3d8eb71",
+      "subject": "APP §17: v1.4 客户包「真正交付闭环」+ 修掉 4 个打包脚本缺陷 + App 侧改动入库"
+    },
+    {
+      "old_sha": "30bdcd8461a5ea760a01befb663900a2bb17c3e5",
+      "new_sha": "2f757f8e0e1c134bd8fb19efebe06f84d8378906",
+      "subject": "APP §18: v1.4 客户包正式交付（干净目录复验 + FTP 发布 + 24/24 验证）+ 修掉 verify_ftp 内存炸弹"
+    },
+    {
+      "old_sha": "119c2b5f6fbb3e39e1cd0814314d8fc005cd0fbd",
+      "new_sha": "1bff7364a9ef9dc790e992babf6b49b045b9be54",
+      "subject": "APP §17: 订正 zip 体积口径（12.73 GB 是包目录，zip 实为 11.22 GB）"
+    },
+    {
+      "old_sha": "92c25cef81849abaf9e34bf889d9764b6e7edba4",
+      "new_sha": "6a1f8ad6053b1066ecbde36a5f1cc6b7a37b1d05",
+      "subject": "APP §19: 给 App 长时重活加共享机器锁 + 撤回 fix_mistral_regex 错误结论"
+    },
+    {
+      "old_sha": "30d6e3749cb118daedf873ece36cabc7c19daeef",
+      "new_sha": "ce4e7b55685f8771113ef3bd1491afc81a1c2095",
+      "subject": "APP §20: 修掉 tts_service.py「worker stderr 从不被读」（静默吞错 + 管道写满假死）+ v1.4 客户包定点同步 + 重打 zip 并重发 FTP"
+    },
+    {
+      "old_sha": "eaa887cae86366359bfa7658002cd3adfe232800",
+      "new_sha": "2e6821299d874e578a1d9f69494e5d01dd734152",
+      "subject": "APP §21: 修掉 tts_service.py 两个真实生命周期 bug（孤儿 worker 泄漏 + C-101「崩溃自动重启」从未生效）"
+    },
+    {
+      "old_sha": "7393a324a7632723eac0f6dfffe572d660c762cd",
+      "new_sha": "114b1ff706a446d5de287668a2bf1a731299bef6",
+      "subject": "APP §22: 修掉 tts_service.py「一句话合成失败 ⇒ 整个会话语音输出永久死掉」"
+    },
+    {
+      "old_sha": "7cf21f71b30c7079d67fa0d5e2b0d1238741a1b5",
+      "new_sha": "a565e268fd3a630f697529e469e481b42591ef07",
+      "subject": "ASR: 回执 ASR-005（Qwen3-ASR-0.6B → NPU INT8/INT4 新任务）+ ASR-004 ② 空段校验已完成"
+    }
+  ],
+  "unmatched_subjects": [
+    {
+      "new_sha": "7bfa0c4c99f80b3ef5e0d901f252ef19de818f38",
+      "subject": "STATUS: C-049 closeout done, WAITING_REVIEW at 20426c8"
+    },
+    {
+      "new_sha": "04df4b864224064188f3fb5be4a3c54c17e4aaec",
+      "subject": "C-111：补记提交号 5ca8b9c 与交付基线产物定位（RTF/WER 已在 c086d 找到，GPU INT8 8.17% 仍待指认）"
+    }
+  ]
+}

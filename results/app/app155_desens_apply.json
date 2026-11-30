@@ -1,0 +1,1277 @@
+{
+  "changed": [
+    {
+      "file": "results/app/_app551_A_mt_npu_tts_off_out.txt",
+      "n_repl": 23,
+      "bytes_before": 9891,
+      "bytes_after": 9473,
+      "idx_used": [
+        6,
+        7,
+        17,
+        21,
+        38,
+        39,
+        43,
+        46,
+        54,
+        55,
+        83,
+        96,
+        103,
+        111,
+        112,
+        127,
+        137,
+        158,
+        170,
+        174,
+        178,
+        180,
+        189
+      ]
+    },
+    {
+      "file": "results/app/_app551_B_mt_gpu0_tts_cuda_out.txt",
+      "n_repl": 23,
+      "bytes_before": 9891,
+      "bytes_after": 9473,
+      "idx_used": [
+        6,
+        7,
+        17,
+        21,
+        38,
+        39,
+        43,
+        46,
+        54,
+        55,
+        83,
+        96,
+        103,
+        111,
+        112,
+        127,
+        137,
+        158,
+        170,
+        174,
+        178,
+        180,
+        189
+      ]
+    },
+    {
+      "file": "results/app/_app551_C_mt_npu_tts_cuda_out.txt",
+      "n_repl": 23,
+      "bytes_before": 9891,
+      "bytes_after": 9473,
+      "idx_used": [
+        6,
+        7,
+        17,
+        21,
+        38,
+        39,
+        43,
+        46,
+        54,
+        55,
+        83,
+        96,
+        103,
+        111,
+        112,
+        127,
+        137,
+        158,
+        170,
+        174,
+        178,
+        180,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app024_seam_guard_design.json",
+      "n_repl": 2,
+      "bytes_before": 29328,
+      "bytes_after": 29338,
+      "idx_used": [
+        54
+      ]
+    },
+    {
+      "file": "results/app/app024_seam_rule_design.json",
+      "n_repl": 2,
+      "bytes_before": 27457,
+      "bytes_after": 27467,
+      "idx_used": [
+        54
+      ]
+    },
+    {
+      "file": "results/app/app024_stopword_audit.json",
+      "n_repl": 2,
+      "bytes_before": 21546,
+      "bytes_after": 21556,
+      "idx_used": [
+        54
+      ]
+    },
+    {
+      "file": "results/app/app028_soak_60s/app028_subtitles.txt",
+      "n_repl": 2,
+      "bytes_before": 888,
+      "bytes_after": 889,
+      "idx_used": [
+        54,
+        55
+      ]
+    },
+    {
+      "file": "results/app/app042_soak_run4/app042_subtitles.txt",
+      "n_repl": 10,
+      "bytes_before": 4704,
+      "bytes_after": 4552,
+      "idx_used": [
+        7,
+        17,
+        38,
+        54,
+        55,
+        96,
+        111,
+        112,
+        178,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app121_asr_app_3mat_GPU0.json",
+      "n_repl": 10,
+      "bytes_before": 56815,
+      "bytes_after": 56603,
+      "idx_used": [
+        7,
+        54,
+        55,
+        83,
+        111,
+        137,
+        158,
+        170,
+        174,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+      "n_repl": 10,
+      "bytes_before": 56805,
+      "bytes_after": 56593,
+      "idx_used": [
+        7,
+        54,
+        55,
+        83,
+        111,
+        137,
+        158,
+        170,
+        174,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app121_asr_app_3mat_NPU.json",
+      "n_repl": 9,
+      "bytes_before": 56845,
+      "bytes_after": 56649,
+      "idx_used": [
+        7,
+        54,
+        55,
+        111,
+        137,
+        158,
+        170,
+        174,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app121_asr_npu_longseg_new_v111.json",
+      "n_repl": 3,
+      "bytes_before": 6744,
+      "bytes_after": 6729,
+      "idx_used": [
+        55
+      ]
+    },
+    {
+      "file": "results/app/app121_asr_npu_longseg_old_v11.json",
+      "n_repl": 2,
+      "bytes_before": 8309,
+      "bytes_after": 8299,
+      "idx_used": [
+        55
+      ]
+    },
+    {
+      "file": "results/app/app128b_e2e7_src/off_bgkeep_e2e.json",
+      "n_repl": 1,
+      "bytes_before": 30897,
+      "bytes_after": 30895,
+      "idx_used": [
+        91
+      ]
+    },
+    {
+      "file": "results/app/app128b_e2e7_src/on_cpu_bgkeep_e2e.json",
+      "n_repl": 1,
+      "bytes_before": 31403,
+      "bytes_after": 31401,
+      "idx_used": [
+        91
+      ]
+    },
+    {
+      "file": "results/app/app128b_e2e7_src/on_gpu_bgkeep_e2e.json",
+      "n_repl": 1,
+      "bytes_before": 31432,
+      "bytes_after": 31430,
+      "idx_used": [
+        91
+      ]
+    },
+    {
+      "file": "results/app/app273_mt_int4_vs_int8_evidence.json",
+      "n_repl": 4,
+      "bytes_before": 9293,
+      "bytes_after": 9241,
+      "idx_used": [
+        54,
+        345,
+        493
+      ]
+    },
+    {
+      "file": "results/app/app274_app069_loader_fix_evidence.json",
+      "n_repl": 1,
+      "bytes_before": 1863,
+      "bytes_after": 1868,
+      "idx_used": [
+        54
+      ]
+    },
+    {
+      "file": "results/app/app294_rc4_npu_acceptance_evidence.json",
+      "n_repl": 6,
+      "bytes_before": 19225,
+      "bytes_after": 19246,
+      "idx_used": [
+        54,
+        111
+      ]
+    },
+    {
+      "file": "results/app/app294_rc4_npu_out/igpu/transcript.txt",
+      "n_repl": 10,
+      "bytes_before": 4704,
+      "bytes_after": 4552,
+      "idx_used": [
+        7,
+        17,
+        38,
+        54,
+        55,
+        96,
+        111,
+        112,
+        178,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app294_rc4_npu_out/npu/transcript.txt",
+      "n_repl": 9,
+      "bytes_before": 4699,
+      "bytes_after": 4558,
+      "idx_used": [
+        7,
+        17,
+        54,
+        55,
+        96,
+        111,
+        112,
+        178,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app294_rc4_npu_out/npu_full/transcript.txt",
+      "n_repl": 9,
+      "bytes_before": 4699,
+      "bytes_after": 4558,
+      "idx_used": [
+        7,
+        17,
+        54,
+        55,
+        96,
+        111,
+        112,
+        178,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app312_rc5_out/gpu/acceptance.json",
+      "n_repl": 2,
+      "bytes_before": 2855,
+      "bytes_after": 2855,
+      "idx_used": [
+        54,
+        55
+      ]
+    },
+    {
+      "file": "results/app/app312_rc5_out/gpu/transcript.txt",
+      "n_repl": 15,
+      "bytes_before": 4701,
+      "bytes_after": 4394,
+      "idx_used": [
+        6,
+        7,
+        17,
+        38,
+        46,
+        54,
+        55,
+        96,
+        103,
+        111,
+        112,
+        137,
+        170,
+        178,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app312_rc5_out/npu/acceptance.json",
+      "n_repl": 2,
+      "bytes_before": 2854,
+      "bytes_after": 2854,
+      "idx_used": [
+        54,
+        55
+      ]
+    },
+    {
+      "file": "results/app/app312_rc5_out/npu/transcript.txt",
+      "n_repl": 14,
+      "bytes_before": 4703,
+      "bytes_after": 4413,
+      "idx_used": [
+        6,
+        7,
+        17,
+        38,
+        46,
+        54,
+        55,
+        96,
+        103,
+        111,
+        137,
+        170,
+        178,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app332_v23_cli_final.txt",
+      "n_repl": 10,
+      "bytes_before": 4707,
+      "bytes_after": 4555,
+      "idx_used": [
+        7,
+        17,
+        38,
+        54,
+        55,
+        96,
+        111,
+        112,
+        178,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app332_v23_cli_output.txt",
+      "n_repl": 29,
+      "bytes_before": 43114,
+      "bytes_after": 43060,
+      "idx_used": [
+        7,
+        38,
+        54,
+        55,
+        96,
+        111,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app337_r1_partial_output.txt",
+      "n_repl": 29,
+      "bytes_before": 106296,
+      "bytes_after": 106242,
+      "idx_used": [
+        7,
+        38,
+        54,
+        55,
+        96,
+        111,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app337_v23_cli_rerun_final.txt",
+      "n_repl": 10,
+      "bytes_before": 4707,
+      "bytes_after": 4555,
+      "idx_used": [
+        7,
+        17,
+        38,
+        54,
+        55,
+        96,
+        111,
+        112,
+        178,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app337_v23_cli_rerun_output.txt",
+      "n_repl": 29,
+      "bytes_before": 121144,
+      "bytes_after": 121090,
+      "idx_used": [
+        7,
+        38,
+        54,
+        55,
+        96,
+        111,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/de/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/en/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/es/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/fr/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/it/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/ja/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/ko/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/pt/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/ru/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/summary.json",
+      "n_repl": 60,
+      "bytes_before": 15503,
+      "bytes_after": 11393,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app415_rc6_langs/zh/subtitles.txt",
+      "n_repl": 6,
+      "bytes_before": 576,
+      "bytes_after": 168,
+      "idx_used": [
+        215,
+        290,
+        293,
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct.json",
+      "n_repl": 36,
+      "bytes_before": 14179,
+      "bytes_after": 10680,
+      "idx_used": [
+        3,
+        33,
+        36,
+        42,
+        45,
+        48,
+        70,
+        82,
+        85,
+        87,
+        93,
+        95,
+        97,
+        102,
+        109,
+        110,
+        121,
+        154,
+        168,
+        201,
+        202,
+        204,
+        208,
+        209,
+        211,
+        212,
+        213,
+        430,
+        457,
+        473,
+        488,
+        505,
+        565,
+        566,
+        569,
+        571
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/de/wavs.json",
+      "n_repl": 3,
+      "bytes_before": 3542,
+      "bytes_after": 3221,
+      "idx_used": [
+        42,
+        82,
+        93
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/en/wavs.json",
+      "n_repl": 3,
+      "bytes_before": 3460,
+      "bytes_after": 3179,
+      "idx_used": [
+        48,
+        97,
+        154
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/es/wavs.json",
+      "n_repl": 3,
+      "bytes_before": 3498,
+      "bytes_after": 3218,
+      "idx_used": [
+        33,
+        45,
+        95
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/fr/wavs.json",
+      "n_repl": 3,
+      "bytes_before": 3583,
+      "bytes_after": 3252,
+      "idx_used": [
+        36,
+        85,
+        102
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/it/wavs.json",
+      "n_repl": 3,
+      "bytes_before": 3451,
+      "bytes_after": 3208,
+      "idx_used": [
+        70,
+        87,
+        110
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/ja/wavs.json",
+      "n_repl": 6,
+      "bytes_before": 3607,
+      "bytes_after": 3184,
+      "idx_used": [
+        209,
+        211,
+        212,
+        213,
+        457,
+        488
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/ko/wavs.json",
+      "n_repl": 4,
+      "bytes_before": 3570,
+      "bytes_after": 3249,
+      "idx_used": [
+        565,
+        566,
+        569,
+        571
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/pt/wavs.json",
+      "n_repl": 4,
+      "bytes_before": 3475,
+      "bytes_after": 3163,
+      "idx_used": [
+        3,
+        109,
+        121,
+        168
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/ru/wavs.json",
+      "n_repl": 4,
+      "bytes_before": 3969,
+      "bytes_after": 3219,
+      "idx_used": [
+        201,
+        202,
+        204,
+        208
+      ]
+    },
+    {
+      "file": "results/app/app418_rc6_tts_direct/zh/wavs.json",
+      "n_repl": 3,
+      "bytes_before": 3435,
+      "bytes_after": 3198,
+      "idx_used": [
+        430,
+        473,
+        505
+      ]
+    },
+    {
+      "file": "results/app/app419_rc6_langs_summary.json",
+      "n_repl": 73,
+      "bytes_before": 24469,
+      "bytes_after": 18186,
+      "idx_used": [
+        1,
+        3,
+        27,
+        28,
+        29,
+        33,
+        34,
+        36,
+        41,
+        42,
+        45,
+        47,
+        48,
+        68,
+        69,
+        70,
+        82,
+        84,
+        85,
+        86,
+        87,
+        89,
+        90,
+        93,
+        94,
+        95,
+        97,
+        98,
+        99,
+        100,
+        102,
+        107,
+        108,
+        109,
+        110,
+        116,
+        117,
+        118,
+        119,
+        121,
+        141,
+        142,
+        154,
+        168,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        215,
+        231,
+        290,
+        293,
+        430,
+        457,
+        473,
+        488,
+        505,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570,
+        571
+      ]
+    },
+    {
+      "file": "results/app/app419_rc6_langs_summary_payload.json",
+      "n_repl": 73,
+      "bytes_before": 23344,
+      "bytes_after": 17061,
+      "idx_used": [
+        1,
+        3,
+        27,
+        28,
+        29,
+        33,
+        34,
+        36,
+        41,
+        42,
+        45,
+        47,
+        48,
+        68,
+        69,
+        70,
+        82,
+        84,
+        85,
+        86,
+        87,
+        89,
+        90,
+        93,
+        94,
+        95,
+        97,
+        98,
+        99,
+        100,
+        102,
+        107,
+        108,
+        109,
+        110,
+        116,
+        117,
+        118,
+        119,
+        121,
+        141,
+        142,
+        154,
+        168,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        215,
+        231,
+        290,
+        293,
+        430,
+        457,
+        473,
+        488,
+        505,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570,
+        571
+      ]
+    },
+    {
+      "file": "results/app/app439_app099_lang_evidence.json",
+      "n_repl": 1,
+      "bytes_before": 8342,
+      "bytes_after": 8283,
+      "idx_used": [
+        505
+      ]
+    },
+    {
+      "file": "results/app/app458_app100_device/gpu_control_asr_npu.txt",
+      "n_repl": 20,
+      "bytes_before": 9889,
+      "bytes_after": 9499,
+      "idx_used": [
+        6,
+        7,
+        17,
+        21,
+        38,
+        43,
+        46,
+        54,
+        55,
+        96,
+        103,
+        111,
+        127,
+        137,
+        158,
+        170,
+        174,
+        178,
+        180,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app458_app100_device/gpu_same_asr_mt.txt",
+      "n_repl": 21,
+      "bytes_before": 9890,
+      "bytes_after": 9483,
+      "idx_used": [
+        6,
+        7,
+        17,
+        21,
+        38,
+        43,
+        46,
+        54,
+        55,
+        96,
+        103,
+        111,
+        112,
+        127,
+        137,
+        158,
+        170,
+        174,
+        178,
+        180,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app461_app100_device/gpu_control_asr_npu.txt",
+      "n_repl": 20,
+      "bytes_before": 9889,
+      "bytes_after": 9499,
+      "idx_used": [
+        6,
+        7,
+        17,
+        21,
+        38,
+        43,
+        46,
+        54,
+        55,
+        96,
+        103,
+        111,
+        127,
+        137,
+        158,
+        170,
+        174,
+        178,
+        180,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app461_app100_device/gpu_same_asr_mt.txt",
+      "n_repl": 21,
+      "bytes_before": 9890,
+      "bytes_after": 9483,
+      "idx_used": [
+        6,
+        7,
+        17,
+        21,
+        38,
+        43,
+        46,
+        54,
+        55,
+        96,
+        103,
+        111,
+        112,
+        127,
+        137,
+        158,
+        170,
+        174,
+        178,
+        180,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app501_app105_rc10_acceptance.json",
+      "n_repl": 2,
+      "bytes_before": 12205,
+      "bytes_after": 12205,
+      "idx_used": [
+        54,
+        55
+      ]
+    },
+    {
+      "file": "results/app/app501_app105_rc10_acceptance/chain10min.txt",
+      "n_repl": 23,
+      "bytes_before": 9891,
+      "bytes_after": 9473,
+      "idx_used": [
+        6,
+        7,
+        17,
+        21,
+        38,
+        39,
+        43,
+        46,
+        54,
+        55,
+        83,
+        96,
+        103,
+        111,
+        112,
+        127,
+        137,
+        158,
+        170,
+        174,
+        178,
+        180,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app526_app107_rc11_acceptance/chain10min.txt",
+      "n_repl": 23,
+      "bytes_before": 9891,
+      "bytes_after": 9473,
+      "idx_used": [
+        6,
+        7,
+        17,
+        21,
+        38,
+        39,
+        43,
+        46,
+        54,
+        55,
+        83,
+        96,
+        103,
+        111,
+        112,
+        127,
+        137,
+        158,
+        170,
+        174,
+        178,
+        180,
+        189
+      ]
+    },
+    {
+      "file": "results/app/app582_specialmvp_sp3_acceptance.json",
+      "n_repl": 2,
+      "bytes_before": 14375,
+      "bytes_after": 14375,
+      "idx_used": [
+        54,
+        55
+      ]
+    },
+    {
+      "file": "results/app/app582_specialmvp_sp3_acceptance.run1.json",
+      "n_repl": 2,
+      "bytes_before": 13468,
+      "bytes_after": 13468,
+      "idx_used": [
+        54,
+        55
+      ]
+    },
+    {
+      "file": "results/app/app591_acceptance_app119_allnpu_run20261121-033422.json",
+      "n_repl": 2,
+      "bytes_before": 25077,
+      "bytes_after": 25067,
+      "idx_used": [
+        55
+      ]
+    },
+    {
+      "file": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+      "n_repl": 4,
+      "bytes_before": 21616,
+      "bytes_after": 21616,
+      "idx_used": [
+        54,
+        55
+      ]
+    },
+    {
+      "file": "results/app/app591_acceptance_sp5_en_run20261117-101859.json",
+      "n_repl": 2,
+      "bytes_before": 22638,
+      "bytes_after": 22628,
+      "idx_used": [
+        55
+      ]
+    },
+    {
+      "file": "results/app/app591_acceptance_sp5_zh_run20261117-094715.json",
+      "n_repl": 2,
+      "bytes_before": 20664,
+      "bytes_after": 20654,
+      "idx_used": [
+        55
+      ]
+    },
+    {
+      "file": "results/app/app591_acceptance_sp5_zh_run20261117-094715_v2.json",
+      "n_repl": 2,
+      "bytes_before": 22397,
+      "bytes_after": 22387,
+      "idx_used": [
+        55
+      ]
+    },
+    {
+      "file": "results/app/app591_acceptance_sp5_zh_run20261117-100823.json",
+      "n_repl": 2,
+      "bytes_before": 22411,
+      "bytes_after": 22401,
+      "idx_used": [
+        55
+      ]
+    },
+    {
+      "file": "results/app/app591_acceptance_sp5_zh_run20261117-100823_v2.json",
+      "n_repl": 2,
+      "bytes_before": 24831,
+      "bytes_after": 24821,
+      "idx_used": [
+        55
+      ]
+    },
+    {
+      "file": "results/app/app591_acceptance_spsp5_zh_run20261117-140853.json",
+      "n_repl": 2,
+      "bytes_before": 25555,
+      "bytes_after": 25545,
+      "idx_used": [
+        55
+      ]
+    },
+    {
+      "file": "status/STATUS_ARCHIVE_2026-10.md",
+      "n_repl": 1,
+      "bytes_before": 160471,
+      "bytes_after": 160476,
+      "idx_used": [
+        54
+      ]
+    },
+    {
+      "file": "status/archive/STATUS_ASR_upto_20261030.md",
+      "n_repl": 16,
+      "bytes_before": 731055,
+      "bytes_after": 731045,
+      "idx_used": [
+        54,
+        55,
+        111
+      ]
+    },
+    {
+      "file": "status/status_history.md",
+      "n_repl": 1,
+      "bytes_before": 81904,
+      "bytes_after": 81909,
+      "idx_used": [
+        54
+      ]
+    }
+  ],
+  "n_changed_files": 76,
+  "n_replacements": 812,
+  "reviewer_owned_only": [],
+  "residual": {},
+  "n_residual_files": 0,
+  "n_gt_sentences": 571
+}

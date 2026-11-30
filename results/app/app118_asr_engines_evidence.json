@@ -1,0 +1,96 @@
+{
+  "pass": 12,
+  "fail": 0,
+  "checks": [
+    {
+      "name": "A1 v2.5 的 ASR 引擎表**同时**含 R2T2 与 0.6B 两族",
+      "ok": true,
+      "detail": "R2T2=4 0.6B=2"
+    },
+    {
+      "name": "A3 0.6B 是**可选项**而不是唯一引擎",
+      "ok": true,
+      "detail": "R2T2=4 0.6B=2"
+    },
+    {
+      "name": "A2 ASR **默认**仍是 R2T2（非 stateful）",
+      "ok": true,
+      "detail": "key=gpu_int8 kind=ov"
+    },
+    {
+      "name": "A4 GUI ASR 下拉 label **全唯一**（重复 = 静默错档）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A5 0.6B 的 label 能与 R2T2 **分辨**",
+      "ok": true,
+      "detail": "['Intel GPU（集显） · INT8', 'Intel GPU（集显） · INT4', 'Intel NPU · INT8', 'Intel NPU · INT4', 'Intel GPU（集显） · INT8（Qwen3-ASR 0.6B）', 'Intel NPU · INT8（Qwen3-ASR 0.6B）']"
+    },
+    {
+      "name": "A6 `--check` 的模型自检能列出两族",
+      "ok": true,
+      "detail": "['asr06b_gpu_int8', 'asr06b_npu_int8', 'gpu_int4', 'gpu_int8', 'npu_int4', 'npu_int8']"
+    },
+    {
+      "name": "B1 MT 默认 = INT8-CW",
+      "ok": true,
+      "detail": "mt2-int8sym-cw-q"
+    },
+    {
+      "name": "B2 MT **INT4 仍可选**",
+      "ok": true,
+      "detail": "['auto', 'gpu_int8cw', 'gpu_int4cw', 'npu_int8cw', 'npu_int4cw']"
+    },
+    {
+      "name": "B3 目标语言 = 10 种",
+      "ok": true,
+      "detail": "10 种 ['zh', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'it', 'ru']"
+    },
+    {
+      "name": "C1 包形态 = full",
+      "ok": true,
+      "detail": "{'profile': 'full', 'is_minimvp': False, 'allow_cuda': True, 'allow_clone_voice': True, 'target_langs': 10, 'marker_file': 'package_profile.json', 'marker_present': True, 'pkg_root': 'C:\\\\Users\\\\Trekker-PTL\\\\Confucius4_LiveCaption_v2.5'}"
+    },
+    {
+      "name": "C2 allow_cuda / allow_clone_voice = True",
+      "ok": true,
+      "detail": "{'profile': 'full', 'is_minimvp': False, 'allow_cuda': True, 'allow_clone_voice': True, 'target_langs': 10, 'marker_file': 'package_profile.json', 'marker_present': True, 'pkg_root': 'C:\\\\Users\\\\Trekker-PTL\\\\Confucius4_LiveCaption_v2.5'}"
+    },
+    {
+      "name": "D1 CUDA 档的出现与 NVIDIA 硬件一致",
+      "ok": true,
+      "detail": "extra=['CUDA'] has_nvidia=True"
+    }
+  ],
+  "engine_kinds": {
+    "gpu_int8": "ov",
+    "gpu_int4": "ov",
+    "npu_int8": "npu",
+    "npu_int4": "npu",
+    "asr06b_gpu_int8": "asr06b",
+    "asr06b_npu_int8": "asr06b"
+  },
+  "asr_labels": [
+    "Intel GPU（集显） · INT8",
+    "Intel GPU（集显） · INT4",
+    "Intel NPU · INT8",
+    "Intel NPU · INT4",
+    "Intel GPU（集显） · INT8（Qwen3-ASR 0.6B）",
+    "Intel NPU · INT8（Qwen3-ASR 0.6B）"
+  ],
+  "profile": {
+    "profile": "full",
+    "is_minimvp": false,
+    "allow_cuda": true,
+    "allow_clone_voice": true,
+    "target_langs": 10,
+    "marker_file": "package_profile.json",
+    "marker_present": true,
+    "pkg_root": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5"
+  },
+  "tts_extra_devices": [
+    "CUDA"
+  ],
+  "has_nvidia_gpu": true
+}

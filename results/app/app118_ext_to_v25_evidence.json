@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-20 16:16:45",
+  "src": "C:\\Users\\Trekker-PTL\\live_dub_ext",
+  "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5",
+  "ext_version": "0.4.18",
+  "files": [
+    {
+      "rel": "ext/bridge/bridge.py",
+      "exists": true,
+      "sha256": "c434e32ba20296a367be4859cb691b061e691d811e91fdcc4726db93c85d4874",
+      "bytes": 269599,
+      "ast": "OK"
+    },
+    {
+      "rel": "ext/bridge/version.py",
+      "exists": true,
+      "sha256": "d54c66af3057a6776bf1b9afeee1bdcfb5ffe374adf8a20ec8bcc7124be9a8e9",
+      "bytes": 333,
+      "ast": "OK"
+    },
+    {
+      "rel": "ext/bridge/__main__.py",
+      "exists": true,
+      "sha256": "e64064d0c26e0bada9164ae9ecd0e8063563004a0b575288ea40978cef73d130",
+      "bytes": 561,
+      "ast": "OK"
+    },
+    {
+      "rel": "ext/extension/manifest.json",
+      "exists": true,
+      "sha256": "750a7073fc7cc9e959b33645e06c3f6873c3b58f865c20c62cd5f88e71c761da",
+      "bytes": 2552,
+      "json": "OK"
+    },
+    {
+      "rel": "tools/ext_launcher.py",
+      "exists": true,
+      "sha256": "006df4d9cb3c7acdae466a8b5a919f3a829452574864fd16cece70e36ad2c525",
+      "bytes": 44696,
+      "ast": "OK"
+    },
+    {
+      "rel": "Start_Bridge.bat",
+      "exists": true,
+      "sha256": "fdf78bd90677bcbde3f5bbbe6fd2290fe789221e030711b544fc08729d5e894d",
+      "bytes": 486
+    }
+  ],
+  "errors": [],
+  "moved_superseded": [
+    {
+      "from": "ext\\bridge\\bridge_launcher.py",
+      "to": "ext\\bridge\\.superseded-bridge_launcher.py-20261120_161645.bak"
+    },
+    {
+      "from": "ext\\bridge\\start_bridge.cmd",
+      "to": "ext\\bridge\\.superseded-start_bridge.cmd-20261120_161645.bak"
+    }
+  ],
+  "ext_version_consistent": true
+}

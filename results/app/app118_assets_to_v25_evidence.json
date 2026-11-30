@@ -1,0 +1,58 @@
+{
+  "ts": "2026-11-20 15:49:50",
+  "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5",
+  "dst": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5",
+  "pairs": [
+    {
+      "src": "cuda_env",
+      "dst": "cuda_env",
+      "ok": true,
+      "files": 34126,
+      "bytes": 5105789206,
+      "sha_match": true
+    },
+    {
+      "src": "models\\tts_cuda",
+      "dst": "models\\tts_cuda",
+      "ok": true,
+      "files": 12,
+      "bytes": 2516104532,
+      "sha_match": true
+    },
+    {
+      "src": "models\\asr06b-decoder-int8",
+      "dst": "models\\asr06b-decoder-int8",
+      "ok": true,
+      "files": 2,
+      "bytes": 755242318,
+      "sha_match": true
+    },
+    {
+      "src": "models\\asr06b-encoder-fp16",
+      "dst": "models\\asr06b-encoder-fp16",
+      "ok": true,
+      "files": 2,
+      "bytes": 373557473,
+      "sha_match": true
+    },
+    {
+      "src": "models\\asr06b-tokenizer",
+      "dst": "models\\asr06b-tokenizer",
+      "ok": true,
+      "files": 7,
+      "bytes": 4468999,
+      "sha_match": true
+    },
+    {
+      "src": "models\\embed_tokens_06b_f16.npy",
+      "dst": "models\\embed_tokens_06b_f16.npy",
+      "ok": true,
+      "files": 1,
+      "bytes": 311165056,
+      "sha_match": true
+    }
+  ],
+  "stages": {
+    "copy": true
+  }
+}

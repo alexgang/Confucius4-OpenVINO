@@ -1,0 +1,2519 @@
+{
+ "app": "APP-160",
+ "counterproof": [
+  {
+   "expect": "HIT",
+   "n": 648,
+   "name": "R1_cross_ref_detected",
+   "ok": true
+  },
+  {
+   "expect": "CLEAN",
+   "n": 0,
+   "name": "R2_missing_doc_no_hit",
+   "ok": true
+  }
+ ],
+ "counterproof_all_ok": true,
+ "cross_module_refs": {
+  "results/app/DELIVERY_1.13.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/DELIVERY_2.1.json": [
+   "status/archive/STATUS_APP_sec124_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/DELIVERY_2.2.json": [
+   "_pre184_ref.md"
+  ],
+  "results/app/DELIVERY_2.x.json": [
+   "status/archive/STATUS_APP_sec141_142_20261106.md"
+  ],
+  "results/app/README_perftest.txt": [
+   "status/archive/STATUS_APP_sec139_20261105.md"
+  ],
+  "results/app/_app027_cmp_repo_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_app027_delivery_evidence.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_app064_apply_status.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_app099_app154_pkg_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_app099_scan_corrupt.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_app099_zip_verify.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_app120_zip_v11.log": [
+   "status/asr/notes/asr_s88.md"
+  ],
+  "results/app/_app129_archive_sec127_128.py": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec129_upto_20261102.md"
+  ],
+  "results/app/_app130_append_sec131.py": [
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/_app130_archive_sec129.py": [
+   "status/archive/STATUS_APP_sec129_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/_app130_cpu_delta.py": [
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/_app130_negative_test.py": [
+   "status/archive/STATUS_APP_sec130_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/_app130_probe_busy.py": [
+   "status/archive/STATUS_APP_sec130_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/_app130_probe_procs.py": [
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/_app133_chain_v26.py": [
+   "status/archive/STATUS_ASR_sec102_upto_20261126.md",
+   "status/asr/notes/asr_s101.md"
+  ],
+  "results/app/_app214_run_v20_oldcriterion.txt": [
+   "status/archive/STATUS_APP_sec124_upto_20261101.md"
+  ],
+  "results/app/_app215_shortcuts.py": [
+   "status/archive/STATUS_APP_sec126_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/_app223_doc_snapshot.py": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md"
+  ],
+  "results/app/_app223_escape_fix_verify.py": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md"
+  ],
+  "results/app/_app224_write_status.py": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md"
+  ],
+  "results/app/_app234_verify_status.py": [
+   "status/archive/STATUS_APP_recent_updates_20261125b.md"
+  ],
+  "results/app/_app273_mt_int4_vs_int8.py": [
+   "status/archive/STATUS_APP_sec136_upto_20261105.md"
+  ],
+  "results/app/_app278_rc3_notice_patch.py": [
+   "status/archive/STATUS_APP_sec138_20261105.md",
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/_app279_rc3_perftest_zip.py": [
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/_app279_zip_listfile.txt": [
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/_app280_rc3_gui_smoke.py": [
+   "status/archive/STATUS_APP_sec138_20261105.md",
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/_app281_counterexample_srcdir.json": [
+   "status/archive/STATUS_APP_sec138_20261105.md",
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/_app281_rc3_blacklist_scan.py": [
+   "status/archive/STATUS_APP_sec138_20261105.md",
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/_app282_rc3_check_arm.py": [
+   "status/archive/STATUS_APP_sec138_20261105.md",
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/_app294_gate_selftest.json": [
+   "status/archive/STATUS_APP_sec140_20261106.md"
+  ],
+  "results/app/_app298_conf_window_recheck.json": [
+   "status/archive/STATUS_APP_sec140_20261106.md"
+  ],
+  "results/app/_app302_app077_token_gate.json": [
+   "status/archive/STATUS_APP_sec140_20261106.md"
+  ],
+  "results/app/_app304_app076_md5_audit.json": [
+   "status/archive/STATUS_APP_sec140_20261106.md"
+  ],
+  "results/app/_app305_app077_shortcut_selftest.json": [
+   "status/archive/STATUS_APP_sec140_20261106.md"
+  ],
+  "results/app/_app306_app078_babelvox_audit.json": [
+   "status/archive/STATUS_APP_sec140_20261106.md",
+   "status/archive/STATUS_APP_sec140_20261106.md"
+  ],
+  "results/app/_app307_assert_pkg_clean_selftest.json": [
+   "status/archive/STATUS_APP_sec140_20261106.md"
+  ],
+  "results/app/_app309_fix_r2_submit.json": [
+   "status/archive/STATUS_APP_sec140_20261106.md"
+  ],
+  "results/app/_app310_build_minimvp_rc5.py": [
+   "status/archive/STATUS_APP_sec171_20261111.md"
+  ],
+  "results/app/_app310_sec140_evidence_recheck.json": [
+   "status/archive/STATUS_APP_sec141_142_20261106.md"
+  ],
+  "results/app/_app310_sec140_evidence_recheck.py": [
+   "status/archive/STATUS_APP_sec141_142_20261106.md"
+  ],
+  "results/app/_app312_rc5_device_acceptance.py": [
+   "status/archive/STATUS_APP_sec171_20261111.md"
+  ],
+  "results/app/_app312_sec142_static_recheck.json": [
+   "status/archive/STATUS_APP_sec141_142_20261106.md"
+  ],
+  "results/app/_app312_sec142_static_recheck.py": [
+   "status/archive/STATUS_APP_sec141_142_20261106.md"
+  ],
+  "results/app/_app314_app079_static_triage.json": [
+   "status/archive/STATUS_APP_sec143_artifacts_20261107.md"
+  ],
+  "results/app/_app314_app079_static_triage.py": [
+   "status/archive/STATUS_APP_sec143_20261107.md",
+   "status/archive/STATUS_APP_sec143_artifacts_20261107.md"
+  ],
+  "results/app/_app315_app080_preset_only_selftest.json": [
+   "status/archive/STATUS_APP_sec143_artifacts_20261107.md"
+  ],
+  "results/app/_app315_app080_preset_only_selftest.py": [
+   "status/archive/STATUS_APP_sec143_artifacts_20261107.md"
+  ],
+  "results/app/_app316_docstring_guard_fix.json": [
+   "status/archive/STATUS_APP_sec143_artifacts_20261107.md"
+  ],
+  "results/app/_app316_docstring_guard_fix.py": [
+   "status/archive/STATUS_APP_sec143_20261107.md",
+   "status/archive/STATUS_APP_sec143_artifacts_20261107.md"
+  ],
+  "results/app/_app317_sec143_body.md": [
+   "status/archive/STATUS_APP_sec143_artifacts_20261107.md"
+  ],
+  "results/app/_app317_write_status_sec143.json": [
+   "status/archive/STATUS_APP_sec143_20261107.md"
+  ],
+  "results/app/_app317_write_status_sec143.py": [
+   "status/archive/STATUS_APP_sec143_artifacts_20261107.md"
+  ],
+  "results/app/_app318_sec143_evidence_recheck.json": [
+   "status/archive/STATUS_APP_sec144_20261107.md",
+   "status/archive/STATUS_APP_sec144_20261107.md"
+  ],
+  "results/app/_app318_sec143_evidence_recheck.py": [
+   "status/archive/STATUS_APP_sec144_20261107.md"
+  ],
+  "results/app/_app320_v23_build_readiness.json": [
+   "status/archive/STATUS_APP_sec145_20261107.md",
+   "status/archive/STATUS_APP_sec145_20261107.md"
+  ],
+  "results/app/_app320_v23_build_readiness.py": [
+   "status/archive/STATUS_APP_sec145_20261107.md"
+  ],
+  "results/app/_app322_v23_pkg_baseline_dryrun.json": [
+   "status/archive/STATUS_APP_sec146_20261107.md",
+   "status/archive/STATUS_APP_sec146_20261107.md"
+  ],
+  "results/app/_app322_v23_pkg_baseline_dryrun.py": [
+   "status/archive/STATUS_APP_sec146_20261107.md"
+  ],
+  "results/app/_app323_write_status_sec146.json": [
+   "status/archive/STATUS_APP_sec146_20261107.md"
+  ],
+  "results/app/_app323_write_status_sec146.py": [
+   "status/archive/STATUS_APP_sec146_20261107.md"
+  ],
+  "results/app/_app324_app080_prereq_readonly_audit.json": [
+   "status/archive/STATUS_APP_sec147_20261107.md",
+   "status/archive/STATUS_APP_sec147_20261107.md"
+  ],
+  "results/app/_app324_app080_prereq_readonly_audit.py": [
+   "status/archive/STATUS_APP_sec147_20261107.md"
+  ],
+  "results/app/_app325_write_status_sec147.json": [
+   "status/archive/STATUS_APP_sec147_20261107.md"
+  ],
+  "results/app/_app325_write_status_sec147.py": [
+   "status/archive/STATUS_APP_sec147_20261107.md"
+  ],
+  "results/app/_app326_app097_lang_out/mt.json": [
+   "status/archive/STATUS_APP_recent_updates_upto_20261111.md",
+   "status/archive/STATUS_APP_sec167_20261110.md",
+   "status/archive/STATUS_APP_sec169_20261110.md"
+  ],
+  "results/app/_app326_v23_pkg_gate_audit.json": [
+   "status/archive/STATUS_APP_sec148_20261107.md",
+   "status/archive/STATUS_APP_sec148_20261107.md"
+  ],
+  "results/app/_app326_v23_pkg_gate_audit.py": [
+   "status/archive/STATUS_APP_sec148_20261107.md"
+  ],
+  "results/app/_app327_write_status_sec148.json": [
+   "status/archive/STATUS_APP_sec148_20261107.md"
+  ],
+  "results/app/_app327_write_status_sec148.py": [
+   "status/archive/STATUS_APP_sec148_20261107.md"
+  ],
+  "results/app/_app328_app081_gate_fix_regression.json": [
+   "status/archive/STATUS_APP_sec149_20261107.md"
+  ],
+  "results/app/_app334_fix_gui_init_indent.py": [
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/_app401_comment_only_proof.py": [
+   "status/archive/STATUS_APP_sec169_20261110.md"
+  ],
+  "results/app/_app423_rc6_dir_rollback.py": [
+   "status/archive/STATUS_APP_sec170_20261111.md"
+  ],
+  "results/app/_app425_hist_scan3.py": [
+   "status/archive/STATUS_APP_sec171_20261111.md",
+   "status/archive/STATUS_APP_sec171_20261111.md"
+  ],
+  "results/app/_app427_app109_regression.json": [
+   "status/archive/STATUS_APP_sec172_20261111.md"
+  ],
+  "results/app/_app427_apply_sec_per_char.py": [
+   "status/archive/STATUS_APP_sec172_20261111.md"
+  ],
+  "results/app/_app429_self_ref_clone_gate.py": [
+   "status/archive/STATUS_APP_sec174_20261111.md",
+   "status/archive/STATUS_APP_sec174_20261111.md",
+   "status/archive/STATUS_APP_sec178_20261111.md"
+  ],
+  "results/app/_app429_status_pointer_audit.py": [
+   "status/archive/STATUS_APP_sec173_20261111.md"
+  ],
+  "results/app/_app430_pkg_dev_only_assert_gate.py": [
+   "status/archive/STATUS_APP_sec174_20261111.md"
+  ],
+  "results/app/_app430_write_status173.py": [
+   "status/archive/STATUS_APP_sec173_20261111.md"
+  ],
+  "results/app/_app437_app099_device_jobs.py": [
+   "status/archive/STATUS_APP_sec175_20261111.md",
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec177_20261111.md",
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/_app455_app100_segment.py": [
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec177_20261111.md",
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/_app456_app100_segment_gate.py": [
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/_app458_run.log": [
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec178_20261111.md"
+  ],
+  "results/app/_app459_lock_reclaim.py": [
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/_app461_launch.py": [
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/_app466_rejudge.py": [
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/_app468_status_git_halfdelivery.py": [
+   "status/archive/STATUS_APP_sec178_180_20261112.md",
+   "status/archive/STATUS_APP_sec178_180_20261112.md",
+   "status/archive/STATUS_APP_sec178_20261111.md"
+  ],
+  "results/app/_app531_write_status_sec194.py": [
+   "status/archive/STATUS_APP_sec194_20261113.md"
+  ],
+  "results/app/_app537_zip_specialmvp.py": [
+   "status/archive/STATUS_APP_sec204_20261114.md",
+   "status/archive/STATUS_APP_sec204_20261114.md"
+  ],
+  "results/app/_app538_chain_rerun.py": [
+   "status/archive/STATUS_APP_sec195_20261113.md"
+  ],
+  "results/app/_app542_ssh_try.py": [
+   "status/archive/STATUS_APP_sec199_20261114.md"
+  ],
+  "results/app/_app545_transfer_to_target.py": [
+   "status/archive/STATUS_APP_sec196_20261113.md",
+   "status/archive/STATUS_APP_sec197_198_20261113.md"
+  ],
+  "results/app/_app560_specialmvp_zip_gate_matrix.py": [
+   "status/archive/STATUS_APP_sec204_20261114.md"
+  ],
+  "results/app/_app81_check_pkg_match.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_app82_write_status.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_app83_write_status.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_app88_write_status.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_backup_STATUS_APP_before_193.md": [
+   "status/archive/STATUS_APP_sec192_193_20261113.md"
+  ],
+  "results/app/_backup_STATUS_APP_before_194.md": [
+   "status/archive/STATUS_APP_sec194_20261113.md",
+   "status/archive/STATUS_APP_sec194_20261113.md"
+  ],
+  "results/app/_backup_STATUS_APP_before_203.md": [
+   "status/archive/STATUS_APP_sec203_20261114.md"
+  ],
+  "results/app/_backup_s58/tts_service.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_evidence/tts_service_before_c144.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_lock_probe.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_mk_pkg_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_orig_mod/tts_service_orig.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_pack_s86_run.log": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_pack_v22_dryrun.log": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md"
+  ],
+  "results/app/_probe_sox_enc.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_sec44_body.md": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/_stub_app088_worker.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app009_sha_map.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app014_gui_smoke.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app014_patch_pkg_readme.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app014b_build_v15_dir.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app014b_patch_v15_readme.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app014b_v15_preship_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app014b_verify_v15_zip.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app015_caption_render_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_apply_to_worktree.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_build_round2.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_gate_check.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_gate_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_round2_verify.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_worktree_apply.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app024_gui_smoke.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app024_stitch_accept.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app024_stopword_audit.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app027_delivery_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app035_trim_status_head.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app036_text_integrity_gate_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app036_text_integrity_gate_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app037_cp3_abba_v15.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_ASR_upto_20261030.md"
+  ],
+  "results/app/app037_quiet_window.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app038_tts_f16_probe.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app039_tts_e2e_smoke.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app040_tts_synth_only.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app044_player_probe.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app045_quiet_window_gate_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app045_quiet_window_gate_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app046_match_rule_probe.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app046_match_rule_probe_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app047_app_gate_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app047_app_gate_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app047_cuda_tts_probe.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app048_pkg_import_integrity_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app048_pkg_import_integrity_gate.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app049_gate_selftest.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app049_gate_selftest_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app049_pkg_path_hardcode_gate.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app049_quiet_cpu_classifier_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app049_quiet_cpu_classifier_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app052_audio_loopback_probe.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app053_append_status44.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app053_caption_render_segcap_candidate.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app053_draft_prefix_boundary_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app053_draft_prefix_boundary_probe.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app053_m9_assertion_candidate.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app053_regression_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app055_guid_playback_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app056_run.log": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app056_tts_streaming_gap.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app056_wer_gap_attribution.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app056_wer_gap_attribution.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app057_tts_dropped_id_registration.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app057_tts_dropped_id_registration_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app058_third_party_noise_gate.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app059_tts_streaming_e2e.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app060_wer_cutpoint_change_plan.md": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app061_tts_npu_contention.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app062_cp_decode_device_ab.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app065_precision_hint_ab.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app066_gui_screenshot.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app067_repack_after_lock.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app067_ruler_same_day_recheck.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app069_offline_reader_selftest.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app070_offline_reader_gui_smoke.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app071_tts_worker_error_probe.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app071_tts_worker_probe.txt": [
+   "status/archive/CORRECTIONS_APP_closed_upto_20261030.md",
+   "status/archive/CORRECTIONS_APP_full_before_compress_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app074_tts_e2e_cp936.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app074_tts_e2e_cp936.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app075_gui_offline_read_real.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app075_gui_offline_read_real.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app076_tts_playback_observability.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app076_tts_playback_observability.txt": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app077_tts_acceptance_ab.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app077_tts_acceptance_ab.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app078_tts_log_readability.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app079_app022_spk_reservation_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app079_app022_spk_reservation_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app080_sync_s55_to_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app080_sync_s55_to_pkg_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app081_thirdparty_asset_audit.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app082_atomic_lock_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app083_sync_atomic_lock_to_scripts.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app083b_verify_lock_scripts.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app084_add_lock_probe_to_rows.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app085_atomic_lock_e2e.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app086_tts_cancel_double_count.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app086_tts_cancel_double_count_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app088_tts_cancel_queue_ghost.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app088_tts_cancel_queue_ghost_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app089_tts_submit_lost_wakeup.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app089_tts_submit_lost_wakeup_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app090_tts_drop_double_count.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app090_tts_drop_double_count_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app091_tts_dump_dir_cli_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app091_tts_dump_dir_cli_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app092_audible_criterion_gate_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app092_audible_criterion_gate_test.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app092b_app077_telemetry_recheck.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app093_sync_integrity_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app094_fix_desktop_shortcut.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app095_pythonw_smoke.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app095_pythonw_smoke.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app095b_launch_via_shellexecute.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app096_pythonw_launch_gate.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app097_first_packet_split.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app098_app027_fifo_backlog.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app099_app027_cuda_ipc.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app100_app027_clone.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app101_app027_v1v2_metrics.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app102_app027_metrics_selftest.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app103_app028_no_drop_unbounded_queue.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app104_app028_e2e_smoke.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app105_app028_gate_selftest.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app105_app028_gate_selftest_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app106_upgrade_pkg_to_v16.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app106_v16_upgrade_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app106_v16_zip_readonly_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app106_v16_zip_readonly_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app107_app030_lang_runaway.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app107_app030_lang_runaway_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app107_pkg_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app108_head_pkg_recheck.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app108_ja_corpus.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app108_npu_ab.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app108_offline_reader_lang.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app108_offline_reader_lang_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app108_pkg_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app109_lang_key_guard.py": [
+   "status/archive/STATUS_APP_sec173_20261111.md",
+   "status/archive/STATUS_APP_sec174_20261111.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app109_lang_key_guard_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app109_pkg_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app110_app028_no_drop_soak.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app111_cli_on_final_contract_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app113_cuda_ja_ab.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app114_app027_v2_real_playback.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app115_tts_jsonl_plumbing_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app116_collect_v2_evidence.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app117_tts_source_switch_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app118_engine_baseline_tts_only.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app119_app027_v1_cuda_real_playback.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app120_asr_3mat_NPU.json": [
+   "status/asr/notes/asr_s88.md"
+  ],
+  "results/app/app120_npu_exec_device_proof.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app120_sync_s82_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app121_app027_v3_clone_cli.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app121_app027_v3_clone_cli_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app121_asr_app_3mat_GPU0.json": [
+   "status/asr/notes/asr_s92.md"
+  ],
+  "results/app/app121_asr_app_3mat_NPU.json": [
+   "status/archive/STATUS_ASR_sec92_upto_20261123.md",
+   "status/asr/notes/asr_s91.md",
+   "status/asr/notes/asr_s92.md"
+  ],
+  "results/app/app121_asr_npu_longseg_old_v11.json": [
+   "status/asr/notes/asr_s91.md"
+  ],
+  "results/app/app121_asr_npu_prefix_unit.json": [
+   "status/asr/notes/asr_s91.md"
+  ],
+  "results/app/app122_pkg_sync_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app122_sync_pkg_clone.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app123_app027_v3_clone_real.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app124_notice_license_audit.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app124_notice_license_audit_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app125_notice_license_counterproof.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app125_notice_license_counterproof_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app126_prepack_gate_defects.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app126_prepack_gate_defects_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app126_sync_s86_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app126_zip_pkg_verify.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app126_zip_pkg_verify_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app127_c111_real_timing_draft_lines.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app127_c111_real_timing_draft_lines_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app128_draft_lines_fuzz.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app128_draft_lines_fuzz_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app128_judge_selftest.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app128_judge_selftest_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app128b_e2e7_table_evidence.json": [
+   "status/archive/STATUS_APP_recent_updates_20261124d.md"
+  ],
+  "results/app/app129_cuda_first_packet_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app129_cuda_first_packet_pending_gate.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app129_sync_s89_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app129b_determinism_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app129b_determinism_probe.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app129c_emission_equivalence.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app129c_emission_equivalence_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app130_cuda_cancel_unreachable.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app130_cuda_cancel_unreachable_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app130_cuda_cancel_unreachable_pkg_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app131_cuda_queue_contention.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app131b_cuda_rid_split_e2e.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app132_s91_threeway_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app133_app037c_lead_punct.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app133_app037c_lead_punct_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app133_app037c_lead_punct_pkg_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app134_app036c_telemetry.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app134_app036c_telemetry_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app134_app036c_telemetry_pkg_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app135_app036d_lag_curves.csv": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app135_app036d_speed_simulation.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app135_app036d_speed_simulation_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app136_s92_threeway_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app136_s92_threeway_check_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app137_app039_040_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app137_app039_040_spk_ui.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app138_pack_version_autobump.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app139_app041_startup_tts.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app139_app041_startup_tts_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app140_app042_wsola.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app140_app042_wsola_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app141_app042_end_to_end.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app141_app042_end_to_end_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app141_app042_integration.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app141_app042_integration_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app142_app042_pkg_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app142_app042_pkg_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app143_app042_soak.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app144_app042_jsonl_keys_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app145_app042_cli_target_wall.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app145_app042_cli_target_wall_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app146_app042_speed_math.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app146_app042_speed_math_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app147_app042_submit_target_wall.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app147_app042_submit_target_wall_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app149_app042_worker_side_speed_evidence.json": [
+   "live_caption/_app104_body.md",
+   "live_caption/_app104_body.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app150_app039_spk_bound_voice_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app151_archive_run4.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app152_app151_cli_closure_scope.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app152_app151_cli_closure_scope_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app153_v19_zip_pkg_diff.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app154_app039_wiring_gap_evidence.json": [
+   "live_caption/_app104_body.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app155_app039_second_audit_test.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app156_app100_zip_verify.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app157_app043_thread_env_gate.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app157_app043_thread_env_gate_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app157_app043_thread_env_gate_evidence_pkg.json": [
+   "live_caption/_app104_body.md",
+   "live_caption/_app104_body.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app157_app044_portable_load_probe.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app157_app044_spk_asset_inventory.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app157_follow_speaker_regression_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app157_follow_speaker_regression_evidence_pkg.json": [
+   "live_caption/_app104_body.md",
+   "live_caption/_app104_body.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app157_follow_speaker_regression_test.py": [
+   "status/archive/STATUS_APP_sec185_20261113.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app158_app043_assets_resolver.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app158_app043_bridge_wiring.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app158_app043_bridge_wiring_evidence_pkg.json": [
+   "live_caption/_app104_body.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app159_app044_spk_redaction_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app160_app102_zip_evidence_v1.11.json": [
+   "live_caption/_app104_body.md",
+   "live_caption/_app104_body.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app160_app102_zip_evidence_v1.12.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app160_app102_zip_verify.py": [
+   "live_caption/_app104_body.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app161_app045_clone_inmemory_equivalence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app162_app045_speakerlib_no_copy.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app164_app047_spk_resync_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app165_app048_gui_layout_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app166_app049_compress_verify.py": [
+   "status/archive/STATUS_APP_sec109_114_upto_20261031.md"
+  ],
+  "results/app/app168_pkg_runtime_import_probe.py": [
+   "status/archive/STATUS_APP_sec109_113_upto_20261030.md",
+   "status/archive/STATUS_APP_sec109_113_upto_20261030.md",
+   "status/archive/STATUS_APP_sec109_114_upto_20261031.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app168_pkg_runtime_import_probe_evidence.json": [
+   "status/archive/STATUS_APP_sec109_113_upto_20261030.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app169_status_selfcheck.py": [
+   "status/archive/STATUS_APP_sec109_113_upto_20261030.md",
+   "status/archive/STATUS_APP_sec109_113_upto_20261030.md",
+   "status/archive/STATUS_APP_sec109_114_upto_20261031.md"
+  ],
+  "results/app/app169_status_selfcheck_evidence.json": [
+   "status/archive/STATUS_APP_sec109_113_upto_20261030.md"
+  ],
+  "results/app/app170_version_identity_gate.py": [
+   "status/archive/STATUS_APP_sec109_114_upto_20261031.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app170_version_identity_gate_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec109_114_upto_20261031.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app171_app027_v3_cer_compare.py": [
+   "status/archive/STATUS_APP_sec109_114_upto_20261031.md"
+  ],
+  "results/app/app171_app027_v3_cer_compare_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec109_114_upto_20261031.md",
+   "status/archive/STATUS_APP_sec109_114_upto_20261031.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app174_run_with_lock.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app174a_exec_devices_type.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app174b_exec_devices_unit.py": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app174c_startup_log_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app174d_worker_startup_e2e.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app175_app043_clone_acceptance_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app179_app042_gui_accel_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app181_pythonw_coldstart_v2_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app183_app042_formula_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app184_app051_accel_listen_extract.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app184_app051_accel_listen_manifest.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app185_app048_gui_layout_pkg_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app186_app051_acceptance_gate.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app186_app051_acceptance_gate_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app186_app051_gate_discrimination_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app186_discrimination_test.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app187_discrimination_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app187_discrimination_test.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app187_repo_artifact_in_repo_gate.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app187_repo_artifact_in_repo_gate_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app188_pkg_repo_module_parity_gate.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app189_pkg_dev_path_leak_gate.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app189_pkg_dev_path_leak_gate_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app189_probe.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app190_dev_path_leak_fix_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app190_dev_path_leak_fix_evidence.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app191_acceptance_code_binding_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app191_acceptance_code_binding_gate.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app191_app061_v22_binding_evidence.json": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md"
+  ],
+  "results/app/app191_discrimination_evidence.json": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app191_discrimination_test.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/app192_lnk_coldstart_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec123_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app193_app053_spk_frame_audit.json": [
+   "status/archive/STATUS_APP_sec123_upto_20261101.md"
+  ],
+  "results/app/app193_app053_spk_frame_audit.py": [
+   "status/asr/notes/asr_for_app_asr050_handoff.md"
+  ],
+  "results/app/app195_app053_mechanism_evidence.json": [
+   "status/archive/STATUS_APP_sec123_upto_20261101.md"
+  ],
+  "results/app/app196_app053_batching_fix_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app197_app054_bypass_nonblocking_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app199_app054_ab_evidence.json": [
+   "_pre184_ref.md",
+   "status/archive/STATUS_APP_sec123_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app200_app053_m8_criterion_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec123_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app201_pkg_skeleton_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app201_pkg_skeleton_gate.py": [
+   "status/archive/STATUS_APP_sec123_upto_20261101.md"
+  ],
+  "results/app/app202_app053_coverage_evidence.json": [
+   "status/archive/STATUS_APP_key_numbers_20261110.md",
+   "status/archive/STATUS_APP_sec123_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app204_app053_gui_shot_evidence.json": [
+   "status/archive/STATUS_APP_sec123_upto_20261101.md"
+  ],
+  "results/app/app207_app055_restore_v113_evidence.json": [
+   "status/archive/STATUS_APP_sec124_upto_20261101.md"
+  ],
+  "results/app/app208_app058_spk_retest_evidence.json": [
+   "status/archive/STATUS_APP_sec126_upto_20261101.md",
+   "status/archive/STATUS_APP_unfinished_corrections_upto_20261106.md"
+  ],
+  "results/app/app210_app058_recall_diagnosis_evidence.json": [
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app212_app057_v20_shortcuts.py": [
+   "status/archive/STATUS_APP_sec126_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app212_app057_v21_shortcuts_evidence.json": [
+   "_pre184_ref.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app213_app057_v21_gates_evidence.json": [
+   "status/archive/STATUS_APP_sec126_upto_20261101.md",
+   "status/archive/STATUS_APP_unfinished_corrections_upto_20261106.md"
+  ],
+  "results/app/app214_app057_v21_clean_test_evidence.json": [
+   "status/archive/STATUS_APP_sec124_upto_20261101.md"
+  ],
+  "results/app/app215_app061_voice_clone_evidence.json": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/app215_app061_voice_clone_fix.py": [
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/app215_readme_speaker_note.py": [
+   "status/archive/STATUS_APP_sec126_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app215_readme_speaker_note_evidence.json": [
+   "status/archive/STATUS_APP_sec126_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app215_shortcuts.json": [
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app215_v113_zip_hash.json": [
+   "status/archive/STATUS_APP_sec126_upto_20261101.md",
+   "status/archive/STATUS_APP_sec126_upto_20261101.md"
+  ],
+  "results/app/app219_app061_gui_compact_evidence.json": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md"
+  ],
+  "results/app/app220_app061_stutter_evidence.json": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md"
+  ],
+  "results/app/app221_app061_v22_build_evidence.json": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md"
+  ],
+  "results/app/app223_app061_device_acceptance.py": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec129_upto_20261102.md",
+   "status/archive/STATUS_APP_sec129_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md",
+   "status/archive/STATUS_APP_sec131_upto_20261102.md"
+  ],
+  "results/app/app223_app061_device_acceptance_evidence.json": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md"
+  ],
+  "results/app/app223_app061_device_acceptance_evidence.selftest.json": [
+   "status/archive/STATUS_APP_sec129_upto_20261102.md"
+  ],
+  "results/app/app223_device_out/tts_on_clone.log": [
+   "status/archive/STATUS_APP_sec130_134_upto_20261105.md"
+  ],
+  "results/app/app224_app061_escape_lock_gates.py": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec129_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/app224_app061_escape_lock_gates_evidence.json": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec129_upto_20261102.md",
+   "status/archive/STATUS_APP_sec129_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/app225_app061_sidecar_crash.py": [
+   "status/archive/STATUS_APP_sec129_upto_20261102.md",
+   "status/archive/STATUS_APP_sec129_upto_20261102.md"
+  ],
+  "results/app/app225_app061_sidecar_crash_evidence.json": [
+   "status/archive/STATUS_APP_sec129_upto_20261102.md",
+   "status/archive/STATUS_APP_sec129_upto_20261102.md"
+  ],
+  "results/app/app226_app061_cuda_fallback_ref.py": [
+   "status/archive/STATUS_APP_sec130_upto_20261102.md",
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/app226_app061_cuda_fallback_ref_evidence.json": [
+   "status/archive/STATUS_APP_sec130_upto_20261102.md"
+  ],
+  "results/app/app227_app062_d1_d4.py": [
+   "status/archive/STATUS_APP_sec131_upto_20261102.md"
+  ],
+  "results/app/app228_app062_d3_pkg_grep.py": [
+   "status/archive/STATUS_APP_sec131_upto_20261102.md",
+   "status/archive/STATUS_APP_sec131_upto_20261102.md"
+  ],
+  "results/app/app231_pack_lock_events.json": [
+   "status/archive/STATUS_APP_recent_updates_20261125.md"
+  ],
+  "results/app/app237_app067_d1_window_pkg_gate.py": [
+   "status/archive/STATUS_ASR_upto_20261030.md",
+   "status/asr/notes/asr_s74.md"
+  ],
+  "results/app/app245_lock001_install.json": [
+   "status/archive/STATUS_APP_sec246_block_20261128.md"
+  ],
+  "results/app/app249_rerun_app237_app067_d1_window_pkg_evidence.json": [
+   "status/asr/notes/asr_s74.md"
+  ],
+  "results/app/app250_app067_abba_device_evidence.json": [
+   "status/archive/STATUS_APP_sec135_upto_20261105.md"
+  ],
+  "results/app/app252_app067_gui_arm_evidence.json": [
+   "status/archive/STATUS_APP_sec135_upto_20261105.md"
+  ],
+  "results/app/app253_app066_minimvp_cli_evidence.json": [
+   "status/archive/STATUS_APP_sec135_upto_20261105.md"
+  ],
+  "results/app/app253_minimvp_out/minimvp.txt": [
+   "status/archive/STATUS_APP_sec137_20261105.md"
+  ],
+  "results/app/app255_minimvp_rc2_build_evidence.json": [
+   "status/archive/STATUS_APP_sec135_upto_20261105.md"
+  ],
+  "results/app/app263_app066_minimvp_gui_evidence.json": [
+   "status/archive/STATUS_APP_sec135_upto_20261105.md"
+  ],
+  "results/app/app264_app066_minimvp_warm_arm_evidence.json": [
+   "status/archive/STATUS_APP_sec135_upto_20261105.md"
+  ],
+  "results/app/app264_app191_on_rc2.json": [
+   "status/archive/STATUS_APP_sec135_upto_20261105.md"
+  ],
+  "results/app/app266_app068_pkg_gate_evidence.json": [
+   "status/archive/STATUS_APP_sec136_upto_20261105.md"
+  ],
+  "results/app/app267_app069a_rootcause_evidence.json": [
+   "status/archive/STATUS_APP_sec136_upto_20261105.md"
+  ],
+  "results/app/app268_app069_content_criterion_evidence.json": [
+   "status/archive/STATUS_APP_sec136_upto_20261105.md"
+  ],
+  "results/app/app270_tts_ir_inventory_evidence.json": [
+   "status/archive/STATUS_APP_sec136_upto_20261105.md"
+  ],
+  "results/app/app271_app069_rc3_cli_evidence.json": [
+   "status/archive/STATUS_APP_sec136_upto_20261105.md"
+  ],
+  "results/app/app272_crash_out/app272_crash_stats_evidence.json": [
+   "status/archive/STATUS_APP_sec136_upto_20261105.md"
+  ],
+  "results/app/app278_rc3_notice_patch_evidence.json": [
+   "status/archive/STATUS_APP_sec138_20261105.md",
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/app279_rc3_perftest_zip_evidence.json": [
+   "status/archive/STATUS_APP_sec138_20261105.md",
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/app280_rc3_gui/gui_rc3.log": [
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/app280_rc3_gui_smoke_evidence.json": [
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/app281_rc3_blacklist_scan_evidence.json": [
+   "status/archive/STATUS_APP_sec138_20261105.md",
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/app282_rc3_check_evidence.json": [
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/app282_rc3_check_output.txt": [
+   "status/archive/STATUS_APP_sec138_20261105.md"
+  ],
+  "results/app/app283_app071_diag_evidence.json": [
+   "status/archive/STATUS_APP_sec139_20261105.md"
+  ],
+  "results/app/app287_rc3_readme_count_patch_evidence.json": [
+   "status/archive/STATUS_APP_sec139_20261105.md"
+  ],
+  "results/app/app288_rc3_perftest_zip_rev2_evidence.json": [
+   "status/archive/STATUS_APP_sec139_20261105.md"
+  ],
+  "results/app/app289_rc3_rev2_unzip_smoke_evidence.json": [
+   "status/archive/STATUS_APP_sec139_20261105.md",
+   "status/archive/STATUS_APP_sec139_20261105.md",
+   "status/archive/STATUS_APP_sec139_20261105.md"
+  ],
+  "results/app/app298_rc4_check_output.txt": [
+   "status/archive/STATUS_APP_sec161_20261110.md"
+  ],
+  "results/app/app301_device_out/tts_on_clone_0.log": [
+   "status/archive/STATUS_APP_sec140_20261106.md"
+  ],
+  "results/app/app312_rc5_out/gpu/transcript.txt": [
+   "status/archive/STATUS_APP_sec165_20261110.md"
+  ],
+  "results/app/app312_rc5_out/npu/transcript.txt": [
+   "status/archive/STATUS_APP_sec165_20261110.md"
+  ],
+  "results/app/app326_app097_lang_out/mt.json": [
+   "status/archive/STATUS_APP_recent_updates_upto_20261111.md",
+   "status/archive/STATUS_APP_sec169_20261110.md",
+   "status/archive/STATUS_APP_sec178_20261111.md"
+  ],
+  "results/app/app326_app097_lang_out/tts.json": [
+   "status/archive/STATUS_APP_sec172_20261111.md",
+   "status/archive/STATUS_APP_sec174_20261111.md",
+   "status/archive/STATUS_APP_sec178_20261111.md",
+   "status/archive/STATUS_APP_sec178_20261111.md"
+  ],
+  "results/app/app326_tts_post.json": [
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/app327b_app093_overload_recompute.json": [
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/app328_app093_split_analysis.json": [
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/app329_app081_v23_build.py": [
+   "status/archive/STATUS_APP_sec149_20261107.md"
+  ],
+  "results/app/app329_app093_voice_attrib.json": [
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/app331_app093_gui_shot.json": [
+   "status/archive/STATUS_APP_sec167_20261110.md",
+   "status/archive/STATUS_APP_sec171_20261111.md"
+  ],
+  "results/app/app332_app097_model_identity.json": [
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/app333_app097_regress.json": [
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/app334_app093_gui_init_indent_fix.json": [
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/app339_v23_verify_final.json": [
+   "status/archive/STATUS_APP_sec150_20261109.md"
+  ],
+  "results/app/app341_app_patrol_20261107.json": [
+   "status/archive/STATUS_APP_sec150_20261109.md",
+   "status/archive/STATUS_APP_sec150_20261109.md"
+  ],
+  "results/app/app342_app_patrol_20261107.json": [
+   "status/archive/STATUS_APP_sec151_20261107.md",
+   "status/archive/STATUS_APP_sec151_20261107.md"
+  ],
+  "results/app/app342_app_patrol_20261107.py": [
+   "status/archive/STATUS_APP_sec151_20261107.md"
+  ],
+  "results/app/app343_app_patrol_20261107.json": [
+   "status/archive/STATUS_APP_sec152_20261108.md",
+   "status/archive/STATUS_APP_sec152_20261108.md"
+  ],
+  "results/app/app343_app_patrol_20261107.py": [
+   "status/archive/STATUS_APP_sec152_20261108.md"
+  ],
+  "results/app/app344_app_patrol_20261108.json": [
+   "status/archive/STATUS_APP_sec153_20261108.md",
+   "status/archive/STATUS_APP_sec153_20261108.md"
+  ],
+  "results/app/app344_app_patrol_20261108.py": [
+   "status/archive/STATUS_APP_sec153_20261108.md"
+  ],
+  "results/app/app345_app_patrol_20261108.json": [
+   "status/archive/STATUS_APP_sec154_20261108.md",
+   "status/archive/STATUS_APP_sec154_20261108.md"
+  ],
+  "results/app/app345_app_patrol_20261108.py": [
+   "status/archive/STATUS_APP_sec154_20261108.md"
+  ],
+  "results/app/app346_app_patrol_20261108.json": [
+   "status/archive/STATUS_APP_sec155_20261108.md",
+   "status/archive/STATUS_APP_sec155_20261108.md"
+  ],
+  "results/app/app346_app_patrol_20261108.py": [
+   "status/archive/STATUS_APP_sec155_20261108.md"
+  ],
+  "results/app/app347_app_patrol_20261108.json": [
+   "status/archive/STATUS_APP_sec156_20261108.md"
+  ],
+  "results/app/app347_app_patrol_20261108.py": [
+   "status/archive/STATUS_APP_sec156_20261108.md"
+  ],
+  "results/app/app348_app_patrol_20261108.json": [
+   "status/archive/STATUS_APP_sec157_20261108.md"
+  ],
+  "results/app/app348_app_patrol_20261108.py": [
+   "status/archive/STATUS_APP_sec157_20261108.md"
+  ],
+  "results/app/app349_app_patrol_20261108.json": [
+   "status/archive/STATUS_APP_sec158_20261109.md"
+  ],
+  "results/app/app349_app_patrol_20261108.py": [
+   "status/archive/STATUS_APP_sec158_20261109.md"
+  ],
+  "results/app/app351_app086_ack_evidence.json": [
+   "status/archive/STATUS_APP_sec159_20261109.md"
+  ],
+  "results/app/app351_app086_ack_status.py": [
+   "status/archive/STATUS_APP_sec159_20261109.md"
+  ],
+  "results/app/app352_app086_merge_test_evidence.json": [
+   "status/archive/STATUS_APP_sec159_20261109.md"
+  ],
+  "results/app/app352_app086_merge_tests.py": [
+   "status/archive/STATUS_APP_sec159_20261109.md"
+  ],
+  "results/app/app353_app086_fail_diagnosis.json": [
+   "status/archive/STATUS_APP_sec159_20261109.md"
+  ],
+  "results/app/app353_app086_fail_diagnosis.py": [
+   "status/archive/STATUS_APP_sec159_20261109.md"
+  ],
+  "results/app/app354_app086_clone_port.py": [
+   "status/archive/STATUS_APP_sec159_20261109.md"
+  ],
+  "results/app/app354_app086_clone_port_evidence.json": [
+   "status/archive/STATUS_APP_sec159_20261109.md"
+  ],
+  "results/app/app357_app086_clone_wiring.py": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app358_app086_clone_wiring_fix.py": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app359_app086_clone_policy_comment.py": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app360_app086_clone_wiring_evidence.json": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app360_app086_clone_wiring_evidence.py": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app361_app086_seg_in_jsonl.py": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app362_app086_build_shadow.py": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app362_app086_shadow_manifest.json": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app363_app086_run_arm.py": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app364_app086_score_arms.py": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app364_app086_score_evidence.json": [
+   "status/archive/STATUS_APP_sec160_20261109.md",
+   "status/archive/STATUS_APP_sec160_20261110.md"
+  ],
+  "results/app/app372_app091_subtitle_shot/subtitle_layout.json": [
+   "status/archive/STATUS_APP_sec171_20261111.md",
+   "status/archive/STATUS_APP_sec178_20261111.md"
+  ],
+  "results/app/app385_app089_accept_runs_after.json": [
+   "status/archive/STATUS_APP_sec162_20261110.md"
+  ],
+  "results/app/app391_app089_before_and_overload.json": [
+   "status/archive/STATUS_APP_sec164_20261110.md"
+  ],
+  "results/app/app396_app093_before_arm_scores.json": [
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/app400_window_samesource_check.json": [
+   "status/archive/STATUS_APP_sec169_20261110.md"
+  ],
+  "results/app/app401_comment_only_proof.json": [
+   "status/archive/STATUS_APP_sec169_20261110.md"
+  ],
+  "results/app/app414_rc6_smoke.json": [
+   "status/archive/STATUS_APP_sec170_20261111.md"
+  ],
+  "results/app/app417_rc6_model_identity.json": [
+   "status/archive/STATUS_APP_sec170_20261111.md"
+  ],
+  "results/app/app419_rc6_langs_summary.json": [
+   "status/archive/STATUS_APP_sec170_20261111.md"
+  ],
+  "results/app/app420_minimvp_rc7_build_evidence.json": [
+   "status/archive/STATUS_APP_sec170_20261111.md"
+  ],
+  "results/app/app422_rc7_zip_evidence.json": [
+   "status/archive/STATUS_APP_sec170_20261111.md"
+  ],
+  "results/app/app423_rc6_dir_rollback.json": [
+   "status/archive/STATUS_APP_sec170_20261111.md"
+  ],
+  "results/app/app425_hist_scan3.json": [
+   "status/archive/STATUS_APP_sec171_20261111.md",
+   "status/archive/STATUS_APP_sec171_20261111.md",
+   "status/archive/STATUS_APP_sec171_20261111.md"
+  ],
+  "results/app/app427_sec_per_char_calibration.json": [
+   "status/archive/STATUS_APP_sec172_20261111.md"
+  ],
+  "results/app/app429_self_ref_clone_gate.json": [
+   "status/archive/STATUS_APP_sec174_20261111.md"
+  ],
+  "results/app/app429_status_pointer_audit.json": [
+   "status/archive/STATUS_APP_sec173_20261111.md"
+  ],
+  "results/app/app430_pkg_dev_only_assert_gate.json": [
+   "status/archive/STATUS_APP_sec174_20261111.md"
+  ],
+  "results/app/app430_status173_write.json": [
+   "status/archive/STATUS_APP_sec173_20261111.md"
+  ],
+  "results/app/app432_self_ref_clone_gate.json": [
+   "_pre184_ref.md",
+   "status/archive/STATUS_APP_sec171_180_20261112.md",
+   "status/archive/STATUS_APP_sec175_20261111.md"
+  ],
+  "results/app/app433_pkg_dev_only_assert_gate.json": [
+   "_pre184_ref.md",
+   "status/archive/STATUS_APP_sec171_180_20261112.md",
+   "status/archive/STATUS_APP_sec175_20261111.md"
+  ],
+  "results/app/app437_app099_device/gpu_control_asr_npu.log": [
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec178_20261111.md"
+  ],
+  "results/app/app456_app100_segment_gate.json": [
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/app458_app100_device.json": [
+   "status/archive/STATUS_APP_sec176_20261111.md",
+   "status/archive/STATUS_APP_sec178_20261111.md"
+  ],
+  "results/app/app461_app100_device.json": [
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/app465_late_drop_ledger.json": [
+   "status/archive/STATUS_APP_sec177_20261111.md",
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/app465_late_drop_ledger.py": [
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/app466_app100_device_rejudge.json": [
+   "status/archive/STATUS_APP_sec177_20261111.md"
+  ],
+  "results/app/app468_status_git_halfdelivery.json": [
+   "status/archive/STATUS_APP_sec178_180_20261112.md",
+   "status/archive/STATUS_APP_sec178_20261111.md",
+   "status/archive/STATUS_APP_sec179_20261111.md"
+  ],
+  "results/app/app482_app101_102_model_identity.json": [
+   "_pre184_ref.md",
+   "status/archive/STATUS_APP_sec181_182_body_20261113.md"
+  ],
+  "results/app/app484_minimvp_rc8_build_evidence.json": [
+   "_pre184_ref.md"
+  ],
+  "results/app/app493_app104_rc9_acceptance/device_config.backup.json": [
+   "status/archive/STATUS_APP_sec191_20261113.md"
+  ],
+  "results/app/app510_app157_gate_antiproof_evidence.json": [
+   "status/archive/STATUS_APP_sec194_20261113.md"
+  ],
+  "results/app/app512_pkg_follow_speaker_matrix.json": [
+   "status/archive/STATUS_APP_sec194_20261113.md",
+   "status/archive/STATUS_APP_sec199_20261114.md",
+   "status/archive/STATUS_APP_sec200_20261114.md",
+   "status/archive/STATUS_APP_sec203_20261114.md"
+  ],
+  "results/app/app512_pkg_follow_speaker_matrix.py": [
+   "status/archive/STATUS_APP_sec203_20261114.md"
+  ],
+  "results/app/app517_pack_gate4_app086_2a_evidence.json": [
+   "status/archive/STATUS_APP_sec186_187_20261113.md"
+  ],
+  "results/app/app518_pack_gate4_e2e_evidence.json": [
+   "status/archive/STATUS_APP_sec186_187_20261113.md"
+  ],
+  "results/app/app521_gate4_scope_crosscheck.py": [
+   "status/archive/STATUS_APP_sec189_20261113.md"
+  ],
+  "results/app/app521_gate4_scope_crosscheck_evidence.json": [
+   "status/archive/STATUS_APP_sec189_20261113.md"
+  ],
+  "results/app/app522_gate4_fallback_scope.py": [
+   "status/archive/STATUS_APP_sec190_20261113.md"
+  ],
+  "results/app/app523_pack_must_ttsworker_evidence.json": [
+   "status/archive/STATUS_APP_sec199_20261114.md",
+   "status/archive/STATUS_APP_sec200_20261114.md"
+  ],
+  "results/app/app526_rc11_chain_measurements.json": [
+   "status/archive/STATUS_APP_sec192_193_20261113.md"
+  ],
+  "results/app/app529_rc11_zip_pkg_halfdelivery.py": [
+   "status/archive/STATUS_APP_sec192_193_20261113.md"
+  ],
+  "results/app/app533_cuda_tts_gonogo.json": [
+   "status/archive/STATUS_APP_sec195_20261113.md"
+  ],
+  "results/app/app534_special_profile_check.json": [
+   "status/archive/STATUS_APP_sec195_20261113.md"
+  ],
+  "results/app/app536_specialmvp_acceptance.json": [
+   "status/archive/STATUS_APP_sec195_20261113.md"
+  ],
+  "results/app/app540_teardown_abort_isolation.json": [
+   "status/archive/STATUS_APP_sec195_20261113.md"
+  ],
+  "results/app/app544_specialmvp_zip_sha256.json": [
+   "status/archive/STATUS_APP_sec196_20261113.md"
+  ],
+  "results/app/app560_specialmvp_zip_gate_matrix.json": [
+   "status/archive/STATUS_APP_sec204_20261114.md"
+  ],
+  "results/app/app579_specialmvp_sp3_build.json": [
+   "status/archive/STATUS_APP_sec209_210_20261116.md"
+  ],
+  "results/app/app580_device_resolution_app110_ab.json": [
+   "status/archive/STATUS_APP_sec209_210_20261116.md"
+  ],
+  "results/app/app581_open1_sp1_rerun.v2.json": [
+   "status/archive/STATUS_APP_sec211_20261117.md"
+  ],
+  "results/app/app582_specialmvp_sp3_acceptance.json": [
+   "status/archive/STATUS_APP_sec209_210_20261116.md"
+  ],
+  "results/app/app582_specialmvp_sp3_acceptance.v2.json": [
+   "status/archive/STATUS_APP_sec211_20261117.md"
+  ],
+  "results/app/app_clear_reset_test.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app_v24_build.py": [
+   "status/archive/STATUS_APP_sec153_20261108.md"
+  ],
+  "results/app/assert_sec_per_char_calibrated.json": [
+   "status/archive/STATUS_APP_sec172_20261111.md",
+   "status/archive/STATUS_APP_sec173_20261111.md"
+  ],
+  "results/app/audible_criterion_lint.py": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/diag_render_layer_units.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/ftp_stream_verify_v14.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/ftp_verify_v14.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_dryrun_v14_lockcheck.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v13_app051_repack4.log": [
+   "status/archive/STATUS_APP_sec109_122_upto_20261101.md"
+  ],
+  "results/app/pack_v14_c140.log": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v14_c141.log": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v14_c142.log": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v15_log.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v15_s42.log": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v15_s61.log": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v15_s61b.log": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v16_log.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v16_s92_log.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pkg_translator_fixes_test.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/proc_guard.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/publish_ftp_c141.log": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/publish_ftp_c142.log": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/publish_ftp_v15_s46.log": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/render_layer_units_diag.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/render_units_candidate_eval.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/repo_translator_fixes_test.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/status_citations_sweep_20261110.json": [
+   "status/archive/STATUS_APP_sec169_20261110.md"
+  ],
+  "results/app/sync_app024_to_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_app027_to_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_c138_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_c140_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_c141_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_c142_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_c143_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_c144_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_c145_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_s70_device_config_to_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_app015_caption_render.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_app_clear_reset.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_machine_lock_app.py": [
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec127_128_upto_20261102.md",
+   "status/archive/STATUS_APP_sec129_upto_20261102.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_machine_lock_app.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_pack_lock.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_pack_lock.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_pkg_translator_fixes.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_render_units_candidate.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_close_gui_quit.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_close_gui_quit_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_close_gui_quit_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_close_gui_quit_pkg_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_close_leak.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_close_orphan.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_cmp_orig.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_drop_crash.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_drop_crash_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_error_isolation.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_error_isolation_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_exit_played.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_exit_played_evidence.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_exit_played_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_lifecycle_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_restart_nop.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_restart_regression.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_stderr.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_stderr.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_stderr_old_behavior.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_stderr_old_behavior.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_stderr_pkg.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/test_tts_stderr_pkg.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/tr_all.patch": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/tr_setdevice.patch": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/tts_audible_criterion.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/verify_pkg_zip_c140.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/verify_pkg_zip_c141.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/verify_pkg_zip_c142.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/win_capture.py": [
+   "status/archive/STATUS_APP_sec109_114_upto_20261031.md",
+   "status/archive/STATUS_APP_sec167_20261110.md"
+  ],
+  "results/app/zip_verify_v14.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ]
+ },
+ "cross_module_untracked": {
+  "results/app/_backup_STATUS_APP_before_193.md": [
+   "status/archive/STATUS_APP_sec192_193_20261113.md"
+  ],
+  "results/app/_backup_STATUS_APP_before_194.md": [
+   "status/archive/STATUS_APP_sec194_20261113.md",
+   "status/archive/STATUS_APP_sec194_20261113.md"
+  ],
+  "results/app/_backup_STATUS_APP_before_203.md": [
+   "status/archive/STATUS_APP_sec203_20261114.md"
+  ],
+  "results/app/_evidence/tts_service_before_c144.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app009_sha_map.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_apply_to_worktree.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_build_round2.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_gate_check.json": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_gate_check.py": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_round2_verify.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app023_worktree_apply.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/app037_cp3_abba_v15.py": [
+   "status/archive/STATUS_APP_upto_20261030.md",
+   "status/archive/STATUS_ASR_upto_20261030.md"
+  ],
+  "results/app/app120_asr_3mat_NPU.json": [
+   "status/asr/notes/asr_s88.md"
+  ],
+  "results/app/app253_minimvp_out/minimvp.txt": [
+   "status/archive/STATUS_APP_sec137_20261105.md"
+  ],
+  "results/app/app283_app071_diag_evidence.json": [
+   "status/archive/STATUS_APP_sec139_20261105.md"
+  ],
+  "results/app/app529_rc11_zip_pkg_halfdelivery.py": [
+   "status/archive/STATUS_APP_sec192_193_20261113.md"
+  ],
+  "results/app/ftp_stream_verify_v14.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/ftp_verify_v14.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/pack_v15_log.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/sync_c138_report.json": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/tr_all.patch": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/tr_setdevice.patch": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ],
+  "results/app/zip_verify_v14.txt": [
+   "status/archive/STATUS_APP_upto_20261030.md"
+  ]
+ },
+ "generated_by": "results/app/app160_crossmodule_scan.py",
+ "n_cross": 648,
+ "n_cross_untracked": 23,
+ "n_docs": 352,
+ "n_refs": 916,
+ "probe_ref": "results/app/__app160_probe__.json"
+}

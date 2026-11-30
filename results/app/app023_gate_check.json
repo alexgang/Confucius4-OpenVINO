@@ -1,0 +1,48 @@
+{
+  "clone": "C:\\Users\\Trekker-PTL\\git_verify_final",
+  "gate_file": "check_internal_material.py",
+  "literals_extracted": 15,
+  "gates": [
+    {
+      "literal": "\\bQ[G]S\\b",
+      "normalized": "\\bQGS\\b",
+      "key": "QGS",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    },
+    {
+      "literal": "26[0]902",
+      "normalized": "260902",
+      "key": "260902",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    },
+    {
+      "literal": "b[l]c\\s*b[0]",
+      "normalized": "blc\\s*b0",
+      "key": "blc b0",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    },
+    {
+      "literal": "5[2]\\s*c[o]re",
+      "normalized": "52\\s*core",
+      "key": "52 core",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    },
+    {
+      "literal": "L[i]sa will join",
+      "normalized": "Lisa will join",
+      "key": "Lisa will join",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    }
+  ],
+  "missing": []
+}

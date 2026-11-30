@@ -1,0 +1,61 @@
+{
+  "clone": "C:\\Users\\Trekker-PTL\\git_verify_final",
+  "head": "a565e268fd3a630f697529e469e481b42591ef07",
+  "commit_count": 69,
+  "path_criteria": {
+    "reports/cuda/logs_stream": 0,
+    "live_caption/_t_ctx.py": 0
+  },
+  "en_criteria_hits": 0,
+  "cn_criteria_hits": 0,
+  "en_hit_sample": [],
+  "cn_hit_sample": [],
+  "gates": [
+    {
+      "key": "QGS",
+      "literal": "\\bQ[G]S\\b",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    },
+    {
+      "key": "260902",
+      "literal": "26[0]902",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    },
+    {
+      "key": "blc b0",
+      "literal": "b[l]c\\s*b[0]",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    },
+    {
+      "key": "52 core",
+      "literal": "5[2]\\s*c[o]re",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    },
+    {
+      "key": "Lisa will join",
+      "literal": "L[i]sa will join",
+      "match_real": true,
+      "fp_on_placeholder": false,
+      "verdict": "PASS"
+    }
+  ],
+  "py_compile": {
+    "live_caption/live_caption_app.py": "OK",
+    "live_caption/translator.py": "OK",
+    "live_caption/device_config.py": "OK",
+    "live_caption/tts_service.py": "OK",
+    "live_caption/audio_source.py": "OK",
+    "verify_segmentation.py": "OK",
+    "pack_v13.py": "OK",
+    "pkg_exclude.py": "OK",
+    "verify_ftp.py": "OK"
+  }
+}

@@ -1,0 +1,256 @@
+{
+ "pkg_app": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v1.4\\app",
+ "stamp": "20261023-210107",
+ "files": [
+  {
+   "file": "live_caption_app.py",
+   "mode": "overwrite",
+   "existed": true,
+   "repo_sha256": "8b125b376c0d907414d3ce32f80c152345bfaf7ef37ef77d0a5f9ea609293bfe",
+   "repo_bytes": 155383,
+   "repo_lines": 3108,
+   "status": "skipped",
+   "pkg_sha256": "8b125b376c0d907414d3ce32f80c152345bfaf7ef37ef77d0a5f9ea609293bfe"
+  },
+  {
+   "file": "translator.py",
+   "mode": "overwrite",
+   "existed": true,
+   "repo_sha256": "14ed151164f733f72c1861d07071fe61288b63321d1b1d63e6150d16125dc690",
+   "repo_bytes": 64041,
+   "repo_lines": 1334,
+   "status": "skipped",
+   "pkg_sha256": "14ed151164f733f72c1861d07071fe61288b63321d1b1d63e6150d16125dc690"
+  },
+  {
+   "file": "audio_source.py",
+   "mode": "overwrite",
+   "existed": true,
+   "repo_sha256": "8fd50e14911ba01570f248c3fc3ddd81c83935a3570bd08bb6409d7ed9df6246",
+   "repo_bytes": 24594,
+   "repo_lines": 575,
+   "status": "skipped",
+   "pkg_sha256": "8fd50e14911ba01570f248c3fc3ddd81c83935a3570bd08bb6409d7ed9df6246"
+  },
+  {
+   "file": "device_config.py",
+   "mode": "overwrite",
+   "existed": true,
+   "repo_sha256": "77be2435c5f3bf257876c9cf85b7b9cb38ae886cf41c0c344a24b6679089e9a9",
+   "repo_bytes": 10504,
+   "repo_lines": 283,
+   "diff": {
+    "file": "device_config.py",
+    "pkg_lines": 250,
+    "repo_lines": 283,
+    "pkg_only_lines": 8,
+    "repo_only_lines": 41,
+    "hunks": [
+     {
+      "tag": "insert",
+      "pkg_lines": [
+       85,
+       84
+      ],
+      "repo_lines": [
+       85,
+       100
+      ],
+      "pkg_text": [],
+      "repo_text": [
+       "# ── 不进入「可选设备清单」的设备 ─────────────────────────────────────",
+       "# 🔴 **CPU 从清单里移除**（用户决定 2026-10-23）。",
+       "#    理由：CPU 在本项目的 Intel 平台上**是负加速**（声码器在 iGPU 上",
+       "#    0.42~0.64× 且 SNR 仅 21 dB；CPU 推理整体也比集显慢一个量级），",
+       "#    列出来只会诱导用户误选。CPU 只保留作**兜底**",
+       "#    （``resolve_device`` 找不到任何可用设备时回退到它）。",
+       "EXCLUDED_DEVICES = frozenset({'CPU'})",
+       "",
+       "",
+       "def is_excluded_device(dev: str) -> bool:",
+       "    \"\"\"该设备是否**不进入可选清单**（目前只有 CPU）。",
+       "",
+       "    大小写不敏感（OV 有时给 'cpu'）。",
+       "    \"\"\"",
+       "    return (dev or '').strip().upper() in EXCLUDED_DEVICES",
+       ""
+      ]
+     },
+     {
+      "tag": "insert",
+      "pkg_lines": [
+       97,
+       96
+      ],
+      "repo_lines": [
+       113,
+       118
+      ],
+      "pkg_text": [],
+      "repo_text": [
+       "",
+       "    🔴 **CPU 已从设备清单中移除**（用户决定，2026-10-23）：",
+       "       CPU 只作**兜底**存在（见 ``resolve_device``），**不作为可选设备**",
+       "       出现在 GUI / CLI 的设备清单里 —— 它在集显/NPU 上是负加速",
+       "       （声码器在 iGPU 上 0.42~0.64× 且 SNR 仅 21 dB），列出来只会诱导",
+       "       用户误选。"
+      ]
+     },
+     {
+      "tag": "insert",
+      "pkg_lines": [
+       103,
+       102
+      ],
+      "repo_lines": [
+       125,
+       126
+      ],
+      "pkg_text": [],
+      "repo_text": [
+       "            if is_excluded_device(d):",
+       "                continue"
+      ]
+     },
+     {
+      "tag": "replace",
+      "pkg_lines": [
+       113,
+       113
+      ],
+      "repo_lines": [
+       137,
+       142
+      ],
+      "pkg_text": [
+       "    \"\"\"本机实际可用的推理设备列表（检测不到的不返回）。\"\"\""
+      ],
+      "repo_text": [
+       "    \"\"\"本机实际可用的推理设备列表（**不含 CPU**）。",
+       "",
+       "    🔴 CPU 不在清单里（用户决定 2026-10-23）⇒ 本机只有 CPU 时",
+       "       这里返回**空列表**。GUI 会据此在下拉里给明确提示，而不是",
+       "       让用户在一个没有意义的选项里瞎选。",
+       "    \"\"\""
+      ]
+     },
+     {
+      "tag": "replace",
+      "pkg_lines": [
+       116,
+       119
+      ],
+      "repo_lines": [
+       145,
+       146
+      ],
+      "pkg_text": [
+       "        # OV 不可用时给 CPU（唯一一定存在的），而不是空列表 ——",
+       "        # 空列表会让下拉框没有任何选项。",
+       "        return ['CPU']",
+       "    # 顺序：NPU → GPU → CPU（高性能在前），其余按名字"
+      ],
+      "repo_text": [
+       "        return []",
+       "    # 顺序：NPU → GPU（高性能在前），其余按名字"
+      ]
+     },
+     {
+      "tag": "delete",
+      "pkg_lines": [
+       125,
+       126
+      ],
+      "repo_lines": [
+       152,
+       151
+      ],
+      "pkg_text": [
+       "        if d.upper() == 'CPU':",
+       "            return (3, d)"
+      ],
+      "repo_text": []
+     },
+     {
+      "tag": "replace",
+      "pkg_lines": [
+       156,
+       156
+      ],
+      "repo_lines": [
+       181,
+       183
+      ],
+      "pkg_text": [
+       "        return 'CPU', None"
+      ],
+      "repo_text": [
+       "        # 🔴 本机只有 CPU（或 OV 不可用）⇒ 清单为空（CPU 已从清单移除）",
+       "        #    ⇒ 直接回退到 CPU 兜底，**不能卡死**。",
+       "        return 'CPU', '本机未检测到 GPU/NPU，已回退到 CPU 推理'"
+      ]
+     },
+     {
+      "tag": "insert",
+      "pkg_lines": [
+       171,
+       170
+      ],
+      "repo_lines": [
+       198,
+       201
+      ],
+      "pkg_text": [],
+      "repo_text": [
+       "        # ⚠️ 用户**显式指定了 CPU** ⇒ 尊重用户选择（CLI 场景），",
+       "        #    不因为 CPU 不在清单里就否掉。",
+       "        if (wanted or '').strip().upper() == 'CPU':",
+       "            return 'CPU', None"
+      ]
+     },
+     {
+      "tag": "insert",
+      "pkg_lines": [
+       181,
+       180
+      ],
+      "repo_lines": [
+       212,
+       213
+      ],
+      "pkg_text": [],
+      "repo_text": [
+       "        if c.upper() == 'CPU':",
+       "            continue                   # CPU 不在清单里 ⇒ 跳过这一档"
+      ]
+     }
+    ]
+   },
+   "backup": "C:\\Users\\Trekker-PTL\\pkg_backup_app014\\20261023-210107_device_config.py.bak",
+   "status": "written",
+   "pkg_sha256": "77be2435c5f3bf257876c9cf85b7b9cb38ae886cf41c0c344a24b6679089e9a9",
+   "pkg_bytes": 10504,
+   "pkg_mtime": "2026-10-23 21:01:07"
+  },
+  {
+   "file": "tts_service.py",
+   "mode": "new",
+   "existed": true,
+   "repo_sha256": "84775a1d5c463ec65bc567ac6c061db5d4aa058ce224ad0e8d792e58657e9760",
+   "repo_bytes": 16803,
+   "repo_lines": 411,
+   "status": "skipped",
+   "pkg_sha256": "84775a1d5c463ec65bc567ac6c061db5d4aa058ce224ad0e8d792e58657e9760"
+  },
+  {
+   "file": "win_clickthrough.py",
+   "mode": "new",
+   "existed": true,
+   "repo_sha256": "db376c52bfe20f2665954bee133a3f20e325d0916559083884b8e6d50ab3e9d1",
+   "repo_bytes": 7817,
+   "repo_lines": 213,
+   "status": "skipped",
+   "pkg_sha256": "db376c52bfe20f2665954bee133a3f20e325d0916559083884b8e6d50ab3e9d1"
+  }
+ ]
+}

@@ -1,0 +1,1057 @@
+{
+  "arm": "bgkeep_on_clone",
+  "bg_off": false,
+  "voice": "clone",
+  "rc": 0,
+  "elapsed_s": 1033.4,
+  "env": "EXT_TTS_DEVICE=NPU|EXT_MT_DEVICE=GPU.0",
+  "json": "C:/Users/Trekker-PTL/shared/bgkeep/e2e_app154\\three_arms\\bgkeep_on_clone\\bgkeep_on_clone_1\\bgkeep_e2e.json",
+  "dubs": 170,
+  "n_submitted": 170,
+  "n_emitted": 170,
+  "n_error": 0,
+  "n_pending": 0,
+  "asr_segments": 168,
+  "mt_segments": 168,
+  "tts_segments": 168,
+  "n_pending_at_media_end": 81,
+  "n_pending_after_drain": 0,
+  "drained_to_zero": true,
+  "drain_elapsed_s": null,
+  "timing_valid": true,
+  "dub_late_max": 566.306,
+  "dub_late_p90": 512.059,
+  "dub_late_p50": 254.669,
+  "synth_rtf": {
+    "definition": "synth_rtf = Σtts_sec ÷ Σspeech_sec（EXT 的 RTF_out）= TTS 自身的 RTF；只统计「有 TTS 的段」",
+    "margin_json": "C:\\Users\\Trekker-PTL\\shared\\bgkeep\\e2e_app154\\three_arms\\bgkeep_on_clone\\bgkeep_on_clone_1\\margin.json",
+    "n_segments_with_tts": 168,
+    "sum_tts_sec": 935.7971,
+    "sum_speech_sec": 714.88,
+    "synth_rtf": 1.309,
+    "synth_rtf_recomputed": 1.309,
+    "ext_rtf_out": 1.309,
+    "ext_speech_over_src": 1.1982,
+    "ext_tts_over_src": 1.5685,
+    "cross_check_ok": true,
+    "per_segment": [
+      {
+        "id": "seg_0",
+        "tts_sec": 1.8349,
+        "speech_sec": 0.96,
+        "rtf": 1.9114
+      },
+      {
+        "id": "seg_27200",
+        "tts_sec": 10.2386,
+        "speech_sec": 6.24,
+        "rtf": 1.6408
+      },
+      {
+        "id": "seg_78080",
+        "tts_sec": 6.1184,
+        "speech_sec": 3.84,
+        "rtf": 1.5933
+      },
+      {
+        "id": "seg_153440",
+        "tts_sec": 5.4517,
+        "speech_sec": 3.44,
+        "rtf": 1.5848
+      },
+      {
+        "id": "seg_216160",
+        "tts_sec": 12.1887,
+        "speech_sec": 7.6,
+        "rtf": 1.6038
+      },
+      {
+        "id": "seg_334560",
+        "tts_sec": 7.309,
+        "speech_sec": 4.72,
+        "rtf": 1.5485
+      },
+      {
+        "id": "seg_397760",
+        "tts_sec": 7.5346,
+        "speech_sec": 4.88,
+        "rtf": 1.544
+      },
+      {
+        "id": "seg_484640",
+        "tts_sec": 5.719,
+        "speech_sec": 3.76,
+        "rtf": 1.521
+      },
+      {
+        "id": "seg_536000",
+        "tts_sec": 8.4605,
+        "speech_sec": 5.6,
+        "rtf": 1.5108
+      },
+      {
+        "id": "seg_588960",
+        "tts_sec": 11.1231,
+        "speech_sec": 7.04,
+        "rtf": 1.58
+      },
+      {
+        "id": "seg_644800",
+        "tts_sec": 2.0772,
+        "speech_sec": 1.28,
+        "rtf": 1.6228
+      },
+      {
+        "id": "seg_677120",
+        "tts_sec": 7.8762,
+        "speech_sec": 5.12,
+        "rtf": 1.5383
+      },
+      {
+        "id": "seg_759680",
+        "tts_sec": 4.0254,
+        "speech_sec": 2.56,
+        "rtf": 1.5724
+      },
+      {
+        "id": "seg_804640",
+        "tts_sec": 12.5693,
+        "speech_sec": 8.56,
+        "rtf": 1.4684
+      },
+      {
+        "id": "seg_902720",
+        "tts_sec": 2.949,
+        "speech_sec": 1.84,
+        "rtf": 1.6027
+      },
+      {
+        "id": "seg_937280",
+        "tts_sec": 4.9267,
+        "speech_sec": 3.36,
+        "rtf": 1.4663
+      },
+      {
+        "id": "seg_1003200",
+        "tts_sec": 8.3726,
+        "speech_sec": 5.36,
+        "rtf": 1.5621
+      },
+      {
+        "id": "seg_1072000",
+        "tts_sec": 8.2678,
+        "speech_sec": 5.36,
+        "rtf": 1.5425
+      },
+      {
+        "id": "seg_1175840",
+        "tts_sec": 4.1432,
+        "speech_sec": 3.12,
+        "rtf": 1.3279
+      },
+      {
+        "id": "seg_1224320",
+        "tts_sec": 8.5433,
+        "speech_sec": 5.84,
+        "rtf": 1.4629
+      },
+      {
+        "id": "seg_1291520",
+        "tts_sec": 4.8236,
+        "speech_sec": 2.96,
+        "rtf": 1.6296
+      },
+      {
+        "id": "seg_1358240",
+        "tts_sec": 4.6915,
+        "speech_sec": 3.04,
+        "rtf": 1.5433
+      },
+      {
+        "id": "seg_1404640",
+        "tts_sec": 4.7324,
+        "speech_sec": 3.28,
+        "rtf": 1.4428
+      },
+      {
+        "id": "seg_1468640",
+        "tts_sec": 4.2685,
+        "speech_sec": 2.88,
+        "rtf": 1.4821
+      },
+      {
+        "id": "seg_1510720",
+        "tts_sec": 5.6636,
+        "speech_sec": 3.84,
+        "rtf": 1.4749
+      },
+      {
+        "id": "seg_1561760",
+        "tts_sec": 3.5046,
+        "speech_sec": 2.0,
+        "rtf": 1.7523
+      },
+      {
+        "id": "seg_1588640",
+        "tts_sec": 3.4853,
+        "speech_sec": 2.32,
+        "rtf": 1.5023
+      },
+      {
+        "id": "seg_1632320",
+        "tts_sec": 2.9754,
+        "speech_sec": 1.84,
+        "rtf": 1.6171
+      },
+      {
+        "id": "seg_1660960",
+        "tts_sec": 6.1406,
+        "speech_sec": 3.6,
+        "rtf": 1.7057
+      },
+      {
+        "id": "seg_1708800",
+        "tts_sec": 3.9556,
+        "speech_sec": 2.4,
+        "rtf": 1.6482
+      },
+      {
+        "id": "seg_1737280",
+        "tts_sec": 7.0699,
+        "speech_sec": 4.8,
+        "rtf": 1.4729
+      },
+      {
+        "id": "seg_1816320",
+        "tts_sec": 3.6376,
+        "speech_sec": 2.32,
+        "rtf": 1.5679
+      },
+      {
+        "id": "seg_1843520",
+        "tts_sec": 2.0642,
+        "speech_sec": 1.2,
+        "rtf": 1.7202
+      },
+      {
+        "id": "seg_1865280",
+        "tts_sec": 3.1448,
+        "speech_sec": 1.92,
+        "rtf": 1.6379
+      },
+      {
+        "id": "seg_1897600",
+        "tts_sec": 8.4252,
+        "speech_sec": 5.52,
+        "rtf": 1.5263
+      },
+      {
+        "id": "seg_1972480",
+        "tts_sec": 2.4628,
+        "speech_sec": 1.6,
+        "rtf": 1.5393
+      },
+      {
+        "id": "seg_1999680",
+        "tts_sec": 11.8143,
+        "speech_sec": 7.68,
+        "rtf": 1.5383
+      },
+      {
+        "id": "seg_2065280",
+        "tts_sec": 5.6729,
+        "speech_sec": 3.6,
+        "rtf": 1.5758
+      },
+      {
+        "id": "seg_2092960",
+        "tts_sec": 4.0676,
+        "speech_sec": 2.48,
+        "rtf": 1.6402
+      },
+      {
+        "id": "seg_2130080",
+        "tts_sec": 6.0904,
+        "speech_sec": 4.08,
+        "rtf": 1.4927
+      },
+      {
+        "id": "seg_2188480",
+        "tts_sec": 6.2443,
+        "speech_sec": 4.48,
+        "rtf": 1.3938
+      },
+      {
+        "id": "seg_2250080",
+        "tts_sec": 2.7011,
+        "speech_sec": 1.76,
+        "rtf": 1.5347
+      },
+      {
+        "id": "seg_2276800",
+        "tts_sec": 5.2972,
+        "speech_sec": 3.28,
+        "rtf": 1.615
+      },
+      {
+        "id": "seg_2353760",
+        "tts_sec": 4.325,
+        "speech_sec": 2.56,
+        "rtf": 1.6895
+      },
+      {
+        "id": "seg_2387680",
+        "tts_sec": 10.9287,
+        "speech_sec": 6.48,
+        "rtf": 1.6865
+      },
+      {
+        "id": "seg_2470720",
+        "tts_sec": 6.6386,
+        "speech_sec": 4.24,
+        "rtf": 1.5657
+      },
+      {
+        "id": "seg_2528000",
+        "tts_sec": 2.5472,
+        "speech_sec": 1.6,
+        "rtf": 1.592
+      },
+      {
+        "id": "seg_2556640",
+        "tts_sec": 2.7031,
+        "speech_sec": 1.92,
+        "rtf": 1.4079
+      },
+      {
+        "id": "seg_2597280",
+        "tts_sec": 3.4047,
+        "speech_sec": 2.4,
+        "rtf": 1.4186
+      },
+      {
+        "id": "seg_2626080",
+        "tts_sec": 7.924,
+        "speech_sec": 4.88,
+        "rtf": 1.6238
+      },
+      {
+        "id": "seg_2681920",
+        "tts_sec": 11.9055,
+        "speech_sec": 7.12,
+        "rtf": 1.6721
+      },
+      {
+        "id": "seg_2770080",
+        "tts_sec": 3.1389,
+        "speech_sec": 2.0,
+        "rtf": 1.5695
+      },
+      {
+        "id": "seg_2822560",
+        "tts_sec": 12.7544,
+        "speech_sec": 7.84,
+        "rtf": 1.6268
+      },
+      {
+        "id": "seg_2897920",
+        "tts_sec": 3.7493,
+        "speech_sec": 2.64,
+        "rtf": 1.4202
+      },
+      {
+        "id": "seg_2952320",
+        "tts_sec": 10.9816,
+        "speech_sec": 6.48,
+        "rtf": 1.6947
+      },
+      {
+        "id": "seg_3022400",
+        "tts_sec": 1.9001,
+        "speech_sec": 1.2,
+        "rtf": 1.5834
+      },
+      {
+        "id": "seg_3049440",
+        "tts_sec": 6.2322,
+        "speech_sec": 3.84,
+        "rtf": 1.623
+      },
+      {
+        "id": "seg_3096320",
+        "tts_sec": 5.3098,
+        "speech_sec": 3.12,
+        "rtf": 1.7019
+      },
+      {
+        "id": "seg_3137920",
+        "tts_sec": 8.5712,
+        "speech_sec": 5.36,
+        "rtf": 1.5991
+      },
+      {
+        "id": "seg_3204800",
+        "tts_sec": 7.2943,
+        "speech_sec": 4.56,
+        "rtf": 1.5996
+      },
+      {
+        "id": "seg_3252480",
+        "tts_sec": 10.4725,
+        "speech_sec": 6.96,
+        "rtf": 1.5047
+      },
+      {
+        "id": "seg_3334240",
+        "tts_sec": 8.2433,
+        "speech_sec": 5.6,
+        "rtf": 1.472
+      },
+      {
+        "id": "seg_3408160",
+        "tts_sec": 5.1676,
+        "speech_sec": 3.76,
+        "rtf": 1.3744
+      },
+      {
+        "id": "seg_3450400",
+        "tts_sec": 9.3834,
+        "speech_sec": 6.4,
+        "rtf": 1.4662
+      },
+      {
+        "id": "seg_3515360",
+        "tts_sec": 6.9901,
+        "speech_sec": 4.8,
+        "rtf": 1.4563
+      },
+      {
+        "id": "seg_3588800",
+        "tts_sec": 5.6066,
+        "speech_sec": 4.16,
+        "rtf": 1.3477
+      },
+      {
+        "id": "seg_3641440",
+        "tts_sec": 11.3619,
+        "speech_sec": 8.0,
+        "rtf": 1.4202
+      },
+      {
+        "id": "seg_3748480",
+        "tts_sec": 7.4362,
+        "speech_sec": 5.2,
+        "rtf": 1.43
+      },
+      {
+        "id": "seg_3822720",
+        "tts_sec": 4.7033,
+        "speech_sec": 3.36,
+        "rtf": 1.3998
+      },
+      {
+        "id": "seg_3868640",
+        "tts_sec": 4.2311,
+        "speech_sec": 3.04,
+        "rtf": 1.3918
+      },
+      {
+        "id": "seg_3898880",
+        "tts_sec": 7.7034,
+        "speech_sec": 5.36,
+        "rtf": 1.4372
+      },
+      {
+        "id": "seg_3960000",
+        "tts_sec": 5.6392,
+        "speech_sec": 4.32,
+        "rtf": 1.3054
+      },
+      {
+        "id": "seg_4030720",
+        "tts_sec": 3.9223,
+        "speech_sec": 2.72,
+        "rtf": 1.442
+      },
+      {
+        "id": "seg_4102080",
+        "tts_sec": 12.6168,
+        "speech_sec": 9.2,
+        "rtf": 1.3714
+      },
+      {
+        "id": "seg_4216000",
+        "tts_sec": 8.5285,
+        "speech_sec": 6.48,
+        "rtf": 1.3161
+      },
+      {
+        "id": "seg_4310720",
+        "tts_sec": 2.7246,
+        "speech_sec": 1.84,
+        "rtf": 1.4808
+      },
+      {
+        "id": "seg_4337440",
+        "tts_sec": 5.7941,
+        "speech_sec": 4.64,
+        "rtf": 1.2487
+      },
+      {
+        "id": "seg_4397280",
+        "tts_sec": 7.9401,
+        "speech_sec": 6.16,
+        "rtf": 1.289
+      },
+      {
+        "id": "seg_4486400",
+        "tts_sec": 3.4482,
+        "speech_sec": 2.32,
+        "rtf": 1.4863
+      },
+      {
+        "id": "seg_4525280",
+        "tts_sec": 7.6905,
+        "speech_sec": 5.92,
+        "rtf": 1.2991
+      },
+      {
+        "id": "seg_4586880",
+        "tts_sec": 2.314,
+        "speech_sec": 2.08,
+        "rtf": 1.1125
+      },
+      {
+        "id": "seg_4632160",
+        "tts_sec": 3.9496,
+        "speech_sec": 2.96,
+        "rtf": 1.3343
+      },
+      {
+        "id": "seg_4681760",
+        "tts_sec": 3.5998,
+        "speech_sec": 2.64,
+        "rtf": 1.3636
+      },
+      {
+        "id": "seg_4735840",
+        "tts_sec": 3.5652,
+        "speech_sec": 2.48,
+        "rtf": 1.4376
+      },
+      {
+        "id": "seg_4769600",
+        "tts_sec": 5.8909,
+        "speech_sec": 4.0,
+        "rtf": 1.4727
+      },
+      {
+        "id": "seg_4833760",
+        "tts_sec": 12.3218,
+        "speech_sec": 9.12,
+        "rtf": 1.3511
+      },
+      {
+        "id": "seg_4948800",
+        "tts_sec": 11.1452,
+        "speech_sec": 8.0,
+        "rtf": 1.3932
+      },
+      {
+        "id": "seg_5020960",
+        "tts_sec": 5.0495,
+        "speech_sec": 3.76,
+        "rtf": 1.343
+      },
+      {
+        "id": "seg_5059680",
+        "tts_sec": 3.1286,
+        "speech_sec": 2.72,
+        "rtf": 1.1502
+      },
+      {
+        "id": "seg_5098080",
+        "tts_sec": 1.6076,
+        "speech_sec": 1.28,
+        "rtf": 1.2559
+      },
+      {
+        "id": "seg_5131680",
+        "tts_sec": 4.333,
+        "speech_sec": 3.92,
+        "rtf": 1.1054
+      },
+      {
+        "id": "seg_5182400",
+        "tts_sec": 10.3859,
+        "speech_sec": 9.52,
+        "rtf": 1.091
+      },
+      {
+        "id": "seg_5265600",
+        "tts_sec": 2.6373,
+        "speech_sec": 2.48,
+        "rtf": 1.0634
+      },
+      {
+        "id": "seg_5305440",
+        "tts_sec": 5.1799,
+        "speech_sec": 4.96,
+        "rtf": 1.0443
+      },
+      {
+        "id": "seg_5366720",
+        "tts_sec": 4.402,
+        "speech_sec": 4.16,
+        "rtf": 1.0582
+      },
+      {
+        "id": "seg_5405280",
+        "tts_sec": 4.1432,
+        "speech_sec": 3.84,
+        "rtf": 1.079
+      },
+      {
+        "id": "seg_5435680",
+        "tts_sec": 5.945,
+        "speech_sec": 5.68,
+        "rtf": 1.0467
+      },
+      {
+        "id": "seg_5496160",
+        "tts_sec": 8.6421,
+        "speech_sec": 8.0,
+        "rtf": 1.0803
+      },
+      {
+        "id": "seg_5624160",
+        "tts_sec": 3.7503,
+        "speech_sec": 3.44,
+        "rtf": 1.0902
+      },
+      {
+        "id": "seg_5659040",
+        "tts_sec": 3.4756,
+        "speech_sec": 3.2,
+        "rtf": 1.0861
+      },
+      {
+        "id": "seg_5676160",
+        "tts_sec": 3.6323,
+        "speech_sec": 3.52,
+        "rtf": 1.0319
+      },
+      {
+        "id": "seg_5715360",
+        "tts_sec": 6.3418,
+        "speech_sec": 6.0,
+        "rtf": 1.057
+      },
+      {
+        "id": "seg_5805280",
+        "tts_sec": 3.6076,
+        "speech_sec": 3.36,
+        "rtf": 1.0737
+      },
+      {
+        "id": "seg_5846720",
+        "tts_sec": 4.733,
+        "speech_sec": 4.48,
+        "rtf": 1.0565
+      },
+      {
+        "id": "seg_5896320",
+        "tts_sec": 3.7581,
+        "speech_sec": 3.6,
+        "rtf": 1.0439
+      },
+      {
+        "id": "seg_5929280",
+        "tts_sec": 4.3229,
+        "speech_sec": 3.6,
+        "rtf": 1.2008
+      },
+      {
+        "id": "seg_5958080",
+        "tts_sec": 2.7185,
+        "speech_sec": 2.4,
+        "rtf": 1.1327
+      },
+      {
+        "id": "seg_6015840",
+        "tts_sec": 9.3978,
+        "speech_sec": 8.08,
+        "rtf": 1.1631
+      },
+      {
+        "id": "seg_6105600",
+        "tts_sec": 4.2034,
+        "speech_sec": 3.76,
+        "rtf": 1.1179
+      },
+      {
+        "id": "seg_6145760",
+        "tts_sec": 3.4691,
+        "speech_sec": 3.12,
+        "rtf": 1.1119
+      },
+      {
+        "id": "seg_6184320",
+        "tts_sec": 2.4924,
+        "speech_sec": 2.16,
+        "rtf": 1.1539
+      },
+      {
+        "id": "seg_6214400",
+        "tts_sec": 5.5578,
+        "speech_sec": 5.04,
+        "rtf": 1.1027
+      },
+      {
+        "id": "seg_6284960",
+        "tts_sec": 3.4455,
+        "speech_sec": 3.04,
+        "rtf": 1.1334
+      },
+      {
+        "id": "seg_6329760",
+        "tts_sec": 11.7159,
+        "speech_sec": 10.0,
+        "rtf": 1.1716
+      },
+      {
+        "id": "seg_6436960",
+        "tts_sec": 3.5152,
+        "speech_sec": 3.2,
+        "rtf": 1.0985
+      },
+      {
+        "id": "seg_6465440",
+        "tts_sec": 2.0744,
+        "speech_sec": 1.84,
+        "rtf": 1.1274
+      },
+      {
+        "id": "seg_6494560",
+        "tts_sec": 2.7251,
+        "speech_sec": 2.4,
+        "rtf": 1.1355
+      },
+      {
+        "id": "seg_6534560",
+        "tts_sec": 2.6989,
+        "speech_sec": 2.4,
+        "rtf": 1.1245
+      },
+      {
+        "id": "seg_6574880",
+        "tts_sec": 14.6762,
+        "speech_sec": 12.08,
+        "rtf": 1.2149
+      },
+      {
+        "id": "seg_6702880",
+        "tts_sec": 3.2004,
+        "speech_sec": 2.8,
+        "rtf": 1.143
+      },
+      {
+        "id": "seg_6758560",
+        "tts_sec": 8.0038,
+        "speech_sec": 6.96,
+        "rtf": 1.15
+      },
+      {
+        "id": "seg_6857440",
+        "tts_sec": 4.9985,
+        "speech_sec": 4.48,
+        "rtf": 1.1157
+      },
+      {
+        "id": "seg_6926080",
+        "tts_sec": 5.9437,
+        "speech_sec": 5.2,
+        "rtf": 1.143
+      },
+      {
+        "id": "seg_7004960",
+        "tts_sec": 3.16,
+        "speech_sec": 2.8,
+        "rtf": 1.1286
+      },
+      {
+        "id": "seg_7051360",
+        "tts_sec": 7.8255,
+        "speech_sec": 6.8,
+        "rtf": 1.1508
+      },
+      {
+        "id": "seg_7130080",
+        "tts_sec": 7.1237,
+        "speech_sec": 6.4,
+        "rtf": 1.1131
+      },
+      {
+        "id": "seg_7242080",
+        "tts_sec": 3.737,
+        "speech_sec": 3.36,
+        "rtf": 1.1122
+      },
+      {
+        "id": "seg_7304160",
+        "tts_sec": 4.5799,
+        "speech_sec": 4.16,
+        "rtf": 1.1009
+      },
+      {
+        "id": "seg_7360320",
+        "tts_sec": 5.1375,
+        "speech_sec": 4.64,
+        "rtf": 1.1072
+      },
+      {
+        "id": "seg_7417440",
+        "tts_sec": 8.4872,
+        "speech_sec": 7.44,
+        "rtf": 1.1408
+      },
+      {
+        "id": "seg_7478400",
+        "tts_sec": 4.9252,
+        "speech_sec": 4.48,
+        "rtf": 1.0994
+      },
+      {
+        "id": "seg_7509280",
+        "tts_sec": 7.8087,
+        "speech_sec": 6.88,
+        "rtf": 1.135
+      },
+      {
+        "id": "seg_7592000",
+        "tts_sec": 2.5938,
+        "speech_sec": 2.32,
+        "rtf": 1.118
+      },
+      {
+        "id": "seg_7620640",
+        "tts_sec": 3.2497,
+        "speech_sec": 2.88,
+        "rtf": 1.1284
+      },
+      {
+        "id": "seg_7662560",
+        "tts_sec": 3.0768,
+        "speech_sec": 2.72,
+        "rtf": 1.1312
+      },
+      {
+        "id": "seg_7695840",
+        "tts_sec": 5.2122,
+        "speech_sec": 4.64,
+        "rtf": 1.1233
+      },
+      {
+        "id": "seg_7734560",
+        "tts_sec": 3.2498,
+        "speech_sec": 2.96,
+        "rtf": 1.0979
+      },
+      {
+        "id": "seg_7784480",
+        "tts_sec": 5.2395,
+        "speech_sec": 4.72,
+        "rtf": 1.1101
+      },
+      {
+        "id": "seg_7856320",
+        "tts_sec": 2.0149,
+        "speech_sec": 1.84,
+        "rtf": 1.0951
+      },
+      {
+        "id": "seg_7893120",
+        "tts_sec": 3.1332,
+        "speech_sec": 2.8,
+        "rtf": 1.119
+      },
+      {
+        "id": "seg_7932480",
+        "tts_sec": 4.7614,
+        "speech_sec": 4.4,
+        "rtf": 1.0821
+      },
+      {
+        "id": "seg_8007680",
+        "tts_sec": 7.6909,
+        "speech_sec": 6.8,
+        "rtf": 1.131
+      },
+      {
+        "id": "seg_8078400",
+        "tts_sec": 3.7096,
+        "speech_sec": 3.28,
+        "rtf": 1.131
+      },
+      {
+        "id": "seg_8118720",
+        "tts_sec": 2.4244,
+        "speech_sec": 2.16,
+        "rtf": 1.1224
+      },
+      {
+        "id": "seg_8150720",
+        "tts_sec": 5.4759,
+        "speech_sec": 4.88,
+        "rtf": 1.1221
+      },
+      {
+        "id": "seg_8224000",
+        "tts_sec": 5.8735,
+        "speech_sec": 5.2,
+        "rtf": 1.1295
+      },
+      {
+        "id": "seg_8271840",
+        "tts_sec": 3.3134,
+        "speech_sec": 3.04,
+        "rtf": 1.0899
+      },
+      {
+        "id": "seg_8343840",
+        "tts_sec": 6.4121,
+        "speech_sec": 5.76,
+        "rtf": 1.1132
+      },
+      {
+        "id": "seg_8420960",
+        "tts_sec": 2.9784,
+        "speech_sec": 2.64,
+        "rtf": 1.1282
+      },
+      {
+        "id": "seg_8462720",
+        "tts_sec": 3.3036,
+        "speech_sec": 2.96,
+        "rtf": 1.1161
+      },
+      {
+        "id": "seg_8502720",
+        "tts_sec": 5.6524,
+        "speech_sec": 5.04,
+        "rtf": 1.1215
+      },
+      {
+        "id": "seg_8587360",
+        "tts_sec": 3.251,
+        "speech_sec": 2.88,
+        "rtf": 1.1288
+      },
+      {
+        "id": "seg_8630240",
+        "tts_sec": 2.5434,
+        "speech_sec": 2.24,
+        "rtf": 1.1354
+      },
+      {
+        "id": "seg_8657280",
+        "tts_sec": 8.2256,
+        "speech_sec": 7.12,
+        "rtf": 1.1553
+      },
+      {
+        "id": "seg_8726880",
+        "tts_sec": 4.0868,
+        "speech_sec": 3.68,
+        "rtf": 1.1105
+      },
+      {
+        "id": "seg_8776320",
+        "tts_sec": 8.9144,
+        "speech_sec": 7.68,
+        "rtf": 1.1607
+      },
+      {
+        "id": "seg_8904320",
+        "tts_sec": 3.9029,
+        "speech_sec": 3.68,
+        "rtf": 1.0606
+      },
+      {
+        "id": "seg_8966560",
+        "tts_sec": 5.6076,
+        "speech_sec": 5.36,
+        "rtf": 1.0462
+      },
+      {
+        "id": "seg_9020960",
+        "tts_sec": 2.7745,
+        "speech_sec": 2.64,
+        "rtf": 1.0509
+      },
+      {
+        "id": "seg_9051360",
+        "tts_sec": 5.4453,
+        "speech_sec": 5.28,
+        "rtf": 1.0313
+      },
+      {
+        "id": "seg_9126720",
+        "tts_sec": 5.0153,
+        "speech_sec": 4.88,
+        "rtf": 1.0277
+      },
+      {
+        "id": "seg_9190400",
+        "tts_sec": 2.8478,
+        "speech_sec": 2.64,
+        "rtf": 1.0787
+      },
+      {
+        "id": "seg_9249760",
+        "tts_sec": 4.5435,
+        "speech_sec": 4.48,
+        "rtf": 1.0142
+      },
+      {
+        "id": "seg_9331360",
+        "tts_sec": 6.3872,
+        "speech_sec": 6.16,
+        "rtf": 1.0369
+      },
+      {
+        "id": "seg_9395520",
+        "tts_sec": 2.4663,
+        "speech_sec": 2.48,
+        "rtf": 0.9945
+      },
+      {
+        "id": "seg_9442080",
+        "tts_sec": 3.8607,
+        "speech_sec": 3.76,
+        "rtf": 1.0268
+      },
+      {
+        "id": "seg_9483520",
+        "tts_sec": 4.0517,
+        "speech_sec": 3.92,
+        "rtf": 1.0336
+      },
+      {
+        "id": "seg_9534560",
+        "tts_sec": 4.4492,
+        "speech_sec": 4.4,
+        "rtf": 1.0112
+      }
+    ]
+  },
+  "bg_late_blocks": 0,
+  "n_runaway_abort": 0,
+  "tts_runaway": 0,
+  "tts_resynth": 0,
+  "tts_wall_fallback": 0,
+  "engine_last_error": null,
+  "n_segments": 170,
+  "n_empty_dub_with_text": 0,
+  "n_dropped": 0
+}

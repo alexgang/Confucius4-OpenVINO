@@ -1,0 +1,69 @@
+{
+  "tag": "app117_100pct",
+  "scale": 1.0,
+  "scaling": 1.3330053300533005,
+  "pass": 12,
+  "fail": 0,
+  "checks": [
+    {
+      "name": "A1 界面上没有总状态灯按钮",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A2 没有指向 _show_global_status 的按钮入口",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A3 顶栏控件无重叠（无空洞）",
+      "ok": true,
+      "detail": "10 个控件"
+    },
+    {
+      "name": "A4 _show_global_status 不再弹 modal 对话框",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A4b _show_global_status 仍返回文本",
+      "ok": true,
+      "detail": "【ASR 识别】状态 未启动  ·  说话人 降级  ·  当前 —  ·  设备 GPU.0  ·  精度 INT8  ·  RTF —  ·  出字 —  "
+    },
+    {
+      "name": "A5 汇总逻辑仍可内部调用（非空文本）",
+      "ok": true,
+      "detail": "【ASR 识别】状态 未启动  ·  说话人 降级  ·  当前 —  ·  设备 GPU.0  ·  精度 INT8  ·  RTF —  ·  出字 —  "
+    },
+    {
+      "name": "B1 ASR/MT/TTS 三条状态条都存在",
+      "ok": true,
+      "detail": "[True, True, True]"
+    },
+    {
+      "name": "B2 TTS 状态条能显示 warn 级别",
+      "ok": true,
+      "detail": "warn"
+    },
+    {
+      "name": "B3 「NPU 共用/语音可能卡顿」在 TTS 条里真的显示出来",
+      "ok": true,
+      "detail": "音色 预设 A（女声）  输出 Speaker (Realtek(R) Audio)（2 声道）  状态 就绪  设备 NPU  语速 1.00×  滞后 0.0 s  排队 0  探测 警告值  NPU 共用 语音可能卡顿 NPU 共用：MT、ASR 与 TTS 同在 NPU "
+    },
+    {
+      "name": "B4 输出设备回落消息写进顶部状态行 var_status",
+      "ok": true,
+      "detail": "无法打开「X」⇒ 已改用系统默认"
+    },
+    {
+      "name": "B4b 顶部状态行控件仍存在（没被删）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B5 调用汇总**不覆盖**状态行里的错误消息",
+      "ok": true,
+      "detail": "before='无法打开「X」⇒ 已改用系统默认' after='无法打开「X」⇒ 已改用系统默认'"
+    }
+  ]
+}

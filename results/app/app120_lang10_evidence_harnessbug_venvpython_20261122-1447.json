@@ -1,0 +1,163 @@
+{
+  "pass": 7,
+  "fail": 1,
+  "checks": [
+    {
+      "name": "A1 目标语言 = 10 种",
+      "ok": true,
+      "detail": "10 种 ['zh', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'it', 'ru']"
+    },
+    {
+      "name": "A2 每种语言的 MT 目标名可解析",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A3 每种语言的 TTS language id 可解析",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A4 每种语言的界面标签存在",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A5 三张表的目标语言名一致（MT/TTS/界面）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B 10 语种配音全部出声",
+      "ok": false,
+      "detail": "0/10"
+    },
+    {
+      "name": "C 10 语种字幕（MT）全部出译文",
+      "ok": true,
+      "detail": "10/10"
+    },
+    {
+      "name": "D 反证组：未知语种必须被**产品两道闸**拦住（证明 B 组可判失败）",
+      "ok": true,
+      "detail": "{\"strict_raised\": true, \"strict_msg\": \"未知目标语言 'xx'；支持：Chinese, English, French, German, Italian, Japanese, Korean, Portuguese, Russian, Spanish\", \"language_supported_xx\": false, \"map_nonstrict_xx\": \"English\", \"engine_fallback_note\": \"引擎对未知语言会告警并回落 language-agnostic ⇒ 必须靠产品两道闸拦\", \"latent_note\": \"🔴 `m"
+    }
+  ],
+  "langs": [
+    "zh",
+    "en",
+    "ja",
+    "ko",
+    "de",
+    "fr",
+    "es",
+    "pt",
+    "it",
+    "ru"
+  ],
+  "live_tts": {},
+  "live_mt": {
+    "zh": {
+      "lang": "zh",
+      "tgt": "zh",
+      "tgt_name": "Chinese",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "今天天气很好，我们可以去公园散步。",
+      "skipped": false,
+      "lat_ms": 480.7859000284225,
+      "ok": true
+    },
+    "en": {
+      "lang": "en",
+      "tgt": "en",
+      "tgt_name": "English",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "The weather is nice today, and we can go for a walk in the park.",
+      "skipped": false,
+      "lat_ms": 485.9745000721887,
+      "ok": true
+    },
+    "ja": {
+      "lang": "ja",
+      "tgt": "ja",
+      "tgt_name": "Japanese",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "今日は天気が良く、公園で散歩に行けます。",
+      "skipped": false,
+      "lat_ms": 542.2187000513077,
+      "ok": true
+    },
+    "ko": {
+      "lang": "ko",
+      "tgt": "ko",
+      "tgt_name": "Korean",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "오늘 날씨가 좋으니 공원에서 산책을 할 수 있어요.",
+      "skipped": false,
+      "lat_ms": 554.5635999878868,
+      "ok": true
+    },
+    "de": {
+      "lang": "de",
+      "tgt": "de",
+      "tgt_name": "German",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "Das Wetter ist heute schön, und wir können einen Spaziergang im Park machen.",
+      "skipped": false,
+      "lat_ms": 592.245600069873,
+      "ok": true
+    },
+    "fr": {
+      "lang": "fr",
+      "tgt": "fr",
+      "tgt_name": "French",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "Le temps est agréable aujourd’hui, nous pouvons aller nous promener dans le parc.",
+      "skipped": false,
+      "lat_ms": 657.0057000499219,
+      "ok": true
+    },
+    "es": {
+      "lang": "es",
+      "tgt": "es",
+      "tgt_name": "Spanish",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "El clima está bueno hoy y podemos ir a dar un paseo al parque.",
+      "skipped": false,
+      "lat_ms": 609.0136000420898,
+      "ok": true
+    },
+    "pt": {
+      "lang": "pt",
+      "tgt": "pt",
+      "tgt_name": "Portuguese",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "O clima está bom hoje e podemos dar uma caminhada no parque.",
+      "skipped": false,
+      "lat_ms": 528.6466999677941,
+      "ok": true
+    },
+    "it": {
+      "lang": "it",
+      "tgt": "it",
+      "tgt_name": "Italian",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "Oggi il tempo è bello e possiamo fare una passeggiata nel parco.",
+      "skipped": false,
+      "lat_ms": 535.5728000868112,
+      "ok": true
+    },
+    "ru": {
+      "lang": "ru",
+      "tgt": "ru",
+      "tgt_name": "Russian",
+      "src": "The weather is nice today and we can go for a walk in the park.",
+      "out": "Сегодня хорошая погода, и мы можем прогуляться в парке.",
+      "skipped": false,
+      "lat_ms": 609.3210000544786,
+      "ok": true
+    }
+  },
+  "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1\\app",
+  "at": "2026-11-22 14:47:18"
+}

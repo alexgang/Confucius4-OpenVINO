@@ -1,0 +1,14 @@
+{
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.1",
+  "ext_version": "0.4.25",
+  "ext_commit": "0069f89",
+  "n_files_identical": 25,
+  "diff": [],
+  "missing": [],
+  "manifest_release": true,
+  "capture_modes": [
+    "tabCapture"
+  ],
+  "release_json_ext": "0.4.25",
+  "package_profile_ext": "0.4.25"
+}

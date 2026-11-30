@@ -1,0 +1,679 @@
+{
+ "generated": "2026-11-17 19:15:13",
+ "readonly": true,
+ "note": "纯只读取证：未改产品代码/客户包/CORRECTIONS_APP.md；未跑推理；未占设备；未碰 MACHINE_LOCK",
+ "reviewer_replay_sessions_on_20261117": [
+  {
+   "session_clock": "10:11:08..10:15:52",
+   "n_req": 82,
+   "trace_lines": "569-791",
+   "date_basis": "落盘产物 out_intro/*.wav 的 mtime 10:11:08..10:14:07 落在该会话区间内 ⇒ 11-17"
+  },
+  {
+   "session_clock": "09:48:59..09:54:10",
+   "n_req": 62,
+   "trace_lines": "4038-4195",
+   "date_basis": "落盘产物 out_intro_busy/*.wav 的 mtime 09:49:11..09:54:09 落在该会话区间内 ⇒ 11-17"
+  },
+  {
+   "session_clock": "10:08:50..10:14:07",
+   "n_req": 68,
+   "trace_lines": "4197-4371",
+   "date_basis": "trace 文件 mtime == 该会话 end ⇒ 11-17"
+  }
+ ],
+ "evidence_files": {
+  "replay2_lad_trace": {
+   "bytes": 296649,
+   "mtime": "2026-11-17 10:14:07",
+   "sha256": "b06f4cd099cbe990b22c2bf281e0beacb70bfc1b7ffa0b01674710246584ac15",
+   "path": "C:\\Users\\Trekker-PTL\\live_dub_ext\\.tmp\\replay2_lad\\Confucius4LiveCaption\\tts_cuda_trace.log"
+  },
+  "spktest_out_intro_busy_dubs": [
+   [
+    "dub_0003.50.wav",
+    "09:49:11"
+   ],
+   [
+    "dub_0009.41.wav",
+    "09:49:15"
+   ],
+   [
+    "dub_0012.09.wav",
+    "09:49:22"
+   ],
+   [
+    "dub_0017.62.wav",
+    "09:49:25"
+   ],
+   [
+    "dub_0020.61.wav",
+    "09:49:28"
+   ],
+   [
+    "dub_0022.63.wav",
+    "09:49:33"
+   ]
+  ],
+  "spktest_out_intro_dubs": [
+   [
+    "dub_0003.50.wav",
+    "10:08:57"
+   ],
+   [
+    "dub_0009.41.wav",
+    "10:08:59"
+   ],
+   [
+    "dub_0012.09.wav",
+    "10:09:04"
+   ],
+   [
+    "dub_0017.62.wav",
+    "10:09:07"
+   ],
+   [
+    "dub_0020.61.wav",
+    "10:09:09"
+   ],
+   [
+    "dub_0022.63.wav",
+    "10:09:13"
+   ]
+  ]
+ },
+ "arms": {
+  "093348_cold_zh": {
+   "date_from_play_wall_epoch": "2026-11-17",
+   "arm_window_wall": "09:35:00..09:44:29",
+   "n_sent": 164,
+   "n_slow_rtf_gt_1": 1,
+   "rtf_max": 3.0897,
+   "rtf_p50": 0.6454,
+   "slow_sentences": [
+    {
+     "wall": "09:35:00",
+     "synth_rtf": 3.0897
+    }
+   ],
+   "reviewer_overlap": [],
+   "n_slow_inside_reviewer_overlap": 0,
+   "n_slow_outside_reviewer_overlap": 1,
+   "all_slow_inside_reviewer_overlap": false,
+   "lock_acquired_at": "2026-11-17 09:33:48",
+   "lock_content": "app 17044 2026-11-17 09:33:48 app114-zh",
+   "lock_content_at_release": "app 17044 2026-11-17 09:33:48 app114-zh",
+   "lock_waited_s": 0.0,
+   "tts_ready_rel_s": 61.2,
+   "asr_ready_s": 27.9,
+   "mt_ready_s": 34.0,
+   "n_queued_before_ready": 12,
+   "jsonl": {
+    "bytes": 256804,
+    "mtime": "2026-11-17 09:44:29",
+    "sha256": "c43098f7598af5a1894e6c46afbec388682410bc249252e32ab56f4dd857ff07",
+    "name": "_app591_sp5_cold_zh_run20261117-093348_tts_out.wav.tts.jsonl"
+   },
+   "acceptance_json": {
+    "bytes": 21616,
+    "mtime": "2026-11-17 09:44:35",
+    "sha256": "991f84dcd3aa6ee0ef3ab6faeae87efabced4b0493ab82d5baa815825b33c35b",
+    "name": "app591_acceptance_sp5_cold_zh_run20261117-093348.json"
+   }
+  },
+  "094715_zh": {
+   "date_from_play_wall_epoch": "2026-11-17",
+   "arm_window_wall": "09:47:52..09:57:26",
+   "n_sent": 164,
+   "n_slow_rtf_gt_1": 37,
+   "rtf_max": 2.2182,
+   "rtf_p50": 0.6654,
+   "slow_sentences": [
+    {
+     "wall": "09:47:52",
+     "synth_rtf": 2.2182
+    },
+    {
+     "wall": "09:49:07",
+     "synth_rtf": 1.4757
+    },
+    {
+     "wall": "09:49:13",
+     "synth_rtf": 1.1367
+    },
+    {
+     "wall": "09:49:14",
+     "synth_rtf": 2.064
+    },
+    {
+     "wall": "09:49:22",
+     "synth_rtf": 1.1
+    },
+    {
+     "wall": "09:49:35",
+     "synth_rtf": 1.0984
+    },
+    {
+     "wall": "09:49:39",
+     "synth_rtf": 1.6133
+    },
+    {
+     "wall": "09:49:46",
+     "synth_rtf": 1.2087
+    },
+    {
+     "wall": "09:50:03",
+     "synth_rtf": 1.1255
+    },
+    {
+     "wall": "09:50:10",
+     "synth_rtf": 1.0245
+    },
+    {
+     "wall": "09:50:21",
+     "synth_rtf": 1.0434
+    },
+    {
+     "wall": "09:50:30",
+     "synth_rtf": 1.1206
+    },
+    {
+     "wall": "09:50:39",
+     "synth_rtf": 1.0268
+    },
+    {
+     "wall": "09:50:47",
+     "synth_rtf": 1.0046
+    },
+    {
+     "wall": "09:50:50",
+     "synth_rtf": 1.2914
+    },
+    {
+     "wall": "09:51:10",
+     "synth_rtf": 1.1993
+    },
+    {
+     "wall": "09:51:11",
+     "synth_rtf": 1.3541
+    },
+    {
+     "wall": "09:51:21",
+     "synth_rtf": 1.1775
+    },
+    {
+     "wall": "09:51:28",
+     "synth_rtf": 1.0705
+    },
+    {
+     "wall": "09:51:31",
+     "synth_rtf": 1.3438
+    },
+    {
+     "wall": "09:51:39",
+     "synth_rtf": 1.1312
+    },
+    {
+     "wall": "09:51:43",
+     "synth_rtf": 1.1091
+    },
+    {
+     "wall": "09:51:47",
+     "synth_rtf": 1.2455
+    },
+    {
+     "wall": "09:52:01",
+     "synth_rtf": 1.0342
+    },
+    {
+     "wall": "09:52:09",
+     "synth_rtf": 1.0725
+    },
+    {
+     "wall": "09:52:18",
+     "synth_rtf": 1.2523
+    },
+    {
+     "wall": "09:52:25",
+     "synth_rtf": 1.7864
+    },
+    {
+     "wall": "09:52:31",
+     "synth_rtf": 1.1275
+    },
+    {
+     "wall": "09:52:41",
+     "synth_rtf": 1.3849
+    },
+    {
+     "wall": "09:52:47",
+     "synth_rtf": 1.0358
+    },
+    {
+     "wall": "09:53:01",
+     "synth_rtf": 1.6044
+    },
+    {
+     "wall": "09:53:03",
+     "synth_rtf": 1.2601
+    },
+    {
+     "wall": "09:53:12",
+     "synth_rtf": 1.1157
+    },
+    {
+     "wall": "09:53:18",
+     "synth_rtf": 1.0277
+    },
+    {
+     "wall": "09:53:28",
+     "synth_rtf": 1.0448
+    },
+    {
+     "wall": "09:53:54",
+     "synth_rtf": 1.1284
+    },
+    {
+     "wall": "09:53:59",
+     "synth_rtf": 1.6108
+    }
+   ],
+   "reviewer_overlap": [
+    {
+     "reviewer_session": "09:48:59..09:54:10",
+     "n_req": 62,
+     "overlap_clock": "09:48:59..09:54:10",
+     "overlap_s": 311,
+     "overlap_wall_epoch": [
+      1794880139.3454,
+      1794880450.3454
+     ]
+    }
+   ],
+   "n_slow_inside_reviewer_overlap": 36,
+   "n_slow_outside_reviewer_overlap": 1,
+   "all_slow_inside_reviewer_overlap": false,
+   "lock_acquired_at": "2026-11-17 09:47:15",
+   "lock_content": "app 30104 2026-11-17 09:47:15 app114-zh",
+   "lock_content_at_release": null,
+   "lock_waited_s": 0.0,
+   "tts_ready_rel_s": 33.0,
+   "asr_ready_s": 4.2,
+   "mt_ready_s": 8.6,
+   "n_queued_before_ready": 10,
+   "jsonl": {
+    "bytes": 257698,
+    "mtime": "2026-11-17 09:57:26",
+    "sha256": "0334334e8f0f6f38f9bfed6537ffa4b1d655eca63d4d9aa80f062357352581b0",
+    "name": "_app591_sp5_zh_run20261117-094715_tts_out.wav.tts.jsonl"
+   },
+   "acceptance_json": {
+    "bytes": 20664,
+    "mtime": "2026-11-17 09:57:32",
+    "sha256": "ecf214f413e03b44448d46278635767f0bd6ff1c057a4b703a85d76b5c96d119",
+    "name": "app591_acceptance_sp5_zh_run20261117-094715.json"
+   }
+  },
+  "095732_en": {
+   "date_from_play_wall_epoch": "2026-11-17",
+   "arm_window_wall": "09:58:06..10:07:41",
+   "n_sent": 164,
+   "n_slow_rtf_gt_1": 1,
+   "rtf_max": 1.7762,
+   "rtf_p50": 0.5552,
+   "slow_sentences": [
+    {
+     "wall": "09:58:06",
+     "synth_rtf": 1.7762
+    }
+   ],
+   "reviewer_overlap": [],
+   "n_slow_inside_reviewer_overlap": 0,
+   "n_slow_outside_reviewer_overlap": 1,
+   "all_slow_inside_reviewer_overlap": false,
+   "lock_acquired_at": "2026-11-17 09:57:32",
+   "lock_content": "app 24508 2026-11-17 09:57:32 app114-en",
+   "lock_content_at_release": "app 24508 2026-11-17 09:57:32 app114-en",
+   "lock_waited_s": 0.0,
+   "tts_ready_rel_s": 31.4,
+   "asr_ready_s": 3.8,
+   "mt_ready_s": 7.9,
+   "n_queued_before_ready": 10,
+   "jsonl": {
+    "bytes": 255481,
+    "mtime": "2026-11-17 10:07:42",
+    "sha256": "8cbfe03c05668a990d3fc5b0444d5999a3c01584ef1f3c0913a98a9d3400e931",
+    "name": "_app591_sp5_en_run20261117-095732_tts_out.wav.tts.jsonl"
+   },
+   "acceptance_json": {
+    "bytes": 20774,
+    "mtime": "2026-11-17 10:07:47",
+    "sha256": "d2a3feda89a400ee15eddcbabbf2ccb3262e7222a2aa13c654468e7b4193dda2",
+    "name": "app591_acceptance_sp5_en_run20261117-095732.json"
+   }
+  },
+  "100823_zh": {
+   "date_from_play_wall_epoch": "2026-11-17",
+   "arm_window_wall": "10:09:03..10:18:52",
+   "n_sent": 164,
+   "n_slow_rtf_gt_1": 48,
+   "rtf_max": 3.4516,
+   "rtf_p50": 0.6659,
+   "slow_sentences": [
+    {
+     "wall": "10:09:03",
+     "synth_rtf": 3.4516
+    },
+    {
+     "wall": "10:09:05",
+     "synth_rtf": 1.2907
+    },
+    {
+     "wall": "10:09:07",
+     "synth_rtf": 1.5275
+    },
+    {
+     "wall": "10:09:09",
+     "synth_rtf": 1.2672
+    },
+    {
+     "wall": "10:09:13",
+     "synth_rtf": 1.3195
+    },
+    {
+     "wall": "10:09:16",
+     "synth_rtf": 1.4755
+    },
+    {
+     "wall": "10:09:19",
+     "synth_rtf": 1.29
+    },
+    {
+     "wall": "10:09:23",
+     "synth_rtf": 1.3263
+    },
+    {
+     "wall": "10:09:32",
+     "synth_rtf": 1.039
+    },
+    {
+     "wall": "10:09:40",
+     "synth_rtf": 1.2145
+    },
+    {
+     "wall": "10:09:43",
+     "synth_rtf": 1.2191
+    },
+    {
+     "wall": "10:09:47",
+     "synth_rtf": 1.1031
+    },
+    {
+     "wall": "10:09:52",
+     "synth_rtf": 1.1
+    },
+    {
+     "wall": "10:10:00",
+     "synth_rtf": 1.0207
+    },
+    {
+     "wall": "10:10:02",
+     "synth_rtf": 1.9038
+    },
+    {
+     "wall": "10:10:18",
+     "synth_rtf": 1.0969
+    },
+    {
+     "wall": "10:10:20",
+     "synth_rtf": 2.2551
+    },
+    {
+     "wall": "10:10:27",
+     "synth_rtf": 1.3144
+    },
+    {
+     "wall": "10:10:32",
+     "synth_rtf": 1.1744
+    },
+    {
+     "wall": "10:10:40",
+     "synth_rtf": 1.1683
+    },
+    {
+     "wall": "10:10:49",
+     "synth_rtf": 1.2027
+    },
+    {
+     "wall": "10:10:57",
+     "synth_rtf": 1.1643
+    },
+    {
+     "wall": "10:11:03",
+     "synth_rtf": 1.0724
+    },
+    {
+     "wall": "10:11:05",
+     "synth_rtf": 1.601
+    },
+    {
+     "wall": "10:11:11",
+     "synth_rtf": 1.5428
+    },
+    {
+     "wall": "10:11:27",
+     "synth_rtf": 1.158
+    },
+    {
+     "wall": "10:11:32",
+     "synth_rtf": 1.0881
+    },
+    {
+     "wall": "10:11:35",
+     "synth_rtf": 1.288
+    },
+    {
+     "wall": "10:11:41",
+     "synth_rtf": 1.003
+    },
+    {
+     "wall": "10:11:47",
+     "synth_rtf": 1.1016
+    },
+    {
+     "wall": "10:11:59",
+     "synth_rtf": 1.1886
+    },
+    {
+     "wall": "10:12:07",
+     "synth_rtf": 1.1211
+    },
+    {
+     "wall": "10:12:18",
+     "synth_rtf": 1.0026
+    },
+    {
+     "wall": "10:12:27",
+     "synth_rtf": 1.1791
+    },
+    {
+     "wall": "10:12:36",
+     "synth_rtf": 1.1762
+    },
+    {
+     "wall": "10:12:45",
+     "synth_rtf": 1.1727
+    },
+    {
+     "wall": "10:12:48",
+     "synth_rtf": 1.302
+    },
+    {
+     "wall": "10:12:57",
+     "synth_rtf": 1.1593
+    },
+    {
+     "wall": "10:13:06",
+     "synth_rtf": 1.1513
+    },
+    {
+     "wall": "10:13:09",
+     "synth_rtf": 1.3815
+    },
+    {
+     "wall": "10:13:10",
+     "synth_rtf": 1.8806
+    },
+    {
+     "wall": "10:13:27",
+     "synth_rtf": 1.2079
+    },
+    {
+     "wall": "10:13:29",
+     "synth_rtf": 1.4342
+    },
+    {
+     "wall": "10:13:38",
+     "synth_rtf": 1.182
+    },
+    {
+     "wall": "10:13:43",
+     "synth_rtf": 1.0743
+    },
+    {
+     "wall": "10:13:53",
+     "synth_rtf": 1.1558
+    },
+    {
+     "wall": "10:14:01",
+     "synth_rtf": 1.1279
+    },
+    {
+     "wall": "10:14:08",
+     "synth_rtf": 1.1066
+    }
+   ],
+   "reviewer_overlap": [
+    {
+     "reviewer_session": "10:11:08..10:15:52",
+     "n_req": 82,
+     "overlap_clock": "10:11:08..10:15:52",
+     "overlap_s": 284,
+     "overlap_wall_epoch": [
+      1794881468.448,
+      1794881752.448
+     ]
+    },
+    {
+     "reviewer_session": "10:08:50..10:14:07",
+     "n_req": 68,
+     "overlap_clock": "10:09:03..10:14:07",
+     "overlap_s": 304,
+     "overlap_wall_epoch": [
+      1794881343.448,
+      1794881647.448
+     ]
+    }
+   ],
+   "n_slow_inside_reviewer_overlap": 48,
+   "n_slow_outside_reviewer_overlap": 0,
+   "all_slow_inside_reviewer_overlap": true,
+   "lock_acquired_at": "2026-11-17 10:08:23",
+   "lock_content": "app 3832 2026-11-17 10:08:23 app114-zh",
+   "lock_content_at_release": null,
+   "lock_waited_s": 0.0,
+   "tts_ready_rel_s": 34.3,
+   "asr_ready_s": 4.9,
+   "mt_ready_s": 9.5,
+   "n_queued_before_ready": 10,
+   "jsonl": {
+    "bytes": 257867,
+    "mtime": "2026-11-17 10:18:53",
+    "sha256": "918ef6b423c7619b681696b8e92b22acc862b453e29e788011ec16525db86595",
+    "name": "_app591_sp5_zh_run20261117-100823_tts_out.wav.tts.jsonl"
+   },
+   "acceptance_json": {
+    "bytes": 22411,
+    "mtime": "2026-11-17 10:18:59",
+    "sha256": "ad284921a7711a225774e1bdc7767fac7de576aefe549cd3f63f1a0bb30c24f9",
+    "name": "app591_acceptance_sp5_zh_run20261117-100823.json"
+   }
+  },
+  "101859_en": {
+   "date_from_play_wall_epoch": "2026-11-17",
+   "arm_window_wall": "10:19:33..10:29:10",
+   "n_sent": 164,
+   "n_slow_rtf_gt_1": 1,
+   "rtf_max": 2.0203,
+   "rtf_p50": 0.5709,
+   "slow_sentences": [
+    {
+     "wall": "10:19:33",
+     "synth_rtf": 2.0203
+    }
+   ],
+   "reviewer_overlap": [],
+   "n_slow_inside_reviewer_overlap": 0,
+   "n_slow_outside_reviewer_overlap": 1,
+   "all_slow_inside_reviewer_overlap": false,
+   "lock_acquired_at": "2026-11-17 10:18:59",
+   "lock_content": "app 24124 2026-11-17 10:18:59 app114-en",
+   "lock_content_at_release": "app 24124 2026-11-17 10:18:59 app114-en",
+   "lock_waited_s": 0.0,
+   "tts_ready_rel_s": 31.3,
+   "asr_ready_s": 4.4,
+   "mt_ready_s": 9.2,
+   "n_queued_before_ready": 10,
+   "jsonl": {
+    "bytes": 255808,
+    "mtime": "2026-11-17 10:29:10",
+    "sha256": "ca56027a3d6ed0052838f87e404ea4c984a20e81f5dcd409f85d3bd9f15285cb",
+    "name": "_app591_sp5_en_run20261117-101859_tts_out.wav.tts.jsonl"
+   },
+   "acceptance_json": {
+    "bytes": 22638,
+    "mtime": "2026-11-17 10:29:16",
+    "sha256": "d20a4386571432957cb6abb372d2d2092a49e4cbacc4475c5d9882411c77486c",
+    "name": "app591_acceptance_sp5_en_run20261117-101859.json"
+   }
+  },
+  "140853_zh": {
+   "date_from_play_wall_epoch": "2026-11-17",
+   "arm_window_wall": "14:10:43..14:19:28",
+   "n_sent": 164,
+   "n_slow_rtf_gt_1": 1,
+   "rtf_max": 3.6738,
+   "rtf_p50": 0.5785,
+   "slow_sentences": [
+    {
+     "wall": "14:10:43",
+     "synth_rtf": 3.6738
+    }
+   ],
+   "reviewer_overlap": [],
+   "n_slow_inside_reviewer_overlap": 0,
+   "n_slow_outside_reviewer_overlap": 1,
+   "all_slow_inside_reviewer_overlap": false,
+   "lock_acquired_at": "2026-11-17 14:08:53",
+   "lock_content": "app 12080 2026-11-17 14:08:53 app115-zh",
+   "lock_content_at_release": "app 12080 2026-11-17 14:08:53 app115-zh",
+   "lock_waited_s": 0.0,
+   "tts_ready_rel_s": 98.0,
+   "asr_ready_s": 22.5,
+   "mt_ready_s": 27.8,
+   "n_queued_before_ready": 23,
+   "jsonl": {
+    "bytes": 256726,
+    "mtime": "2026-11-17 14:19:29",
+    "sha256": "cef54e4aa5e6bba80d9a48adbddc8c8c56d3b78b39d3101f47cc28efa9841c5d",
+    "name": "_app591_spsp5_zh_run20261117-140853_tts_out.wav.tts.jsonl"
+   },
+   "acceptance_json": {
+    "bytes": 25555,
+    "mtime": "2026-11-17 14:19:34",
+    "sha256": "d27635a808d31be99819a8510e070cc02262cf51681e79188cd38439e2646e4a",
+    "name": "app591_acceptance_spsp5_zh_run20261117-140853.json"
+   }
+  }
+ }
+}

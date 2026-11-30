@@ -1,0 +1,105 @@
+{
+  "script": "_app120_build_minimvp_v11.py",
+  "task": "APP-120 §1：从 v2.5 全集裁剪 MiniMVP v1.1",
+  "ts": "2026-11-22 14:09:54",
+  "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5",
+  "dst": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1",
+  "version": "1.1",
+  "excludes": [
+    "models/decoder-gpu-int4",
+    "models/decoder-gpu-int8",
+    "models/decoder-npu-int4",
+    "models/decoder-npu-int8",
+    "models/encoder-fp16",
+    "models/encoder-int4",
+    "models/encoder-int8",
+    "models/embed_tokens_f16.npy",
+    "models/mt/mt2-int4sym-cw-q",
+    "cuda_env",
+    "models/tts_cuda",
+    "models/spk",
+    "models/tokenizer",
+    "ext/.runtime_deps",
+    "docs/CUDA_TTS.md",
+    "ACCEPTED.json"
+  ],
+  "extra_exclude": [
+    "models/spk",
+    "models/tokenizer",
+    "ext/.runtime_deps",
+    "docs/CUDA_TTS.md",
+    "ACCEPTED.json"
+  ],
+  "kept_files": 10904,
+  "kept_bytes": 6702048025,
+  "dropped_files": 37885,
+  "dropped_bytes": 19346365557,
+  "drop_reasons": {
+    "pycache": 3525,
+    "profile_exclude": 34344,
+    "blacklist_suffix": 2,
+    "compiled_blob_cache": 14
+  },
+  "manifest": {
+    "version": "1.1",
+    "files": 10904,
+    "bytes": 6702049338
+  },
+  "ext_version": "0.4.18",
+  "top_dirs": [
+    {
+      "name": "models",
+      "files": 84,
+      "bytes": 5926971291,
+      "gib": 5.52
+    },
+    {
+      "name": "python",
+      "files": 10638,
+      "bytes": 770581090,
+      "gib": 0.718
+    },
+    {
+      "name": "app",
+      "files": 40,
+      "bytes": 1927701,
+      "gib": 0.002
+    },
+    {
+      "name": ".runtime_deps",
+      "files": 82,
+      "bytes": 1283883,
+      "gib": 0.001
+    },
+    {
+      "name": "ext",
+      "files": 44,
+      "bytes": 882048,
+      "gib": 0.001
+    },
+    {
+      "name": "docs",
+      "files": 3,
+      "bytes": 210065,
+      "gib": 0.0
+    },
+    {
+      "name": "(根文件)",
+      "files": 10,
+      "bytes": 138516,
+      "gib": 0.0
+    },
+    {
+      "name": "tools",
+      "files": 1,
+      "bytes": 44696,
+      "gib": 0.0
+    },
+    {
+      "name": "results",
+      "files": 2,
+      "bytes": 8735,
+      "gib": 0.0
+    }
+  ]
+}

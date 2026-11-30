@@ -35,3 +35,6 @@
 #   —— 被**活文档** STATUS_APP.md 的「交付配置」表引用为 v2.5 包规模的来源，
 #      且 §217 companion 里公布了它的 sha256（87081f0d19c101e5…）⇒ 必须逐字节入库。
 /app118_pkg_size.json -text
+
+# ── APP-160 §1 提交前复核：已入库 app290 公布了本文件的磁盘原始 SHA256 ──
+/app283_app071_diag_evidence.json -text

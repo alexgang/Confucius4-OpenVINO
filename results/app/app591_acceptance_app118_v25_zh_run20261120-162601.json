@@ -1,0 +1,497 @@
+{
+ "purpose": "APP-114 §4：SpecialMVP 10 分钟整链验收（目标语言=zh）",
+ "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5",
+ "audio": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\test_audio\\clip_10min_0_600.wav",
+ "target_lang": "zh",
+ "run_id": "20261120-162601",
+ "artifact_prefix": "_app591_app118_v25_zh_run20261120-162601",
+ "artifact_note": "产物文件名带 run 编号（时间戳）⇒ **不覆盖**上一轮",
+ "target_lang_note": "中文目标：源=英文 SPE 片段 ⇒ `--translate zh`（英→中）",
+ "speed_cap_expected": 1.7,
+ "started": "2026-11-20 16:26:01",
+ "preflight": {
+  "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5",
+  "ok": true,
+  "speed_constants": {
+   "LAG_DEADZONE_S": 3.0,
+   "SPEED_PER_LAG_S": 0.025,
+   "SPEED_MIN": 1.0,
+   "SPEED_MAX": 1.7,
+   "LAG_HYSTERESIS_S": 2.0,
+   "MAX_STEP_CHANGE": 0.1,
+   "ZH_SPEED_MIN": 1.1,
+   "ZH_SPEED_MAX": 1.7
+  },
+  "speed_max_ok": true,
+  "gain_curve_unchanged": true,
+  "queue_overflow_s": null,
+  "queue_no_time_drop": true,
+  "has_clear_on_worker_failure": true,
+  "queue_probe_ok": true
+ },
+ "queue_probe": {
+  "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5",
+  "ok": true,
+  "overflow_s": null,
+  "n_pushed": 5,
+  "after_push": {
+   "n_pending": 5,
+   "n_drop_not_ready_overflow": 0
+  },
+  "after_300s_stale": {
+   "n_pending": 5,
+   "n_drop_not_ready_overflow": 0,
+   "n_drop_worker_failed": 0
+  },
+  "after_worker_failure": {
+   "n_pending": 0,
+   "n_drop_worker_failed": 5,
+   "n_cleared": 5
+  },
+  "log": "[TTS] 🔴 TTS worker 失败/退出（app591 probe）⇒ **清空排队 5 句**（累计 worker 失败丢弃 5 句；APP-114 §2.1：正常慢加载不按时间丢句，只有 worker 失败/退出才清空）",
+  "criterion": "入队 5 句 ⇒ 把入队时刻改到 300 s 前（> 旧阈值 120 s）⇒ 仍保留 5 句、丢弃 0；worker 失败 ⇒ 清空 5 句且计数 = 5"
+ },
+ "lock_evidence": {
+  "acquired": true,
+  "lock_content": "app 9584 2026-11-20 16:26:01 app118-v25-full-zh",
+  "acquired_at": "2026-11-20 16:26:01",
+  "acquired_at_epoch": 1795163161.544741,
+  "waited_s": 0.0,
+  "wait_history": [],
+  "released_at": "2026-11-20 16:45:08",
+  "released_at_epoch": 1795164308.0646708,
+  "lock_content_at_release": "app 9584 2026-11-20 16:26:01 app118-v25-full-zh"
+ },
+ "cmd": [
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5\\python\\python.exe",
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5\\app\\live_caption_app.py",
+  "--cli",
+  "--file",
+  "C:\\Users\\Trekker-PTL\\confucius4-openvino\\test_audio\\clip_10min_0_600.wav",
+  "--asr-device",
+  "GPU.0",
+  "--mt-device",
+  "GPU.0",
+  "--tts-device",
+  "GPU.0",
+  "--translate",
+  "zh",
+  "--tts",
+  "on",
+  "--tts-voice",
+  "A",
+  "--tts-out",
+  "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\_app591_app118_v25_zh_run20261120-162601_tts_out.wav"
+ ],
+ "cwd": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5",
+ "parallel_requested": "on",
+ "env_LIVECAP_TTS_PARALLEL": "(unset⇒on)",
+ "lock_watch": {
+  "interval_s": 10.0,
+  "started_at": "2026-11-20 16:26:01",
+  "stopped_at": "2026-11-20 16:45:07",
+  "n_samples": 114,
+  "n_events": 1,
+  "own_lock_content": "app 9584 2026-11-20 16:26:01 app118-v25-full-zh",
+  "n_foreign_events": 0,
+  "foreign_events": [],
+  "first_sample": {
+   "at": "2026-11-20 16:26:11",
+   "raw": "app 9584 2026-11-20 16:26:01 app118-v25-full-zh"
+  },
+  "last_sample": {
+   "at": "2026-11-20 16:45:02",
+   "raw": "app 9584 2026-11-20 16:26:01 app118-v25-full-zh"
+  },
+  "note": "🔴 报告项（APP-115 §3.2）：运行期间每 10 s 只读采样锁文件；`foreign_events` = 锁内容**不再是本作业**的时刻 ⇒ 锁被谁动过（内容里带模块名 + PID + 说明）。"
+ },
+ "lock_intact_at_run_end": true,
+ "lock_owner_at_run_end": "app 9584 2026-11-20 16:26:01 app118-v25-full-zh",
+ "rc": 1,
+ "rc_hex": "0x00000001",
+ "elapsed_s": 1140.1,
+ "run_window": {
+  "started": "2026-11-20 16:26:06",
+  "finished": "2026-11-20 16:45:06",
+  "audio": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\test_audio\\clip_10min_0_600.wav",
+  "audio_bytes": 19200044
+ },
+ "timing_valid": false,
+ "timing_invalid_reason": "synth_rtf P90=10.009 > 0.75（合成 RTF 异常 ⇒ 机器被占） ⇒ **计时类结论不成立**（计数类结论不受影响）",
+ "external_writes_during_run": [],
+ "gpu_apps_before": [
+  "17752, [Insufficient Permissions], [N/A]",
+  "22744, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CoreAI_cw5n1h2txyewy\\ClickToDo.exe, [N/A]",
+  "29432, C:\\Program Files\\WindowsApps\\AD2F1837.OMENCommandCenter_1101.2611.2.0_x64__v10z8vjag6ke6\\OmenCommandCenterApp\\OmenCommandCenterBackground.exe, [N/A]"
+ ],
+ "gpu_apps_after": [
+  "17752, [Insufficient Permissions], [N/A]",
+  "22744, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CoreAI_cw5n1h2txyewy\\ClickToDo.exe, [N/A]",
+  "29432, C:\\Program Files\\WindowsApps\\AD2F1837.OMENCommandCenter_1101.2611.2.0_x64__v10z8vjag6ke6\\OmenCommandCenterApp\\OmenCommandCenterBackground.exe, [N/A]"
+ ],
+ "gpu_note": "跑前/跑后 nvidia-smi 计算进程快照；**若出现非本作业的 PID ⇒ 有外部 GPU 任务**",
+ "artifacts": {
+  "_app591_app118_v25_zh_run20261120-162601_tts_out.wav": {
+   "exists": true,
+   "bytes": 7400204,
+   "sha256": "9d6cfee703a1008f16016bb0c9c23b9936952a772fef8161ba6376faad8cf669",
+   "mtime": 1795164306.6523674
+  },
+  "_app591_app118_v25_zh_run20261120-162601_tts_out.wav.tts.jsonl": {
+   "exists": true,
+   "bytes": 56734,
+   "sha256": "5832600fcf87ac9cd2a502b74650bb7ff5916f9adefd2fc21a2369a535fb359f",
+   "mtime": 1795164306.6543672
+  },
+  "_app591_app118_v25_zh_run20261120-162601_tts_out.wav.backlog_curve.csv": {
+   "exists": false
+  },
+  "_app591_app118_v25_zh_run20261120-162601.log": {
+   "exists": true,
+   "bytes": 118310,
+   "sha256": "eeb9ba341d2dcb652da16e7543df514f7a8aa05b0ec2ff80fa223cbdde979a45",
+   "mtime": 1795164306.3871882
+  }
+ },
+ "log_parse": {
+  "n_translations": 150,
+  "translation_lines_sample": [
+   "[译文] 大家早上好。",
+   "[译文] 早上好。",
+   "[译文] 让我们开始吧。"
+  ],
+  "tts_ready_log": {
+   "line_no": 54,
+   "text": "  [TTS] [TTS] [tts_engine] SpeakerLibrary 就绪：C:\\Users\\Trekker-PTL\\AppData\\Local\\Confucius4LiveCaption\\tts_speakers（0 个音色：无；内置音色走**只读回退**，**不复制**到用户目录）"
+  },
+  "app113_lines": [],
+  "final_stats_lines": [],
+  "tts_first_packet_lines": [],
+  "cuda_ready_lines": [],
+  "model_done_lines": [
+   "  [TTS] [TTS] [tts_engine] 模型加载完成（5.3 s）",
+   "  [TTS] [TTS] [tts_worker] 模型加载完成 11.8s"
+  ],
+  "e2e_lines": [],
+  "queue_log_count": 1,
+  "queue_log_sample": [
+   "  [TTS] [TTS] 语音模型**首次准备中** ⇒ 本句**排队等待**（APP-113 §1：不丢句；已排队 1 句）"
+  ],
+  "flush_log_lines": [
+   "  [TTS] [TTS] 语音模型就绪（相对启动 +39.4 s）（APP-113 §1：开始补发积压句）",
+   "[TTS] 语音模型就绪 ⇒ 补发积压的 4 句（APP-113 §1）"
+  ],
+  "overflow_log_lines": [],
+  "asr_load_lines": [
+   "[gpu_int8] 加载 24.4 s，设备 GPU.0，识别语种 自动检测"
+  ],
+  "mt_ready_lines": [
+   "  [翻译] 翻译模型就绪（自动 · INT8-CW 模型（默认） · GPU.0，加载 3.0 s）"
+  ],
+  "worker_failure_lines": [],
+  "n_lines_total": 1711
+ },
+ "stdout_tail": "[TTS] [TTS] [tts_worker] APP-042 定速：出队 lag=810.493 s ⇒ speed=1.2000（lang=zh）\n  [TTS] [TTS] [tts_worker] APP-061③c 倍速封顶：speed 1.2000 ⇒ 1.1000（r_recent=5.457 ⇒ 1/r=0.1832；合成跟不上 ⇒ 不抽空缓冲）\n  [TTS] [TTS] 首包分段 id=30：排队 0.000 s + 合成 2.351 s\n  [TTS] [TTS] [tts_worker] 合成遥测 id=30 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=88320 parts=6 peak=0.5148 rms_dbfs=-18.3 nan_inf=0 cb_delta=450 read_delta=2400 underflow_delta=448 ring=1680/72000 consumed=-\n  [TTS] [TTS] 遥测 id=30 peak=0.514754 rms_dbfs=-18.31 read_delta=2400 consumed=None\n  [TTS] [TTS] [tts_worker] 🔴 ⇒ 已回落到预设 A（不静默）（原因：no_spk_label）\n  [TTS] [TTS] [tts_worker] APP-042 定速：出队 lag=816.869 s ⇒ speed=1.2000（lang=zh）\n  [TTS] [TTS] [tts_worker] APP-061③c 倍速封顶：speed 1.2000 ⇒ 1.1000（r_recent=5.655 ⇒ 1/r=0.1768；合成跟不上 ⇒ 不抽空缓冲）\n  [TTS] [TTS] 首包分段 id=31：排队 0.000 s + 合成 2.352 s\n  [TTS] [TTS] [tts_worker] 合成遥测 id=31 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=215040 parts=14 peak=0.5250 rms_dbfs=-19.2 nan_inf=0 cb_delta=860 read_delta=1680 underflow_delta=859 ring=2400/72000 consumed=-\n  [TTS] [TTS] 遥测 id=31 peak=0.525036 rms_dbfs=-19.24 read_delta=1680 consumed=None\n  [TTS] [TTS] [tts_worker] 🔴 ⇒ 已回落到预设 A（不静默）（原因：no_spk_label）\n  [TTS] [TTS] [tts_worker] APP-042 定速：出队 lag=853.570 s ⇒ speed=1.2000（lang=zh）\n  [TTS] [TTS] [tts_worker] APP-061③c 倍速封顶：speed 1.2000 ⇒ 1.1000（r_recent=4.168 ⇒ 1/r=0.2399；合成跟不上 ⇒ 不抽空缓冲）\n  [TTS] [TTS] 首包分段 id=32：排队 0.000 s + 合成 1.997 s\n  [TTS] [TTS] [tts_worker] 合成遥测 id=32 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=26880 parts=2 peak=0.5648 rms_dbfs=-14.8 nan_inf=0 cb_delta=100 read_delta=2400 underflow_delta=98 ring=1680/72000 consumed=-\n  [TTS] [TTS] 遥测 id=32 peak=0.564847 rms_dbfs=-14.79 read_delta=2400 consumed=None\n  [TTS] [TTS] [tts_worker] 🔴 ⇒ 已回落到预设 A（不静默）（原因：no_spk_label）\n  [TTS] [TTS] [tts_worker] APP-042 定速：出队 lag=848.959 s ⇒ speed=1.2000（lang=zh）\n  [TTS] [TTS] [tts_worker] APP-061③c 倍速封顶：speed 1.2000 ⇒ 1.1000（r_recent=4.113 ⇒ 1/r=0.2431；合成跟不上 ⇒ 不抽空缓冲）\n  [TTS] [TTS] 首包分段 id=33：排队 0.000 s + 合成 1.974 s\n  [TTS] [TTS] [tts_worker] 合成遥测 id=33 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=140160 parts=10 peak=0.5764 rms_dbfs=-18.6 nan_inf=0 cb_delta=622 read_delta=1680 underflow_delta=621 ring=1680/72000 consumed=-\n  [TTS] [TTS] 遥测 id=33 peak=0.576399 rms_dbfs=-18.57 read_delta=1680 consumed=None\n  [TTS] [TTS] [tts_worker] 🔴 ⇒ 已回落到预设 A（不静默）（原因：no_spk_label）\n  [TTS] [TTS] [tts_worker] APP-042 定速：出队 lag=875.470 s ⇒ speed=1.2000（lang=zh）\n  [TTS] [TTS] [tts_worker] APP-061③c 倍速封顶：speed 1.2000 ⇒ 1.1000（r_recent=4.241 ⇒ 1/r=0.2358；合成跟不上 ⇒ 不抽空缓冲）\n  [TTS] [TTS] 首包分段 id=34：排队 0.000 s + 合成 2.316 s\n  [TTS] [TTS] [tts_worker] 合成遥测 id=34 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=159360 parts=11 peak=0.6303 rms_dbfs=-17.8 nan_inf=0 cb_delta=695 read_delta=1680 underflow_delta=694 ring=2400/72000 consumed=-\n  [TTS] [TTS] 遥测 id=34 peak=0.63026 rms_dbfs=-17.75 read_delta=1680 consumed=None\n  [TTS] [TTS] [tts_worker] 🔴 ⇒ 已回落到预设 A（不静默）（原因：no_spk_label）\n  [TTS] [TTS] [tts_worker] APP-042 定速：出队 lag=892.321 s ⇒ speed=1.2000（lang=zh）\n  [TTS] [TTS] [tts_worker] APP-061③c 倍速封顶：speed 1.2000 ⇒ 1.1000（r_recent=4.367 ⇒ 1/r=0.2290；合成跟不上 ⇒ 不抽空缓冲）\n  [TTS] [TTS] 首包分段 id=35：排队 0.000 s + 合成 2.328 s\n  [TTS] [TTS] [tts_worker] 合成遥测 id=35 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=136320 parts=9 peak=0.6260 rms_dbfs=-17.5 nan_inf=0 cb_delta=581 read_delta=2400 underflow_delta=579 ring=2400/72000 consumed=-\n  [TTS] [TTS] 遥测 id=35 peak=0.626011 rms_dbfs=-17.53 read_delta=2400 consumed=None\n  [TTS] [TTS] [tts_worker] 🔴 ⇒ 已回落到预设 A（不静默）（原因：no_spk_label）\n  [TTS] [TTS] [tts_worker] APP-042 定速：出队 lag=917.144 s ⇒ speed=1.2000（lang=zh）\n  [TTS] [TTS] [tts_worker] APP-061③c 倍速封顶：speed 1.2000 ⇒ 1.1000（r_recent=4.436 ⇒ 1/r=0.2254；合成跟不上 ⇒ 不抽空缓冲）\n  [TTS] [TTS] 首包分段 id=36：排队 0.000 s + 合成 2.001 s\n",
+ "stderr_tail": "[device] ⚠️ ASR 与 MT 都放在 GPU.0 ⇒ 长时间运行可能报 CL_OUT_OF_RESOURCES（GPU 资源耗尽）。建议把 ASR 放 NPU（--asr-device NPU）。\nNone of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.\n",
+ "app113": {},
+ "telemetry_dup_ids": {
+  "n_dup_ids": 0,
+  "sample": {}
+ },
+ "telemetry": {
+  "n_rows": 36,
+  "n_dropped_worker": 0,
+  "n_drop_not_ready_overflow": 0,
+  "n_drop_worker_failed": 0,
+  "n_drop_total_any_reason": 0,
+  "n_played": 36,
+  "dropped_ids": [],
+  "dropped_reasons": [],
+  "speed_p50": 1.1,
+  "speed_p95": 1.1,
+  "speed_max": 1.1,
+  "speed_min": 1.1,
+  "speed_mean": 1.1,
+  "speed_gain_mean": 1.0947,
+  "n_speed_ge_1_6": 0,
+  "n_speed_ge_1_7": 0,
+  "n_speed_ge_1_8": 0,
+  "n_speed_ge_2_0": 0,
+  "n_speed_at_floor_1_10": 36,
+  "rtf_ewma_min": 4.1135,
+  "rtf_ewma_max": 9.5041,
+  "rtf_ewma_mean": 7.4387,
+  "synth_rtf_n": 36,
+  "synth_rtf_p50": 6.4348,
+  "synth_rtf_p90": 10.0089,
+  "synth_rtf_max": 15.9721,
+  "synth_rtf_min": 3.2281,
+  "synth_rtf_n_gt_1": 36,
+  "synth_rtf_n_ge_0_75": 36,
+  "play_lag_max": 917.142,
+  "play_lag_p95": 882.8798,
+  "play_lag_end": 917.142,
+  "n_speed_floor_conflict": 35
+ },
+ "speed_histogram": {
+  "n": 36,
+  "step": 0.05,
+  "bins": [
+   {
+    "speed_bin": 1.1,
+    "n": 36
+   }
+  ],
+  "n_distinct_bins": 1,
+  "max": 1.1,
+  "n_at_max": 36,
+  "p95": 1.1,
+  "p95_equals_max": true,
+  "why_p95_equals_max": "P95 == max ⇒ 排序后第 95 百分位落在**最高倍率那一档**：本臂 **36/36 句都停在同一个最高倍率 1.1000×** ⇒ 该档占比 100.0 % ⇒ P95 与 max 必然相等（不是统计口径错）。",
+  "top15_sorted_desc": [
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1,
+   1.1
+  ],
+  "top15_note": "排序后的前 15 个逐句倍率（降序）⇒ 可直接核对 P95/max。"
+ },
+ "sentence_counts": {
+  "n_translations": 150,
+  "n_translations_source": "run log 里 [译文]/[修正译文] 行计数",
+  "n_queued_before_ready": null,
+  "n_flushed": null,
+  "n_submitted_worker": 36,
+  "n_drop_total_any_reason": 0,
+  "reconciliation_expr": "150（译文）== 36（进 TTS）+ 0（丢弃）",
+  "reconciliation_ok": false,
+  "queue_flush_expr": "None（就绪前排队）== None（已补发）",
+  "queue_flush_ok": true
+ },
+ "tts_ready": {
+  "app113_rel_s": null,
+  "proc_elapsed_at_print_s": null,
+  "asr_ready_s": null,
+  "mt_ready_s": null,
+  "parallel": null,
+  "log_line": {
+   "line_no": 54,
+   "text": "  [TTS] [TTS] [tts_engine] SpeakerLibrary 就绪：C:\\Users\\Trekker-PTL\\AppData\\Local\\Confucius4LiveCaption\\tts_speakers（0 个音色：无；内置音色走**只读回退**，**不复制**到用户目录）"
+  },
+  "cuda_ready_lines": [],
+  "model_done_lines": [
+   "  [TTS] [TTS] [tts_engine] 模型加载完成（5.3 s）",
+   "  [TTS] [TTS] [tts_worker] 模型加载完成 11.8s"
+  ],
+  "e2e_lines": [],
+  "asr_load_lines": [
+   "[gpu_int8] 加载 24.4 s，设备 GPU.0，识别语种 自动检测"
+  ],
+  "mt_ready_lines": [
+   "  [翻译] 翻译模型就绪（自动 · INT8-CW 模型（默认） · GPU.0，加载 3.0 s）"
+  ]
+ },
+ "backlog_cleared_rel_s": null,
+ "backlog_cleared_lag_kind": null,
+ "checks": [
+  {
+   "name": "丢句数（任何原因）= 0",
+   "pass": true,
+   "detail": "worker丢弃=0 + 溢出丢弃=0 + worker失败丢弃=0"
+  },
+  {
+   "name": "译文句数 == 进 TTS 句数 + 丢弃总数（无其它丢失路径）",
+   "pass": false,
+   "detail": "150（译文）== 36（进 TTS）+ 0（丢弃）"
+  },
+  {
+   "name": "就绪前排队的句子**全部补发**（一句不丢）",
+   "pass": true,
+   "detail": "None（就绪前排队）== None（已补发）"
+  },
+  {
+   "name": "倍率 max ≤ 1.70（APP-114 §1）",
+   "pass": true,
+   "detail": "max=1.1 p50=1.1 p95=1.1"
+  },
+  {
+   "name": "退出码 0",
+   "pass": false,
+   "detail": "rc=1"
+  },
+  {
+   "name": "产出齐备（wav + 逐句 jsonl + 积压曲线）",
+   "pass": false,
+   "detail": "_app591_app118_v25_zh_run20261120-162601_tts_out.wav,_app591_app118_v25_zh_run20261120-162601_tts_out.wav.tts.jsonl,_app591_app118_v25_zh_run20261120-162601_tts_out.wav.backlog_curve.csv"
+  },
+  {
+   "name": "逐句 jsonl **无重复 id**（未混入上一轮的行）",
+   "pass": true,
+   "detail": "重复 id 数=0（[]）"
+  },
+  {
+   "name": "TTS 就绪时刻已记录",
+   "pass": false,
+   "detail": "TTS就绪=None s（相对进程启动；收尾时进程已运行 None s）"
+  },
+  {
+   "name": "积压清空时刻（**报告项**：APP-114 §4「lag 数字只报告、不设判定门槛」）",
+   "pass": true,
+   "report_only": true,
+   "detail": "积压清空=None s（口径 None；末句播放滞后 917.142 s；lag max=917.142 s）"
+  },
+  {
+   "name": "ASR/TTS 并行生效（并行=on）",
+   "pass": false,
+   "detail": "parallel=None（请求=on）"
+  },
+  {
+   "name": "preflight：被测包的语速上限=1.70 / 队列不按时间丢句",
+   "pass": true,
+   "detail": "speed_constants={'LAG_DEADZONE_S': 3.0, 'SPEED_PER_LAG_S': 0.025, 'SPEED_MIN': 1.0, 'SPEED_MAX': 1.7, 'LAG_HYSTERESIS_S': 2.0, 'MAX_STEP_CHANGE': 0.1, 'ZH_SPEED_MIN': 1.1, 'ZH_SPEED_MAX': 1.7} queue_overflow_s=None"
+  },
+  {
+   "name": "队列行为探针（§2.1）：300 s 过期仍不丢句；worker 失败才清空",
+   "pass": true,
+   "detail": "300s后保留=5 丢弃=0；worker失败清空=5 计数=5"
+  },
+  {
+   "name": "放锁时锁内容是否还是本作业（**报告项**：APP-115 §3.2）",
+   "pass": true,
+   "report_only": true,
+   "detail": "放锁时锁内容='app 9584 2026-11-20 16:26:01 app118-v25-full-zh' ⇒ 仍是本作业(PID 9584)=**True**；运行期间锁看门狗：采样 114 次 / 内容变动 1 次 / **非本作业的内容变动 0 次**"
+  },
+  {
+   "name": "synth_rtf 中位 / P90（**报告项**：APP-115 §3.2；判定线 P90≤0.75）",
+   "pass": true,
+   "report_only": true,
+   "detail": "synth_rtf 中位=6.4348 P90=10.0089 max=15.9721；RTF>1 的句数=36 / 共 36 句"
+  }
+ ],
+ "reports": [
+  {
+   "name": "积压清空时刻（**报告项**：APP-114 §4「lag 数字只报告、不设判定门槛」）",
+   "pass": true,
+   "report_only": true,
+   "detail": "积压清空=None s（口径 None；末句播放滞后 917.142 s；lag max=917.142 s）"
+  },
+  {
+   "name": "放锁时锁内容是否还是本作业（**报告项**：APP-115 §3.2）",
+   "pass": true,
+   "report_only": true,
+   "detail": "放锁时锁内容='app 9584 2026-11-20 16:26:01 app118-v25-full-zh' ⇒ 仍是本作业(PID 9584)=**True**；运行期间锁看门狗：采样 114 次 / 内容变动 1 次 / **非本作业的内容变动 0 次**"
+  },
+  {
+   "name": "synth_rtf 中位 / P90（**报告项**：APP-115 §3.2；判定线 P90≤0.75）",
+   "pass": true,
+   "report_only": true,
+   "detail": "synth_rtf 中位=6.4348 P90=10.0089 max=15.9721；RTF>1 的句数=36 / 共 36 句"
+  }
+ ],
+ "n_fail": 5,
+ "verdict": "FAIL",
+ "required_report": {
+  "speed_p50": 1.1,
+  "speed_p95": 1.1,
+  "speed_max": 1.1,
+  "n_speed_ge_1_6": 0,
+  "n_speed_ge_1_7": 0,
+  "play_lag_max": 917.142,
+  "play_lag_end": 917.142,
+  "backlog_cleared_rel_s": null,
+  "backlog_cleared_lag_kind": null,
+  "tts_ready_rel_s": null,
+  "asr_ready_s": null,
+  "mt_ready_s": null,
+  "sidecar_load_line": null,
+  "timing_valid": false,
+  "external_writes_during_run": [],
+  "gpu_apps_before": [
+   "17752, [Insufficient Permissions], [N/A]",
+   "22744, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CoreAI_cw5n1h2txyewy\\ClickToDo.exe, [N/A]",
+   "29432, C:\\Program Files\\WindowsApps\\AD2F1837.OMENCommandCenter_1101.2611.2.0_x64__v10z8vjag6ke6\\OmenCommandCenterApp\\OmenCommandCenterBackground.exe, [N/A]"
+  ],
+  "gpu_apps_after": [
+   "17752, [Insufficient Permissions], [N/A]",
+   "22744, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CoreAI_cw5n1h2txyewy\\ClickToDo.exe, [N/A]",
+   "29432, C:\\Program Files\\WindowsApps\\AD2F1837.OMENCommandCenter_1101.2611.2.0_x64__v10z8vjag6ke6\\OmenCommandCenterApp\\OmenCommandCenterBackground.exe, [N/A]"
+  ],
+  "note": "lag / 积压清空**只报告**（APP-114 §4：追赶会变慢，lag 数字不设判定门槛）⇒ 判定项只有 丢句=0 / 译文==进TTS / 排队==补发 / max≤1.70 / rc=0 / 产出齐备 / 无重复 id / 就绪时刻已记录 / 并行生效 / preflight / 队列探针。｜**APP-115 §3.2**：新增两项报告项（放锁时锁内容是否还是本作业 / synth_rtf 中位+P90）；`timing_valid` 另加两条条件（锁未丢 + RTF P90≤0.75）⇒ 计时类结论只在锁未被动过且 RTF 正常时成立。",
+  "timing_invalid_reason": "synth_rtf P90=10.009 > 0.75（合成 RTF 异常 ⇒ 机器被占） ⇒ **计时类结论不成立**（计数类结论不受影响）",
+  "lock_content_at_release": "app 9584 2026-11-20 16:26:01 app118-v25-full-zh",
+  "lock_at_release_is_own_job": true,
+  "synth_rtf_p50": 6.4348,
+  "synth_rtf_p90": 10.0089,
+  "synth_rtf_max": 15.9721,
+  "synth_rtf_n_gt_1": 36,
+  "synth_rtf_n": 36,
+  "lock_watch_events": []
+ },
+ "fast_samples": {
+  "target_band": [
+   1.6,
+   1.7
+  ],
+  "n_played_rows": 36,
+  "n_in_band": 0,
+  "n_made": 3,
+  "fell_back_to_top_speed": true,
+  "samples": [
+   {
+    "file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\_app591_fast_samples\\_app591_app118_v25_zh_run20261120-162601_fast_id0_speed1_10.wav",
+    "bytes": 53324,
+    "sha256": "bfa87a09c16c4a663b0a16804d93b7c6e2738d314cd597a21031c513a42009f8",
+    "id": 0,
+    "speed": 1.1,
+    "speed_label": "真实倍率 1.1000×",
+    "in_target_band": false,
+    "text": "大家早上好。",
+    "t0": 0.0,
+    "t1": 1.11,
+    "out_dur_s": 1.11,
+    "play_lag_s": 19.755
+   },
+   {
+    "file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\_app591_fast_samples\\_app591_app118_v25_zh_run20261120-162601_fast_id1_speed1_10.wav",
+    "bytes": 49004,
+    "sha256": "92a4227eb01fa801f35b07d5d2b3181df845c7035251b3da7175058b26850bde",
+    "id": 1,
+    "speed": 1.1,
+    "speed_label": "真实倍率 1.1000×",
+    "in_target_band": false,
+    "text": "早上好。",
+    "t0": 1.11,
+    "t1": 2.13,
+    "out_dur_s": 1.02,
+    "play_lag_s": 28.667
+   },
+   {
+    "file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\_app591_fast_samples\\_app591_app118_v25_zh_run20261120-162601_fast_id2_speed1_10.wav",
+    "bytes": 60524,
+    "sha256": "2f41c10fc95a55b86036095ca6a13735f6acd841c3673ecc183f87cbc4b07b27",
+    "id": 2,
+    "speed": 1.1,
+    "speed_label": "真实倍率 1.1000×",
+    "in_target_band": false,
+    "text": "让我们开始吧。",
+    "t0": 2.13,
+    "t1": 3.39,
+    "out_dur_s": 1.26,
+    "play_lag_s": 41.79
+   }
+  ],
+  "note": "目标档 **1.60–1.70×** 命中 **0 句** ⇒ 抽出 3 段（文件名与 speed 字段均为**真实倍率**）。　🔴 **本臂没有任何一句落在目标档** ⇒ 抽的是「倍率最高的 3 句」（真实倍率见各样本 speed / speed_label）⇒ **不得**当作「1.6–1.7× 的样本」解读。"
+ },
+ "finished": "2026-11-20 16:45:07"
+}

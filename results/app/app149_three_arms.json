@@ -1,0 +1,279 @@
+{
+  "generated_at": "2026-11-26 19:14:24",
+  "candidate": "C:/Users/Trekker-PTL/Confucius4_LiveCaption_MiniMVP_v1.2.candidate",
+  "media": "C:/Users/Trekker-PTL/confucius4-openvino/test_audio/clip_10min_0_600.wav",
+  "media_duration_sec": 600,
+  "drain_cap_sec": 300,
+  "gate_all_pass": false,
+  "arms": [
+    {
+      "arm": "bgkeep_off",
+      "bg_off": true,
+      "voice": "A",
+      "rc": 0,
+      "elapsed_s": 665.7,
+      "env": "EXT_TTS_DEVICE=NPU|EXT_MT_DEVICE=GPU.0",
+      "json": "C:/Users/Trekker-PTL/shared/bgkeep/e2e_app149\\three_arms\\bgkeep_off\\bgkeep_off_1\\bgkeep_e2e.json",
+      "dubs": 123,
+      "n_submitted": 123,
+      "n_emitted": 123,
+      "n_error": 0,
+      "n_pending": 0,
+      "asr_segments": 123,
+      "mt_segments": 123,
+      "tts_segments": 123,
+      "n_pending_at_media_end": 8,
+      "n_pending_after_drain": 8,
+      "drained_to_zero": false,
+      "drain_elapsed_sec": 10.02,
+      "timing_valid": true,
+      "stats_timeout_count": 1,
+      "dub_late_max": 54.535,
+      "dub_late_p90": 22.247,
+      "synth_rtf": 0.8889,
+      "n_segments_with_tts": 123,
+      "peak_ws_mb": null,
+      "clone_reasons": {},
+      "bg_state": "off",
+      "speaker": {
+        "n_speakers": 0,
+        "n_pending_unassigned": 123,
+        "n_final_without_spk": 246,
+        "clean_sec_required": 3.0,
+        "preset_voice": "A",
+        "blocking_diarization": false
+      },
+      "log_ready": [
+        "[bridge 18:40:42] ✅ 模型加载完成（ASR/MT/TTS 就绪，耗时 17.53 秒）"
+      ],
+      "err_ready": [
+        "[ext-engine] ASR 就绪（Qwen3-ASR 0.6B INT8 @ GPU.0，5.8s）",
+        "[ext-engine] MT 就绪（Hy-MT3 INT8 @ GPU.0，2.7s）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（speaker_encoder）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@64）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@128）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@256）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@384）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@512）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（tokenizer_decoder@38）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine] SpeakerLibrary 就绪：C:\\Users\\Trekker-PTL\\AppData\\Local\\Confucius4LiveCaption\\tts_speakers（0 个音色：无；内置音色走**只读回退**，**不复制**到用户目录）",
+        "[ext-engine] TTS 就绪（Qwen3-TTS @ NPU，8.7s）",
+        "[ext-engine] [tts_engine] speaker embedding 就绪：C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.2.candidate\\models\\qwen3tts\\voices\\preset_A.wav -> (1, 1024)",
+        "[ext-engine] 预设音色 A embedding 就绪：shape=(1, 1024)"
+      ],
+      "lock_events": [
+        {
+          "ev": "lock_acquired",
+          "ts": "2026-11-26T18:40:23",
+          "tag": "app e2e drain 2026-11-26T18:40:23 pid=16652",
+          "waited_s": 0
+        },
+        {
+          "ev": "arm_done",
+          "arm": "bgkeep_off_1",
+          "rc": 2,
+          "elapsed_s": 665,
+          "lock_lost": 0
+        },
+        {
+          "ev": "lock_released",
+          "ts": "2026-11-26T18:51:29"
+        }
+      ],
+      "gate_pass": false
+    },
+    {
+      "arm": "bgkeep_on",
+      "bg_off": false,
+      "voice": "A",
+      "rc": 0,
+      "elapsed_s": 701.1,
+      "env": "EXT_TTS_DEVICE=NPU|EXT_MT_DEVICE=GPU.0",
+      "json": "C:/Users/Trekker-PTL/shared/bgkeep/e2e_app149\\three_arms\\bgkeep_on\\bgkeep_on_1\\bgkeep_e2e.json",
+      "dubs": 96,
+      "n_submitted": 121,
+      "n_emitted": 95,
+      "n_error": 0,
+      "n_pending": 26,
+      "asr_segments": 95,
+      "mt_segments": 95,
+      "tts_segments": 95,
+      "n_pending_at_media_end": 26,
+      "n_pending_after_drain": 26,
+      "drained_to_zero": false,
+      "drain_elapsed_sec": 10.02,
+      "timing_valid": true,
+      "stats_timeout_count": 1,
+      "dub_late_max": 108.336,
+      "dub_late_p90": 93.664,
+      "synth_rtf": null,
+      "n_segments_with_tts": null,
+      "peak_ws_mb": null,
+      "clone_reasons": {},
+      "bg_state": "ok",
+      "speaker": {
+        "n_speakers": 0,
+        "n_pending_unassigned": 96,
+        "n_final_without_spk": 192,
+        "clean_sec_required": 3.0,
+        "preset_voice": "A",
+        "blocking_diarization": false
+      },
+      "log_ready": [
+        "[bridge 18:52:16] ✅ 模型加载完成（ASR/MT/TTS 就绪，耗时 43.14 秒）"
+      ],
+      "err_ready": [
+        "[ext-engine] ASR 就绪（Qwen3-ASR 0.6B INT8 @ GPU.0，20.9s）",
+        "[ext-engine] MT 就绪（Hy-MT3 INT8 @ GPU.0，2.9s）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（speaker_encoder）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@64）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@128）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@256）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@384）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@512）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（tokenizer_decoder@38）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine] SpeakerLibrary 就绪：C:\\Users\\Trekker-PTL\\AppData\\Local\\Confucius4LiveCaption\\tts_speakers（0 个音色：无；内置音色走**只读回退**，**不复制**到用户目录）",
+        "[ext-engine] TTS 就绪（Qwen3-TTS @ NPU，18.6s）",
+        "[ext-engine] [tts_engine] speaker embedding 就绪：C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.2.candidate\\models\\qwen3tts\\voices\\preset_A.wav -> (1, 1024)",
+        "[ext-engine] 预设音色 A embedding 就绪：shape=(1, 1024)"
+      ],
+      "lock_events": [
+        {
+          "ev": "lock_acquired",
+          "ts": "2026-11-26T18:51:29",
+          "tag": "app e2e drain 2026-11-26T18:51:29 pid=26744",
+          "waited_s": 0
+        },
+        {
+          "ev": "arm_done",
+          "arm": "bgkeep_on_1",
+          "rc": 2,
+          "elapsed_s": 700,
+          "lock_lost": 0
+        },
+        {
+          "ev": "lock_released",
+          "ts": "2026-11-26T19:03:10"
+        }
+      ],
+      "gate_pass": false
+    },
+    {
+      "arm": "bgkeep_on_clone",
+      "bg_off": false,
+      "voice": "clone",
+      "rc": 0,
+      "elapsed_s": 674.0,
+      "env": "EXT_TTS_DEVICE=NPU|EXT_MT_DEVICE=GPU.0",
+      "json": "C:/Users/Trekker-PTL/shared/bgkeep/e2e_app149\\three_arms\\bgkeep_on_clone\\bgkeep_on_clone_1\\bgkeep_e2e.json",
+      "dubs": 121,
+      "n_submitted": 168,
+      "n_emitted": 121,
+      "n_error": 0,
+      "n_pending": 47,
+      "asr_segments": 120,
+      "mt_segments": 120,
+      "tts_segments": 120,
+      "n_pending_at_media_end": 47,
+      "n_pending_after_drain": 47,
+      "drained_to_zero": false,
+      "drain_elapsed_sec": 10.04,
+      "timing_valid": true,
+      "stats_timeout_count": 1,
+      "dub_late_max": 159.124,
+      "dub_late_p90": 129.895,
+      "synth_rtf": null,
+      "n_segments_with_tts": null,
+      "peak_ws_mb": null,
+      "clone_reasons": {
+        "self_ref_unvoiced": 2,
+        "self_ref": 1,
+        "guard_no_emb": 1,
+        "timeout": 6,
+        "label": 61,
+        "tts_nearest": 1,
+        "guard_keep": 72,
+        "fallback": 2,
+        "provisional": 159,
+        "guard_short": 48,
+        "gender_keep": 2
+      },
+      "bg_state": "ok",
+      "speaker": {
+        "n_speakers": 0,
+        "n_pending_unassigned": 122,
+        "n_final_without_spk": 244,
+        "clean_sec_required": 3.0,
+        "preset_voice": "A",
+        "blocking_diarization": false
+      },
+      "log_ready": [
+        "[bridge 19:03:30] ✅ 模型加载完成（ASR/MT/TTS 就绪，耗时 18.98 秒）"
+      ],
+      "err_ready": [
+        "[ext-engine] ASR 就绪（Qwen3-ASR 0.6B INT8 @ GPU.0，6.6s）",
+        "[ext-engine] MT 就绪（Hy-MT3 INT8 @ GPU.0，2.6s）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（speaker_encoder）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@64）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@128）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@256）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@384）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（talker@512）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine_patch] NPU turbo 已生效：YES（tokenizer_decoder@38）",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[ext-engine] [tts_engine] SpeakerLibrary 就绪：C:\\Users\\Trekker-PTL\\AppData\\Local\\Confucius4LiveCaption\\tts_speakers（0 个音色：无；内置音色走**只读回退**，**不复制**到用户目录）",
+        "[ext-engine] TTS 就绪（Qwen3-TTS @ NPU，9.3s）",
+        "[ext-engine] [tts_engine] speaker embedding 就绪：C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.2.candidate\\models\\qwen3tts\\voices\\preset_A.wav -> (1, 1024)",
+        "[ext-engine] 预设音色 A embedding 就绪：shape=(1, 1024)",
+        "[ext-engine] [tts_engine] speaker embedding 就绪：C:\\Users\\Trekker-PTL\\AppData\\Local\\LiveDubEXT\\clone_voices\\self_27200.wav -> (1, 1024)",
+        "[ext-engine] [tts_engine] speaker embedding 就绪：C:\\Users\\Trekker-PTL\\AppData\\Local\\LiveDubEXT\\clone_voices\\S1_1.wav -> (1, 1024)"
+      ],
+      "lock_events": [
+        {
+          "ev": "lock_acquired",
+          "ts": "2026-11-26T19:03:10",
+          "tag": "app e2e drain 2026-11-26T19:03:10 pid=17368",
+          "waited_s": 0
+        },
+        {
+          "ev": "arm_done",
+          "arm": "bgkeep_on_clone_1",
+          "rc": 2,
+          "elapsed_s": 673,
+          "lock_lost": 0
+        },
+        {
+          "ev": "lock_released",
+          "ts": "2026-11-26T19:14:24"
+        }
+      ],
+      "gate_pass": false
+    }
+  ]
+}

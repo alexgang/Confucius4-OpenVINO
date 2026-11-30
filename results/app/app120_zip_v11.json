@@ -1,0 +1,14 @@
+{
+  "script": "_app120_zip_v11.py",
+  "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1",
+  "zip": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1.zip",
+  "ts": "2026-11-22 16:52:16",
+  "n_files": 10881,
+  "raw_bytes": 6701773512,
+  "zip_bytes": 5212356737,
+  "zip_gib": 4.854,
+  "compress_ratio_pct": 77.8,
+  "wall_s": 349.5,
+  "prefix": "Confucius4_LiveCaption_MiniMVP_v1.1",
+  "missing_must": []
+}

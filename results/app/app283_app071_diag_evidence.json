@@ -1,0 +1,983 @@
+{
+  "script": "_app283_app071_spk_voice_diag.py",
+  "correction": "APP-071 (a)(b)",
+  "ts": "2026-11-05T15:55:34",
+  "mode": "offline_stat_embed",
+  "mode_note": "本轮用**纯 CPU 的统计嵌入**（mel + 固定随机投影）做**离线根因定位**；reviewer 的硬判据「x-vector 余弦」需**生产引擎的真 x-vector** ⇒ 见 §(d) 设备级复测。统计嵌入的绝对值无意义，**只用于相对比较**。",
+  "criteria": {
+    "ref_conf_min": 0.8,
+    "ref_conf_min_source": "APP-071 (b) 原文「conf≥0.8」",
+    "ref_min_s": 3.0,
+    "ref_min_s_source": "APP-071 (b) 原文「≥3 s」",
+    "f0_male_max_hz": 160.0,
+    "f0_male_max_source": "app246 判据常量",
+    "prod_conf_gate": "None（**生产代码目前没有 conf 门槛** ⇒ 本轮实证）"
+  },
+  "inputs": {
+    "seg_jsonl": {
+      "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app250_device_out\\tts_on_clone_1.seg.jsonl",
+      "n_rows": 45,
+      "sha256": "c149613f4ba182c70d63f3ef904e6300296025fbc35026aa30ad506590578a6a"
+    },
+    "app246": {
+      "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app246_app067_spk_gender_segment_evidence.json",
+      "n_segments": 42,
+      "sha256": "02f37c9b6b66079dc5c33dafbc98a300bc7cad111a30c435221d85c3dac7bda1"
+    },
+    "mix_wav": {
+      "path": "C:\\Users\\Trekker-PTL\\shared\\app_listen\\v23_clone\\SPE_mix_3303_3603.wav",
+      "bytes": 9600044,
+      "sha256": "2abad9d0e93753ccbc3197cdbd21deef86eedeafbf9846eaf3e7208eccef1e90",
+      "sr": 16000,
+      "n_samples": 4800000,
+      "dur_s": 300.0
+    }
+  },
+  "registered": {
+    "S1": {
+      "spk": "S1",
+      "n_segments": 16,
+      "first_seg": 0,
+      "first_seg_t0": 7.1,
+      "first_seg_t1": 9.6,
+      "first_seg_span_s": 2.5,
+      "first_seg_spk_conf": 1.0,
+      "first_seg_spk_source": "retry",
+      "spk_conf_min": 0.5945,
+      "spk_conf_max": 1.0,
+      "clean_spans_merged": [
+        [
+          7.1,
+          9.6
+        ],
+        [
+          138.9,
+          174.1
+        ],
+        [
+          178.6,
+          227.2
+        ],
+        [
+          233.6,
+          248.4
+        ],
+        [
+          267.6,
+          274.0
+        ]
+      ],
+      "clean_dur_s": 107.5,
+      "sampled_pcm_s": 10.0,
+      "segments": [
+        {
+          "seg": 0,
+          "t0": 7.1,
+          "t1": 9.6,
+          "spk_conf": 1.0
+        },
+        {
+          "seg": 21,
+          "t0": 138.9,
+          "t1": 146.6,
+          "spk_conf": 0.7707
+        },
+        {
+          "seg": 22,
+          "t0": 146.6,
+          "t1": 153.6,
+          "spk_conf": 0.8701
+        },
+        {
+          "seg": 23,
+          "t0": 153.6,
+          "t1": 160.0,
+          "spk_conf": 0.9294
+        },
+        {
+          "seg": 24,
+          "t0": 160.0,
+          "t1": 167.7,
+          "spk_conf": 0.9277
+        },
+        {
+          "seg": 25,
+          "t0": 167.7,
+          "t1": 174.1,
+          "spk_conf": 0.8425
+        },
+        {
+          "seg": 27,
+          "t0": 178.6,
+          "t1": 185.0,
+          "spk_conf": 0.8905
+        },
+        {
+          "seg": 28,
+          "t0": 185.0,
+          "t1": 194.6,
+          "spk_conf": 0.9264
+        },
+        {
+          "seg": 29,
+          "t0": 194.6,
+          "t1": 201.0,
+          "spk_conf": 0.9
+        },
+        {
+          "seg": 30,
+          "t0": 201.0,
+          "t1": 207.4,
+          "spk_conf": 0.9116
+        },
+        {
+          "seg": 31,
+          "t0": 207.4,
+          "t1": 213.8,
+          "spk_conf": 0.9142
+        },
+        {
+          "seg": 32,
+          "t0": 213.8,
+          "t1": 220.2,
+          "spk_conf": 0.8997
+        },
+        {
+          "seg": 33,
+          "t0": 220.2,
+          "t1": 227.2,
+          "spk_conf": 0.9197
+        },
+        {
+          "seg": 35,
+          "t0": 233.6,
+          "t1": 240.0,
+          "spk_conf": 0.865
+        },
+        {
+          "seg": 36,
+          "t0": 240.0,
+          "t1": 248.4,
+          "spk_conf": 0.9254
+        },
+        {
+          "seg": 40,
+          "t0": 267.6,
+          "t1": 274.0,
+          "spk_conf": 0.5945
+        }
+      ],
+      "ref_pcm_wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app283_app071_diag\\refpcm_S1.wav",
+      "ref_pcm_wav_bytes": 320044,
+      "ref_pcm_f0_median_hz": 222.22,
+      "ref_pcm_f0_n_voiced": 265,
+      "ref_pcm_presumed_class": "high_f0_female_presumed",
+      "xvector_npy": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app283_app071_diag\\xvec_S1.npy",
+      "xvector_npy_bytes": 4224,
+      "xvector_shape": [
+        1,
+        1024
+      ]
+    },
+    "S2": {
+      "spk": "S2",
+      "n_segments": 17,
+      "first_seg": 1,
+      "first_seg_t0": 9.6,
+      "first_seg_t1": 19.2,
+      "first_seg_span_s": 9.6,
+      "first_seg_spk_conf": 0.1292,
+      "first_seg_spk_source": "retry",
+      "spk_conf_min": 0.1292,
+      "spk_conf_max": 0.9478,
+      "clean_spans_merged": [
+        [
+          9.6,
+          102.4
+        ],
+        [
+          105.0,
+          111.4
+        ],
+        [
+          286.8,
+          300.0
+        ]
+      ],
+      "clean_dur_s": 112.4,
+      "sampled_pcm_s": 10.0,
+      "segments": [
+        {
+          "seg": 1,
+          "t0": 9.6,
+          "t1": 19.2,
+          "spk_conf": 0.1292
+        },
+        {
+          "seg": 2,
+          "t0": 19.2,
+          "t1": 25.6,
+          "spk_conf": 0.8996
+        },
+        {
+          "seg": 3,
+          "t0": 25.6,
+          "t1": 32.0,
+          "spk_conf": 0.9104
+        },
+        {
+          "seg": 4,
+          "t0": 32.0,
+          "t1": 38.4,
+          "spk_conf": 0.3757
+        },
+        {
+          "seg": 5,
+          "t0": 38.4,
+          "t1": 44.8,
+          "spk_conf": 0.4016
+        },
+        {
+          "seg": 6,
+          "t0": 44.8,
+          "t1": 51.2,
+          "spk_conf": 0.7298
+        },
+        {
+          "seg": 7,
+          "t0": 51.2,
+          "t1": 57.6,
+          "spk_conf": 0.856
+        },
+        {
+          "seg": 8,
+          "t0": 57.6,
+          "t1": 64.0,
+          "spk_conf": 0.9216
+        },
+        {
+          "seg": 9,
+          "t0": 64.0,
+          "t1": 70.4,
+          "spk_conf": 0.9027
+        },
+        {
+          "seg": 10,
+          "t0": 70.4,
+          "t1": 76.8,
+          "spk_conf": 0.9175
+        },
+        {
+          "seg": 11,
+          "t0": 76.8,
+          "t1": 83.2,
+          "spk_conf": 0.8889
+        },
+        {
+          "seg": 12,
+          "t0": 83.2,
+          "t1": 89.6,
+          "spk_conf": 0.8525
+        },
+        {
+          "seg": 13,
+          "t0": 89.6,
+          "t1": 96.0,
+          "spk_conf": 0.9478
+        },
+        {
+          "seg": 14,
+          "t0": 96.0,
+          "t1": 102.4,
+          "spk_conf": 0.9218
+        },
+        {
+          "seg": 16,
+          "t0": 105.0,
+          "t1": 111.4,
+          "spk_conf": 0.8285
+        },
+        {
+          "seg": 43,
+          "t0": 286.8,
+          "t1": 293.8,
+          "spk_conf": 0.8463
+        },
+        {
+          "seg": 44,
+          "t0": 293.8,
+          "t1": 300.0,
+          "spk_conf": 0.8715
+        }
+      ],
+      "ref_pcm_wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app283_app071_diag\\refpcm_S2.wav",
+      "ref_pcm_wav_bytes": 320044,
+      "ref_pcm_f0_median_hz": 129.56,
+      "ref_pcm_f0_n_voiced": 264,
+      "ref_pcm_presumed_class": "low_f0_male_presumed",
+      "xvector_npy": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app283_app071_diag\\xvec_S2.npy",
+      "xvector_npy_bytes": 4224,
+      "xvector_shape": [
+        1,
+        1024
+      ]
+    },
+    "S3": {
+      "spk": "S3",
+      "n_segments": 7,
+      "first_seg": 18,
+      "first_seg_t0": 115.9,
+      "first_seg_t1": 122.3,
+      "first_seg_span_s": 6.4,
+      "first_seg_spk_conf": 0.0602,
+      "first_seg_spk_source": "retry",
+      "spk_conf_min": 0.0602,
+      "spk_conf_max": 0.9023,
+      "clean_spans_merged": [
+        [
+          115.9,
+          138.9
+        ],
+        [
+          227.2,
+          233.6
+        ],
+        [
+          248.4,
+          267.6
+        ]
+      ],
+      "clean_dur_s": 48.6,
+      "sampled_pcm_s": 10.0,
+      "segments": [
+        {
+          "seg": 18,
+          "t0": 115.9,
+          "t1": 122.3,
+          "spk_conf": 0.0602
+        },
+        {
+          "seg": 19,
+          "t0": 122.3,
+          "t1": 132.5,
+          "spk_conf": 0.8457
+        },
+        {
+          "seg": 20,
+          "t0": 132.5,
+          "t1": 138.9,
+          "spk_conf": 0.8996
+        },
+        {
+          "seg": 34,
+          "t0": 227.2,
+          "t1": 233.6,
+          "spk_conf": 0.9023
+        },
+        {
+          "seg": 37,
+          "t0": 248.4,
+          "t1": 254.8,
+          "spk_conf": 0.8096
+        },
+        {
+          "seg": 38,
+          "t0": 254.8,
+          "t1": 261.2,
+          "spk_conf": 0.9023
+        },
+        {
+          "seg": 39,
+          "t0": 261.2,
+          "t1": 267.6,
+          "spk_conf": 0.8817
+        }
+      ],
+      "ref_pcm_wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app283_app071_diag\\refpcm_S3.wav",
+      "ref_pcm_wav_bytes": 320044,
+      "ref_pcm_f0_median_hz": 213.33,
+      "ref_pcm_f0_n_voiced": 330,
+      "ref_pcm_presumed_class": "high_f0_female_presumed",
+      "xvector_npy": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app283_app071_diag\\xvec_S3.npy",
+      "xvector_npy_bytes": 4224,
+      "xvector_shape": [
+        1,
+        1024
+      ]
+    },
+    "S4": {
+      "spk": "S4",
+      "n_segments": 2,
+      "first_seg": 41,
+      "first_seg_t0": 274.0,
+      "first_seg_t1": 280.4,
+      "first_seg_span_s": 6.4,
+      "first_seg_spk_conf": 0.3217,
+      "first_seg_spk_source": "retry",
+      "spk_conf_min": 0.3217,
+      "spk_conf_max": 0.6718,
+      "clean_spans_merged": [
+        [
+          274.0,
+          286.8
+        ]
+      ],
+      "clean_dur_s": 12.8,
+      "sampled_pcm_s": 10.0,
+      "segments": [
+        {
+          "seg": 41,
+          "t0": 274.0,
+          "t1": 280.4,
+          "spk_conf": 0.3217
+        },
+        {
+          "seg": 42,
+          "t0": 280.4,
+          "t1": 286.8,
+          "spk_conf": 0.6718
+        }
+      ],
+      "ref_pcm_wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app283_app071_diag\\refpcm_S4.wav",
+      "ref_pcm_wav_bytes": 320044,
+      "ref_pcm_f0_median_hz": 190.48,
+      "ref_pcm_f0_n_voiced": 271,
+      "ref_pcm_presumed_class": "high_f0_female_presumed",
+      "xvector_npy": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app283_app071_diag\\xvec_S4.npy",
+      "xvector_npy_bytes": 4224,
+      "xvector_shape": [
+        1,
+        1024
+      ]
+    }
+  },
+  "original_refs": {
+    "S1": {
+      "n_refs": 13,
+      "ref_seg_ids": [
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        35,
+        36
+      ],
+      "ref_conf_min": 0.8425,
+      "ref_f0_median_hz": 202.53,
+      "refs": [
+        {
+          "seg": 22,
+          "t0": 146.6,
+          "t1": 153.6,
+          "dur_s": 7.0,
+          "spk_conf": 0.8701,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 183.91,
+          "seg_f0_median_hz": 183.91
+        },
+        {
+          "seg": 23,
+          "t0": 153.6,
+          "t1": 160.0,
+          "dur_s": 6.4,
+          "spk_conf": 0.9294,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 188.24,
+          "seg_f0_median_hz": 188.24
+        },
+        {
+          "seg": 24,
+          "t0": 160.0,
+          "t1": 167.7,
+          "dur_s": 7.7,
+          "spk_conf": 0.9277,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 192.77,
+          "seg_f0_median_hz": 192.77
+        },
+        {
+          "seg": 25,
+          "t0": 167.7,
+          "t1": 174.1,
+          "dur_s": 6.4,
+          "spk_conf": 0.8425,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 228.57,
+          "seg_f0_median_hz": 228.57
+        },
+        {
+          "seg": 27,
+          "t0": 178.6,
+          "t1": 185.0,
+          "dur_s": 6.4,
+          "spk_conf": 0.8905,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 222.22,
+          "seg_f0_median_hz": 222.22
+        },
+        {
+          "seg": 28,
+          "t0": 185.0,
+          "t1": 194.6,
+          "dur_s": 9.6,
+          "spk_conf": 0.9264,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 188.24,
+          "seg_f0_median_hz": 188.24
+        },
+        {
+          "seg": 29,
+          "t0": 194.6,
+          "t1": 201.0,
+          "dur_s": 6.4,
+          "spk_conf": 0.9,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 190.48,
+          "seg_f0_median_hz": 190.48
+        },
+        {
+          "seg": 30,
+          "t0": 201.0,
+          "t1": 207.4,
+          "dur_s": 6.4,
+          "spk_conf": 0.9116,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 205.13,
+          "seg_f0_median_hz": 205.13
+        },
+        {
+          "seg": 31,
+          "t0": 207.4,
+          "t1": 213.8,
+          "dur_s": 6.4,
+          "spk_conf": 0.9142,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 238.81,
+          "seg_f0_median_hz": 238.81
+        },
+        {
+          "seg": 32,
+          "t0": 213.8,
+          "t1": 220.2,
+          "dur_s": 6.4,
+          "spk_conf": 0.8997,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 207.79,
+          "seg_f0_median_hz": 207.79
+        },
+        {
+          "seg": 33,
+          "t0": 220.2,
+          "t1": 227.2,
+          "dur_s": 7.0,
+          "spk_conf": 0.9197,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 186.05,
+          "seg_f0_median_hz": 186.05
+        },
+        {
+          "seg": 35,
+          "t0": 233.6,
+          "t1": 240.0,
+          "dur_s": 6.4,
+          "spk_conf": 0.865,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 213.33,
+          "seg_f0_median_hz": 213.33
+        },
+        {
+          "seg": 36,
+          "t0": 240.0,
+          "t1": 248.4,
+          "dur_s": 8.4,
+          "spk_conf": 0.9254,
+          "truth_spk": "S3",
+          "truth_f0_median_hz": 202.53,
+          "seg_f0_median_hz": 202.53
+        }
+      ]
+    },
+    "S2": {
+      "n_refs": 12,
+      "ref_seg_ids": [
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        43
+      ],
+      "ref_conf_min": 0.8285,
+      "ref_f0_median_hz": 122.4,
+      "refs": [
+        {
+          "seg": 2,
+          "t0": 19.2,
+          "t1": 25.6,
+          "dur_s": 6.4,
+          "spk_conf": 0.8996,
+          "truth_spk": "S1",
+          "truth_f0_median_hz": 177.78,
+          "seg_f0_median_hz": 177.78
+        },
+        {
+          "seg": 3,
+          "t0": 25.6,
+          "t1": 32.0,
+          "dur_s": 6.4,
+          "spk_conf": 0.9104,
+          "truth_spk": "S1",
+          "truth_f0_median_hz": 188.24,
+          "seg_f0_median_hz": 188.24
+        },
+        {
+          "seg": 7,
+          "t0": 51.2,
+          "t1": 57.6,
+          "dur_s": 6.4,
+          "spk_conf": 0.856,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 100.63,
+          "seg_f0_median_hz": 100.63
+        },
+        {
+          "seg": 8,
+          "t0": 57.6,
+          "t1": 64.0,
+          "dur_s": 6.4,
+          "spk_conf": 0.9216,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 116.79,
+          "seg_f0_median_hz": 116.79
+        },
+        {
+          "seg": 9,
+          "t0": 64.0,
+          "t1": 70.4,
+          "dur_s": 6.4,
+          "spk_conf": 0.9027,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 106.67,
+          "seg_f0_median_hz": 106.67
+        },
+        {
+          "seg": 10,
+          "t0": 70.4,
+          "t1": 76.8,
+          "dur_s": 6.4,
+          "spk_conf": 0.9175,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 128.0,
+          "seg_f0_median_hz": 128.0
+        },
+        {
+          "seg": 11,
+          "t0": 76.8,
+          "t1": 83.2,
+          "dur_s": 6.4,
+          "spk_conf": 0.8889,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 135.02,
+          "seg_f0_median_hz": 135.02
+        },
+        {
+          "seg": 12,
+          "t0": 83.2,
+          "t1": 89.6,
+          "dur_s": 6.4,
+          "spk_conf": 0.8525,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 105.26,
+          "seg_f0_median_hz": 105.26
+        },
+        {
+          "seg": 13,
+          "t0": 89.6,
+          "t1": 96.0,
+          "dur_s": 6.4,
+          "spk_conf": 0.9478,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 115.52,
+          "seg_f0_median_hz": 115.52
+        },
+        {
+          "seg": 14,
+          "t0": 96.0,
+          "t1": 102.4,
+          "dur_s": 6.4,
+          "spk_conf": 0.9218,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 129.03,
+          "seg_f0_median_hz": 129.03
+        },
+        {
+          "seg": 16,
+          "t0": 105.0,
+          "t1": 111.4,
+          "dur_s": 6.4,
+          "spk_conf": 0.8285,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 118.08,
+          "seg_f0_median_hz": 116.79
+        },
+        {
+          "seg": 43,
+          "t0": 286.8,
+          "t1": 293.8,
+          "dur_s": 7.0,
+          "spk_conf": 0.8463,
+          "truth_spk": "S2",
+          "truth_f0_median_hz": 157.64,
+          "seg_f0_median_hz": 160.02
+        }
+      ]
+    },
+    "S3": {
+      "n_refs": 6,
+      "ref_seg_ids": [
+        19,
+        20,
+        34,
+        37,
+        38,
+        39
+      ],
+      "ref_conf_min": 0.8096,
+      "ref_f0_median_hz": 207.83,
+      "refs": [
+        {
+          "seg": 19,
+          "t0": 122.3,
+          "t1": 132.5,
+          "dur_s": 10.2,
+          "spk_conf": 0.8457,
+          "truth_spk": "S5",
+          "truth_f0_median_hz": 202.53,
+          "seg_f0_median_hz": 202.53
+        },
+        {
+          "seg": 20,
+          "t0": 132.5,
+          "t1": 138.9,
+          "dur_s": 6.4,
+          "spk_conf": 0.8996,
+          "truth_spk": "S5",
+          "truth_f0_median_hz": 192.77,
+          "seg_f0_median_hz": 192.77
+        },
+        {
+          "seg": 34,
+          "t0": 227.2,
+          "t1": 233.6,
+          "dur_s": 6.4,
+          "spk_conf": 0.9023,
+          "truth_spk": "S5",
+          "truth_f0_median_hz": 205.13,
+          "seg_f0_median_hz": 205.13
+        },
+        {
+          "seg": 37,
+          "t0": 248.4,
+          "t1": 254.8,
+          "dur_s": 6.4,
+          "spk_conf": 0.8096,
+          "truth_spk": "S5",
+          "truth_f0_median_hz": 222.22,
+          "seg_f0_median_hz": 222.22
+        },
+        {
+          "seg": 38,
+          "t0": 254.8,
+          "t1": 261.2,
+          "dur_s": 6.4,
+          "spk_conf": 0.9023,
+          "truth_spk": "S5",
+          "truth_f0_median_hz": 210.53,
+          "seg_f0_median_hz": 213.33
+        },
+        {
+          "seg": 39,
+          "t0": 261.2,
+          "t1": 267.6,
+          "dur_s": 6.4,
+          "spk_conf": 0.8817,
+          "truth_spk": "S5",
+          "truth_f0_median_hz": 210.53,
+          "seg_f0_median_hz": 210.53
+        }
+      ]
+    },
+    "S4": {
+      "n_refs": 0,
+      "refs": []
+    }
+  },
+  "cosine_matrix": {
+    "rows": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "cols": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "values": {
+      "S1": {
+        "S1": 0.998773,
+        "S2": 0.997619,
+        "S3": 0.997261
+      },
+      "S2": {
+        "S1": 0.994403,
+        "S2": 0.999394,
+        "S3": 0.995939
+      },
+      "S3": {
+        "S1": 0.994662,
+        "S2": 0.995917,
+        "S3": 0.999577
+      },
+      "S4": {
+        "S1": 0.996472,
+        "S2": 0.998864,
+        "S3": 0.996879
+      }
+    },
+    "note": "行 = App **实际登记**的音色；列 = 原声参考向量（conf≥0.8、≥3 s）。🔴 本轮是**统计嵌入**（非生产 x-vector）⇒ 绝对值无意义，**只用于相对比较**（reviewer 硬判据需 §(d) 真 x-vector 复测）。"
+  },
+  "judgement": [
+    {
+      "name": "① 每个已登记音色都有落盘诊断（参考 PCM wav + x-vector npy + 元数据）",
+      "ok": true,
+      "detail": {
+        "S1": {
+          "has_ref_pcm_wav": true,
+          "has_xvector_npy": true,
+          "first_seg": 0,
+          "first_seg_spk_conf": 1.0,
+          "ref_pcm_f0_median_hz": 222.22,
+          "ref_pcm_presumed_class": "high_f0_female_presumed",
+          "sampled_pcm_s": 10.0
+        },
+        "S2": {
+          "has_ref_pcm_wav": true,
+          "has_xvector_npy": true,
+          "first_seg": 1,
+          "first_seg_spk_conf": 0.1292,
+          "ref_pcm_f0_median_hz": 129.56,
+          "ref_pcm_presumed_class": "low_f0_male_presumed",
+          "sampled_pcm_s": 10.0
+        },
+        "S3": {
+          "has_ref_pcm_wav": true,
+          "has_xvector_npy": true,
+          "first_seg": 18,
+          "first_seg_spk_conf": 0.0602,
+          "ref_pcm_f0_median_hz": 213.33,
+          "ref_pcm_presumed_class": "high_f0_female_presumed",
+          "sampled_pcm_s": 10.0
+        },
+        "S4": {
+          "has_ref_pcm_wav": true,
+          "has_xvector_npy": true,
+          "first_seg": 41,
+          "first_seg_spk_conf": 0.3217,
+          "ref_pcm_f0_median_hz": 190.48,
+          "ref_pcm_presumed_class": "high_f0_female_presumed",
+          "sampled_pcm_s": 10.0
+        }
+      },
+      "why": "APP-071 (a)"
+    },
+    {
+      "name": "② 余弦矩阵完整（登记 × 原声，无缺项）",
+      "ok": true,
+      "detail": {
+        "rows": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "cols": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "n_cells": 12,
+        "n_cells_expected": 12
+      },
+      "why": "APP-071 (b)"
+    },
+    {
+      "name": "③ S2 克隆音色对原声 S2 的余弦 > 对 S1/S3 的余弦（reviewer 硬判据）",
+      "ok": true,
+      "detail": {
+        "S1": 0.994403,
+        "S2": 0.999394,
+        "S3": 0.995939
+      },
+      "why": "APP-071 (b) 原文"
+    },
+    {
+      "name": "④ 反证：用 S1 的登记向量冒充 S2 ⇒ 判据③必须 FAIL（非恒真）",
+      "ok": false,
+      "detail": {
+        "fake_own_cos": 0.997619,
+        "fake_others": {
+          "S1": 0.994403,
+          "S3": 0.995939
+        },
+        "fake_verdict_should_be": false,
+        "note": "把 S2 的登记向量替换为 S1 的 ⇒ 判据③必须不成立"
+      },
+      "why": "APP-071 判据有效性"
+    }
+  ],
+  "n_pass": 3,
+  "n_fail": 1,
+  "verdict": "FAIL",
+  "mel_param_selfcheck": {
+    "ok": true,
+    "prod_values": {
+      "sr": 24000,
+      "n_fft": 1024,
+      "hop_length": 256,
+      "win_length": 1024,
+      "n_mels": 128,
+      "fmin": 0,
+      "fmax": 12000
+    },
+    "mismatches": {},
+    "expect": {
+      "sr": 24000,
+      "n_fft": 1024,
+      "hop_length": 256,
+      "win_length": 1024,
+      "n_mels": 128,
+      "fmin": 0,
+      "fmax": 12000
+    }
+  },
+  "seg_to_truth_alignment": {
+    "n_seg_rows": 45,
+    "n_aligned": 41,
+    "note": "seg 表（切片内 t0/t1）与 app246 真值段（源绝对时刻 − 3302.72）按区间匹配 ⇒ 对齐数应等于有标签的段数"
+  }
+}
