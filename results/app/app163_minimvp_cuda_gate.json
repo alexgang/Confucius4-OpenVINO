@@ -1,0 +1,33 @@
+{
+ "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.1",
+ "fix": false,
+ "checks": [
+  {
+   "name": "① MiniMVP 包内**必须**无 tts_cuda*.py",
+   "pass": false,
+   "detail": "发现 ['app/tts_cuda.py', 'app/tts_cuda_sidecar.py']（加 --fix 才移除；或下次出包时排除）"
+  },
+  {
+   "name": "② README_zh.md 的克隆档是区间写法（含 1.8–4.3/6.5–9.5）",
+   "pass": true,
+   "detail": "found=['1.8–4.3', '6.5–9.5']"
+  },
+  {
+   "name": "② README_en.md 的克隆档是区间写法（含 1.8–4.3/6.5–9.5）",
+   "pass": true,
+   "detail": "found=['1.8–4.3', '6.5–9.5']"
+  }
+ ],
+ "n_pass": 2,
+ "n_fail": 1,
+ "found_cuda_modules": [
+  {
+   "file": "app/tts_cuda.py",
+   "bytes": 53865
+  },
+  {
+   "file": "app/tts_cuda_sidecar.py",
+   "bytes": 27056
+  }
+ ]
+}

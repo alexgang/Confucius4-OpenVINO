@@ -229,6 +229,17 @@ def python_exe() -> str:
         env = _child_env()
         env.setdefault('HF_HUB_OFFLINE', '1')
 """),
+
+    # C7：`_fix_pyvenv_cfg()` 读文件必须**保留行尾** ⇒ 第二次调用才真正幂等
+    #   （文本模式读会把 CRLF 折成 LF ⇒ 每每次都与写出的 CRLF 不等 ⇒ 反复重写）
+    ("""        with open(cfg, 'r', encoding='utf-8') as f:
+            txt = f.read()
+""",
+     """        # 🔴 newline='' ⇒ 不替换行尾：否则 CRLF 被折成 LF ⇒ 第二次调用
+        #   仍判定「内容不同」⇒ 反复重写（不幂等）。
+        with open(cfg, 'r', encoding='utf-8', newline='') as f:
+            txt = f.read()
+"""),
 ]
 
 # ══════════════════════════════════════════════════════════════════

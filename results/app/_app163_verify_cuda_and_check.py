@@ -127,16 +127,29 @@ def test_cuda():
        'mtime unchanged=%s' % (os.path.getmtime(cfg) == before))
 
     # ── 反证组：旧代码在同一假包下的行为 ─────────────────────────
-    #   「旧代码」取 **git HEAD 的版本**（权威的「改之前」）⇒
-    #   不能用「最新的 .bak」（那可能已经含本轮其它小修）。
+    #   「旧代码」= **引入 §2 修复那个提交的父版本**
+    #   （不能用 HEAD —— HEAD 已含修复；也不能用「最新的 .bak」
+    #     —— 那可能已含本轮其它小修）。
     old_src = None
     import subprocess
-    r = subprocess.run(['git', 'show', 'HEAD:live_caption/tts_cuda.py'],
-                       cwd=REPO, capture_output=True)
-    if r.returncode == 0 and r.stdout:
-        old_src = os.path.join(TMPROOT, '_old_tts_cuda.py')
-        with io.open(old_src, 'wb') as f:
-            f.write(r.stdout)
+    r = subprocess.run(['git', 'log', '--format=%H %s', '--',
+                        'live_caption/tts_cuda.py'], cwd=REPO,
+                       capture_output=True, text=True)
+    fix_commit = None
+    for line in r.stdout.splitlines():
+        h, _sep, subj = line.partition(' ')
+        if 'APP-163 §2' in subj or 'APP-163' in subj and '§2' in subj:
+            fix_commit = h
+            break
+    if fix_commit:
+        r2 = subprocess.run(['git', 'show',
+                             '%s^:live_caption/tts_cuda.py' % fix_commit],
+                            cwd=REPO, capture_output=True)
+        if r2.returncode == 0 and r2.stdout:
+            old_src = os.path.join(TMPROOT, '_old_tts_cuda.py')
+            with io.open(old_src, 'wb') as f:
+                f.write(r2.stdout)
+            print('   （旧代码取自 %s^）' % fix_commit[:8])
     if old_src and os.path.isfile(old_src):
         pkg_old = make_fake_pkg('OldPkg_v1.0', old_src)
         mod_old = load_module(os.path.join(pkg_old, 'app', 'tts_cuda.py'),

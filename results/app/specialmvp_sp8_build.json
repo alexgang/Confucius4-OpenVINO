@@ -1,0 +1,180 @@
+{
+  "verdict": "PASS",
+  "version": "1.0-sp8",
+  "built_at": "2026-12-01 13:25:02",
+  "repo_head": "d8dccee1ede361ee3f1835699aa382dba70d7eef",
+  "baseline": "Confucius4_LiveCaption_SpecialMVP_v1.0-sp7 (read-only)",
+  "free_gib_before": 52.2,
+  "n_files": 41376,
+  "dir_bytes": 14232312123,
+  "patched_files": [
+    {
+      "file": "app/tts_worker.py",
+      "bytes": 292684,
+      "n_patches": 0,
+      "restore_ok": true,
+      "identical_to_dev_tree": true,
+      "skipped_already_applied": true
+    },
+    {
+      "file": "app/tts_cuda.py",
+      "bytes": 58396,
+      "n_patches": 0,
+      "restore_ok": true,
+      "identical_to_dev_tree": true,
+      "skipped_already_applied": true
+    },
+    {
+      "file": "app/live_caption_app.py",
+      "bytes": 535970,
+      "n_patches": 0,
+      "restore_ok": true,
+      "identical_to_dev_tree": true,
+      "skipped_already_applied": true
+    }
+  ],
+  "manifest_clean": {
+    "file": "app/MANIFEST.json",
+    "n_source_path_rewritten": 103,
+    "bytes": 40052
+  },
+  "guide_clean": {
+    "file": "ext/USER_GUIDE.md",
+    "bytes": 14509,
+    "rules": 6,
+    "applied": 0,
+    "already_applied": 6,
+    "restore_ok": true,
+    "changed": false
+  },
+  "venv_scripts_clean": [
+    {
+      "file": "cuda_env/Scripts/activate.bat",
+      "bytes": 993,
+      "rules": 2,
+      "applied": 0,
+      "already_applied": 2,
+      "restore_ok": true,
+      "changed": false
+    },
+    {
+      "file": "cuda_env/Scripts/activate",
+      "bytes": 2184
+    },
+    {
+      "file": "cuda_env/Scripts/numba",
+      "bytes": 201
+    },
+    {
+      "file": "cuda_env/.../direct_url.json",
+      "bytes": 58
+    },
+    {
+      "file": "python/Lib/site-packages/bin/numba",
+      "bytes": 190
+    }
+  ],
+  "pyvenv": {
+    "file": "cuda_env/pyvenv.cfg",
+    "bytes": 406
+  },
+  "edits": [
+    {
+      "file": "README_zh.md",
+      "bytes": 5686,
+      "rules": 1,
+      "applied": 0,
+      "already_applied": 1,
+      "restore_ok": true,
+      "changed": false
+    },
+    {
+      "file": "README_en.md",
+      "bytes": 3290,
+      "rules": 1,
+      "applied": 0,
+      "already_applied": 1,
+      "restore_ok": true,
+      "changed": false
+    },
+    {
+      "file": "README_perftest.txt",
+      "rules": 0,
+      "applied": 0,
+      "note": "该文件不含版本号，无需改"
+    }
+  ],
+  "dev_path_hits": {
+    "cuda_env/pyvenv.cfg": [
+      "C:/Users/Trekker-PTL"
+    ]
+  },
+  "dev_path_allowlist": {
+    "cuda_env/pyvenv.cfg": "随包出厂值指向 sp8 自身包根；换目录时由 运行期 _fix_pyvenv_cfg() 自愈（APP-163 §2）"
+  },
+  "gates": [
+    {
+      "name": "G0 sp7 基线在位",
+      "pass": true,
+      "detail": "C:/Users/Trekker-PTL/Confucius4_LiveCaption_SpecialMVP_v1.0-sp7"
+    },
+    {
+      "name": "G0 sp8 目录已在位（续跑模式）",
+      "pass": true,
+      "detail": "C:/Users/Trekker-PTL/Confucius4_LiveCaption_SpecialMVP_v1.0-sp8"
+    },
+    {
+      "name": "G0 磁盘余量 ≥ 25 GiB",
+      "pass": true,
+      "detail": "52.2 GiB"
+    },
+    {
+      "name": "G2 app/tts_worker.py 与开发树**逐字节相同**",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2 app/tts_cuda.py 与开发树**逐字节相同**",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2 app/live_caption_app.py 与开发树**逐字节相同**",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G3 pyvenv.cfg 的 home 指向 sp8/python",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G4 MANIFEST.json 无开发机路径",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G4 ext/USER_GUIDE.md 无开发机路径",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G5 release.json 版本 = 1.0-sp8",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G6 除允许清单外**零**开发机路径残留",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "G7 sp7 基线未被改动",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "n_gate_pass": 12,
+  "n_gate_fail": 0,
+  "elapsed_s": 4.2
+}

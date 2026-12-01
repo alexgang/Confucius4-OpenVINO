@@ -90,6 +90,8 @@ def _fix_pyvenv_cfg(pkg=None):
         base_py = os.path.join(pkg, 'python', 'python.exe')
         if not os.path.isfile(base_py):
             return False
+        # 🔴 newline='' ⇒ 不替换行尾：否则 CRLF 被折成 LF ⇒ 第二次调用
+        #   仍判定「内容不同」⇒ 反复重写（不幂等）。
         with open(cfg, 'r', encoding='utf-8', newline='') as f:
             txt = f.read()
         want = {
