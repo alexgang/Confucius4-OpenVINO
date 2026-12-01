@@ -1,0 +1,28 @@
+{
+ "zip": "C:/Users/Trekker-PTL/shared/specialmvp/Confucius4_LiveCaption_SpecialMVP_v1.0-sp8.zip",
+ "pkg": "C:/Users/Trekker-PTL/Confucius4_LiveCaption_SpecialMVP_v1.0-sp8",
+ "actions": [
+  "README_zh.md: 包体积行已回填（* **包体积（实测）**：解压后 **41,376 个文件 /   14,232,312,123 B（13.255 GiB）**；zip ）",
+  "README_zh.md: 包体积行已回填（* **包体积（实测）**：解压后 **41,376 个文件 /   14,232,312,119 B（13.255 GiB）**；zip ）",
+  "zip pass 1: 14244777233 B (106.5 s)",
+  "README_zh.md: 包体积行已回填（* **包体积（实测）**：解压后 **41,376 个文件 /   14,232,312,119 B（13.255 GiB）**；zip ）",
+  "zip pass 2: 14244777233 B (191.4 s)"
+ ],
+ "pre_zip": {
+  "n_pyc": 0,
+  "n_blacklist": 0,
+  "n_empty_pycache_dirs": 0,
+  "note": "🔴 本机安全删除 shim 把删除转回收站且会失败 ⇒ **不删**，只断言；空的 __pycache__ 目录**不进 zip**（zipfile 只写文件）"
+ },
+ "verify": {
+  "n_files_dir": 41376,
+  "n_entries_zip": 41376,
+  "n_files_match": true,
+  "pyc_in_zip": 0,
+  "blacklist_in_zip": 0,
+  "int4_in_zip": 21,
+  "zip_bytes": 14244777233,
+  "dir_bytes": 14232312119
+ },
+ "elapsed_s": 300.2
+}

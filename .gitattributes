@@ -22,3 +22,16 @@
 /status/app/STATUS_APP_sec263_readmail_20261130.py -text
 /status/app/STATUS_APP_sec264_detail_20261130.md -text
 /status/app/STATUS_APP_sec265_detail_20261130.md -text
+
+# ── APP-163 §5/§266：新增产物同样按**磁盘原始字节**入库
+/status/app/STATUS_APP_sec266_detail_20261201.md -text
+/status/app/STATUS_APP_sec257_262_detail_20261201.md -text
+/results/app/app266_status_append.json -text
+/results/app/specialmvp_sp8_isolated_verify.json -text
+/results/app/specialmvp_sp8_build.json -text
+/results/app/specialmvp_sp8_zip.json -text
+/results/app/app163_cuda_check_verify.json -text
+/results/app/app163_telemetry_limiter_test.json -text
+/results/app/app163_hook_selftest.json -text
+/results/app/app163_untrack_raw_outputs.json -text
+/results/app/app163_minimvp_cuda_gate.json -text
