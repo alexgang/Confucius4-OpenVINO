@@ -8961,12 +8961,24 @@ def run_cli(args):
             tts.drain(timeout=_drain_to)
             st = tts.stats()
             f = lambda v, d=2: ('—' if v is None else f'{v:.{d}f}')
+            # 🔴🔴🔳 APP-163 §3：TTS `state=error` 或**提交 0 句**时，
+            #   **不得**报「丢弃 0 失败 0」这种中性数字
+            #   ⇒ 必须显式标失败（本臂不算通过）。
+            _n_sub = int(st.get('n_submitted') or 0)
+            _tts_state = st.get('state')
+            if _tts_state == 'error' or _n_sub == 0:
+                _verdict = ('  🔴 **TTS 未产出任何句子**'
+                            '（state=%s 提交=%d 失败=%d）⇒ 本臂**不算通过**'
+                            % (_tts_state, _n_sub,
+                               int(st.get('n_failed') or 0)))
+            else:
+                _verdict = ''
             print(f'[TTS] 首包 {f(st.get("first_packet_s"))}s  '
                   f'积压 当前 {f(st.get("backlog_s"))}s / 最大 '
                   f'{f(st.get("max_backlog_s"))}s  '
                   f'提交 {st.get("n_submitted")}  播完 {st.get("n_played")}  '
                   f'丢弃 {st.get("n_dropped")}  重启 {st.get("n_restart")}  '
-                  f'state={st.get("state")}', flush=True)
+                  f'state={st.get("state")}{_verdict}', flush=True)
             # 🔴🔴🔳 **APP-113 §1/§2 结算**（验收 json 直接取这一行）
             _qs = _pending_q.stats()
             _tts_ready_rel = _qs.get('ready_at_rel_s')
@@ -8996,8 +9008,12 @@ def run_cli(args):
                   f'空句 {st.get("n_empty")}  '
                   f'积压 最大 {f(st.get("max_backlog_s"))}s', flush=True)
             if args.tts_out:
-                print(f'[TTS] 语音已写 {args.tts_out}，'
-                      f'逐句时间线 {args.tts_out}.tts.jsonl', flush=True)
+                # 🔴 APP-163 §3：说写了 `tts.jsonl` ⇒ **必须真存在**
+                #   ⇒ 不存在就只说「未生成」（不说假话）。
+                _jsonl = args.tts_out + '.tts.jsonl'
+                _jmsg = (('，逐句时间线 %s' % _jsonl) if os.path.isfile(_jsonl)
+                         else ('，逐句时间线 **未生成**（%s 不存在）' % _jsonl))
+                print(f'[TTS] 语音已写 {args.tts_out}{_jmsg}', flush=True)
             # 🔴🔴🔴 APP-036 C2：**把积压曲线写成 csv**（≥100 个采样点）
             #   ⚠️ **必须用 service 自己采的曲线** ⇒ 不能从日志里 grep
             #     （旧实现那样做 ⇒ 收尾时只有 1 行 ⇒ 不是曲线）。
@@ -9329,6 +9345,10 @@ def run_check():
     print()
 
     # ── 5b. CUDA 环境（**仅 Special MVP**：包内自带 NV5050 运行时）──────
+    # 🔴🔴🔳 APP-163 §3：CUDA 是否可用（Special MVP 必配项）
+    #   None＝本包不含 CUDA（不判）；True/False＝实测结论。
+    _cuda_ok = None
+    _cuda_detail = ''
     try:
         _cuda_on = package_profile.allow_cuda()
     except Exception:
@@ -9348,15 +9368,29 @@ def run_check():
             else:
                 print('  模型文件：[缺 ] 未找到（语音输出无法用 CUDA 后端）')
             _ok, _detail = tts_cuda.probe(timeout=60)
+            _cuda_ok = bool(_ok)
+            _cuda_detail = str(_detail)
             print(f'  CUDA 可用性：{"[ OK ] " if _ok else "[缺 ] "}{_detail}')
         except Exception as e:
+            _cuda_ok = False
+            _cuda_detail = '%s: %s' % (type(e).__name__, e)
             print(f'  [缺 ] CUDA 后端不可用：{type(e).__name__}: {e}')
         print()
 
     # ── 6. 结论 ────────────────────────────────────────────────────
     ok_backends = [k for k, (ok, _) in models.items() if ok]
     print('=' * 68)
-    if has_gpu and ok_backends:
+    # 🔴🔴🔳 APP-163 §3：SpecialMVP 的 `--check` 在 CUDA 不可用时仍报
+    #   「环境正常」rc=0 ⇒ **必须**判失败（rc≠0），
+    #   且结论里**不得**再出现「环境正常」。
+    _fatal = []
+    if _cuda_ok is False:
+        _fatal.append('CUDA 后端不可用（Special MVP 必配项）：%s' % _cuda_detail)
+    if _fatal:
+        print('  🔴 结论：**环境不正常**。')
+        for _f in _fatal:
+            print('    · %s' % _f)
+    elif has_gpu and ok_backends:
         print(f'  结论：环境正常。ASR 可用后端 {len(ok_backends)} 个，'
               f'Intel 集显可用。')
     else:
@@ -9365,6 +9399,7 @@ def run_check():
         if not ok_backends:
             print('  结论：模型文件不完整，请确认包已完整解压。')
     print('=' * 68)
+    return 1 if _fatal else 0
 
 
 def main():
@@ -9610,7 +9645,8 @@ def main():
     # GUI 也要用这个值（App 读 args.source 初始化下拉框）
 
     if args.check:
-        run_check()
+        # 🔴 APP-163 §3：CUDA 不可用 ⇒ `--check` **必须** rc≠0
+        sys.exit(run_check() or 0)
     elif args.list_devices:
         list_devices()
     elif args.cli:

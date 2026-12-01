@@ -26,24 +26,98 @@ import sys
 import threading
 import time
 
-def _pkg_cuda_env() -> str:
-    """**包内自带**的 CUDA 环境（Special MVP）⇒ 返回包内 python 路径。
+def _pkg_cuda_launch():
+    """返回 `(python_exe, site_packages_dir)`：**包内** CUDA 运行时的启动方式。
 
-    🔴🔴🔳 **Special MVP**（用户 2026-11-13 决定）：**把 NV5050 的推理环境
-    打包进去**（`<包根>/cuda_env/`）⇒ 客户机**不依赖**家目录里的
-    `_fq3tts_env` ⇒ 优先用它。
-    🔴 开发树里没有 `cuda_env/` ⇒ 返回空串 ⇒ 回落老的家目录推导（行为不变）。
+    🔴🔴🔳 APP-163 §2（reviewer 12-01 从 sp7 复核查到）：
+      「`cuda_env/pyvenv.cfg` 的 home 写死在开发机路径（sp7 里指向 sp6 的 python）。
+        sp6 改名后，连 A 上 sp7 原目录也起不来；解压到客户机任意路径都会坏
+        （sp1–sp7 都是这样）。」
+
+    ⇒ 取 reviewer 给的两条修法里的**第一条**（最稳、且**不写包目录**）：
+      ① **不走 venv 启动器** ⇒ 直接用 `<包根>/python/python.exe`
+         ＋ `PYTHONPATH=<包根>/cuda_env/Lib/site-packages`
+         ⇒ **完全不依赖 `pyvenv.cfg` 的 `home`** ⇒ 任意路径都能起；
+      ② **兜底**：`<包根>/cuda_env/Scripts/python.exe`（venv 启动器）
+         ⇒ 这条**必须先按包根改写 `pyvenv.cfg`**（见 `_fix_pyvenv_cfg`）。
+
+    ⚠️ 开发树里没有 `cuda_env/` ⇒ 返回 `('', '')` ⇒ 回落家目录推导（行为不变）。
     """
     try:
         here = os.path.dirname(os.path.abspath(__file__))
         pkg = os.path.dirname(here)          # <pkg>/app/ ⇒ <pkg>
-        for cand in (os.path.join(pkg, 'cuda_env', 'Scripts', 'python.exe'),
-                     os.path.join(pkg, 'cuda_env', 'python.exe')):
+        env_dir = os.path.join(pkg, 'cuda_env')
+        site = os.path.join(env_dir, 'Lib', 'site-packages')
+        base_py = os.path.join(pkg, 'python', 'python.exe')
+        # ① 主路：包内 python ＋ venv 的 site-packages（不碰 pyvenv.cfg）
+        if os.path.isfile(base_py) and os.path.isdir(site):
+            return base_py, site
+        # ② 兜底：venv 启动器（调用方需先 `_fix_pyvenv_cfg()`）
+        for cand in (os.path.join(env_dir, 'Scripts', 'python.exe'),
+                     os.path.join(env_dir, 'python.exe')):
             if os.path.isfile(cand):
-                return cand
+                return cand, (site if os.path.isdir(site) else '')
     except Exception:
         pass
-    return ''
+    return '', ''
+
+
+def _pkg_cuda_env() -> str:
+    """（兼容旧调用点）⇒ 只返回包内 python 路径。"""
+    return _pkg_cuda_launch()[0]
+
+
+def _pkg_cuda_site() -> str:
+    """包内 `cuda_env/Lib/site-packages`（空串＝没有）。"""
+    return _pkg_cuda_launch()[1]
+
+
+def _fix_pyvenv_cfg(pkg=None):
+    """按**当前包根**改写 `cuda_env/pyvenv.cfg`（幂等；失败不抛，返回 bool）。
+
+    🔴 venv 的 `pyvenv.cfg` 里 `home` / `executable` / `command` 是**绝对路径**
+      ⇒ 包一换目录就失效 ⇒ 客户机必然起不来。
+    ⇒ 把它们改成本包根下的 `python/`（已是目标值就不写 ⇒ 幂等）。
+    ⚠️ 包目录**只读**时写不进去 ⇒ 返回 False
+      （此时应走「不走 venv 启动器」那条路）。
+    """
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        pkg = pkg or os.path.dirname(here)
+        cfg = os.path.join(pkg, 'cuda_env', 'pyvenv.cfg')
+        if not os.path.isfile(cfg):
+            return False
+        base_py = os.path.join(pkg, 'python', 'python.exe')
+        if not os.path.isfile(base_py):
+            return False
+        with open(cfg, 'r', encoding='utf-8', newline='') as f:
+            txt = f.read()
+        want = {
+            'home': os.path.join(pkg, 'python'),
+            'executable': base_py,
+            'command': '%s -m venv %s' % (base_py,
+                                          os.path.join(pkg, 'cuda_env')),
+        }
+        out = []
+        seen = set()
+        for line in txt.splitlines():
+            k = line.split('=', 1)[0].strip().lower()
+            if k in want:
+                out.append('%s = %s' % (k, want[k]))
+                seen.add(k)
+            else:
+                out.append(line)
+        for k in ('home', 'executable', 'command'):
+            if k not in seen:
+                out.append('%s = %s' % (k, want[k]))
+        new = '\r\n'.join(out) + '\r\n'
+        if new == txt:
+            return True
+        with open(cfg, 'w', encoding='utf-8', newline='') as f:
+            f.write(new)
+        return True
+    except Exception:
+        return False
 
 
 # 🔴 §120：默认值不再写死开发机家目录 ⇒ 改为按**当前用户家目录**推导
@@ -53,6 +127,7 @@ def _pkg_cuda_env() -> str:
 # 🔴🔴🔳 **Special MVP**：**包内自带的 `cuda_env/` 优先**
 #   （打包进去 ⇒ 客户机开箱即用，不看家目录）。
 _PKG_ENV_PY = _pkg_cuda_env()
+_PKG_SITE = _pkg_cuda_site()
 _ENV_PY_DEFAULT = os.path.join(os.path.expanduser('~'),
                                '_fq3tts_env', 'Scripts', 'python.exe')
 ENV_PY = (os.environ.get('LIVECAP_CUDA_PY', '').strip()
@@ -231,6 +306,23 @@ class CudaTTSError(RuntimeError):
 _TIMEOUT = object()
 
 
+def _child_env():
+    """给子进程（`probe` / 边车）用的环境变量。
+
+    🔴 APP-163 §2：走「不走 venv 启动器」那条路时，
+      `cuda_env/Lib/site-packages` **必须**进 `PYTHONPATH`
+      ⇒ 否则 `<包根>/python/python.exe` 根本找不到 torch。
+    ⚠️ `PYTHONPATH` 排在 `sys.path` 的**标准 site-packages 之前**
+      ⇒ venv 里的包优先于基础 python 里的同名包。
+    """
+    env = dict(os.environ)
+    if _PKG_SITE:
+        _pp = env.get('PYTHONPATH', '')
+        env['PYTHONPATH'] = ((_pp + os.pathsep + _PKG_SITE) if _pp
+                             else _PKG_SITE)
+    return env
+
+
 def python_exe() -> str:
     return ENV_PY
 
@@ -254,7 +346,7 @@ def probe(timeout=90):
              'import torch,sys;'
              'sys.stdout.write("%s|%s|%s" % (torch.__version__, torch.version.cuda,'
              ' torch.cuda.is_available()))'],
-            capture_output=True, timeout=timeout)
+            capture_output=True, timeout=timeout, env=_child_env())
         out = (p.stdout or b'').decode('utf-8', 'replace').strip()
         if p.returncode != 0:
             return False, (p.stderr or b'').decode('utf-8', 'replace')[-300:]
@@ -335,12 +427,19 @@ class CudaTTSEngine:
             return self
         # 🔴 §91：**新边车 ⇒ 新世代**（旧 reader 线程即刻失效）
         self._bump_gen()
+        # 🔴🔴🔳 APP-163 §2：若走的是 **venv 启动器**
+        #   （`<包根>/cuda_env/Scripts/python.exe`）⇒ 先按**当前包根**改写
+        #   `pyvenv.cfg`（否则 `home` 指向别的目录 ⇒ 换目录必坏）。
+        if self._py and 'cuda_env' in self._py:
+            _fix_pyvenv_cfg()
         if not os.path.isfile(self._py):
             raise CudaTTSError('CUDA 环境不存在：%s（见 README 的 CUDA 后端说明）' % self._py)
         if not os.path.isfile(SIDECAR):
             raise CudaTTSError('找不到边车脚本：%s' % SIDECAR)
 
-        env = dict(os.environ)
+        # 🔴🔴🔳 APP-163 §2：`cuda_env/Lib/site-packages` 必须进 PYTHONPATH
+        #   ⇒ 否则走「包内 python」那条路时找不到 torch。
+        env = _child_env()
         env.setdefault('HF_HUB_OFFLINE', '1')
         env.setdefault('PYTHONIOENCODING', 'utf-8')
         # 🔴🔴 §48：**统一**推导 —— 原代码这里用「上上级」，

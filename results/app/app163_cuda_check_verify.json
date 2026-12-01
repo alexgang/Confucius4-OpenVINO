@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "name": "T1 `_pkg_cuda_launch()` 返回**包内 python**（不走 venv 启动器）",
+      "pass": true,
+      "detail": "got=C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\_app163_pkgtest\\NewPkg_v1.0\\python\\python.exe"
+    },
+    {
+      "name": "T1b 返回的 site-packages 是**本包**的",
+      "pass": true,
+      "detail": "got=C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\_app163_pkgtest\\NewPkg_v1.0\\cuda_env\\Lib\\site-packages"
+    },
+    {
+      "name": "T2 `ENV_PY` 与包内 python 一致",
+      "pass": true,
+      "detail": "ENV_PY=C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\_app163_pkgtest\\NewPkg_v1.0\\python\\python.exe"
+    },
+    {
+      "name": "T3 `_child_env()` 的 PYTHONPATH 含本包 site-packages",
+      "pass": true,
+      "detail": "PYTHONPATH=C:\\Program Files\\WorkBuddy\\resources\\app.asar.unpacked\\cli\\vendor\\sandbox-center-runtime-kit\\shim;C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\_app163_pkgtest\\NewPkg_v1.0\\cuda_env\\Lib\\site-packages"
+    },
+    {
+      "name": "T4 `_fix_pyvenv_cfg()` 把 home/executable/command 改成**本包根**",
+      "pass": true,
+      "detail": "ok=True"
+    },
+    {
+      "name": "T5 `_fix_pyvenv_cfg()` **幂等**（第二次不改文件）",
+      "pass": true,
+      "detail": "mtime unchanged=True"
+    },
+    {
+      "name": "T6 反证组：旧代码（git HEAD 版）返回 **venv 启动器**（⇒ 与新行为不同，判据有鉴别力）",
+      "pass": true,
+      "detail": "old_ENV_PY=C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\_app163_pkgtest\\OldPkg_v1.0\\cuda_env\\Scripts\\python.exe"
+    },
+    {
+      "name": "T7 `run_check()` 存在且**能返回非 0**（含 `_fatal` 判定）",
+      "pass": true,
+      "detail": "has_return=True"
+    },
+    {
+      "name": "T8 `main()` 把 `run_check()` 的 rc 交给 `sys.exit`",
+      "pass": true,
+      "detail": "found=True"
+    },
+    {
+      "name": "T9 TTS 收尾统计行含「TTS 未产出任何句子」的失败标注",
+      "pass": true,
+      "detail": "found=True"
+    },
+    {
+      "name": "T10 `tts.jsonl` 的打印**先判文件是否存在**",
+      "pass": true,
+      "detail": "found=True"
+    },
+    {
+      "name": "T11 反证组：旧代码上 T7–T10 **全部 FAIL**（判据有鉴别力）",
+      "pass": true,
+      "detail": "n_fail=4（期望 4）"
+    }
+  ],
+  "n_pass": 12,
+  "n_fail": 0
+}
