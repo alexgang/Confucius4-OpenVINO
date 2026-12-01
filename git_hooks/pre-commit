@@ -1,0 +1,42 @@
+#!/bin/sh
+# APP-162 §2（reviewer 2026-12-01）本地 git hook —— pre-commit
+#
+# 职责：
+#   ① 路径闸：拒绝 results/ 下的原始输出类、*_out/ 转写输出目录、
+#      *.wav、*.jsonl、.tmp* 进暂存区
+#      （status/ 下的 STATUS/CORRECTIONS 例外）；
+#   ② 内容闸：用全部会议转写/译文（SPE + QGS 两套语料）扫暂存区内容，
+#      命中即 exit 1。
+#
+# 🔴 fail-closed：语料缺失 ⇒ 阻断（不得静默放行）。
+# 🔴 本 hook 是本机安装件（.git/hooks/ 不在版本控制内）⇒
+#    仓库内的母本在 git_hooks/ ⇒ 换机器时重新安装即可。
+#
+# 安装：
+#   cp git_hooks/pre-commit .git/hooks/pre-commit
+#   cp git_hooks/pre-push   .git/hooks/pre-push
+#   chmod +x .git/hooks/pre-commit .git/hooks/pre-push
+#
+# 🔴 本脚本里**不许出现反引号**：sh 会把反引号当命令替换执行
+#    （曾导致 hook 报错行变成 “results/: Is a directory”）。
+
+ROOT="$(git rev-parse --show-toplevel)"
+GUARD="$ROOT/results/app/app163_commit_guard.py"
+
+PY="C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python.exe"
+if [ ! -f "$PY" ]; then
+  PY="python"
+fi
+
+echo "[pre-commit] APP-162§2 入库守卫（路径闸 + SPE/QGS 内容闸）"
+"$PY" "$GUARD" --mode staged
+rc=$?
+if [ $rc -ne 0 ]; then
+  echo ""
+  echo "[pre-commit] 阻断（rc=$rc）"
+  echo "[pre-commit]   · 路径类违规：results/ 原始输出类、*_out/ 目录、*.wav、*.jsonl、.tmp*"
+  echo "[pre-commit]   · 内容类违规：含会议原句（SPE/QGS 语料命中）"
+  echo "[pre-commit]   ⇒ 请先按 STATUS 的保留清单处理；测试文件请用完即删。"
+  echo "[pre-commit]   ⇒ 确实需要入库的结论文件请先确认已脱敏。"
+fi
+exit $rc

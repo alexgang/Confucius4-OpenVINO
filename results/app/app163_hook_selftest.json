@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "name": "安装 pre-commit / pre-push 两个 hook",
+      "pass": true,
+      "detail": "pre-commit / pre-push"
+    },
+    {
+      "name": "N1 含真会议原句 ⇒ 必须被拦（内容闸）",
+      "pass": true,
+      "detail": "rc=1（若为 0 ⇒ 内容闸失效/假绿）"
+    },
+    {
+      "name": "N2 results/** 原始输出类 ⇒ 必须被拦（路径闸）",
+      "pass": true,
+      "detail": "rc=1（若为 0 ⇒ 路径闸失效/假绿）"
+    },
+    {
+      "name": "N2b results/**/*_out/ 目录下的文件 ⇒ 必须被拦（路径闸）",
+      "pass": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "N3 *.jsonl / *.wav / .tmp* ⇒ 必须被拦（路径闸）",
+      "pass": true,
+      "detail": "_app163_ce_sample.jsonl:rc=1 _app163_ce_audio.wav:rc=1 _app163_ce_tmp.tmp:rc=1"
+    },
+    {
+      "name": "P1 只有正常 status/ 改动 ⇒ 必须放行",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "P2 已脱敏的 results 结论文件（.json）⇒ 必须放行",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "收尾：暂存区已还原为空",
+      "pass": true,
+      "detail": "before=225 after=225"
+    },
+    {
+      "name": "F1 语料缺失 ⇒ fail-closed（rc≠0）",
+      "pass": true,
+      "detail": "rc=2"
+    },
+    {
+      "name": "F1b 语料已还原",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "n_pass": 10,
+  "n_fail": 0,
+  "installed": [
+    "C:\\Users\\Trekker-PTL\\confucius4-openvino\\.git\\hooks\\pre-commit",
+    "C:\\Users\\Trekker-PTL\\confucius4-openvino\\.git\\hooks\\pre-push"
+  ]
+}

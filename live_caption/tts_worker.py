@@ -2629,7 +2629,8 @@ class TTSWorker:
             emit({'kind': 'error', 'id': jid, 'message': msg,
                   'telemetry': self._telemetry_snapshot(0, 0, 0.0, 0.0, 0,
                                                         base_cb, base_read,
-                                                        base_underflow)})
+                                                        base_underflow,
+                                                        limiter=None)})
             self._record_jsonl(jid, text, t_submit, error=msg)
             return
 
@@ -2691,7 +2692,8 @@ class TTSWorker:
             _app123_limiter = None
         tel = self._telemetry_snapshot(n_samples, n_parts, peak, rms_dbfs,
                                        n_nan + n_inf, base_cb, base_read,
-                                       base_underflow)
+                                       base_underflow,
+                                       limiter=_app123_limiter)
         tel['rms'] = round(rms, 6)
         tel['n_inf'] = n_inf
         silent = (peak < 1e-3) or (n_nan + n_inf) > 0
@@ -2846,6 +2848,7 @@ class TTSWorker:
                 rms=rms, rms_dbfs=rms_dbfs, nan_inf=n_nan + n_inf,
                 base_cb=base_cb, base_read=base_read,
                 base_underflow=base_underflow,
+                limiter=_app123_limiter,
                 prebuffer_s=prebuffer_s, prebuffer_short=prebuffer_short,
                 first_chunk_start=first_chunk_start,
                 last_chunk_end=last_chunk_end,
@@ -2943,7 +2946,8 @@ class TTSWorker:
         tel = self._telemetry_snapshot(
             job['n_samples'], job['n_parts'], job['peak'], job['rms_dbfs'],
             job['nan_inf'], job['base_cb'], job['base_read'],
-            job['base_underflow'])
+            job['base_underflow'],
+            limiter=job.get('limiter'))
         tel['rms'] = round(job['rms'], 6)
         tel['n_inf'] = job['nan_inf']
         tel['consumed'] = ok
@@ -3095,7 +3099,8 @@ class TTSWorker:
 
     # -- 逐句记录（C-101 P4 第 6 条：`x.tts.jsonl`）----------------------
     def _telemetry_snapshot(self, n_samples, n_parts, peak, rms_dbfs,
-                            n_nan_inf, base_cb, base_read, base_underflow):
+                            n_nan_inf, base_cb, base_read, base_underflow,
+                            limiter=None):
         """汇总「本句」的播放遥测（APP-021②）。
 
         ⚠️ 增量口径：`cb_delta` = 本句期间音频回调次数增量，
@@ -3106,11 +3111,11 @@ class TTSWorker:
         tel = dict(n_samples=int(n_samples), n_parts=int(n_parts),
                    peak=round(float(peak), 6),
                    # 🔴 APP-123 §3 / TTS-076：限幅与削波计数
-                   **({'n_clipped': int(_app123_limiter['n_clipped']),
-                       'n_near_full_scale': int(_app123_limiter['n_near_full_scale']),
-                       'peak_before_limit': float(_app123_limiter['peak_before']),
-                       'limiter_gain': float(_app123_limiter['limiter_gain'])}
-                      if _app123_limiter else {}),
+                   **({'n_clipped': int(limiter['n_clipped']),
+                       'n_near_full_scale': int(limiter['n_near_full_scale']),
+                       'peak_before_limit': float(limiter['peak_before']),
+                       'limiter_gain': float(limiter['limiter_gain'])}
+                      if limiter else {}),
                    rms_dbfs=round(float(rms_dbfs), 2),
                    n_nan_inf=int(n_nan_inf),
                    cb_delta=0, read_delta=0, underflow_delta=0,

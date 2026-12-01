@@ -1,0 +1,32 @@
+#!/bin/sh
+# APP-162 §2（reviewer 2026-12-01）本地 git hook —— pre-push
+#
+# 职责：
+#   ① 路径闸：对要推的提交范围（origin/main..HEAD）里改动过的路径，
+#      套用与 pre-commit 相同的规则；
+#   ② 内容闸：对要推的提交范围里改动过的 blob，跑 SPE + QGS 两套语料扫描，
+#      命中即 exit 1。
+#
+# 🔴 fail-closed：语料缺失 ⇒ 阻断（不得静默放行）。
+# 🔴 这是防第 6 次（会议原句上 GitHub main）的最后一道闸。
+# 🔴 本脚本里不许出现反引号（sh 会当命令替换执行）。
+
+ROOT="$(git rev-parse --show-toplevel)"
+GUARD="$ROOT/results/app/app163_commit_guard.py"
+
+PY="C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python.exe"
+if [ ! -f "$PY" ]; then
+  PY="python"
+fi
+
+echo "[pre-push] APP-162§2 推送守卫（路径闸 + SPE/QGS 内容闸）"
+"$PY" "$GUARD" --mode push
+rc=$?
+if [ $rc -ne 0 ]; then
+  echo ""
+  echo "[pre-push] 阻断（rc=$rc）：要推的提交范围里存在"
+  echo "[pre-push]   · 路径类违规文件，或"
+  echo "[pre-push]   · 含会议原句的 blob（SPE/QGS 语料命中）"
+  echo "[pre-push]   ⇒ 请先清理后再推；不要用 force push 绕过。"
+fi
+exit $rc

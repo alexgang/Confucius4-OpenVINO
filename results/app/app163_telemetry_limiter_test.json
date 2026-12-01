@@ -1,0 +1,42 @@
+{
+  "target": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\live_caption\\tts_worker.py",
+  "checks": [
+    {
+      "name": "T1 签名含 `limiter=None`（reviewer 要求：默认 None）",
+      "pass": true,
+      "detail": "found=True"
+    },
+    {
+      "name": "T2 `_telemetry_snapshot` 函数体内无 `_app123_limiter`",
+      "pass": true,
+      "detail": "body_bytes=1966"
+    },
+    {
+      "name": "T3 无模块级 `_app123_limiter` 全局变量",
+      "pass": true,
+      "detail": "lines=[]"
+    },
+    {
+      "name": "T4 实跑 limiter=None ⇒ 不抛异常、无限幅字段",
+      "pass": true,
+      "detail": "keys=12"
+    },
+    {
+      "name": "T5 实跑 limiter=dict ⇒ 不抛异常、四个限幅字段齐全且取值一致",
+      "pass": true,
+      "detail": "missing=[] wrong=[]"
+    },
+    {
+      "name": "T6 反证组：旧代码实跑 ⇒ **必须抛 NameError**",
+      "pass": true,
+      "detail": "NameError: name '_app123_limiter' is not defined"
+    },
+    {
+      "name": "T7 三个调用点全部显式传 limiter",
+      "pass": true,
+      "detail": "with_limiter=3 / total=3  [{'line': 2693, 'keywords': ['limiter'], 'n_pos_args': 8, 'has_limiter': True}, {'line': 2946, 'keywords': ['limiter'], 'n_pos_args': 8, 'has_limiter': True}, {'line': 2630, 'keywords': ['limiter'], 'n_pos_args': 8, 'has_limiter': True}]"
+    }
+  ],
+  "n_pass": 7,
+  "n_fail": 0
+}
