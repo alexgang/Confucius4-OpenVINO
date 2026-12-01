@@ -231,6 +231,7 @@ class CloneVoices:
         import queue as _queue
         self._q = _queue.Queue()
         self._unlabelled = {}          # seg -> time.monotonic() when finalized by ASR
+        self._provisional = set()      # v0.4.28: segs whose label is only the provisional nearest guess
         self._stop = threading.Event()
         self._th = threading.Thread(target=self._worker, name="clone-voices", daemon=True)
         self._th.start()
@@ -273,6 +274,7 @@ class CloneVoices:
                         _p = self._nearest(seg, min_sim=0.4)
                         if _p:
                             self.tab.note_final(seg, _p, [], spk_conf=0.2)
+                            self.__dict__.setdefault("_provisional", set()).add(seg)
                             self._reasons["provisional"] = self._reasons.get("provisional", 0) + 1
                 self._pump()
                 if self.__dict__.get("_split_enc") is None:
@@ -302,6 +304,7 @@ class CloneVoices:
         self._fallback(seg, str(r.get("reason") or "none"))
 
     def _fallback(self, seg, why) -> None:
+        self.__dict__.setdefault("_provisional", set()).discard(seg)      # v0.4.28: final answer, no real label is coming
         self._reasons[why] = self._reasons.get(why, 0) + 1
         spk = self._nearest(seg)
         if spk:
@@ -418,6 +421,7 @@ class CloneVoices:
         return labels[k] if sims[k] >= min_sim else None
 
     def _note(self, seg, spk, conf, ranges) -> None:
+        self.__dict__.setdefault("_provisional", set()).discard(seg)      # v0.4.28: real bypass label
         self._spks.add(spk)
         self.tab.note_final(seg, spk, ranges or [], spk_conf=conf)
 
@@ -563,13 +567,30 @@ class CloneVoices:
     def voice_for(self, seg_id, wait: float = 0.0) -> Optional[str]:
         import time as _t
         end = _t.perf_counter() + max(0.0, wait)
+        _waited = wait > 0
+        _pvs = self.__dict__.setdefault("_provisional", set())
         while True:
             spk = self.tab.voice_for_sentence(_seg_int(seg_id))
-            if spk and spk in self.paths:
+            # v0.4.28: a provisional label (nearest speaker, set right after ASR) is only a guess -
+            #   while there is wait budget left, keep waiting for the real bypass label
+            _prov = _waited and _seg_int(seg_id) in _pvs and _t.perf_counter() < end
+            if spk and spk in self.paths and not _prov:
+                if _waited:
+                    self._reasons["wait_hit"] = self._reasons.get("wait_hit", 0) + 1
                 return self.paths[spk]
             if _t.perf_counter() >= end:
                 break
+            # v0.4.28: a real label is here but that speaker has no registered voice yet => waiting
+            #   longer does not help (the caller clones from the sentence's own audio)
+            if _waited and spk and _seg_int(seg_id) not in _pvs:
+                break
             _t.sleep(0.2)
+        if _waited:
+            self._reasons["wait_miss"] = self._reasons.get("wait_miss", 0) + 1
+            # v0.4.28: wait used up while only the provisional guess was there => use it (as before)
+            spk = self.tab.voice_for_sentence(_seg_int(seg_id))
+            if spk and spk in self.paths:
+                return self.paths[spk]
         # 11-08 self-test: still no label => embed this sentence now and take the nearest
         #   registered speaker (inheriting the previous sentence's voice gave the first sentence
         #   of every new turn the previous speaker's voice).

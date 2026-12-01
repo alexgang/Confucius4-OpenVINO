@@ -254,11 +254,20 @@ if DEVICE_MT == "GPU":
 LATE_DROP_SEC = float(_os.environ.get("EXT_LATE_DROP_SEC", "0"))
 # 11-08: clone - wait up to this long in the TTS stage for the sentence speaker label,
 #   only while the sentence still has more than CLONE_LABEL_RESERVE_SEC of slack.
-CLONE_LABEL_WAIT_SEC = float(os.environ.get("EXT_CLONE_LABEL_WAIT_SEC", "3"))   # v0.4.20: 0 -> 3 s, only while slack > CLONE_LABEL_RESERVE_SEC   # 11-09: waits blocked the TTS thread 50 s / 6 min
+CLONE_LABEL_WAIT_SEC = float(os.environ.get("EXT_CLONE_LABEL_WAIT_SEC", "8"))   # v0.4.28 (user 12-01): 3 -> 8 s; real labels arrive 2-8 s after ASR   # v0.4.20: 0 -> 3 s, only while slack > CLONE_LABEL_RESERVE_SEC   # 11-09: waits blocked the TTS thread 50 s / 6 min
 # 11-08: CUDA sidecar wall time per second of dub audio (measured 0.6-0.8 live) - used to
 #   predict whether a sentence can still make its slot before synthesizing it.
 TTS_EST_RTF = 0.8
 CLONE_LABEL_RESERVE_SEC = 9.0
+# v0.4.28 (user 12-01: with a 20 s delay the right cloned voice still came seconds late): the fixed
+#   9 s reserve plus the 3 s cap left 0 s of label wait for 156/170 sentences (11-30 CUDA clone arm).
+#   Now the reserve is this sentence's own predicted synthesis time (measured TTS speed, EMA) x 1.25
+#   plus CLONE_LABEL_MARGIN_SEC, and the slack counts from when the player can actually start it
+#   (max(picture slot, end of the queued dubs)). EXT_CLONE_LABEL_RESERVE_SEC > 0 restores a fixed reserve.
+CLONE_LABEL_RESERVE_FIXED = float(os.environ.get("EXT_CLONE_LABEL_RESERVE_SEC", "0"))
+CLONE_LABEL_MARGIN_SEC = float(os.environ.get("EXT_CLONE_LABEL_MARGIN_SEC", "1.5"))
+# while other sentences are already queued for TTS, waiting delays them too => cap the wait
+CLONE_LABEL_WAIT_BUSY_SEC = float(os.environ.get("EXT_CLONE_LABEL_WAIT_BUSY_SEC", "1.0"))
 
 
 # ── 发行版模式（EXT-031③） ──────────────────────────────────────

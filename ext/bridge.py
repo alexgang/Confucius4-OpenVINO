@@ -3458,6 +3458,41 @@ class PipelineSession(Session):
         job.mt_sec = time.perf_counter() - t0
         job.tgt = tgt
 
+    @staticmethod
+    def _tts_units(txt: str) -> float:
+        """Synthesis-size units of a dub text (same formula as the late-drop estimate)."""
+        txt = txt or ""
+        cjk = sum(1 for ch in txt if "　" <= ch <= "鿿")
+        return cjk / 4.5 + (len(txt) - cjk) / 14.0
+
+    def _clone_label_wait(self, job) -> float:
+        """v0.4.28: how long the TTS stage may wait for this sentence's speaker label.
+
+        slack   = (when the player can start this dub) - now, where the start is
+                  max(picture slot t0 + t_start + D, end of the dubs already queued);
+        reserve = predicted synthesis time x 1.25 + CLONE_LABEL_MARGIN_SEC
+                  (fixed EXT_CLONE_LABEL_RESERVE_SEC if set);
+        wait    = min(CLONE_LABEL_WAIT_SEC, slack - reserve), capped at
+                  CLONE_LABEL_WAIT_BUSY_SEC while other sentences wait for TTS.
+        """
+        now = time.perf_counter()
+        start = max(self.t0 + job.t_start + self.delay_sec, getattr(self, "_play_end_est", 0.0))
+        slack = start - now
+        if C.CLONE_LABEL_RESERVE_FIXED > 0:
+            reserve = C.CLONE_LABEL_RESERVE_FIXED
+        else:
+            rtf = getattr(self, "_tts_rtf_ema", C.TTS_EST_RTF)
+            reserve = rtf * self._tts_units(job.tgt or job.text or "") * 1.25 + C.CLONE_LABEL_MARGIN_SEC
+        wait = min(C.CLONE_LABEL_WAIT_SEC, max(0.0, slack - reserve))
+        try:
+            busy = self._pipeline._q_tts.qsize() > 0
+        except Exception:
+            busy = False
+        if busy:
+            wait = min(wait, C.CLONE_LABEL_WAIT_BUSY_SEC)
+        job.label_wait_plan = (round(slack, 2), round(reserve, 2), busy)
+        return wait
+
     def _stage_tts(self, job) -> None:
         """TTS 阶段（在 TTS 线程里跑）。"""
         # spk / voice：EXT-002 —— 定稿先出，spk 可能为 None
@@ -3473,8 +3508,7 @@ class PipelineSession(Session):
         if _cv is not None:
             try:
                 # 11-08 测试3：有余量时短等这一句的说话人标签（旁路窗口 5 s，标签常晚到）
-                _slack = (self.t0 + job.t_start + self.delay_sec) - time.perf_counter()
-                _wait = min(C.CLONE_LABEL_WAIT_SEC, max(0.0, _slack - C.CLONE_LABEL_RESERVE_SEC))
+                _wait = self._clone_label_wait(job)
                 _v = _cv.voice_for(job.seg_id, wait=_wait)
                 # 11-09 user: "first clone > 10 s" => no registered voice for this sentence yet
                 #   => clone it from its own audio (x-vector) right away
@@ -3513,9 +3547,11 @@ class PipelineSession(Session):
                 if job.voice and job.voice != C.PRESET_VOICE:
                     self._last_clone_voice = job.voice
                 job.spk = job.spk or (_cv.spk_of(job.seg_id) or None)
-                _log("[spk] 段 %s 标签=%s 音色=%s（等标签 %.1f s）" % (
+                _plan = getattr(job, "label_wait_plan", None) or (0.0, 0.0, False)
+                _log("[spk] 段 %s 标签=%s 音色=%s（等标签 %.1f s；余量 %.1f s，预留 %.1f s%s）" % (
                     job.seg_id, _cv.spk_of(job.seg_id) or "-",
-                    os.path.basename(job.voice) if job.voice else "-", _wait))
+                    os.path.basename(job.voice) if job.voice else "-", _wait,
+                    _plan[0], _plan[1], "，TTS 有排队" if _plan[2] else ""))
             except Exception as e:
                 _log(f"克隆选音色失败（段 {job.seg_id}）: {e}")
                 job.voice = C.PRESET_VOICE
@@ -3551,6 +3587,11 @@ class PipelineSession(Session):
                 _log(f"TTS 失败（段 {job.seg_id}）: {e}")
                 job.mark_error("tts", e)
         job.tts_sec = time.perf_counter() - t0
+        # v0.4.28: learn this machine's TTS speed (seconds per text unit) for the label-wait reserve
+        _u = self._tts_units(job.tgt or job.text or "")
+        if pcm24k and _u >= 0.5 and job.tts_sec > 0:
+            _prev = getattr(self, "_tts_rtf_ema", C.TTS_EST_RTF)
+            self._tts_rtf_ema = 0.8 * _prev + 0.2 * min(5.0, job.tts_sec / _u)
         job.pcm24k = pcm24k
         job.speech_sec = speech_sec
         job.ready_at = time.perf_counter()
