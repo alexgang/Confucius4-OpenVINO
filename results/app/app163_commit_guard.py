@@ -179,7 +179,12 @@ def staged_entries():
 
 
 def push_entries():
-    """pre-push：要推的提交范围里**改动过的 blob**。"""
+    """pre-push：要推的提交范围里**改动过的 blob**。
+
+    🔴 **只取新增/修改/重命名/拷贝（ACMR）** ⇒
+       「把违规文件**删掉**」的提交**不该**被路径闸拦下
+       （删掉坏文件是正向动作；曾因此假 FAIL 阻断推送）。
+    """
     rc, out = run(['git', 'rev-parse', '--verify', 'origin/main'])
     if rc != 0:
         base = 'HEAD~1'
@@ -192,7 +197,7 @@ def push_entries():
     seen = set()
     for c in commits:
         rc, out = run(['git', 'diff-tree', '-r', '--no-commit-id',
-                       '--name-only', c])
+                       '--name-only', '--diff-filter=ACMR', c])
         names = [x.strip() for x in out.decode('utf-8', 'replace').splitlines()
                  if x.strip()]
         for n in names:

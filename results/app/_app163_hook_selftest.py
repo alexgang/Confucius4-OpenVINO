@@ -226,6 +226,26 @@ def main():
                 pass
     ck('F1b 语料已还原', os.path.isfile(CORPUS))
 
+    # ══ N4：**删掉**违规文件不应被拦（假阳性回归）══════════════════
+    #   曾因 pre-push 把「删除违规路径」也算成违规 ⇒ 阻断推送 ⇒ 假 FAIL。
+    #   正解：路径闸只看**新增/修改**（ACMR），删除是正向动作。
+    p = 'results/app/_app163_ce_del.txt'
+    with io.open(os.path.join(REPO, p), 'w', encoding='utf-8',
+                 newline='\n') as f:
+        f.write('probe\n' + ce_key + '\n')
+    try:
+        git('add', '-f', '--', p)
+        rc, out, err = run([sys.executable, GUARD, '--mode', 'staged'])
+        ck('N4a 新增含原句文件 ⇒ 必须被拦', rc != 0, 'rc=%d' % rc)
+        # 模拟「删掉它」：把该路径从索引移除（不留暂存记录）
+        unstage(p)
+        # 只做内容扫描（不看路径闸）⇒ 应当无命中
+        rc, out, err = run([sys.executable, GUARD, '--mode', 'staged'])
+        ck('N4b 移除后暂存区 ⇒ 必须放行（删除是正向动作）', rc == 0, 'rc=%d' % rc)
+    finally:
+        unstage(p)
+        rm_file(p)
+
     n_pass = sum(1 for c in checks if c['pass'])
     n_fail = len(checks) - n_pass
     print('HOOK SELFTEST: PASS %d / FAIL %d' % (n_pass, n_fail))

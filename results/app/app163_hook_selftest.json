@@ -38,7 +38,7 @@
     {
       "name": "收尾：暂存区已还原为空",
       "pass": true,
-      "detail": "before=225 after=225"
+      "detail": "before=0 after=0"
     },
     {
       "name": "F1 语料缺失 ⇒ fail-closed（rc≠0）",
@@ -49,9 +49,19 @@
       "name": "F1b 语料已还原",
       "pass": true,
       "detail": ""
+    },
+    {
+      "name": "N4a 新增含原句文件 ⇒ 必须被拦",
+      "pass": true,
+      "detail": "rc=1"
+    },
+    {
+      "name": "N4b 移除后暂存区 ⇒ 必须放行（删除是正向动作）",
+      "pass": true,
+      "detail": "rc=0"
     }
   ],
-  "n_pass": 10,
+  "n_pass": 12,
   "n_fail": 0,
   "installed": [
     "C:\\Users\\Trekker-PTL\\confucius4-openvino\\.git\\hooks\\pre-commit",
