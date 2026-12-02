@@ -1,0 +1,23 @@
+{
+  "suite": "APP-165/166 STATUS mail readback",
+  "msg_id": "msg_gd_89td7xdB1RpC-mu9ZBw5QDlALA0UeubUJm4Z-stn8nA",
+  "body_sha256_disk": "ebac7698e48e3e319c42c52b007a624674655248eb2df30cc09ba2c42c1ea144",
+  "body_len": 5748,
+  "body_format_returned": "HTML",
+  "landmarks": {
+    "head": "APP-165 / APP-166 执行完成回执（2026-12-02）",
+    "mid": "本条状态：§1 已完成（代码+单测）",
+    "tail": "出包留待用户明确指示（用户级纪律：不通知不打包）"
+  },
+  "key_counts_present": [
+    "21/21",
+    "17/17",
+    "14/14",
+    "2846",
+    "2973"
+  ],
+  "body_equivalent": true,
+  "byte_identical": false,
+  "byte_identical_reason": "服务端按 HTML 存储：空格→&nbsp;、换行→<br  />（两空格）",
+  "counterevidence": "若正文真被截断，首/中/尾三地标与 5 个关键计数不会同时出现在取回件中"
+}
