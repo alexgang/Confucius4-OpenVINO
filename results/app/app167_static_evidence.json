@@ -1,0 +1,84 @@
+{
+  "suite": "APP-167 static evidence",
+  "files": [
+    {
+      "path": "live_caption/app165_finalize.py",
+      "bytes": 2275,
+      "mtime": "2026-12-02 14:30:09",
+      "sha256": "85b412783c3f4f01549336e9e8a211c6a2aee48b0edd021853bef015dbd04eca",
+      "crlf": 0,
+      "lf": 51
+    },
+    {
+      "path": "live_caption/live_caption_app.py",
+      "bytes": 539857,
+      "mtime": "2026-12-02 14:30:09",
+      "sha256": "242514f8afed297403dcf76b2e88ff7824cf825e7937b90862e27cf01482c4f4",
+      "crlf": 0,
+      "lf": 9725
+    },
+    {
+      "path": "live_caption/tts_worker.py",
+      "bytes": 296550,
+      "mtime": "2026-12-02 14:30:09",
+      "sha256": "6ccfac5d695f7a47b00889b655add4ae2ef9aa333854fc62b4799641a57b01aa",
+      "crlf": 5185,
+      "lf": 5185
+    },
+    {
+      "path": "live_caption/bridge_bootstrap.py",
+      "bytes": 10474,
+      "mtime": "2026-12-02 14:30:09",
+      "sha256": "f85ddf71790f16ee6f9ae5a202001b04264a4d5940c2a8c21acb782ae107c8a4",
+      "crlf": 0,
+      "lf": 234
+    },
+    {
+      "path": "results/app/app167_first_run_hint_patch.py",
+      "bytes": 7912,
+      "mtime": "2026-12-02 14:30:04",
+      "sha256": "d4a2ea347b3a1f1b3ee9b6aed54ecd0d09932acdb5cee4843259da5534847dac",
+      "crlf": 0,
+      "lf": 171
+    },
+    {
+      "path": "results/app/test_app167_first_run_hint.py",
+      "bytes": 3496,
+      "mtime": "2026-12-02 14:30:37",
+      "sha256": "b756880a7b4c32e3b0386fbe8de2965d7da616f62f0a093442b035f452b70cdd",
+      "crlf": 0,
+      "lf": 82
+    },
+    {
+      "path": "results/app/app167_runtime_measure.py",
+      "bytes": 8303,
+      "mtime": "2026-12-02 14:34:18",
+      "sha256": "77ee6c5cc036b1e78bb745945a8d833fb355d5e8a0136f4156fd1e4b6185f499",
+      "crlf": 0,
+      "lf": 201
+    },
+    {
+      "path": "results/app/app167_lock_wrapper.py",
+      "bytes": 1230,
+      "mtime": "2026-12-02 14:33:38",
+      "sha256": "e20cc6a1e14997a886baaa615bda69cf79120ff7c089358d19d9850fd8c7319f",
+      "crlf": 0,
+      "lf": 32
+    }
+  ],
+  "packages": [
+    {
+      "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.2",
+      "files_modified_after_1420": 0
+    },
+    {
+      "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1.1",
+      "files_modified_after_1420": 0
+    },
+    {
+      "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.6",
+      "files_modified_after_1420": 0
+    }
+  ],
+  "generated": "2026-12-02 14:34:51"
+}

@@ -7125,6 +7125,12 @@ class App:
         elif state == 'ready':
             st.set('state', '状态', '就绪', priority=1)
         elif state == 'loading':
+            _waited_app167 = time.monotonic() - getattr(
+                self, '_tts_loading_since', time.monotonic())
+            if _waited_app167 - getattr(self, '_tts_hint_last', -30.0) >= 30.0:
+                self._tts_hint_last = _waited_app167
+                self._ui_log('[TTS] 首次运行编译模型进行中：已等待 %.0f s'
+                             '（APP-167 §2）' % _waited_app167)
             # 🔴🔴🔳 APP-069④ / APP-070② A：**首次准备进度**
             #   reviewer 原文：「在 GUI 上显示『语音模型首次准备中 xx%
             #   （约 20 分钟，仅首次）』」
@@ -7134,8 +7140,8 @@ class App:
                    ('首次准备中 %d%%' % _pg['pct']) if _pg.get('pct') is not None
                    else '首次准备中',
                    priority=1, level='warn',
-                   tip=('语音模型首次准备中（约 %s，仅首次）'
-                        % (_pg.get('eta') or '20 分钟'))
+                   tip=('首次运行需要编译模型，预计需要数分钟；'
+                        '已等待 %.0f s（仅首次）' % _waited_app167)
                         + ('\n当前组件：%s' % _pg['component']
                            if _pg.get('component') else ''))
         else:
@@ -7697,9 +7703,13 @@ class App:
             return
         self._tts_last_state = st
         if st == 'loading':
+            self._tts_loading_since = time.monotonic()
+            self._tts_hint_last = -30.0
+            self._ui_log('[TTS] 首次运行需要编译模型，预计需要数分钟；'
+                         '已等待 0 s（APP-167 §2）')
             self.var_tts_note.set(
                 f'加载中… 设备 {tts.device} · 精度 {tts.precision}'
-                f'（首次编译较慢，请稍候）')
+                f'（首次运行需要编译模型，预计需要数分钟，已等待 0 s）')
         elif st == 'ready':
             self.var_tts_note.set(
                 f'已就绪 设备 {tts.device} · 精度 {tts.precision} · 音色 {tts.voice}')
@@ -8870,10 +8880,20 @@ def run_cli(args):
             #   旧实现固定 120 s < 冷编译实测 ~430 s ⇒ pending 句静默丢失。
             import app165_finalize as _af
             _ready_to = float(getattr(args, 'tts_ready_timeout', 600.0))
+            if getattr(tts, 'state', '') != 'ready':
+                print('  [TTS] 首次运行需要编译模型，预计需要数分钟；'
+                      '正在等待就绪（上限 %.0f s）（APP-167 §2）' % _ready_to,
+                      flush=True)
+
+            def _first_run_tick(_el, _rdy, _np):
+                print(f'  [TTS] 首次运行编译模型进行中：已等待 {_el:.1f}s'
+                      f'（上限 {_ready_to:.0f}s，ready={_rdy}，待补发={_np}）'
+                      f'（APP-167 §2）', flush=True)
+
             _waited, _ready, _np = _af.wait_ready_bounded(
                 lambda: getattr(tts, 'state', ''),
                 lambda: _pending_q.stats()['n_pending'],
-                _ready_to)
+                _ready_to, on_tick=_first_run_tick, tick_sec=30.0)
             print(f'  [TTS] 收尾等就绪 {_waited:.1f}s（上限 {_ready_to:.0f}s，'
                   f'ready={_ready}，待补发={_np}）（APP-165 §1）', flush=True)
             if _np and not _ready:

@@ -1,0 +1,73 @@
+{
+  "suite": "APP-167 §2 first-run hint",
+  "total": 13,
+  "pass": 13,
+  "fail": 0,
+  "checks": [
+    {
+      "name": "tick_fires_during_wait",
+      "ok": true,
+      "detail": "[(30.0, False, 3), (60.0, False, 3), (90.0, False, 3)]"
+    },
+    {
+      "name": "tick_has_elapsed_ready_pending",
+      "ok": true,
+      "detail": "[(30.0, False, 3), (60.0, False, 3), (90.0, False, 3)]"
+    },
+    {
+      "name": "ready_return_preserved",
+      "ok": true,
+      "detail": "(100.0, True, 3)"
+    },
+    {
+      "name": "reverse_no_tick_when_disabled",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reverse_result_identical",
+      "ok": true,
+      "detail": "(100.0, True, 3)"
+    },
+    {
+      "name": "cli_ready_and_drain_params",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cli_first_run_hint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gui_first_run_hint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker_hint_for_all_entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bridge_hint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bounded_primitive_tick_wired",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker_crlf_preserved",
+      "ok": true,
+      "detail": "(5185, 5185)"
+    },
+    {
+      "name": "reverse_bad_claim_rejected",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

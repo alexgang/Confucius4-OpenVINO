@@ -174,6 +174,7 @@ def fail(msg: str) -> int:
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     log('bootstrap 启动 argv=%r' % (argv,))
+    log('首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）')
     pkg = resolve_pkg()
     if pkg is None:
         return fail('未找到可用的实时字幕 App 目录。\n'
@@ -204,6 +205,14 @@ def main(argv=None) -> int:
          os.path.join(pkg, 'ext'), env.get('PYTHONPATH', '')]).rstrip(os.pathsep)
 
     log('解析到包目录：%s' % pkg)
+    import threading
+    _hint_stop = threading.Event()
+    _hint_t0 = time.monotonic()
+    def _first_run_hint():
+        while not _hint_stop.wait(30.0):
+            log('首次运行编译模型进行中：已等待 %.0f s（APP-167 §2）'
+                % (time.monotonic() - _hint_t0))
+    threading.Thread(target=_first_run_hint, daemon=True).start()
     try:
         with open(LOG_PATH, 'a', encoding='utf-8', errors='replace') as lf:
             rc = subprocess.call(
@@ -211,6 +220,8 @@ def main(argv=None) -> int:
                 env=env, stdout=lf, stderr=subprocess.STDOUT)
     except Exception as e:
         return fail('无法启动桥接进程：%r' % (e,))
+    finally:
+        _hint_stop.set()
     log('桥接退出 rc=%d' % rc)
     if rc != 0:
         return fail('桥接服务启动失败（退出码 %d）。\n'

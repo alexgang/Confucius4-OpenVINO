@@ -14,7 +14,7 @@ import time as _time
 
 
 def wait_ready_bounded(state_fn, pending_count_fn, timeout_s,
-                       sleep=None, clock=None):
+                       sleep=None, clock=None, on_tick=None, tick_sec=30.0):
     """等到 TTS ready 或 pending 清空，且**有明确上限**。
 
     返回 ``(waited_s, ready, still_pending)``：
@@ -25,13 +25,18 @@ def wait_ready_bounded(state_fn, pending_count_fn, timeout_s,
     sl = sleep if sleep is not None else _time.sleep
     ck = clock if clock is not None else _time.monotonic
     t0 = ck()
+    next_tick = float(tick_sec) if on_tick else 0.0
     while True:
+        elapsed = ck() - t0
         ready = (state_fn() == 'ready')
         np = int(pending_count_fn())
+        if on_tick and elapsed >= next_tick:
+            next_tick = elapsed + max(1.0, float(tick_sec))
+            on_tick(elapsed, ready, np)
         if ready or np <= 0:
-            return round(ck() - t0, 3), ready, np
-        if (ck() - t0) >= float(timeout_s):
-            return round(ck() - t0, 3), ready, np
+            return round(elapsed, 3), ready, np
+        if elapsed >= float(timeout_s):
+            return round(elapsed, 3), ready, np
         sl(0.5)
 
 

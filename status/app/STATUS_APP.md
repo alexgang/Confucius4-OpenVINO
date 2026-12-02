@@ -1,7 +1,7 @@
 # STATUS_APP
 
-last_ack: APP-166（＋LOCK-002）
-更新时间: 2026-12-02 10:59:41
+last_ack: APP-167（＋LOCK-002）
+更新时间: 2026-12-02 14:30:49
 **Special MVP 已出包（§195）**，**目标机拷贝已实际完成（§197）**：用户 22:31 补的凭据 → **SSH 认证通过** → 大文件弃用 SFTP（实测 0.3 MB/s）改走 **HTTP(range)+curl（73.0 MB/s / 3 min 06 s）** → zip **14 244 490 059 B** 已落到目标机 `C:\Users\63446\Desktop\`（**大小与源逐字节相等**）⇒ 🔴 **两端 SHA256 对账被目标机 AV 独占锁挡住（ERROR_SHARING_VIOLATION）⇒ 只报「大小一致」，不报「SHA 一致」**（🔴 11-17 23:10 实测：后台重试循环**已停止**——`_app547_hash_retry.py` 上限 60 次×45 s（约 11-13 23:32 到期）且证据 json **无 `hash_retry_log`** ⇒ 未写回；当前**无 python/curl/ssh 进程、无计划任务** ⇒ **两端 SHA256 仍未对账**；且该脚本 HOST 仍写 **.194 旧地址** ⇒ 续跑须先改 **.206**）
 🔴 **待用户：⓿ 目标机地址已变为 `192.168.2.206`**（用户 11-14 15:45 确认；`.194` 是旧记录）｜**APP-109 ④ 仍然有效**：**不连接 B 机、不拷贝、不做 SHA 对账**｜① 是否授权删目标机上的 zip**（目标机 C: 仅 **1.55 GiB** 可用 ⇒ zip 13.27 GiB ＋ 解压 13.25 GiB ⇒ **删 zip 才能解压运行**；删除属破坏性 ⇒ 本轮**未删**）｜② **待目标机实机 `--check`**（RTX 4050 Laptop **sm_89 / 6 GB** vs 包内验收基线 **sm_120** ⇒ 不可外推）｜③ **OPEN-1** 长跑退出码 3221226505 待定位｜🔴 **本轮新事实（§218）：A 机已离开 `192.168.2.0/24`**（现 `10.188.194.152/21`，SSID `EmployeeHotspot`，网关 `10.188.192.1`，**路由表无 `192.168.2.0/24` 条目**）⇒ **目标机三件套（①删 zip 授权／②实机 `--check`／③两端 SHA256 对账）多一道前置条件：A 机须回到可达该网段的网络**（且 `_app547_hash_retry.py` 的 HOST 仍写 **.194**，须先改 **.206**）｜沿用未变：**CUDA TTS 音质/音色**待回转写、**TTS 首启 58.7 s** 是否可接受、10 个带 APP-086·2a 缺陷包作废还是标注、完整版 v2.5 何时打、EXT 换嵌通知
 已压缩: 压缩索引（旧正文逐字归档）⇒ `status/archive/STATUS_APP_compress_index_upto_20261107.md`；限额 ≤40000 B / ≤300 行（APP-052④）｜**§166／§135–§140 摘要／关键数字表／§167／§168／§178–§180／§141–§160／§171–§180／§170+§183／§186+§187／「最近更新」5 条／§188／§189／§190 压缩条目已整块逐字归档** ⇒ `status/archive/STATUS_APP_compress_index_upto_20261113.md`（块 SHA256 `819c951a0203811670403e34140fb239a59cd98d6bb262399af0ff4ef9485dbb`／2517 B）｜**§135–§140 标题块压缩**：标题行＋指针行整块逐字归档 ⇒ `status/archive/STATUS_APP_sec135_140_headers_20261113.md`（块 SHA256 `7a3e4ba75f5c030e339ae131ca06d2b7027a91086fda9113ed060dad6f29be75`）｜**「最近更新」较旧 1 条（2026-11-12 16:51:46「APP-105 执行完（rc10）」）整块逐字归档** ⇒ `status/archive/STATUS_APP_recent_updates_upto_20261112.md`（块 SHA256 `1d58e96d85cc862067351ba99bfb5bed3d9c0e3b9854c78a08d77e25aa58558b`）｜**§191 压缩**（2026-11-13）：§191 正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec191_20261113.md`（7823 B／正文块 SHA256 `7d9337297a92c7a99be00aaf2e4db862486eb31dc0d8172fe20f78189ea40161`）；活文档保留 §191 标题行 ＋ 1 行指针｜**§192 + §193 压缩**（2026-11-13）：两节正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec192_193_20261113.md`（**13729 B**／块 SHA256 `09efa039662f7c27a7812ab514d72895e634018458067c6b463ebbcad1b7b864`）；活文档保留 §192／§193 标题行 ＋ 1 行指针｜**§194 压缩**（2026-11-13）：正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec194_20261113.md`（**9087 B**／块 SHA256 `ed87dafbfaae247f94a69f535b5d297f3d62b1df99d06b380a239f98dcf811c7`）；活文档保留 §194 标题行 ＋ 1 行指针｜**§195 压缩**（2026-11-13）：正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec195_20261113.md`（正文块 7650 B／SHA256 `66d0b44c805585ba65ec73450d21e473b5472e41b39c70be7161edb6929396b1`）｜**§197+§198 压缩**（2026-11-13）：两节正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec197_198_20261113.md`（8717 B／块 SHA256 `ce563357566997e4482dcdf3daf6764c0a2fc30ea805962dd6367bc7f3d47f97`）；活文档保留 §197／§198 标题行 ＋ 1 行指针｜**§209+§210 压缩**（2026-11-16）：两节正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec209_210_20261116.md`（块 SHA256 `6bcc0223a8cf0637b2450ebe84cc6811e3d872d93861e015b4110fe9f430da3e`／7163 B）｜**§162–§169 标题行＋指针行已整块逐字归档** ⇒ `status/archive/STATUS_APP_sec162_169_headers_20261120.md`（块 SHA256 `cc67a74c771917fe6be8044cc9375a75122463fb738c8ffe1eac4f7b236274ca`／3243 B）｜**§218 正文落 companion** ⇒ `status/app/STATUS_APP_sec218_detail_20261120.md`（17580 B／SHA `b942d07e…`）｜**§219 正文落 companion** ⇒ `status/app/STATUS_APP_sec219_detail_20261121.md`（17418 B／SHA `9c8c0bb0…`）
@@ -113,3 +113,46 @@ sp8 原样交客户（**不重打、不改 sp8 zip/目录**）；GitHub 历史�
 - `results/app/specialmvp_sp9_prepare.py`（只读 sp8）⇒ `results/app/app166_sp9_prepare.json`：列出 sp9 必须修的 **12 项缺陷**（7 个客户文件敏感词、2 个内部文件需移出、pyvenv 写死开发机路径、Scripts exe 内嵌开发机路径、缺 `models/bgsep`、README_en MT 默认 GPU.0 冲突）。
 - `results/app/specialmvp_sp9_gate.py`（**增强出包闸门**，`py_compile` 通过）：14 项判据（客户文件去敏 / 移出 G4_WHITELIST+README_perftest / pyvenv 无开发机路径 / 二进制 shebang 与内嵌解释器扫描 / MT 默认一致 NPU / `models/bgsep` 非空 / EXT v0.4.25+4868a29）。**双向验证**：对 sp8 ⇒ **1 PASS / 13 FAIL**（判据有鉴别力）；对构造的干净包 ⇒ **14/14 PASS**。证据 `results/app/app166_sp9_gate_selftest.json`。
 - 🔴 **未出包、未改 sp8/任何客户包**；EXT 固定 v0.4.25（`4868a29`）；出包留待用户明确指示（用户级纪律：不通知不打包）。
+## §270 待命轮巡检（2026-12-02 12:07:51）
+2026-12-02 12:07:51 · **无新纠偏**（last_ack 仍 APP-166）：局域网 CORRECTIONS_APP.md 22 条/max APP-166/SHA f4f777a2…dcafc7/68 794 B/mtime 12-02 10:34:37，与开工基线逐字一致；QQ 收件箱 [CORRECTION][APP] 最新仍 APP-159、APP-16x 检索 0、垃圾箱与回收站 0；agent-mail not_bound；根 CORRECTIONS.md max C-131 且无 APP 条目；全仓无 APP-167+。按 APP-159 只追加本行：未提交、未推送、未发信；未打包、未改客户包、未取 MACHINE_LOCK。本条已完成（待命轮）。
+
+## §271 待命轮巡检（2026-12-02 13:10:17）
+2026-12-02 13:10:17 · **无新纠偏**（last_ack 仍 APP-166）：局域网 CORRECTIONS_APP.md 22 条/max APP-166/SHA f4f777a2…dcafc7/68 794 B/mtime 12-02 10:34:37，开工与收尾一致（只读未改）；QQ 收件箱 [CORRECTION][APP] 最新仍 APP-159，APP-16x 检索 0、垃圾箱 0、回收站 1（11-13 无关），最新 11:51 来信为 ASR-070 自报、非 App 纠偏；agent-mail not_bound；根 CORRECTIONS.md max C-131 无 APP 条目；全仓 APP-167+ 命中均为历史否定式表述与 win_capture.py 旧注释。按 APP-159 只追加本行：未提交、未推送、未发信；未打包、未改客户包、未取 MACHINE_LOCK。本条已完成（待命轮）。
+## §272 执行 **APP-167**（`last_ack` APP-166 → **APP-167**，2026-12-02 15:05:25）｜补齐 APP-165 验收细则：两超时分离 + 首启提示 + CLI/桥接冷缓存对照 + 机器锁环境采样
+
+**通道**：QQ 邮箱 `[APP]` 最新仍 APP-159、12-02 无新 `[APP]` 纠偏（收件箱最新为 ASR-070 自报；垃圾箱空）；LAN `CORRECTIONS_APP.md` 新增 **APP-167** ⇒ 本条执行。开工基线 `CORRECTIONS_APP.md` SHA256 `b45ce24d607b7da79ce318e503d1afb5a8580eac87f20a8fdaabb834c783b646` / 70 637 B / mtime 2026-12-02 13:18:58 / 23 条；收尾复核 SHA256 `b45ce24d607b7da79ce318e503d1afb5a8580eac87f20a8fdaabb834c783b646` / 70637 B / mtime 2026-12-02 13:18:58 / 23 条 / max APP-167（只读未改）。
+
+### §1 两个超时分开（60 s 冒烟空缓存）
+- 参数与日志各两条：`--tts-ready-timeout` 默认 **600 s**，日志原文末行＝`  [TTS] 收尾等就绪 190.6s（上限 600s，ready=True，待补发=17）（APP-165 §1）`；`--tts-drain-cap` 默认 **300 s**，日志原文末行＝`  [TTS] 收尾排空超时 120s（上限 300s，当前积压 39.2s）（APP-165 §1）`。二者不再合并为单一 120 s。
+- 真跑（隔离包 + 包内 python + 重定向 LOCALAPPDATA 的空缓存 + 60 s 英文片段 + 出厂 NPU TTS）冷臂：**rc=0**、墙钟 **364.9 s**、TTS 就绪 **287.7 s**、JSONL **17 句**、`dropped` **0**；先等就绪 **190.6 s**，再排空（排空上限算出 **120 s**，受 **300 s** 上限约束），**未被排空上限误杀**。暖臂同目录：rc=0、墙钟 93.2 s、TTS 就绪 14.9 s、17 句。证据 `results/app/app167_runtime_evidence.json` → `cli_cold` / `cli_warm`。
+- 单测 `results/app/app165_finalize_test.json` ⇒ **21/21 PASS**（含 3 组反证），新增 tick callback 后原判据未失效。
+
+### §2 首启提示（CLI / GUI / 桥接）
+- dev 树定点补丁 `results/app/app167_first_run_hint_patch.py`：① `app165_finalize.wait_ready_bounded()` 加可选 `on_tick/tick_sec`（默认关闭、向后兼容）；② CLI 收尾等待前后打「首次运行需要编译模型，预计需要数分钟」+ 每 30 s「已等待 X s」；③ GUI loading 分支写会话日志并 1 Hz 刷新状态条文案与已等待秒数；④ `tts_worker.load()` 在三个入口共用的 worker 日志里打首启提示 + 每 30 s 进度（CLI/GUI/桥接日志均能收到）；⑤ `bridge_bootstrap.py` 桌面快捷方式路径同样打首启提示与周期进度。
+- 单测 `results/app/test_app167_first_run_hint.json` ⇒ **13/13 PASS**（含反证：关掉 callback 不再产生 tick、错误宣称不会误命中）；`py_compile` 4 文件全过；`py_compile` 与 git diff 见证据。冷臂日志实测首行 `  [TTS] 首次运行需要编译模型，预计需要数分钟；正在等待就绪（上限 600 s）（APP-167 §2）`、周期行 `  [TTS] 首次运行编译模型进行中：已等待 180.1s（上限 600s，ready=False，待补发=17）（APP-167 §2）`。
+- 🔴 **版本纪律**：以上只改 dev 树；`Start_Bridge.bat` 在客户包里实际启动 `tools/ext_launcher.py`，其包内副本**未改**（不动用户正在测试的任何 `Confucius4_LiveCaption_v*` 目录/zip）。worker 侧日志提示随下一次新版本（v1.2.2）进包后，桥接日志即可获得同一句提示；本轮未打包、未签 ACCEPTED。
+
+### §3 二次启动是否命中缓存（出厂默认方式）
+- 同一个隔离目录连续两次启动，**只重定向 Windows 标准用户目录**（LOCALAPPDATA/USERPROFILE/HOMEPATH/APPDATA/TEMP），**未设置** `LIVECAP_TTS_CACHE_DIR` 等测试专用变量；缓存实测落到 `<隔离目录>\localappdata\Confucius4LiveCaption\tts_npu_cache`（日志原文）。CLI TTS 就绪 **287.7 s → 14.9 s**（缩短 **272.8 s / 94.8%**）⇒ 持久化缓存目录配置正确。
+
+### §4 桥接入口（Start_Bridge 同款 `-m ext.bridge` 路径）
+- 冷臂：rc=-10 / 墙钟 346.0 s / TTS 就绪 291.9s / 引擎预热总耗时 341.8s；`ASR 就绪` 原文＝`[ext-engine] ASR 就绪（Qwen3-ASR 0.6B INT8 @ GPU.0，32.8s）`；`MT 就绪` 原文＝`[ext-engine] MT 就绪（Hy-MT3 INT8 @ GPU.0，9.2s）`；超时或丢句行＝`无`。
+- 暖臂：rc=-10 / 墙钟 20.7 s / TTS 就绪 6.0s / 引擎预热总耗时 17.6s；超时或丢句行＝`无`。
+- 说明：桥接进程在无浏览器插件喂 60 s 音频的条件下只做「加载就绪 + 连接建立」验证；音频句数由 CLI 60 s 臂承担。rc=-10 表示就绪地标齐备后主动结束进程（桥接无 quit 协议），不是启动失败。
+
+### §5 机器锁与环境采样
+- 全部计时/编译真跑走 `machine_lock.py run --module app --wait-min 90 --timeout-min 240`（v3.1 默认 30 s 环境采样），锁记录见 `results/app/app167_lock_job.stdout`；环境采样路径＝`C:\Users\Trekker-PTL\shared\env_watch\app_20261202_145247_2916.jsonl`；未手工建/删 MACHINE_LOCK。
+- APP-165 §2 冷编译 ABBA 的 4 臂已在同名持锁作业内尝试：A1 turbo=1 rc=0 wall=1.8s ready=None；B1 turbo=0 rc=0 wall=1.3s ready=None；B2 turbo=0 rc=0 wall=1.2s ready=None；A2 turbo=1 rc=0 wall=1.5s ready=None。🔴 **该 4 臂判据无效、不作为 G-080 结论**：隔离包未给独立 worker 备好音色 A ⇒ worker 1.1–1.8 s 即以「没有可用的音色：A」退出、`ready=None`，并未触发模型加载（日志 `results/app/app167_logs/app167_compile_*.log`）。有效冷编译数字来自**CLI 空缓存 287.7 s** 与**桥接 341.8 s → 17.6 s** 暖对照；补跑需给独立 worker 提供包内 `preset_A.wav` 或内置 speaker，留 reviewer 确认。
+
+### 产物与纪律
+- `live_caption/app165_finalize.py` — 2275 B / mtime 2026-12-02 14:30:09 / SHA256 `85b412783c3f4f01549336e9e8a211c6a2aee48b0edd021853bef015dbd04eca`
+- `live_caption/live_caption_app.py` — 539857 B / mtime 2026-12-02 14:30:09 / SHA256 `242514f8afed297403dcf76b2e88ff7824cf825e7937b90862e27cf01482c4f4`
+- `live_caption/tts_worker.py` — 296550 B / mtime 2026-12-02 14:30:09 / SHA256 `6ccfac5d695f7a47b00889b655add4ae2ef9aa333854fc62b4799641a57b01aa`
+- `live_caption/bridge_bootstrap.py` — 10474 B / mtime 2026-12-02 14:30:09 / SHA256 `f85ddf71790f16ee6f9ae5a202001b04264a4d5940c2a8c21acb782ae107c8a4`
+- `results/app/app167_first_run_hint_patch.py` — 7912 B / mtime 2026-12-02 14:30:04 / SHA256 `d4a2ea347b3a1f1b3ee9b6aed54ecd0d09932acdb5cee4843259da5534847dac`
+- `results/app/test_app167_first_run_hint.py` — 3496 B / mtime 2026-12-02 14:30:37 / SHA256 `b756880a7b4c32e3b0386fbe8de2965d7da616f62f0a093442b035f452b70cdd`
+- `results/app/app167_runtime_measure.py` — 8303 B / mtime 2026-12-02 14:34:18 / SHA256 `77ee6c5cc036b1e78bb745945a8d833fb355d5e8a0136f4156fd1e4b6185f499`
+- `results/app/app167_lock_wrapper.py` — 1230 B / mtime 2026-12-02 14:33:38 / SHA256 `e20cc6a1e14997a886baaa615bda69cf79120ff7c089358d19d9850fd8c7319f`
+- 按 pre-commit 路径闸，原始 `.log` / `.stdout` / `.stderr` / `.txt` **仅本地保留、不入库**；`app167_runtime_evidence.json` 已剥掉逐行原始日志，只保留地标字段与计数（内容闸通过）。
+- 客户包目录改动计数（本轮 14:20 以后）= **0**；**未打包、未签 ACCEPTED、未改历史**。`CORRECTIONS_APP.md` 只读未改（reviewer 的 ` M` 未 add）。
+- **本条状态：APP-167 §1–§5 已执行（§4 按上述口径、§5 的 ABBA 判据无效已如实登记），不需要停下来等 reviewer 复核；待 reviewer 用回转写复核 §1/§4 的音质与丢句，并确认 ABBA 是否补跑。不报客户包 SHA（按 reviewer）；上列证据文件 SHA256 按用户证据规则给出。**

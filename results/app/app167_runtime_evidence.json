@@ -1,0 +1,117 @@
+{
+  "suite": "APP-167 runtime",
+  "base": "C:\\Users\\Trekker-PTL\\Temp\\app167_iso_20261202",
+  "src_pkg": "C:\\Temp\\verify_v121_app157\\LiveCaption_MiniMVP_v1.2.1",
+  "python": "C:\\Users\\Trekker-PTL\\Temp\\app167_iso_20261202\\python\\python.exe",
+  "started": "2026-12-02 14:34:23",
+  "env_watch_note": "machine_lock.py v3.1 env watch writes shared/env_watch/app_*.jsonl",
+  "cli_cold": {
+    "tag": "app167_cli_cold",
+    "rc": 0,
+    "wall_s": 364.92,
+    "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app167_logs\\app167_cli_cold.log",
+    "ready_s": 287.7,
+    "n_tts_jsonl": 17,
+    "ready_wait_line": "  [TTS] 收尾等就绪 190.6s（上限 600s，ready=True，待补发=17）（APP-165 §1）",
+    "drain_line": "  [TTS] 收尾排空超时 120s（上限 300s，当前积压 39.2s）（APP-165 §1）",
+    "first_hint_line": "  [TTS] 首次运行需要编译模型，预计需要数分钟；正在等待就绪（上限 600 s）（APP-167 §2）",
+    "tick_line": "  [TTS] 首次运行编译模型进行中：已等待 180.1s（上限 600s，ready=False，待补发=17）（APP-167 §2）",
+    "dropped_line": ""
+  },
+  "cli_warm": {
+    "tag": "app167_cli_warm",
+    "rc": 0,
+    "wall_s": 93.25,
+    "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app167_logs\\app167_cli_warm.log",
+    "ready_s": 14.9,
+    "n_tts_jsonl": 17,
+    "ready_wait_line": "  [TTS] 收尾等就绪 0.0s（上限 600s，ready=True，待补发=0）（APP-165 §1）",
+    "drain_line": "  [TTS] 收尾排空超时 120s（上限 300s，当前积压 25.3s）（APP-165 §1）",
+    "first_hint_line": "  [TTS] [TTS] [tts_worker] 首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）",
+    "tick_line": "",
+    "dropped_line": ""
+  },
+  "bridge_cold": {
+    "tag": "app167_bridge_cold",
+    "rc": -10,
+    "wall_s": 346.02,
+    "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app167_logs\\app167_bridge_cold.log",
+    "ready_s": 291.9,
+    "bridge_log": "C:\\Users\\Trekker-PTL\\Temp\\app167_iso_20261202\\localappdata\\LiveDubEXT\\bridge.log",
+    "bridge_ready_s": null,
+    "asr_ready_line": "[ext-engine] ASR 就绪（Qwen3-ASR 0.6B INT8 @ GPU.0，32.8s）",
+    "mt_ready_line": "[ext-engine] MT 就绪（Hy-MT3 INT8 @ GPU.0，9.2s）",
+    "first_hint_line": "",
+    "tick_line": "",
+    "timeout_line": "",
+    "n_log_lines": 0,
+    "warmup_total_s": 341.8
+  },
+  "bridge_warm": {
+    "tag": "app167_bridge_warm",
+    "rc": -10,
+    "wall_s": 20.68,
+    "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app167_logs\\app167_bridge_warm.log",
+    "ready_s": 6.0,
+    "bridge_log": "C:\\Users\\Trekker-PTL\\Temp\\app167_iso_20261202\\localappdata\\LiveDubEXT\\bridge.log",
+    "bridge_ready_s": null,
+    "asr_ready_line": "[ext-engine] ASR 就绪（Qwen3-ASR 0.6B INT8 @ GPU.0，5.6s）",
+    "mt_ready_line": "[ext-engine] MT 就绪（Hy-MT3 INT8 @ GPU.0，2.8s）",
+    "first_hint_line": "",
+    "tick_line": "",
+    "timeout_line": "",
+    "n_log_lines": 0,
+    "warmup_total_s": 17.6
+  },
+  "compile_abba": [
+    {
+      "tag": "app167_compile_A1",
+      "rc": 0,
+      "wall_s": 1.83,
+      "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app167_logs\\app167_compile_A1.log",
+      "ready_s": null,
+      "turbo": 1,
+      "cache": "C:\\Users\\Trekker-PTL\\Temp\\app167_iso_20261202\\compile_app167_compile_A1",
+      "compile_lines": [
+        "[tts_worker] 首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）"
+      ]
+    },
+    {
+      "tag": "app167_compile_B1",
+      "rc": 0,
+      "wall_s": 1.32,
+      "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app167_logs\\app167_compile_B1.log",
+      "ready_s": null,
+      "turbo": 0,
+      "cache": "C:\\Users\\Trekker-PTL\\Temp\\app167_iso_20261202\\compile_app167_compile_B1",
+      "compile_lines": [
+        "[tts_worker] 首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）"
+      ]
+    },
+    {
+      "tag": "app167_compile_B2",
+      "rc": 0,
+      "wall_s": 1.16,
+      "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app167_logs\\app167_compile_B2.log",
+      "ready_s": null,
+      "turbo": 0,
+      "cache": "C:\\Users\\Trekker-PTL\\Temp\\app167_iso_20261202\\compile_app167_compile_B2",
+      "compile_lines": [
+        "[tts_worker] 首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）"
+      ]
+    },
+    {
+      "tag": "app167_compile_A2",
+      "rc": 0,
+      "wall_s": 1.46,
+      "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app167_logs\\app167_compile_A2.log",
+      "ready_s": null,
+      "turbo": 1,
+      "cache": "C:\\Users\\Trekker-PTL\\Temp\\app167_iso_20261202\\compile_app167_compile_A2",
+      "compile_lines": [
+        "[tts_worker] 首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）"
+      ]
+    }
+  ],
+  "finished": "2026-12-02 14:59:00"
+}

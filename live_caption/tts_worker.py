@@ -1463,7 +1463,19 @@ class TTSWorker:
         #      `self.NS` 这些**旧引擎专属字段**不再被设置 ⇒ 合成路径
         #      （`_synth` 按 `self.engine is not None` 分派）只会走 BabelVox
         #      分支 ⇒ 旧分支代码成为死代码（暂留，不动它们以免引入新风险）。
-        engine = self._try_load_babelvox()   # 🔴 失败即抛（不再返回 None）
+        # 🔴 APP-167 §2：三个入口（CLI / GUI / Start_Bridge）的日志都来自本 worker，
+        #    在这里打首启提示 + 每 30 s 已等待秒数，避免客户误以为卡死。
+        _hint_stop = threading.Event()
+        def _first_run_hint():
+            while not _hint_stop.wait(30.0):
+                log('[tts_worker] 首次运行编译模型进行中：已等待 %.0f s（APP-167 §2）'
+                    % (time.perf_counter() - t0))
+        log('[tts_worker] 首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）')
+        threading.Thread(target=_first_run_hint, daemon=True).start()
+        try:
+            engine = self._try_load_babelvox()   # 🔴 失败即抛（不再返回 None）
+        finally:
+            _hint_stop.set()
 
         # ── BabelVox 路线（spkonly）──
         self.engine = engine
