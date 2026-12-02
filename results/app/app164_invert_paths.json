@@ -1,0 +1,8 @@
+[
+ "results/app/app053_m9_assertion_candidate.txt",
+ "results/app/app312_rc5_out/gpu/acceptance.json",
+ "results/app/app312_rc5_out/npu/acceptance.json",
+ "results/app/app326_app097_lang_out/mt.json",
+ "results/app/app326_app097_lang_out/tts.json",
+ "results/app/app383_ratefix_defect/tts_dialog3_partial.jsonl"
+]

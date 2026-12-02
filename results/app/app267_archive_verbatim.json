@@ -1,0 +1,54 @@
+{
+ "at": "2026-12-02 09:24",
+ "old_head": "56d71d0b6b16b17c81611bc375e58be0b9c5ca94",
+ "companion": "status/app/STATUS_APP_sec228_266_detail_20261201.md",
+ "companion_bytes": 21366,
+ "companion_sha256": "e99b9ef2a665a4da7eea0dd2bb7b821f2b31c4285c6bce4442164b542befa14f",
+ "n_sections_old": 19,
+ "sections_missing": [],
+ "sections_differing": [],
+ "checks": [
+  {
+   "name": "①a 旧 HEAD 里有 §228–§266 的节",
+   "pass": true,
+   "detail": "n=19"
+  },
+  {
+   "name": "①b companion 里有对应节",
+   "pass": true,
+   "detail": "n=19"
+  },
+  {
+   "name": "②a 每节在 companion 里都找得到",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "②b 每节正文**逐字节**相同（不是摘要/改写）",
+   "pass": true,
+   "detail": "differing=[]"
+  },
+  {
+   "name": "③a companion 无来源不明的额外节",
+   "pass": true,
+   "detail": "extra=[]"
+  },
+  {
+   "name": "④a 反证组：篡改 companion 一节正文 ⇒ ②b 会 FAIL（有鉴别力）",
+   "pass": true,
+   "detail": "victim=§242 detected=['242']"
+  },
+  {
+   "name": "⑤a 活文档里已无 §228–§266 的完整节（只留指针行）",
+   "pass": true,
+   "detail": "still=[]"
+  },
+  {
+   "name": "⑥a companion 词表命中 0",
+   "pass": true,
+   "detail": "hits=0"
+  }
+ ],
+ "n_pass": 8,
+ "n_fail": 0
+}

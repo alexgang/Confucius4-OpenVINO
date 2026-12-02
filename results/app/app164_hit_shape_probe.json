@@ -1,0 +1,730 @@
+{
+ "n_paths_with_hits": 59,
+ "total_hits_sampled": 1103,
+ "tech_like_hits": 0,
+ "tech_like_ratio": 0.0,
+ "by_path": {
+  "results/app/_app065_status_backup.md": {
+   "n_hit": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "shapes": {
+    "LATIN": 1
+   }
+  },
+  "results/app/app024_seam_guard_design.json": {
+   "n_hit": 10,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 10
+   },
+   "shapes": {
+    "LATIN": 10
+   }
+  },
+  "results/app/app024_seam_rule_design.json": {
+   "n_hit": 10,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 10
+   },
+   "shapes": {
+    "LATIN": 10
+   }
+  },
+  "results/app/app024_stitch_offline.json": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "results/app/app024_stopword_audit.json": {
+   "n_hit": 14,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 14
+   },
+   "shapes": {
+    "LATIN": 14
+   }
+  },
+  "results/app/app053_draft_prefix_boundary_evidence.json": {
+   "n_hit": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "shapes": {
+    "LATIN": 1
+   }
+  },
+  "results/app/app053_draft_prefix_boundary_probe.py": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "results/app/app121_accept_v111_devswitch.json": {
+   "n_hit": 102,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 102
+   },
+   "shapes": {
+    "LATIN": 102
+   }
+  },
+  "results/app/app121_asr_app_3mat_GPU0.json": {
+   "n_hit": 52,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 52
+   },
+   "shapes": {
+    "LATIN": 52
+   }
+  },
+  "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json": {
+   "n_hit": 52,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 52
+   },
+   "shapes": {
+    "LATIN": 52
+   }
+  },
+  "results/app/app121_asr_app_3mat_NPU.json": {
+   "n_hit": 52,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 52
+   },
+   "shapes": {
+    "LATIN": 52
+   }
+  },
+  "results/app/app121_asr_npu_longseg_new_v111.json": {
+   "n_hit": 8,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 8
+   },
+   "shapes": {
+    "LATIN": 8
+   }
+  },
+  "results/app/app121_asr_npu_longseg_old_v11.json": {
+   "n_hit": 8,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 8
+   },
+   "shapes": {
+    "LATIN": 8
+   }
+  },
+  "results/app/app128b_e2e7_src/off_bgkeep_e2e.json": {
+   "n_hit": 6,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 6
+   },
+   "shapes": {
+    "LATIN": 6
+   }
+  },
+  "results/app/app128b_e2e7_src/on_cpu_bgkeep_e2e.json": {
+   "n_hit": 6,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 6
+   },
+   "shapes": {
+    "LATIN": 6
+   }
+  },
+  "results/app/app128b_e2e7_src/on_gpu_bgkeep_e2e.json": {
+   "n_hit": 6,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 6
+   },
+   "shapes": {
+    "LATIN": 6
+   }
+  },
+  "results/app/app129_chain_v26_evidence.json": {
+   "n_hit": 4,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "shapes": {
+    "LATIN": 2,
+    "CJK": 2
+   }
+  },
+  "results/app/app133_chain_v26_evidence.json": {
+   "n_hit": 6,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 6
+   },
+   "shapes": {
+    "LATIN": 5,
+    "CJK": 1
+   }
+  },
+  "results/app/app171_app027_v3_cer_compare_evidence.json": {
+   "n_hit": 11,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 11
+   },
+   "shapes": {
+    "CJK": 11
+   }
+  },
+  "results/app/app199_app054_ab_evidence.json": {
+   "n_hit": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "shapes": {
+    "LATIN": 3
+   }
+  },
+  "results/app/app249_desen_analysis.json": {
+   "n_hit": 143,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 5,
+    "corpus": 0,
+    "frag": 138
+   },
+   "shapes": {
+    "LATIN": 143
+   }
+  },
+  "results/app/app249_desen_scan_full.json": {
+   "n_hit": 256,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 256
+   },
+   "shapes": {
+    "LATIN": 256
+   }
+  },
+  "results/app/app249_desen_skeleton_verify.json": {
+   "n_hit": 6,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 6
+   },
+   "shapes": {
+    "LATIN": 6
+   }
+  },
+  "results/app/app273_mt_int4_vs_int8_evidence.json": {
+   "n_hit": 7,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 7
+   },
+   "shapes": {
+    "LATIN": 4,
+    "CJK": 2,
+    "CJK+PUNCT": 1
+   }
+  },
+  "results/app/app294_rc4_npu_acceptance_evidence.json": {
+   "n_hit": 14,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 14
+   },
+   "shapes": {
+    "LATIN": 14
+   }
+  },
+  "results/app/app312_rc5_out/gpu/acceptance.json": {
+   "n_hit": 4,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "shapes": {
+    "LATIN": 4
+   }
+  },
+  "results/app/app312_rc5_out/npu/acceptance.json": {
+   "n_hit": 6,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 5
+   },
+   "shapes": {
+    "LATIN": 5
+   }
+  },
+  "results/app/app326_app097_lang_acceptance.json": {
+   "n_hit": 88,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 88
+   },
+   "shapes": {
+    "CJK": 3,
+    "LATIN": 85
+   }
+  },
+  "results/app/app326_app097_lang_out/mt.json": {
+   "n_hit": 34,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 34
+   },
+   "shapes": {
+    "CJK": 1,
+    "LATIN": 33
+   }
+  },
+  "results/app/app326_app097_lang_out/tts.json": {
+   "n_hit": 54,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 54
+   },
+   "shapes": {
+    "CJK": 2,
+    "LATIN": 52
+   }
+  },
+  "results/app/app383_ratefix_defect/tts_dialog3_partial.jsonl": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "CJK": 2
+   }
+  },
+  "results/app/app415_rc6_langs/summary.json": {
+   "n_hit": 10,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 10
+   },
+   "shapes": {
+    "LATIN": 10
+   }
+  },
+  "results/app/app419_rc6_langs_summary.json": {
+   "n_hit": 11,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 11
+   },
+   "shapes": {
+    "LATIN": 11
+   }
+  },
+  "results/app/app419_rc6_langs_summary_payload.json": {
+   "n_hit": 10,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 10
+   },
+   "shapes": {
+    "LATIN": 10
+   }
+  },
+  "results/app/app439_app099_lang_evidence.json": {
+   "n_hit": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "shapes": {
+    "LATIN": 3
+   }
+  },
+  "results/app/app501_app105_rc10_acceptance.json": {
+   "n_hit": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "shapes": {
+    "LATIN": 1
+   }
+  },
+  "results/app/app536_specialmvp_acceptance.json": {
+   "n_hit": 9,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 9
+   },
+   "shapes": {
+    "LATIN": 8,
+    "CJK": 1
+   }
+  },
+  "results/app/app551_open1_armC.json": {
+   "n_hit": 4,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "shapes": {
+    "LATIN": 4
+   }
+  },
+  "results/app/app551_open1_two_arm.json": {
+   "n_hit": 35,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 35
+   },
+   "shapes": {
+    "LATIN": 33,
+    "CJK": 2
+   }
+  },
+  "results/app/app581_open1_sp1_rerun.json": {
+   "n_hit": 7,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 7
+   },
+   "shapes": {
+    "LATIN": 7
+   }
+  },
+  "results/app/app582_specialmvp_sp3_acceptance.json": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "results/app/app582_specialmvp_sp3_acceptance.run1.json": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "results/app/app588_sp4_acceptance_sp4_en.json": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "results/app/app588_sp4_acceptance_sp4_zh.json": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "results/app/app588_sp4_acceptance_sp4_zh_serial.json": {
+   "n_hit": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "shapes": {
+    "LATIN": 2,
+    "CJK+PUNCT": 1
+   }
+  },
+  "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "results/app/app591_acceptance_sp5_en_run20261117-095732.json": {
+   "n_hit": 4,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "shapes": {
+    "LATIN": 4
+   }
+  },
+  "results/app/app591_acceptance_sp5_en_run20261117-101859.json": {
+   "n_hit": 4,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "shapes": {
+    "LATIN": 4
+   }
+  },
+  "results/app/app591_acceptance_sp5_zh_run20261117-094715.json": {
+   "n_hit": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "shapes": {
+    "LATIN": 2,
+    "CJK": 1
+   }
+  },
+  "results/app/app591_acceptance_sp5_zh_run20261117-094715_v2.json": {
+   "n_hit": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "shapes": {
+    "LATIN": 2,
+    "CJK": 1
+   }
+  },
+  "results/app/app591_acceptance_spsp5_zh_run20261117-140853.json": {
+   "n_hit": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "shapes": {
+    "LATIN": 2,
+    "CJK+PUNCT": 1
+   }
+  },
+  "status/STATUS.md": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "status/STATUS_ARCHIVE_2026-10.md": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "status/app/STATUS_APP.md": {
+   "n_hit": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "shapes": {
+    "LATIN": 1
+   }
+  },
+  "status/app/STATUS_APP_sec212_detail_20261116.md": {
+   "n_hit": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "shapes": {
+    "LATIN": 2,
+    "CJK+PUNCT": 1
+   }
+  },
+  "status/archive/CORRECTIONS_APP_closed_upto_20261030.md": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "status/archive/CORRECTIONS_APP_full_before_compress_20261030.md": {
+   "n_hit": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "shapes": {
+    "LATIN": 2
+   }
+  },
+  "status/archive/STATUS_APP_upto_20261030.md": {
+   "n_hit": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "shapes": {
+    "LATIN": 1
+   }
+  },
+  "status/archive/STATUS_ASR_upto_20261030.md": {
+   "n_hit": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "shapes": {
+    "LATIN": 1
+   }
+  }
+ }
+}

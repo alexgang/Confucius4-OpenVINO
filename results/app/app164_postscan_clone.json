@@ -1,0 +1,30 @@
+{
+ "at": "2026-12-02 09:14:22",
+ "repo": "C:\\Users\\Trekker-PTL\\app164_rewrite_clone",
+ "scope": "all refs (git rev-list --objects --all)",
+ "head": "56d71d0",
+ "n_keys": {
+  "gt": 571,
+  "sent": 457,
+  "frag": 2381,
+  "corpus_used": false
+ },
+ "n_objects": 7576,
+ "n_blob_objects": 4385,
+ "n_text_blobs_scanned": 4320,
+ "n_binary_skipped": 65,
+ "n_hit_blobs": 0,
+ "n_hit_paths": 0,
+ "n_hit_total": 0,
+ "hits_by_criterion": {
+  "gt": 0,
+  "sent": 0,
+  "corpus": 0,
+  "frag": 0
+ },
+ "n_commits_scanned": 585,
+ "n_commit_msg_hit": 0,
+ "commit_msg_hits": [],
+ "paths": [],
+ "elapsed_s": 147.2
+}

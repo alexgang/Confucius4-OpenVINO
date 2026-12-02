@@ -1,0 +1,10 @@
+{
+ "at": "2026-12-01 21:07:32",
+ "clone": "C:\\Users\\Trekker-PTL\\app164_rewrite_clone",
+ "n_paths_allowed": 67,
+ "n_paths_with_blobs": 67,
+ "n_blobs_tested": 574,
+ "n_bad_blobs": 0,
+ "bad": [],
+ "elapsed_s": 1065.8
+}

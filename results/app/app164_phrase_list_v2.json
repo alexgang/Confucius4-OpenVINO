@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-01 20:41:05",
+ "path": "C:/Users/Trekker-PTL/shared/redact/meeting_phrases.txt",
+ "in_repo": false,
+ "rule": "zh: >=12 consecutive hanzi ; en: >=6 words ; per-sentence",
+ "n_source_files_listed": 42,
+ "n_source_files_read": 42,
+ "n_source_recovered_from_old_clone": 1,
+ "n_phrases": 2396,
+ "n_phrases_normalized": 2381,
+ "sentence_table": "C:/Users/Trekker-PTL/shared/redact/meeting_sentences.txt",
+ "n_sentences": 457,
+ "legacy_v3_merged": false,
+ "legacy_note": "死会话版曾并入 321 条 letters-only 整句（195 条不合规）；本版**不并入** ⇒ 每条都满足 reviewer 字面口径",
+ "old_version_n_lines": 2209,
+ "old_version_compliant_subset": 2014,
+ "old_version_compliant_subset_normalized": 2014,
+ "n_compliant": 2396,
+ "n_noncompliant": 0,
+ "bytes": 83600
+}

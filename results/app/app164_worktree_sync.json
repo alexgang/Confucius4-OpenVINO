@@ -1,0 +1,210 @@
+{
+ "at": "2026-12-02 09:19:54",
+ "backup_dir": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943",
+ "n_before_modified": 9,
+ "backed_up": [
+  {
+   "path": "results/app/_app163_hook_selftest.py",
+   "backup": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\_app163_hook_selftest.py",
+   "status": "M",
+   "bytes": 12375
+  },
+  {
+   "path": "results/app/app024_stitch_accept.json",
+   "backup": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app024_stitch_accept.json",
+   "status": "M",
+   "bytes": 1657
+  },
+  {
+   "path": "results/app/app158_readme_patch.py",
+   "backup": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app158_readme_patch.py",
+   "status": "M",
+   "bytes": 9348
+  },
+  {
+   "path": "results/app/app163_commit_guard.py",
+   "backup": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app163_commit_guard.py",
+   "status": "M",
+   "bytes": 12481
+  },
+  {
+   "path": "results/app/app163_hook_selftest.json",
+   "backup": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app163_hook_selftest.json",
+   "status": "M",
+   "bytes": 2111
+  },
+  {
+   "path": "status/asr/CORRECTIONS_ASR.md",
+   "backup": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\status\\asr\\CORRECTIONS_ASR.md",
+   "status": "M",
+   "bytes": 119812
+  },
+  {
+   "path": "status/asr/STATUS_ASR.md",
+   "backup": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\status\\asr\\STATUS_ASR.md",
+   "status": "M",
+   "bytes": 37370
+  }
+ ],
+ "stash_output": "Saved working directory and index state WIP on main: e4579317 App §266: execute APP-161 / APP-162 / APP-163, ship SpecialMVP sp8",
+ "remote_head": "56d71d0b6b16b17c81611bc375e58be0b9c5ca94",
+ "head_after": "56d71d0b6b16b17c81611bc375e58be0b9c5ca94",
+ "no_dangling": true,
+ "invert_paths_moved": [
+  {
+   "path": "results/app/app253_minimvp_out",
+   "moved_to": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app253_minimvp_out"
+  },
+  {
+   "path": "results/app/app294_rc4_npu_out",
+   "moved_to": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app294_rc4_npu_out"
+  },
+  {
+   "path": "results/app/app312_rc5_out",
+   "moved_to": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app312_rc5_out"
+  },
+  {
+   "path": "results/app/app053_m9_assertion_candidate.txt",
+   "moved_to": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app053_m9_assertion_candidate.txt"
+  },
+  {
+   "path": "results/app/app326_app097_lang_out/mt.json",
+   "moved_to": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app326_app097_lang_out\\mt.json"
+  },
+  {
+   "path": "results/app/app326_app097_lang_out/tts.json",
+   "moved_to": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app326_app097_lang_out\\tts.json"
+  },
+  {
+   "path": "results/app/app383_ratefix_defect/tts_dialog3_partial.jsonl",
+   "moved_to": "C:\\Users\\Trekker-PTL\\_backup\\sync_20261202_091943\\results\\app\\app383_ratefix_defect\\tts_dialog3_partial.jsonl"
+  }
+ ],
+ "stash_pop_output": "On branch main\nYour branch and 'origin/main' have diverged,\nand have 584 and 584 different commits each, respectively.\n  (use \"git pull\" if you want to integrate the remote branch with yours)\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   status/app/CORRECTIONS_APP.md\n\tmodified:   status/app/STATUS_APP.md\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.tmp_app161_corrections_backup.md\n\t_ext_v048_stage/\n\tlfm_eval/\n\tlive_caption/_app067_patch_app.py\n\tlive_caption/_app067_patch_worker.py\n\tlive_caption/_app069_patch_cleanup.py\n\tlive_caption/_app069_patch_cleanup2.py\n\tlive_caption/_app069_patch_coldstart.py\n\tlive_caption/_app069_patch_coldstart2.py\n\tlive_caption/_app104_write_status.py\n\tlive_caption/_app117_write_status217.py\n\tlive_caption/_app126_run_arms.ps1\n\tlive_caption/_app129_write_status.py\n\tlive_caption/_app137_e2e_driver.ps1\n\tlive_caption/_app137_smoke_drain.ps1\n\tlive_caption/_app217_compress_memory.py\n\tlive_caption/_app226_compress2.py\n\tlive_caption/_app226_compress3.py\n\tlive_caption/_app226_compress4.py\n\tlive_caption/_app226_compress5.py\n\tlive_caption/_app226_compress6.py\n\tlive_caption/_app226_compress7.py\n\tlive_caption/_app226_compress8.py\n\tlive_caption/_app226_compress9.py\n\tlive_caption/_app226_compressA.py\n\tlive_caption/_app226_compressB.py\n\tlive_caption/_app226_compressC.py\n\tlive_caption/_app226_compressD.py\n\tlive_caption/_app226_compressE.py\n\tlive_caption/_app226_compressF.py\n\tlive_caption/_app226_compressG.py\n\tlive_caption/_app226_compressH.py\n\tlive_caption/_app226_compressI.py\n\tlive_caption/_app226_compressJ.py\n\tlive_caption/_app226_compressK.py\n\tlive_caption/_app226_compressL.py\n\tlive_caption/_app226_compressM.py\n\tlive_caption/_app226_compressN.py\n\tlive_caption/_app226_compressP.py\n\tlive_caption/_app226_compressQ.py\n\tlive_caption/_app226_compressR.py\n\tlive_caption/_app226_compressS.py\n\tlive_caption/_app226_compressT.py\n\tlive_caption/_app226_compressU.py\n\tlive_caption/_app226_compressV.py\n\tlive_caption/_app226_compressW.py\n\tlive_caption/_app226_compressX.py\n\tlive_caption/_app226_compressY.py\n\tlive_caption/_app226_compressZ.py\n\tlive_caption/_app226_compress_memory.py\n\tlive_caption/_app226_final.py\n\tlive_caption/_app226_final2.py\n\tlive_caption/_app226_final3.py\n\tlive_caption/_app226_final4.py\n\tlive_caption/_app226_final5.py\n\tlive_caption/_app226_final6.py\n\tlive_caption/_app226_final7.py\n\tlive_caption/_app226_final8.py\n\tlive_caption/_app226_final9.py\n\tlive_caption/_app226_finalA.py\n\tlive_caption/_app226_finalB.py\n\tlive_caption/_app226_finalC.py\n\tlive_caption/_app226_finalD.py\n\tlive_caption/_app226_finalE.py\n\tlive_caption/_app226_finalF.py\n\tlive_caption/_app226_finalG.py\n\tlive_caption/_app226_finalH.py\n\tlive_caption/_app226_finalI.py\n\tlive_caption/_app226_finalJ.py\n\tlive_caption/_app227_repl.py\n\tlive_caption/_app227_trim2.py\n\tlive_caption/_app227_trim3.py\n\tlive_caption/_app227_trim4.py\n\tlive_caption/_app227_trim5.py\n\tlive_caption/_app227_trim6.py\n\tlive_caption/_app227_trim7.py\n\tlive_caption/_app228_append_memory.py\n\tlive_caption/_app228_email_body.py\n\tlive_caption/_app228_email_body.txt\n\tlive_caption/_app228_verify_pkg.py\n\tlive_caption/_app228_write_status_l4.py\n\tlive_caption/_app229_email_body.py\n\tlive_caption/_app229_email_body.txt\n\tlive_caption/_app241_append_status.py\n\tlive_caption/_fix_variants2_res.py\n\tlive_caption/_fix_variants_fp2.py\n\tlive_caption/_status49_body.md\n\tlive_caption/_tmp_check/\n\tlive_caption/_upd_status_hy_head2.py\n\tlive_caption/_wait_gpu_run.sh\n\tlive_caption/_write_status_s95.py\n\tlive_caption/diag_c111_attrib_trace.py\n\tlive_caption/diag_c111_cache_evict.py\n\tlive_caption/diag_c111_conserve_gap.py\n\tlive_caption/diag_c111_dup_quant.py\n\tlive_caption/diag_c111_final_report.py\n\tlive_caption/diag_c111_final_view.py\n\tlive_caption/diag_c111_fragment.py\n\tlive_caption/diag_c111_frontloss.py\n\tlive_caption/diag_c111_gap6.py\n\tlive_caption/diag_c111_gui_render.py\n\tlive_caption/diag_c111_mt_review.py\n\tlive_caption/diag_c111_mt_review2.py\n\tlive_caption/diag_c111_oracle_delta.py\n\tlive_caption/diag_c111_oracle_delta_v3.py\n\tlive_caption/diag_c111_oracle_recalc.py\n\tlive_caption/diag_c111_pend_diag59.py\n\tlive_caption/diag_c111_pend_limit_patch.py\n\tlive_caption/diag_c111_pend_offline.py\n\tlive_caption/diag_c111_pend_report.py\n\tlive_caption/diag_c111_pend_seq.py\n\tlive_caption/diag_c111_pend_trace.py\n\tlive_caption/diag_c111_ref_bf16.py\n\tlive_caption/diag_c111_ref_bf16_spe.py\n\tlive_caption/diag_c111_ref_idem.py\n\tlive_caption/diag_c111_revert_verify.py\n\tlive_caption/diag_c111_seen_dedup.py\n\tlive_caption/diag_c111_seen_dup2.py\n\tlive_caption/diag_c111_sent_unit.py\n\tlive_caption/diag_c111_tokenizer_regex.py\n\tlive_caption/diag_c111_unit_big.py\n\tlive_caption/diag_c111_unit_seg.py\n\tlive_caption/diag_c111_unit_verify.py\n\tlive_caption/diag_c111_v21_eval.py\n\tlive_caption/diag_c111_v37_eval.py\n\tlive_caption/diag_c111_v3_verify.py\n\tlive_caption/diag_c111_v4_eval.py\n\tlive_caption/diag_c111_v7_tts_chain.py\n\tlive_caption/diag_c111_v7_verify.py\n\tlive_caption/diag_c111_variant.py\n\tlive_caption/diag_c111_variant_dryrun.py\n\tlive_caption/diag_c111_variant_loss.py\n\tlive_caption/diag_c111_variant_v4.py\n\tlive_caption/diag_c111_variants.py\n\tlive_caption/diag_c111_variants2.py\n\tlive_caption/diag_c111_variants_summary.py\n\tlive_caption/diag_c111_wait_bound.py\n\tlive_caption/diag_c111_wait_sim.py\n\tlive_caption/diag_punct_carry_cost.py\n\tlive_caption/diag_punct_classes.py\n\tlive_caption/diag_punct_cut_sim.py\n\tlive_caption/diag_punct_offset.py\n\tlive_caption/diag_punct_probe.py\n\tlive_caption/diag_punct_strategy.py\n\tlive_caption/diag_punct_strategy2.py\n\tlive_caption/diag_punct_strict.py\n\tlive_caption/diag_punct_value.py\n\tlive_caption/diag_seg_qwen3_result.json\n\tlive_caption/diag_seg_qwen3_v2_result.json\n\tlive_caption/diag_seg_qwen3_v3_result.json\n\tlive_caption/diag_seg_qwen3_v4_result.json\n\tlive_caption/release_notes/v1.12_en.md\n\tlive_caption/release_notes/v1.12_zh.md\n\tlive_caption/release_notes/v1.13_en.md\n\tlive_caption/release_notes/v1.13_zh.md\n\tlive_caption/release_notes/v2.0_en.md\n\tlive_caption/release_notes/v2.0_zh.md\n\tlive_caption/sync_c111_v20_to_pkg.py\n\tlive_caption/sync_c111_v3_revert_to_pkg.py\n\tlive_caption/sync_c111_v3_to_pkg.py\n\tlive_caption/sync_c148b_to_pkg.py\n\tlive_caption/sync_c150_to_pkg.py\n\tlive_caption/sync_c158_to_pkg.py\n\tlive_caption/sync_c171_version_identity_to_pkg.py\n\treports/asr004_ab/\n\treports/c007_compare_past.json\n\treports/c019_diag/\n\treports/c021_chunked_test.json\n\treports/c021_encoder_compare.json\n\treports/c023_encoder_validate.json\n\treports/c023_v2_smoke.json\n\treports/c023v2_validate.json\n\treports/c024_wer_vs_cuda.json\n\treports/c025_real_audio_validate.json\n\treports/c026_minimax_raw.json\n\treports/c026_minimax_segjson/\n\treports/c026_minimax_segjson_10min/\n\treports/c026_minimax_transcript.txt\n\treports/c026_wer.json\n\treports/c028_4path/\n\treports/c028_top10_segments.json\n\treports/c030_chunk_trace/\n\treports/c031_epath/\n\treports/c033_cache_fixed/\n\treports/c037_partial_block_layerwise.json\n\treports/c037c_layerwise_correct.json\n\treports/c039_11seg/\n\treports/c039_61min/\n\treports/c039_segment_encoder_validation.json\n\treports/c040_3dec/\n\treports/c040_trace/\n\treports/c043_61min/\n\treports/c043_int4_verify/\n\treports/c043_verify/\n\treports/c044_tf/\n\treports/c045_2pass_ov-fp16-past/\n\treports/c045_2pass_ov-int8-past/\n\treports/c045_2pass_ov-mix12-past/\n\treports/c045_61min_ov-mix12-past/\n\treports/c045_export/\n\treports/c045_tf/\n\treports/c046_stream_gap/\n\treports/c047_cuda_parity/\n\treports/c048_61min_adaptive/\n\treports/c051_mix/\n\treports/c052_ov_vs_cuda/c320/summary.json\n\treports/c052_ov_vs_cuda/c640/summary.json\n\treports/c053_61min_int4/\n\treports/c053_int4/c320/summary.json\n\treports/c053_int4/c640/summary.json\n\treports/c053_quant/cuda/chunks_q4.json\n\treports/c053_quant/cuda/chunks_q8.json\n\treports/c054_ab_medians.json\n\treports/c054_cuda_mem.json\n\treports/c054_e2_scan.json\n\treports/c055_ir_breakdown.json\n\treports/c056_ab_perf.json\n\treports/c056_lmhead_acc.json\n\treports/c057_61min_encoder/\n\treports/c057_encoder_ab.json\n\treports/c057_encoder_acc.json\n\treports/c057_encoder_acc_3way.json\n\treports/c057_encoder_ir.json\n\treports/c057_quant_probe.json\n\treports/c058_61min/\n\treports/c058_61min_rerun/\n\treports/c058_bootstrap_crosscheck.json\n\treports/c058_eval_ge12min.json\n\treports/c058_fresh_mem.json\n\treports/c058_gpu_guard_c062_abba.json\n\treports/c058_gpu_guard_c069m_profile.json\n\treports/c058_gpu_guard_c070p_npuw.json\n\treports/c058_gpu_guard_c072_GPU_512.json\n\treports/c058_gpu_guard_c072_NPU_512.json\n\treports/c058_gpu_guard_c072_multistep_matrix.json\n\treports/c058_gpu_guard_c077_lastlogit_multistep.json\n\treports/c058_gpu_guard_c080_int8.json\n\treports/c058_gpu_guard_enc_tail.json\n\treports/c058_gpu_guard_int4_combo.json\n\treports/c058_gpu_guard_int4lmhead_rerun.json\n\treports/c058_gpu_guard_smoke.json\n\treports/c058_gpu_guard_smoke2.json\n\treports/c058_int4_matrix.json\n\treports/c058_paired_bootstrap.json\n\treports/c058_rerun_tail.json\n\treports/c058_tail/\n\treports/c058_tail_by_chunks.json\n\treports/c058_tail_latency.json\n\treports/c061_61min_combo/\n\treports/c062_abba/\n\treports/c066_encoder_dynamic.json\n\treports/c066_npu_stage0.json\n\treports/c069_npu_stage1.json\n\treports/c069b_npu_encoder_variants.json\n\treports/c069c_npu_prod_encoder.json\n\treports/c069d_npu_latency_abba.json\n\treports/c069e_npu_planA.json\n\treports/c069f_npu_decoder_runtime.json\n\treports/c069g_export_stage3.json\n\treports/c069h_npu_embed_decoder.json\n\treports/c069i_npu_seq_scaling.json\n\treports/c069j_npu_seq_len_sweep.json\n\treports/c069k_export_variants.json\n\treports/c069l_len_variants_bench.json\n\treports/c069m_real_call_profile.json\n\treports/c069n_planb_e2e_cost.json\n\treports/c070o_export_stateful_beamidx.json\n\treports/c070p_npuw_stateful.json\n\treports/c070q_cache_numerics.json\n\treports/c070r_rtf_estimate.json\n\treports/c072a_text_trunk_equivalence.json\n\treports/c072b_qwen3_lm_dir.json\n\treports/c072c_cpu_npuw_512.json\n\treports/c072c_gpu_npuw_512.json\n\treports/c072c_npu_npuw_512.json\n\treports/c072c_npu_npuw_512_chunk128.json\n\treports/c072c_npu_npuw_512_chunk256.json\n\treports/c072d_decode_ir_cpu_check.json\n\treports/c072e_decode_bug_localisation.json\n\treports/c072f_npuw_multistep.json\n\treports/c075a_last_logits_slice.json\n\treports/c075b_lastlogit_export.json\n\treports/c078a_inputembeds_patch.json\n\treports/c078c_rewire_inputs_embeds.json\n\treports/c078d_ie_rewire_and_npuw.json\n\treports/c078e_npu_zero_diagnosis.json\n\treports/c078f_inputs_embeds_select.json\n\treports/c078g_npuw_embeds_port_probe.json\n\treports/c079a_host_gather_probe.json\n\treports/c079b_clean_embeds_ir.json\n\treports/c079c_cleanie_numerics.json\n\treports/c080_e2e/\n\treports/c080a_smoke.json\n\treports/c080d_fp16_cleanie.json\n\treports/c080e_npu_prompt_check.json\n\treports/c080f_int4_stability.json\n\treports/c080g_wer.json\n\treports/c080h_encoder_share.json\n\treports/c080i_gpu_compute.json\n\treports/c081a_luid_map.json\n\treports/c081b_luid_split.json\n\treports/c081t_wer_scope.json\n\treports/c082a_stage4_matrix.json\n\treports/c082b_models_inventory.json\n\treports/c083a_cpu_baseline.json\n\treports/c083b_cpu_decode_micro.json\n\treports/c083c_encoder_devices.json\n\treports/c083d_no_gpu_deployment.json\n\treports/c085_e2e/\n\treports/c085_wer.json\n\treports/c085a_smoke_all_npu.json\n\treports/c085d_all_npu_matrix.json\n\treports/c086_full61/\n\treports/c086d_full61_all_npu_matrix.json\n\treports/c087_int4_npu/\n\treports/c087_int4_npu_900s/\n\treports/c087d_int4_npu_verdict.json\n\treports/c088a_embed_npy.json\n\treports/c088b_resource_usage.json\n\treports/c089_int4/\n\treports/c089_int8_r4full_polluted_C096/\n\treports/cuda/\n\treports/cuda_oom_test_10min.stderr\n\treports/cuda_oom_test_10min.stdout\n\treports/cuda_oom_test_3min.stderr\n\treports/cuda_oom_test_3min.stdout\n\treports/cuda_q4/\n\treports/spe_61min_offline_ov-fp16-past.json\n\treports/spe_61min_offline_ov-fp16-past.txt\n\treports/spe_61min_offline_ov-int8-past.json\n\treports/spe_61min_offline_ov-int8-past.txt\n\treports/spe_61min_offline_ov-mix12-past.json\n\treports/spe_61min_offline_ov-mix12-past.txt\n\treports/spe_61min_segments.json\n\treports/spe_61min_segments_c043_int8lmfp16.json\n\treports/spe_61min_segments_noreset.json\n\treports/spe_61min_segments_ov-mix12-past.json\n\treports/spe_61min_segments_v1.json\n\treports/spe_61min_segments_v2_window_stream.json\n\treports/spe_61min_segments_v3_segenc_int8.json\n\treports/spe_61min_transcript.txt\n\treports/spe_61min_transcript_c043_int8lmfp16.txt\n\treports/spe_61min_transcript_noreset.txt\n\treports/spe_61min_transcript_ov-mix12-past.txt\n\treports/spe_61min_transcript_v1_ov_streaming.txt\n\treports/spe_61min_transcript_v2_window_stream.txt\n\treports/spe_61min_transcript_v3_segenc_int8.txt\n\treports/spe_hybrid_offline.txt\n\treports/spe_hybrid_offline_segments.json\n\treports/spe_ov_offline.txt\n\treports/spe_ov_offline_segments.json\n\tresults/app/_memory_wrapup_append.py\n\tresults/app/app116_preset_eval/synth_A.jsonl\n\tresults/app/app116_preset_eval/synth_B.jsonl\n\tresults/app/app120_asr_3mat_NPU.json\n\tresults/asr/\n\treviewer/find_int8enc.ps1\n\tshared/\n\tstatus/app/STATUS_APP_sec228_266_detail_20261201.md\n\tstatus/app/STATUS_APP_sec266_email_body_20261201.txt\n\tstatus/app/STATUS_APP_sec266_email_subject_20261201.txt\n\tstatus/app/STATUS_APP_sec266_mailcheck_20261201.json\n\tstatus/app/STATUS_APP_sec266_readmail_20261201.py\n\tstatus/asr/_asr099_email_body.md\n\tstatus/asr/_asr099_payload.py\n\tstatus/asr/_asr099_verify.py\n\tstatus/asr/_asr099_write_status.py\n\tstatus/asr/_asr101_final_trim.py\n\tstatus/asr/_asr101_sec_compact.py\n\tstatus/asr/_asr101_sec_compact2.py\n\tstatus/asr/_asr101_trim.py\n\tstatus/asr/_asr101_write_status_v10.py\n\tstatus/asr/_asr101_write_status_v11.py\n\tstatus/asr/_asr101_write_status_v12.py\n\tstatus/asr/_asr101_write_status_v13.py\n\tstatus/asr/_asr101_write_status_v14.py\n\tstatus/asr/_asr101_write_status_v15.py\n\tstatus/asr/_asr101_write_status_v16.py\n\tstatus/asr/_asr101_write_status_v17.py\n\tstatus/asr/_asr101_write_status_v18.py\n\tstatus/asr/_asr101_write_status_v19.py\n\tstatus/asr/_asr101_write_status_v2.py\n\tstatus/asr/_asr101_write_status_v20.py\n\tstatus/asr/_asr101_write_status_v3.py\n\tstatus/asr/_asr101_write_status_v4.py\n\tstatus/asr/_asr101_write_status_v5.py\n\tstatus/asr/_asr101_write_status_v6.py\n\tstatus/asr/_asr101_write_status_v7.py\n\tstatus/asr/_asr101_write_status_v8.py\n\tstatus/asr/_asr101_write_status_v9.py\n\tstatus/asr/_asr102_email_payload.json\n\tstatus/asr/_asr102_payload.py\n\tstatus/asr/_asr103_agg.json\n\tstatus/asr/_asr103_agg.py\n\tstatus/asr/_asr104_addmail.py\n\tstatus/asr/_asr104_agg.json\n\tstatus/asr/_asr104_agg.py\n\tstatus/asr/_asr104_append_lock.py\n\tstatus/asr/_asr104_check.py\n\tstatus/asr/_asr104_rtf.json\n\tstatus/asr/_asr104_rtf.py\n\tstatus/asr/_asr104_write_status.py\n\tstatus/asr/_asr104_write_status_v2.py\n\tstatus/lfm/\n\tvideo_subs.py\n\t\"\\345\\275\\222\\346\\241\\243\\345\\216\\237\\345\\233\\240\\357\\274\\232\\357\\200\\252\\357\\200\\252APP-049\"\n\t\"\\345\\275\\222\\346\\241\\243\\346\\227\\266\\351\\227\\264\\357\\274\\2322026-10-30\"\n\t\"\\346\\234\\254\\346\\226\\207\\344\\273\\266\\346\\230\\257\"\n\t\"\\346\\234\\254\\350\\212\\202\\345\\216\\237\\344\\270\\272\"\n\t\"\\346\\255\\244\\345\\244\\204\\344\\273\\205\\347\\225\\231\\346\\240\\207\\351\\242\\230\\345\\215\\240\\344\\275\\215\\357\\274\\214\\357\\200\\252\\357\\200\\252APP\"\n\t\"\\350\\276\\223\\345\\207\\272.csv\"\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (827227eb103158bd87c30ad0df7c99e01d17dc13)",
+ "n_after_modified": 9,
+ "after_modified": [
+  "M results/app/_app163_hook_selftest.py",
+  "M results/app/app024_stitch_accept.json",
+  "M results/app/app158_readme_patch.py",
+  "M results/app/app163_commit_guard.py",
+  "M results/app/app163_hook_selftest.json",
+  "M status/app/CORRECTIONS_APP.md",
+  "M status/app/STATUS_APP.md",
+  "M status/asr/CORRECTIONS_ASR.md",
+  "M status/asr/STATUS_ASR.md"
+ ],
+ "checks": [
+  {
+   "name": "添加 github remote 别名（与 origin 同 URL）",
+   "pass": true,
+   "detail": "ssh://git@ssh.github.com:443/alexgang/Confucius4-OpenVINO.git"
+  },
+  {
+   "name": "git stash push -- status/app/ 成功",
+   "pass": true,
+   "detail": "Saved working directory and index state WIP on main: e4579317 App §266: execute APP-161 / APP-162 / APP-163, ship Specia"
+  },
+  {
+   "name": "git fetch github 成功",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "git reset --hard github/main 成功",
+   "pass": true,
+   "detail": "HEAD is now at 56d71d0b App §266: execute APP-161 / APP-162 / APP-163, ship SpecialMVP sp8"
+  },
+  {
+   "name": "reset 后 HEAD == github/main",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "invert-paths 残留目录已移出工作树",
+   "pass": true,
+   "detail": "7 个"
+  },
+  {
+   "name": "git stash pop 成功",
+   "pass": true,
+   "detail": "On branch main\nYour branch and 'origin/main' have diverged,\nand have 584 and 584 different commits each, respectively.\n  (use \"git pull\" if you want to integrat"
+  },
+  {
+   "name": "CORRECTIONS_APP.md 逐字节未变（SHA256 一致）",
+   "pass": true,
+   "detail": "898450964bbe240e"
+  },
+  {
+   "name": "其它模块/本模块 results 的未提交改动原样拷回",
+   "pass": true,
+   "detail": "7/7"
+  },
+  {
+   "name": "验收1 HEAD == github/main",
+   "pass": true,
+   "detail": "56d71d0b6b"
+  },
+  {
+   "name": "验收2 无悬空本地提交（github/main..HEAD 为空）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收3 CORRECTIONS_APP.md 仍是未提交状态（reviewer 独占）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收4 其它模块的行仍在（未代提）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收5 results/app/app253_minimvp_out 不在工作树",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收5 results/app/app294_rc4_npu_out 不在工作树",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收5 results/app/app312_rc5_out 不在工作树",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收5 results/app/app053_m9_assertion_candidate.txt 不在工作树",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收5 results/app/app312_rc5_out/gpu/acceptance.json 不在工作树",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收5 results/app/app312_rc5_out/npu/acceptance.json 不在工作树",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收5 results/app/app326_app097_lang_out/mt.json 不在工作树",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收5 results/app/app326_app097_lang_out/tts.json 不在工作树",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "验收5 results/app/app383_ratefix_defect/tts_dialog3_partial.jsonl 不在工作树",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "n_pass": 22,
+ "n_fail": 0
+}

@@ -1,0 +1,27 @@
+{
+ "preflight": {
+  "at": "2026-12-01 21:11:08",
+  "head": "e457931730bed78676a3def150681f043235c079",
+  "branches": [
+   "refs/heads/claude-clone e0064533fa1c29b08955638c043ee292f34a84d8",
+   "refs/heads/main e457931730bed78676a3def150681f043235c079",
+   "refs/remotes/origin/HEAD e457931730bed78676a3def150681f043235c079",
+   "refs/remotes/origin/live-dub-ext 62d80e9f359b0ec0a0a4db708aa380b5301cde66",
+   "refs/remotes/origin/main e457931730bed78676a3def150681f043235c079"
+  ],
+  "ls_remote": [
+   "62d80e9f359b0ec0a0a4db708aa380b5301cde66\trefs/heads/live-dub-ext",
+   "e457931730bed78676a3def150681f043235c079\trefs/heads/main"
+  ],
+  "worktree_dirty": true
+ },
+ "clone": {
+  "at": "2026-12-01 16:30:18",
+  "path": "C:\\Users\\Trekker-PTL\\app164_rewrite_clone",
+  "refs_heads": [
+   "refs/heads/main"
+  ],
+  "head": "e457931730bed78676a3def150681f043235c079",
+  "n_commits": 585
+ }
+}

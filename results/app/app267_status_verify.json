@@ -1,0 +1,106 @@
+{
+ "at": "2026-12-02 09:22",
+ "status_bytes": 19318,
+ "status_lines": 68,
+ "status_sha256": "d5662b6e3e5638bc61f77bab27afd34ebc6417ace5150cb0f9d757a40b86abbb",
+ "corrections_sha256": "898450964bbe240ec00766d32365275395b246f8c421ffaef34cb3150d774015",
+ "checks": [
+  {
+   "name": "①a §267 块存在",
+   "pass": true,
+   "detail": "byte_offset=17497"
+  },
+  {
+   "name": "①b 写入前基线可取（备份存在）",
+   "pass": true,
+   "detail": "17498 B  C:\\Users\\Trekker-PTL\\_backup\\STATUS_APP.md.bak_app267_20261202_092205"
+  },
+  {
+   "name": "①c 前缀长度 == 基线长度",
+   "pass": true,
+   "detail": "17498 vs 17498"
+  },
+  {
+   "name": "①d 还原头部两行后 前缀 == 基线（除这两行外旧正文逐字未变）",
+   "pass": true,
+   "detail": "bytes_equal=True"
+  },
+  {
+   "name": "①e 旧 last_ack 行确实只在头部被替换一处",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "name": "①f 文件末尾保留换行（与基线同惯例）",
+   "pass": true,
+   "detail": "new=True base=True"
+  },
+  {
+   "name": "②a 字节 ≤ 40000",
+   "pass": true,
+   "detail": "19318"
+  },
+  {
+   "name": "②b 行数 ≤ 300",
+   "pass": true,
+   "detail": "68"
+  },
+  {
+   "name": "②c 无 U+FFFD",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "②d CRLF 行数未被削（≥57）",
+   "pass": true,
+   "detail": "57"
+  },
+  {
+   "name": "③a last_ack=APP-164 唯一",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "name": "③b 旧 last_ack 已不存在",
+   "pass": true,
+   "detail": "ok"
+  },
+  {
+   "name": "③c 更新时间 = 实测值",
+   "pass": true,
+   "detail": "ok"
+  },
+  {
+   "name": "④a §267 指向 companion",
+   "pass": true,
+   "detail": "ok"
+  },
+  {
+   "name": "④b companion 存在且非空",
+   "pass": true,
+   "detail": "13479 B"
+  },
+  {
+   "name": "⑤a CORRECTIONS_APP.md SHA256 == 开工基线",
+   "pass": true,
+   "detail": "898450964bbe240e"
+  },
+  {
+   "name": "⑤b CORRECTIONS_APP.md 字节数 == 开工基线",
+   "pass": true,
+   "detail": "63341"
+  },
+  {
+   "name": "⑥a companion 词表命中 0",
+   "pass": true,
+   "detail": "hits=0"
+  },
+  {
+   "name": "⑥b companion 无 U+FFFD",
+   "pass": true,
+   "detail": "0"
+  }
+ ],
+ "n_pass": 19,
+ "n_fail": 0
+}

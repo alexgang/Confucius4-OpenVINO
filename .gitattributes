@@ -42,3 +42,5 @@
 /results/app/app164_json_validity.json -text
 /results/app/app164_worktree_sync.json -text
 /results/app/app267_status_verify.json -text
+/status/app/STATUS_APP_sec228_266_detail_20261201.md -text
+/results/app/app267_archive_verbatim.json -text

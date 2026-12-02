@@ -1,0 +1,43 @@
+{
+ "at": "2026-12-01 20:48:14",
+ "n_rows": 3290,
+ "n_paths": 67,
+ "buckets": [
+  {
+   "bucket": "frag|LATIN",
+   "n_hits": 3092,
+   "n_paths": 63
+  },
+  {
+   "bucket": "frag|LATIN+TECHISH",
+   "n_hits": 127,
+   "n_paths": 17
+  },
+  {
+   "bucket": "frag|CJK",
+   "n_hits": 43,
+   "n_paths": 12
+  },
+  {
+   "bucket": "sent|LATIN",
+   "n_hits": 17,
+   "n_paths": 5
+  },
+  {
+   "bucket": "frag|CJK+PUNCT",
+   "n_hits": 5,
+   "n_paths": 4
+  },
+  {
+   "bucket": "sent|LATIN+TECHISH",
+   "n_hits": 4,
+   "n_paths": 1
+  },
+  {
+   "bucket": "gt|LATIN",
+   "n_hits": 2,
+   "n_paths": 1
+  }
+ ],
+ "sample_file_out_of_repo": "C:/Users/Trekker-PTL/shared/redact/app164_fp_diag.txt"
+}

@@ -1,0 +1,9 @@
+{
+ "at": "2026-12-01 21:23:48",
+ "rc": 0,
+ "elapsed_s": 665.6,
+ "head_after": "56d71d0b6b16b17c81611bc375e58be0b9c5ca94",
+ "stdout_tail": " commits\rParsed 410 commits\rParsed 411 commits\rParsed 412 commits\rParsed 415 commits\rParsed 418 commits\rParsed 421 commits\rParsed 424 commits\rParsed 428 commits\rParsed 432 commits\rParsed 435 commits\rParsed 439 commits\rParsed 441 commits\rParsed 443 commits\rParsed 444 commits\rParsed 445 commits\rParsed 448 commits\rParsed 452 commits\rParsed 454 commits\rParsed 458 commits\rParsed 462 commits\rParsed 464 commits\rParsed 465 commits\rParsed 469 commits\rParsed 470 commits\rParsed 475 commits\rParsed 479 commits\rParsed 484 commits\rParsed 489 commits\rParsed 493 commits\rParsed 500 commits\rParsed 504 commits\rParsed 505 commits\rParsed 512 commits\rParsed 519 commits\rParsed 526 commits\rParsed 536 commits\rParsed 543 commits\rParsed 546 commits\rParsed 551 commits\rParsed 556 commits\rParsed 560 commits\rParsed 562 commits\rParsed 565 commits\rParsed 569 commits\rParsed 573 commits\rParsed 576 commits\rParsed 581 commits\rParsed 583 commits\rParsed 585 commitsHEAD is now at 56d71d0b App §266: execute APP-161 / APP-162 / APP-163, ship SpecialMVP sp8\n\r\nNew history written in 663.67 seconds; now repacking/cleaning...\r\nRepacking your repo and cleaning out old unneeded objects\r\nCompletely finished after 665.23 seconds.\r\n",
+ "stderr_tail": "",
+ "n_args": 20
+}

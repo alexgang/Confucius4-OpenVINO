@@ -1,0 +1,1178 @@
+{
+ "at": "2026-12-01 16:23:08",
+ "repo": "C:/Users/Trekker-PTL/confucius4-openvino",
+ "scope": "all refs (git rev-list --objects --all)",
+ "head": "e4579317",
+ "n_keys": {
+  "gt": 571,
+  "sent": 412,
+  "frag": 2201,
+  "corpus_used": false
+ },
+ "n_objects": 10684,
+ "n_blob_objects": 5300,
+ "n_text_blobs_scanned": 5231,
+ "n_binary_skipped": 69,
+ "n_hit_blobs": 498,
+ "n_hit_paths": 93,
+ "n_hit_total": 6444,
+ "hits_by_criterion": {
+  "gt": 3335,
+  "sent": 10,
+  "corpus": 0,
+  "frag": 3099
+ },
+ "n_commits_scanned": 1063,
+ "n_commit_msg_hit": 3,
+ "commit_msg_hits": [
+  {
+   "commit": "371ef66736f0",
+   "n_hit": 1,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   }
+  },
+  {
+   "commit": "4a2a361d6a5a",
+   "n_hit": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   }
+  },
+  {
+   "commit": "b0f252f618ab",
+   "n_hit": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   }
+  }
+ ],
+ "paths": [
+  {
+   "path": "status/asr/STATUS_ASR.md",
+   "n_blobs_hit": 102,
+   "n_hit_total": 2164,
+   "by_criterion": {
+    "gt": 1961,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 203
+   },
+   "n_hit_max": 49
+  },
+  {
+   "path": "status/archive/STATUS_ASR_upto_20261030.md",
+   "n_blobs_hit": 24,
+   "n_hit_total": 552,
+   "by_criterion": {
+    "gt": 492,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 60
+   },
+   "n_hit_max": 45
+  },
+  {
+   "path": "results/app/app249_desen_scan_full.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 512,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 512
+   },
+   "n_hit_max": 256
+  },
+  {
+   "path": "status/app/STATUS_APP.md",
+   "n_blobs_hit": 200,
+   "n_hit_total": 356,
+   "by_criterion": {
+    "gt": 150,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 206
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "results/app/app171_app027_v3_cer_compare_evidence.json",
+   "n_blobs_hit": 3,
+   "n_hit_total": 335,
+   "by_criterion": {
+    "gt": 186,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 149
+   },
+   "n_hit_max": 313
+  },
+  {
+   "path": "results/app/app249_desen_analysis.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 286,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 10,
+    "corpus": 0,
+    "frag": 276
+   },
+   "n_hit_max": 143
+  },
+  {
+   "path": "results/app/app337_v23_cli_rerun_output.txt",
+   "n_blobs_hit": 1,
+   "n_hit_total": 278,
+   "by_criterion": {
+    "gt": 78,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 200
+   },
+   "n_hit_max": 278
+  },
+  {
+   "path": "results/app/app337_r1_partial_output.txt",
+   "n_blobs_hit": 1,
+   "n_hit_total": 274,
+   "by_criterion": {
+    "gt": 75,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 199
+   },
+   "n_hit_max": 274
+  },
+  {
+   "path": "results/app/app332_v23_cli_output.txt",
+   "n_blobs_hit": 1,
+   "n_hit_total": 218,
+   "by_criterion": {
+    "gt": 39,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 179
+   },
+   "n_hit_max": 218
+  },
+  {
+   "path": "results/app/app121_accept_v111_devswitch.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 102,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 102
+   },
+   "n_hit_max": 102
+  },
+  {
+   "path": "results/app/app326_app097_lang_acceptance.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 88,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 88
+   },
+   "n_hit_max": 88
+  },
+  {
+   "path": "status/EXEC_LOG.md",
+   "n_blobs_hit": 28,
+   "n_hit_total": 84,
+   "by_criterion": {
+    "gt": 84,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "status/STATUS.md",
+   "n_blobs_hit": 22,
+   "n_hit_total": 84,
+   "by_criterion": {
+    "gt": 40,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 44
+   },
+   "n_hit_max": 6
+  },
+  {
+   "path": "results/app/app326_app097_lang_out/tts.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 54,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 54
+   },
+   "n_hit_max": 54
+  },
+  {
+   "path": "results/app/app042_soak_run2/app042_soak.wav.tts.jsonl",
+   "n_blobs_hit": 1,
+   "n_hit_total": 54,
+   "by_criterion": {
+    "gt": 35,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 19
+   },
+   "n_hit_max": 54
+  },
+  {
+   "path": "results/app/app042_soak_run4/app042_soak.wav.tts.jsonl",
+   "n_blobs_hit": 1,
+   "n_hit_total": 54,
+   "by_criterion": {
+    "gt": 35,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 19
+   },
+   "n_hit_max": 54
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_GPU0.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 52,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 52
+   },
+   "n_hit_max": 52
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 52,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 52
+   },
+   "n_hit_max": 52
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_NPU.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 52,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 52
+   },
+   "n_hit_max": 52
+  },
+  {
+   "path": "results/app/app042_soak_run4/app042_subtitles.mt.txt",
+   "n_blobs_hit": 1,
+   "n_hit_total": 51,
+   "by_criterion": {
+    "gt": 25,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 26
+   },
+   "n_hit_max": 51
+  },
+  {
+   "path": "results/app/app337_v23_cli_rerun_tts.jsonl",
+   "n_blobs_hit": 1,
+   "n_hit_total": 51,
+   "by_criterion": {
+    "gt": 32,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 19
+   },
+   "n_hit_max": 51
+  },
+  {
+   "path": "results/app/app273_mt_int4_vs_int8_evidence.json",
+   "n_blobs_hit": 3,
+   "n_hit_total": 46,
+   "by_criterion": {
+    "gt": 6,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 40
+   },
+   "n_hit_max": 32
+  },
+  {
+   "path": "results/app/app042_soak_run4/app042_subtitles.txt",
+   "n_blobs_hit": 1,
+   "n_hit_total": 45,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 45
+   },
+   "n_hit_max": 45
+  },
+  {
+   "path": "results/app/app332_v23_cli_final.txt",
+   "n_blobs_hit": 1,
+   "n_hit_total": 45,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 45
+   },
+   "n_hit_max": 45
+  },
+  {
+   "path": "results/app/app337_r1_partial_tts.jsonl",
+   "n_blobs_hit": 1,
+   "n_hit_total": 42,
+   "by_criterion": {
+    "gt": 27,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 15
+   },
+   "n_hit_max": 42
+  },
+  {
+   "path": "results/app/app294_rc4_npu_acceptance_evidence.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 37,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 37
+   },
+   "n_hit_max": 23
+  },
+  {
+   "path": "results/app/app551_open1_two_arm.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 35,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 35
+   },
+   "n_hit_max": 35
+  },
+  {
+   "path": "results/app/app199_app054_ab_evidence.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 34,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 34
+   },
+   "n_hit_max": 31
+  },
+  {
+   "path": "results/app/app326_app097_lang_out/mt.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 34,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 34
+   },
+   "n_hit_max": 34
+  },
+  {
+   "path": "results/app/app024_stopword_audit.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 32,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 32
+   },
+   "n_hit_max": 18
+  },
+  {
+   "path": "results/app/app024_seam_guard_design.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 26,
+   "by_criterion": {
+    "gt": 4,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 22
+   },
+   "n_hit_max": 16
+  },
+  {
+   "path": "results/app/app024_seam_rule_design.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 26,
+   "by_criterion": {
+    "gt": 4,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 22
+   },
+   "n_hit_max": 16
+  },
+  {
+   "path": "status/STATUS_EXT.md",
+   "n_blobs_hit": 9,
+   "n_hit_total": 18,
+   "by_criterion": {
+    "gt": 9,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 9
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/app128b_e2e7_src/off_bgkeep_e2e.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 12,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 12
+   },
+   "n_hit_max": 6
+  },
+  {
+   "path": "results/app/app128b_e2e7_src/on_cpu_bgkeep_e2e.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 12,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 12
+   },
+   "n_hit_max": 6
+  },
+  {
+   "path": "results/app/app128b_e2e7_src/on_gpu_bgkeep_e2e.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 12,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 12
+   },
+   "n_hit_max": 6
+  },
+  {
+   "path": "results/app/app028_soak_60s/app028_soak.wav.tts.jsonl",
+   "n_blobs_hit": 1,
+   "n_hit_total": 12,
+   "by_criterion": {
+    "gt": 10,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 12
+  },
+  {
+   "path": "results/app/app419_rc6_langs_summary.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 11,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 11
+   },
+   "n_hit_max": 11
+  },
+  {
+   "path": "results/app/app312_rc5_out/npu/acceptance.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 11,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 10
+   },
+   "n_hit_max": 6
+  },
+  {
+   "path": "results/app/app028_soak_60s/app028_subtitles.mt.txt",
+   "n_blobs_hit": 1,
+   "n_hit_total": 11,
+   "by_criterion": {
+    "gt": 7,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "n_hit_max": 11
+  },
+  {
+   "path": "results/app/app415_rc6_langs/summary.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 10,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 10
+   },
+   "n_hit_max": 10
+  },
+  {
+   "path": "results/app/app419_rc6_langs_summary_payload.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 10,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 10
+   },
+   "n_hit_max": 10
+  },
+  {
+   "path": "results/app/app536_specialmvp_acceptance.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 9,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 9
+   },
+   "n_hit_max": 9
+  },
+  {
+   "path": "results/app/app312_rc5_out/gpu/acceptance.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 9,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 8
+   },
+   "n_hit_max": 5
+  },
+  {
+   "path": "results/app/app028_soak_60s/app028_subtitles.txt",
+   "n_blobs_hit": 1,
+   "n_hit_total": 9,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 9
+   },
+   "n_hit_max": 9
+  },
+  {
+   "path": "results/app/app121_asr_npu_longseg_new_v111.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 8,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 8
+   },
+   "n_hit_max": 8
+  },
+  {
+   "path": "results/app/app121_asr_npu_longseg_old_v11.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 8,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 8
+   },
+   "n_hit_max": 8
+  },
+  {
+   "path": "status/STATUS_ARCHIVE_2026-10.md",
+   "n_blobs_hit": 2,
+   "n_hit_total": 8,
+   "by_criterion": {
+    "gt": 4,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "n_hit_max": 6
+  },
+  {
+   "path": "results/app/app129_chain_v26_evidence.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 7,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 7
+   },
+   "n_hit_max": 4
+  },
+  {
+   "path": "results/app/app581_open1_sp1_rerun.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 7,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 7
+   },
+   "n_hit_max": 7
+  },
+  {
+   "path": "results/app/app133_chain_v26_evidence.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 6,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 6
+   },
+   "n_hit_max": 6
+  },
+  {
+   "path": "results/app/app249_desen_skeleton_verify.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 6,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 6
+   },
+   "n_hit_max": 6
+  },
+  {
+   "path": "README.md",
+   "n_blobs_hit": 5,
+   "n_hit_total": 5,
+   "by_criterion": {
+    "gt": 5,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/_app065_status_backup.md",
+   "n_blobs_hit": 2,
+   "n_hit_total": 4,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "results/app/app551_open1_armC.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 4,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "n_hit_max": 4
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_en_run20261117-095732.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 4,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "n_hit_max": 4
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_en_run20261117-101859.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 4,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 4
+   },
+   "n_hit_max": 4
+  },
+  {
+   "path": "status/archive/STATUS_APP_upto_20261030.md",
+   "n_blobs_hit": 2,
+   "n_hit_total": 4,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "results/app/app439_app099_lang_evidence.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "results/app/app501_app105_rc10_acceptance.json",
+   "n_blobs_hit": 2,
+   "n_hit_total": 3,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/app588_sp4_acceptance_sp4_zh_serial.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_zh_run20261117-094715.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_zh_run20261117-094715_v2.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "results/app/app591_acceptance_spsp5_zh_run20261117-140853.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "status/app/STATUS_APP_sec212_detail_20261116.md",
+   "n_blobs_hit": 1,
+   "n_hit_total": 3,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 3
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "results/app/app332_v23_cli.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 3,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "n_hit_max": 3
+  },
+  {
+   "path": "results/app/app024_stitch_offline.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/app053_draft_prefix_boundary_probe.py",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/app582_specialmvp_sp3_acceptance.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/app582_specialmvp_sp3_acceptance.run1.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/app588_sp4_acceptance_sp4_en.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/app588_sp4_acceptance_sp4_zh.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_closed_upto_20261030.md",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_full_before_compress_20261030.md",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "status/archive/STATUS_EXT_upto_20261030.md",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/app383_ratefix_defect/tts_dialog3_partial.jsonl",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "live_caption/diag_c111_half.py",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/_sec44_body.md",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "results/app/render_layer_units_diag.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "status/STATUS.md.c027bak",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "status/status_history.md",
+   "n_blobs_hit": 1,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 2,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 2
+  },
+  {
+   "path": "live_caption/live_caption_app.py",
+   "n_blobs_hit": 2,
+   "n_hit_total": 2,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 2
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/app053_draft_prefix_boundary_evidence.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/app024_seam_rule_design.py",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/app024_stitch_accept.py",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/app046_match_rule_probe_evidence.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/app053_caption_render_segcap_candidate.py",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/app053_m9_assertion_candidate.txt",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/app127_c111_real_timing_draft_lines.py",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/app127_c111_real_timing_draft_lines_evidence.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/app274_app069_loader_fix_evidence.json",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 0,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 1
+   },
+   "n_hit_max": 1
+  },
+  {
+   "path": "results/app/test_app015_caption_render.py",
+   "n_blobs_hit": 1,
+   "n_hit_total": 1,
+   "by_criterion": {
+    "gt": 1,
+    "sent": 0,
+    "corpus": 0,
+    "frag": 0
+   },
+   "n_hit_max": 1
+  }
+ ],
+ "elapsed_s": 119.1
+}

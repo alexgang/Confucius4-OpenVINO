@@ -1,0 +1,38 @@
+{
+ "v25": "4868a29",
+ "v28": "62d80e9",
+ "sp8": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp8",
+ "match_v25": [],
+ "match_v28": [],
+ "diff_v25": [
+  "ext/app_root.py",
+  "ext/utf8_io.py",
+  "ext/version.py"
+ ],
+ "only_sp8": [
+  "ext/__init__.py",
+  "ext/accel_usage.py",
+  "ext/adaptive_speed.py",
+  "ext/audio_dump.py",
+  "ext/bg_separator.py",
+  "ext/bridge.py",
+  "ext/clone_voice.py",
+  "ext/config.py",
+  "ext/duration.py",
+  "ext/engine_runtime.py",
+  "ext/engines.py",
+  "ext/extension_id.py",
+  "ext/media_slowdown.py",
+  "ext/pair_server.py",
+  "ext/pipeline.py",
+  "ext/segmenter.py",
+  "ext/speaker.py",
+  "ext/speaker_bypass.py",
+  "ext/spk_engine.py",
+  "ext/thread_limits.py",
+  "ext/time_stretch.py",
+  "ext/tts_cuda_sidecar_ext.py"
+ ],
+ "n_checked": 3,
+ "verdict": "PASS：sp8 的 ext 与 v0.4.25 逐字节一致，未混入 v0.4.28"
+}

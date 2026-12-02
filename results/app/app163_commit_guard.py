@@ -48,11 +48,12 @@ import sys
 REPO = r'C:\Users\Trekker-PTL\confucius4-openvino'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# ── 语料（仓库外 ⇒ 不入库；两套：SPE + QGS）────────────────────────
-CORPORA = [
-    r'C:\Users\Trekker-PTL\shared\app161_desen\corpus_v3_keys.json',
-    r'C:\Users\Trekker-PTL\shared\app161_desen\corpus_v4_keys.json',
-]
+# ── 短语词表（**仓库外** ⇒ 不进任何仓库）──────────────────────────
+# 🔴 APP-164 §3：词表从 `shared/app161_desen/corpus_v3_keys.json` 与
+#   `corpus_v4_keys.json` 改为**单一纯文本** `shared/redact/meeting_phrases.txt`
+#   （从 A 上的 SPE/QGS 参考转写与译文生成：中文连续 12+ 汉字、英文连续 6+ 词）。
+#   旧两套 JSON 不再读取 ⇒ 新词表是旧词表的超集（生成脚本有断言）。
+PHRASE_FILE = r'C:\Users\Trekker-PTL\shared\redact\meeting_phrases.txt'
 
 # ── 路径闸规则 ───────────────────────────────────────────────────────
 GLOBAL_BLOCK_EXT = {'.wav', '.jsonl'}        # 任何位置都禁
@@ -62,6 +63,7 @@ RESULTS_BLOCK_EXT = {'.txt', '.log', '.csv', '.html', '.patch', '.diff',
 RESULTS_ALLOW_EXT = {'.py', '.json', '.md', '.png', '.sh', '.ps1'}
 RESULTS_ALLOW_NAMES = {'.gitattributes', '.gitignore'}
 RAW_OUT_DIR_SUFFIX = ('_out', '_outs')        # 转写输出目录
+_MIN_LEN = 8      # letters-only 最短长度（与改写侧 _app164_match_lib 一致）
 
 TEXT_EXT = ('.txt', '.json', '.jsonl', '.md', '.tsv', '.csv', '.log', '.patch',
             '.diff', '.err', '.py', '.sh', '.ps1', '.html', '.out', '.yaml',
@@ -117,6 +119,12 @@ def path_violation(path):
     ext = os.path.splitext(base)[1].lower()
     if base.startswith(GLOBAL_BLOCK_PREFIX):
         return 'tmp 文件（`.tmp*`）'
+    # 🔴 APP-164 §3：禁入路径再加 `*.stderr`、`*.log`（任何位置）与
+    #   `hy_bench/results/**`（该目录是转写/评测原始输出）。
+    if ext in ('.stderr', '.log'):
+        return '日志/ stderr 原始输出（`%s`）' % ext
+    if low.startswith('hy_bench/results/'):
+        return 'hy_bench/results/ 下的评测原始输出'
     if ext in GLOBAL_BLOCK_EXT:
         return '原始音频/转写流（`%s`）' % ext
     if low.startswith('results/'):
@@ -135,15 +143,32 @@ def path_violation(path):
 
 
 def load_corpus():
+    """🔴 APP-164 §3：读**仓外**的 `meeting_phrases.txt`（一行一条）。
+
+    · 大小写/空白归一由 `letters()` 负责（与改写口径一致）⇒
+      英文带空格的短语与去空格的被检文本仍可子串命中。
+    · 🔴 **键也必须归一**（2026-12-01 修的真缺陷）：
+      `residual_of()` 是把**被检文本**归一后拿 `k in vl` 比较
+      ⇒ 键若不归一，**含空格的短语永远不可能命中**
+      （实测：1621 条含空格条目里 1613 条不可命中 ⇒ 内容闸被静默削掉 3/4）。
+      ⇒ 这里对**键**做与 `letters()` 完全相同的归一 + 与改写侧相同的
+        `_MIN_LEN = 8` 下限 + 去重 ⇒ **hook 与改写同一口径**。
+    · 文件缺失 ⇒ 抛异常 ⇒ 调用方 **fail-closed**（rc=2），不静默放行。
+    """
+    if not os.path.isfile(PHRASE_FILE):
+        raise RuntimeError('短语词表缺失：%s' % PHRASE_FILE)
     keys = set()
-    used = []
-    for c in CORPORA:
-        if not os.path.isfile(c):
-            raise RuntimeError('语料缺失：%s' % c)
-        ks = json.load(io.open(c, encoding='utf-8'))
-        keys.update(ks)
-        used.append(os.path.basename(c))
-    return sorted(keys, key=len, reverse=True), used
+    with io.open(PHRASE_FILE, encoding='utf-8', errors='replace') as f:
+        for ln in f:
+            k = ln.strip('\r\n')
+            if not k or not k.strip():
+                continue
+            lk = letters(k)          # 🔴 键归一（与被检文本同口径）
+            if len(lk) >= _MIN_LEN:   # 🔴 与改写侧 _MIN_LEN 相同（去噪声键）
+                keys.add(lk)
+    if not keys:
+        raise RuntimeError('短语词表为空（或全部短于下限）：%s' % PHRASE_FILE)
+    return sorted(keys, key=len, reverse=True), [os.path.basename(PHRASE_FILE)]
 
 
 def content_violation(path, data, keys):

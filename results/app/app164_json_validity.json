@@ -1,0 +1,380 @@
+{
+ "at": "2026-12-01 13:53:54",
+ "n_json_changed": 46,
+ "n_introduced_by_rewrite": 0,
+ "verdict": "PASS：改写未引入新的 JSON 破坏",
+ "rows": [
+  {
+   "path": "results/app/app024_seam_guard_design.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app024_seam_rule_design.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app024_stitch_offline.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app024_stopword_audit.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app053_draft_prefix_boundary_evidence.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app121_accept_v111_devswitch.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_GPU0.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_NPU.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app121_asr_npu_longseg_new_v111.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app121_asr_npu_longseg_old_v11.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app128b_e2e7_src/off_bgkeep_e2e.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app128b_e2e7_src/on_cpu_bgkeep_e2e.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app128b_e2e7_src/on_gpu_bgkeep_e2e.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app129_chain_v26_evidence.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app133_chain_v26_evidence.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app171_app027_v3_cer_compare_evidence.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app199_app054_ab_evidence.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app249_desen_analysis.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app249_desen_scan_full.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app249_desen_skeleton_verify.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app273_mt_int4_vs_int8_evidence.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app274_app069_loader_fix_evidence.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app294_rc4_npu_acceptance_evidence.json",
+   "old_parse_error": "JSONDecodeError: Invalid \\escape: line 184 column 158 (char 5039)",
+   "new_parse_error": "JSONDecodeError: Invalid \\escape: line 184 column 126 (char 5007)",
+   "old_bad_escape_shapes": [
+    "\\["
+   ],
+   "new_bad_escape_shapes": [
+    "\\["
+   ],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app326_app097_lang_acceptance.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app332_v23_cli.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app415_rc6_langs/summary.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app419_rc6_langs_summary.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app419_rc6_langs_summary_payload.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app439_app099_lang_evidence.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app501_app105_rc10_acceptance.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app536_specialmvp_acceptance.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app551_open1_armC.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app551_open1_two_arm.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app581_open1_sp1_rerun.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app582_specialmvp_sp3_acceptance.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app582_specialmvp_sp3_acceptance.run1.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app588_sp4_acceptance_sp4_en.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app588_sp4_acceptance_sp4_zh.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app588_sp4_acceptance_sp4_zh_serial.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_en_run20261117-095732.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_en_run20261117-101859.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_zh_run20261117-094715.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_zh_run20261117-094715_v2.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  },
+  {
+   "path": "results/app/app591_acceptance_spsp5_zh_run20261117-140853.json",
+   "old_parse_error": null,
+   "new_parse_error": null,
+   "old_bad_escape_shapes": [],
+   "new_bad_escape_shapes": [],
+   "introduced_by_rewrite": false
+  }
+ ]
+}

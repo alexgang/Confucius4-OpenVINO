@@ -1,0 +1,189 @@
+{
+ "at": "2026-12-02 09:11:13",
+ "verdict_version": "v2（修了 CE 探针截断 + V5a 含 tree 两个判据缺陷；并新增 CE 反向对照 + V5a 反向对照 + V6b 实跑）",
+ "clone": "C:\\Users\\Trekker-PTL\\app164_rewrite_clone",
+ "head_after": "56d71d0b6b16b17c81611bc375e58be0b9c5ca94",
+ "scan": {
+  "n_objects": 7576,
+  "n_text_blobs_scanned": 4320,
+  "n_hit_paths": 0,
+  "n_hit_total": 0,
+  "n_commit_msg_hit": 0,
+  "elapsed_s": 89.7
+ },
+ "n_changed_paths": 67,
+ "changed_paths": [
+  "live_caption/live_caption_app.py",
+  "results/app/_app065_status_backup.md",
+  "results/app/_sec44_body.md",
+  "results/app/app023_build_round2.py",
+  "results/app/app024_seam_guard_design.json",
+  "results/app/app024_seam_rule_design.json",
+  "results/app/app024_stitch_offline.json",
+  "results/app/app024_stopword_audit.json",
+  "results/app/app053_draft_prefix_boundary_evidence.json",
+  "results/app/app053_draft_prefix_boundary_probe.py",
+  "results/app/app053_m9_assertion_candidate.txt",
+  "results/app/app073_C_event_contract_test.py",
+  "results/app/app121_accept_v111_devswitch.json",
+  "results/app/app121_asr_app_3mat_GPU0.json",
+  "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+  "results/app/app121_asr_app_3mat_NPU.json",
+  "results/app/app121_asr_npu_longseg_new_v111.json",
+  "results/app/app121_asr_npu_longseg_old_v11.json",
+  "results/app/app128b_e2e7_src/off_bgkeep_e2e.json",
+  "results/app/app128b_e2e7_src/on_cpu_bgkeep_e2e.json",
+  "results/app/app128b_e2e7_src/on_gpu_bgkeep_e2e.json",
+  "results/app/app129_chain_v26_evidence.json",
+  "results/app/app133_chain_v26_evidence.json",
+  "results/app/app171_app027_v3_cer_compare_evidence.json",
+  "results/app/app199_app054_ab_evidence.json",
+  "results/app/app249_desen_analysis.json",
+  "results/app/app249_desen_scan_full.json",
+  "results/app/app249_desen_skeleton_verify.json",
+  "results/app/app273_mt_int4_vs_int8_evidence.json",
+  "results/app/app274_app069_loader_fix_evidence.json",
+  "results/app/app294_rc4_npu_acceptance_evidence.json",
+  "results/app/app312_rc5_out/gpu/acceptance.json",
+  "results/app/app312_rc5_out/npu/acceptance.json",
+  "results/app/app326_app097_lang_acceptance.json",
+  "results/app/app326_app097_lang_out/mt.json",
+  "results/app/app326_app097_lang_out/tts.json",
+  "results/app/app332_v23_cli.json",
+  "results/app/app383_ratefix_defect/tts_dialog3_partial.jsonl",
+  "results/app/app415_rc6_langs/summary.json",
+  "results/app/app419_rc6_langs_summary.json",
+  "results/app/app419_rc6_langs_summary_payload.json",
+  "results/app/app439_app099_lang_evidence.json",
+  "results/app/app501_app105_rc10_acceptance.json",
+  "results/app/app536_specialmvp_acceptance.json",
+  "results/app/app551_open1_armC.json",
+  "results/app/app551_open1_two_arm.json",
+  "results/app/app581_open1_sp1_rerun.json",
+  "results/app/app582_specialmvp_sp3_acceptance.json",
+  "results/app/app582_specialmvp_sp3_acceptance.run1.json",
+  "results/app/app588_sp4_acceptance_sp4_en.json",
+  "results/app/app588_sp4_acceptance_sp4_zh.json",
+  "results/app/app588_sp4_acceptance_sp4_zh_serial.json",
+  "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+  "results/app/app591_acceptance_sp5_en_run20261117-095732.json",
+  "results/app/app591_acceptance_sp5_en_run20261117-101859.json",
+  "results/app/app591_acceptance_sp5_zh_run20261117-094715.json",
+  "results/app/app591_acceptance_sp5_zh_run20261117-094715_v2.json",
+  "results/app/app591_acceptance_spsp5_zh_run20261117-140853.json",
+  "status/STATUS.md",
+  "status/STATUS_ARCHIVE_2026-10.md",
+  "status/app/STATUS_APP.md",
+  "status/app/STATUS_APP_sec212_detail_20261116.md",
+  "status/archive/CORRECTIONS_APP_closed_upto_20261030.md",
+  "status/archive/CORRECTIONS_APP_full_before_compress_20261030.md",
+  "status/archive/STATUS_APP_upto_20261030.md",
+  "status/archive/STATUS_ASR_upto_20261030.md",
+  "status/asr/STATUS_ASR.md"
+ ],
+ "unexpected_changed": [],
+ "product_history_changed": [
+  "live_caption/live_caption_app.py"
+ ],
+ "product_head_diff": [],
+ "checks": [
+  {
+   "name": "V1 全历史 blob 重扫命中 0（gt+sent+frag）",
+   "pass": true,
+   "detail": "scanned=4320 hits=0 paths=0"
+  },
+  {
+   "name": "V2 全历史 commit message 重扫命中 0",
+   "pass": true,
+   "detail": "commits=585 hits=0"
+  },
+  {
+   "name": "CE 反证组：真会议句必须被扫到（判据有鉴别力）",
+   "pass": true,
+   "detail": "hit=1（恒 0 ⇒ 判据失效）"
+  },
+  {
+   "name": "CE 反向对照：改掉键后必须不再命中（有鉴别力）",
+   "pass": true,
+   "detail": "hit=0（应 0）"
+  },
+  {
+   "name": "V3a 39 个 GT 文件在改写后的 main 都不存在",
+   "pass": true,
+   "detail": "checked=39 present=0 []"
+  },
+  {
+   "name": "V3b 22 个新列纯转写/输出文件都不存在",
+   "pass": true,
+   "detail": "checked=22 present=0"
+  },
+  {
+   "name": "V4 v1.2.1 相关提交存活",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "name": "V4 sp7 相关提交存活",
+   "pass": true,
+   "detail": "n=1"
+  },
+  {
+   "name": "V4 sp8 相关提交存活",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "name": "V4 APP-160 相关提交存活",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "name": "V4 APP-161/162/164 相关提交存活",
+   "pass": true,
+   "detail": "n=1"
+  },
+  {
+   "name": "V4 APP-163 相关提交存活",
+   "pass": true,
+   "detail": "n=4"
+  },
+  {
+   "name": "V5a 改写只动目标路径",
+   "pass": true,
+   "detail": "changed=67 unexpected=0 []"
+  },
+  {
+   "name": "V5a 反向对照：抽掉一条允许项后必须判 FAIL（有鉴别力）",
+   "pass": true,
+   "detail": "移除 live_caption/live_caption_app.py ⇒ unexpected=1（应 ≥1 ⇒ 判据有鉴别力）"
+  },
+  {
+   "name": "V5b HEAD 上产品代码逐字节未变",
+   "pass": true,
+   "detail": "checked=347 diff=0 []"
+  },
+  {
+   "name": "V5c 历史版本里的产品文件被脱敏（如实登记）",
+   "pass": true,
+   "detail": "历史产品路径被改 1 个：['live_caption/live_caption_app.py']"
+  },
+  {
+   "name": "V6a clone 里只有 refs/heads/main",
+   "pass": true,
+   "detail": "refs=['refs/heads/main']"
+  },
+  {
+   "name": "V6b github(main 远端) live-dub-ext 本轮未被触碰",
+   "pass": false,
+   "detail": "before=62d80e9f359b0ec0a0a4db708aa380b5301cde66 now=None"
+  },
+  {
+   "name": "V7 改写后占位符计数 > 0",
+   "pass": true,
+   "detail": "placeholders=2865"
+  }
+ ],
+ "n_pass": 18,
+ "n_fail": 1,
+ "elapsed_s": 613.8
+}

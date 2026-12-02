@@ -39,7 +39,8 @@ REPO = r'C:\Users\Trekker-PTL\confucius4-openvino'
 HOOK_SRC = os.path.join(REPO, 'git_hooks')
 HOOK_DST = os.path.join(REPO, '.git', 'hooks')
 GUARD = os.path.join(REPO, 'results', 'app', 'app163_commit_guard.py')
-CORPUS = r'C:\Users\Trekker-PTL\shared\app161_desen\corpus_v3_keys.json'
+# 🔴 APP-164 §3：词表改为**仓外单一纯文本**（不再是旧的 JSON 两套）
+CORPUS = r'C:\Users\Trekker-PTL\shared\redact\meeting_phrases.txt'
 
 CE_FILES = [
     'results/app/_app163_ce_transcript.txt',
@@ -47,6 +48,10 @@ CE_FILES = [
     'results/app/_app163_ce_audio.wav',
     'results/app/_app163_ce_tmp.tmp',
     'results/app/_app163_ce_outdir/raw.txt',
+    # APP-164 §3 新增的三条禁入路径
+    'results/app/_app163_ce_stderr.stderr',
+    'results/app/_app163_ce_log.log',
+    'hy_bench/results/_app163_ce_bench.json',
 ]
 CE_STATUS = 'status/app/_app163_ce_status.md'
 CE_CLEAN_JSON = 'results/app/_app163_ce_clean_conclusion.json'
@@ -120,7 +125,9 @@ def main():
        ' / '.join(os.path.basename(p) for p in installed))
 
     # ── 取一条真会议原句（**绝不打印**）──────────────────────────
-    keys = sorted(json.load(io.open(CORPUS, encoding='utf-8')), key=len,
+    # 🔴 APP-164 §3：改为读**纯文本**词表（一行一条，不再是 JSON 数组）
+    keys = sorted([x.strip('\r\n') for x in io.open(CORPUS, encoding='utf-8')
+                   if x.strip('\r\n')], key=len,
                   reverse=True)
     ce_key = keys[0]
 
@@ -177,6 +184,24 @@ def main():
         ck('N3 *.jsonl / *.wav / .tmp* ⇒ 必须被拦（路径闸）',
            all(rc != 0 for _p, rc in n3),
            ' '.join('%s:rc=%d' % (os.path.basename(p), rc) for p, rc in n3))
+
+        # ══ N5：APP-164 §3 新增的三条禁入路径 ═════════════════════
+        n5 = []
+        for p in CE_FILES[5:8]:
+            d = os.path.dirname(os.path.join(REPO, p))
+            if d:
+                os.makedirs(d, exist_ok=True)
+            with io.open(os.path.join(REPO, p), 'w', encoding='utf-8',
+                         newline='\n') as f:
+                f.write('clean\n')
+            git('add', '-f', '--', p)
+            rc, out, err = run([sys.executable, GUARD, '--mode', 'staged'])
+            n5.append((p, rc))
+            unstage(p)
+            rm_file(p)
+        ck('N5 *.stderr / *.log / hy_bench/results/** ⇒ 必须被拦（路径闸）',
+           all(rc != 0 for _p, rc in n5),
+           ' '.join('%s:rc=%d' % (os.path.basename(p), rc) for p, rc in n5))
 
         # ══ P1：只有正常的 status/ STATUS 改动 ⇒ 放行 ═════════════
         p = CE_STATUS

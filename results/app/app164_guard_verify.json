@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-01 20:41:11",
+ "n_phrase_lines": 2396,
+ "n_with_space": 2129,
+ "n_normalized": 2381,
+ "checks": [
+  {
+   "name": "A1 含空格条目归一后全部可命中",
+   "pass": true,
+   "detail": "checked=2129 miss=0"
+  },
+  {
+   "name": "A2 含空格条目检出数 > 0",
+   "pass": true,
+   "detail": "hit=400 / 400"
+  },
+  {
+   "name": "A3 词表缺失 ⇒ fail-closed（rc≠0）",
+   "pass": true,
+   "detail": "rc=2"
+  },
+  {
+   "name": "A4 含会议原句的文件被内容闸拦下",
+   "pass": true,
+   "detail": "rc=1"
+  },
+  {
+   "name": "A5 正常 STATUS 修改不被内容闸误杀",
+   "pass": true,
+   "detail": "clean_content_hit=False"
+  },
+  {
+   "name": "A7 命中输出不含片段内容（只含文件名+条数）",
+   "pass": true,
+   "detail": "leak=False"
+  },
+  {
+   "name": "A6 反证组：去掉原句后不再被内容闸拦（有鉴别力）",
+   "pass": true,
+   "detail": "still_hit=False"
+  }
+ ],
+ "n_pass": 7,
+ "n_fail": 0
+}

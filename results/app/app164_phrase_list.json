@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-01 15:53:15",
+ "path": "C:/Users/Trekker-PTL/shared/redact/meeting_phrases.txt",
+ "in_repo": false,
+ "n_source_files_listed": 42,
+ "n_source_files_read": 41,
+ "n_phrases": 2209,
+ "sentence_table": "C:/Users/Trekker-PTL/shared/redact/meeting_sentences.txt",
+ "n_sentences": 412,
+ "n_legacy_v3_keys": 321,
+ "legacy_all_included": true,
+ "n_cjk_ge_12": 393,
+ "n_en_ge_6_words": 1629,
+ "bytes": 95466
+}
