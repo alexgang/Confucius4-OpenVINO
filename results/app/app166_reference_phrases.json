@@ -1,0 +1,30 @@
+{
+  "suite": "APP-166 §1 reference-only phrase list",
+  "rule": "中文连续12+汉字 / 英文连续6+词；按句切成片段，一行一条",
+  "sources": {
+    "c026_minimax_raw.json": {
+      "exists": true,
+      "n_texts": 22156,
+      "n_segments": 1305
+    },
+    "spe_61min_transcript.txt": {
+      "exists": true,
+      "n_texts": 226,
+      "n_segments": 1481
+    },
+    "261030_83891_1_Daves_Take_Q3_26_Earnings_2.txt": {
+      "exists": true,
+      "n_texts": 179,
+      "n_segments": 916
+    }
+  },
+  "n_phrases": 2973,
+  "n_norm": 2846,
+  "n_old_app_output_phrases": 2039,
+  "n_norm_added_vs_old": 1336,
+  "n_norm_removed_vs_old": 479,
+  "out_path": "C:/Users/Trekker-PTL/shared/redact/meeting_phrases.txt",
+  "out_bytes": 266736,
+  "out_sha256": "4d728d647074622cdd799c8ecbf50a3da8c3d84067766719f53c4e00fcbafd89",
+  "note": "词表只来自 reviewer 指定的参考转写/译文源；无 App 自己输出。hy_bench 目录本机为空，无可用 SPE 参考译文。"
+}

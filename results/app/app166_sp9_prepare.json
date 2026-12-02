@@ -1,0 +1,137 @@
+{
+  "suite": "APP-166 §2 sp9 prepare (source + gate only, NO PACKAGE)",
+  "time": "2026-12-02 10:57:25",
+  "sp8_path": "C:/Users/Trekker-PTL/Confucius4_LiveCaption_SpecialMVP_v1.0-sp8",
+  "customer_files": {
+    "README_zh.md": {
+      "exists": true,
+      "bytes": 5682,
+      "sha256": "93295d174f145591a2c66a7d3fab5fe802f4d1afa8e4d09de6c4302fd3b830df",
+      "sensitive": {
+        "APP-": 1,
+        "MiniMVP": 3,
+        "hy_bench": 1,
+        "R2T2": 1
+      },
+      "dev_path": {}
+    },
+    "README_en.md": {
+      "exists": true,
+      "bytes": 3290,
+      "sha256": "401453758c7bb7bbd68f7144dc70265e4b0fd75301f95317eea00490c5f0e1ab",
+      "sensitive": {
+        "APP-": 1,
+        "MiniMVP": 2,
+        "hy_bench": 1,
+        "R2T2": 1
+      },
+      "dev_path": {}
+    },
+    "release.json": {
+      "exists": true,
+      "bytes": 12122,
+      "sha256": "3a91ad7d3ece065a9fcbd41800cc627cf0d3b7c208cc82959491ad0018bd1ba6",
+      "sensitive": {
+        "APP-": 55,
+        "MiniMVP": 4,
+        "hy_bench": 2,
+        "reviewer": 2
+      },
+      "dev_path": {}
+    },
+    "ext/release.json": {
+      "exists": true,
+      "bytes": 7681,
+      "sha256": "b19175d8169fae7b010fb70c36c0b47149b1c758f1f51f0bb56be14840a0bcf6",
+      "sensitive": {
+        "MiniMVP": 1,
+        "reviewer": 1
+      },
+      "dev_path": {}
+    },
+    "Start_Bridge.bat": {
+      "exists": true,
+      "bytes": 485,
+      "sha256": "13ba90eba34ec11dd94658df4efd1c73bf00492dc6fecdeace977c0629d48063",
+      "sensitive": {
+        "APP-": 2
+      },
+      "dev_path": {}
+    },
+    "ext/USER_GUIDE.md": {
+      "exists": true,
+      "bytes": 14509,
+      "sha256": "1f75ff3c66ec3da4c7e9097fdfb4256763c1c48179d6e30f00655cb676be5f7c",
+      "sensitive": {
+        "10.188.": 2
+      },
+      "dev_path": {}
+    },
+    "tools/ext_launcher.py": {
+      "exists": true,
+      "bytes": 40631,
+      "sha256": "fcda80b53e508adee1e931c15fd5d51b413121fba1dfc97682ffa735923d74a3",
+      "sensitive": {
+        "reviewer": 2,
+        "WorkBuddy": 1
+      },
+      "dev_path": {}
+    }
+  },
+  "remove_files": {
+    "G4_WHITELIST.md": {
+      "exists": true
+    },
+    "README_perftest.txt": {
+      "exists": true
+    }
+  },
+  "pyvenv": {
+    "exists": true,
+    "dev_path": {
+      "C:/Users/Trekker-PTL": 4
+    }
+  },
+  "scripts_exe": [],
+  "bgsep": {
+    "exists": false,
+    "files": []
+  },
+  "mt_default": {
+    "README_zh.md": {
+      "npu": 9,
+      "gpu0": 4
+    },
+    "README_en.md": {
+      "npu": 4,
+      "gpu0": 3
+    },
+    "release.json": {
+      "npu": 8,
+      "gpu0": 11
+    },
+    "app/device_config.py": {
+      "npu": 59,
+      "gpu0": 86
+    }
+  },
+  "ext": {
+    "v0425": true,
+    "commit_4868a29": true
+  },
+  "sp9_defects": [
+    "customer_file:README_zh.md 含敏感词 {'APP-': 1, 'MiniMVP': 3, 'hy_bench': 1, 'R2T2': 1}",
+    "customer_file:README_en.md 含敏感词 {'APP-': 1, 'MiniMVP': 2, 'hy_bench': 1, 'R2T2': 1}",
+    "customer_file:release.json 含敏感词 {'APP-': 55, 'MiniMVP': 4, 'hy_bench': 2, 'reviewer': 2}",
+    "customer_file:ext/release.json 含敏感词 {'MiniMVP': 1, 'reviewer': 1}",
+    "customer_file:Start_Bridge.bat 含敏感词 {'APP-': 2}",
+    "customer_file:ext/USER_GUIDE.md 含敏感词 {'10.188.': 2}",
+    "customer_file:tools/ext_launcher.py 含敏感词 {'reviewer': 2, 'WorkBuddy': 1}",
+    "internal_file_should_remove:G4_WHITELIST.md",
+    "internal_file_should_remove:README_perftest.txt",
+    "pyvenv.cfg 写死开发机路径",
+    "缺 models/bgsep（保留背景音不可用）",
+    "README_en MT 默认设备 GPU.0 与 NPU 冲突"
+  ],
+  "verdict": "SOURCE_PREP_ONLY"
+}

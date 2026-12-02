@@ -1,0 +1,84 @@
+{
+  "negative_sp8": {
+    "fail": 13
+  },
+  "positive_clean": {
+    "suite": "APP-166 §2 sp9 gate",
+    "pkg": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app166_gate_pos_qi8h4sfo\\pkg",
+    "total": 14,
+    "pass": 14,
+    "fail": 0,
+    "results": [
+      {
+        "name": "customer_clean:README_zh.md",
+        "pass": true,
+        "detail": "{}"
+      },
+      {
+        "name": "customer_clean:README_en.md",
+        "pass": true,
+        "detail": "{}"
+      },
+      {
+        "name": "customer_clean:release.json",
+        "pass": true,
+        "detail": "{}"
+      },
+      {
+        "name": "customer_clean:ext/release.json",
+        "pass": true,
+        "detail": "{}"
+      },
+      {
+        "name": "customer_clean:Start_Bridge.bat",
+        "pass": true,
+        "detail": "{}"
+      },
+      {
+        "name": "customer_clean:ext/USER_GUIDE.md",
+        "pass": true,
+        "detail": "{}"
+      },
+      {
+        "name": "customer_clean:tools/ext_launcher.py",
+        "pass": true,
+        "detail": "{}"
+      },
+      {
+        "name": "removed:G4_WHITELIST.md",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "removed:README_perftest.txt",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "pyvenv_no_dev_path",
+        "pass": true,
+        "detail": "{}"
+      },
+      {
+        "name": "no_embedded_dev_interpreter",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "mt_default_consistent",
+        "pass": true,
+        "detail": "{'README_zh.md': {'npu': 1, 'conflict_gpu0': False}, 'README_en.md': {'npu': 1, 'conflict_gpu0': False}, 'release.json': {'npu': 1, 'conflict_gpu0': False}}"
+      },
+      {
+        "name": "bgsep_present",
+        "pass": true,
+        "detail": "{'n_files': 1}"
+      },
+      {
+        "name": "ext_v0425",
+        "pass": true,
+        "detail": "{'v0425': True, 'commit': True}"
+      }
+    ]
+  }
+}

@@ -8866,11 +8866,22 @@ def run_cli(args):
         # 🔴🔴🔳 APP-113 §1：收尾时若还有**排队句** ⇒ 等 TTS 就绪后补发
         #   （**有上限**：最多等 120 s ⇒ TTS 一直起不来也不挂死）。
         try:
-            _waited = 0.0
-            while (_pending_q.stats()['n_pending'] and _waited < 120.0
-                   and getattr(tts, 'state', '') != 'ready'):
-                time.sleep(0.5)
-                _waited += 0.5
+            # 🔴🔴🔴 APP-165 §1：等就绪**有明确上限**（参数 + 日志）。
+            #   旧实现固定 120 s < 冷编译实测 ~430 s ⇒ pending 句静默丢失。
+            import app165_finalize as _af
+            _ready_to = float(getattr(args, 'tts_ready_timeout', 600.0))
+            _waited, _ready, _np = _af.wait_ready_bounded(
+                lambda: getattr(tts, 'state', ''),
+                lambda: _pending_q.stats()['n_pending'],
+                _ready_to)
+            print(f'  [TTS] 收尾等就绪 {_waited:.1f}s（上限 {_ready_to:.0f}s，'
+                  f'ready={_ready}，待补发={_np}）（APP-165 §1）', flush=True)
+            if _np and not _ready:
+                # 超时仍未就绪 ⇒ 计入 dropped/failed（不再静默丢弃）
+                _n = _pending_q.clear_on_worker_failure(
+                    '收尾等待 TTS 就绪超时 %.0fs（APP-165 §1）' % _ready_to)
+                print(f'  [TTS] 🔴 收尾超时未就绪 ⇒ 计入丢弃 {_n} 句'
+                      f'（APP-165 §1）', flush=True)
             _cli_flush_pending()
         except Exception as e:
             print(f'  [TTS] 收尾补发异常（忽略）：{e!r}', flush=True)
@@ -8957,7 +8968,14 @@ def run_cli(args):
                 _bl = float(getattr(tts, 'backlog_s', 0.0) or 0.0)
             except Exception:
                 _bl = 0.0
-            _drain_to = max(120.0, 1.5 * _bl)
+            # 🔴🔴🔴 APP-165 §1：drain 超时**加上界**（旧无上界 ⇒ 480 s 臂
+            #   积压大时叠加多段等待 ⇒ 900 s 不退出）。
+            import app165_finalize as _af
+            _cap = float(getattr(args, 'tts_drain_cap', 300.0))
+            _drain_to = _af.drain_timeout_cap(_bl, _cap)
+            print(f'  [TTS] 收尾排空超时 {_drain_to:.0f}s'
+                  f'（上限 {_cap:.0f}s，当前积压 {_bl:.1f}s）（APP-165 §1）',
+                  flush=True)
             tts.drain(timeout=_drain_to)
             st = tts.stats()
             f = lambda v, d=2: ('—' if v is None else f'{v:.{d}f}')
@@ -9094,6 +9112,18 @@ def run_cli(args):
         pass
     mt.close()
     eng.close()
+    # 🔴🔴🔴 APP-165 §1：收尾有丢弃/超时未就绪 ⇒ rc≠0（不再恒 0）
+    try:
+        _qs = _pending_q.stats()
+        _n_lost = int(_qs.get('n_drop_worker_failed') or 0) + int(
+            _qs.get('n_drop_not_ready_overflow') or 0)
+        if _n_lost > 0:
+            print(f'[APP-165] 收尾丢弃 {_n_lost} 句 ⇒ CLI 返回 rc=2'
+                  f'（不再静默 rc=0）', flush=True)
+            return 2
+    except Exception:
+        pass
+    return 0
 
 
 def list_devices():
@@ -9483,6 +9513,14 @@ def main():
                          '**定时重采集已停用**（旧的「每 30 s 重算」不再执行）；'
                          '🔴🔴 APP-061⑤：需配合说话人识别（旁路）'
                          '⇒ 旁路关闭时明确提示使用预设 A')
+    # 🔴🔴🔴 APP-165 §1：收尾**有界等待**参数（写进参数与日志）
+    #   旧实现「等就绪 120 s + drain max(120,1.5×积压) 无上界」⇒
+    #   空缓存 NPU 冷编译 ~430 s 时 21 句静默丢失、480 s 臂 900 s 不退出。
+    #   ready-timeout 默认 600 s（覆盖冷编译最坏 ~430 s）；drain-cap 默认 300 s。
+    ap.add_argument('--tts-ready-timeout', type=float, default=600.0,
+                    help='APP-165 §1：输入结束后等 TTS 就绪的上限秒数（默认 600）')
+    ap.add_argument('--tts-drain-cap', type=float, default=300.0,
+                    help='APP-165 §1：排空队列的超时上限秒数（默认 300）')
     ap.add_argument('--tts-out', default=None,
                     help='CLI 回放测试：把语音按真实时间轴混成一个 wav 落盘；'
                          '同时写 <out>.tts.jsonl（逐句时间线）')
@@ -9650,7 +9688,7 @@ def main():
     elif args.list_devices:
         list_devices()
     elif args.cli:
-        run_cli(args)
+        sys.exit(run_cli(args) or 0)   # APP-165 §1：把收尾 rc 传给进程退出码
     else:
         import tkinter as tk
         try:

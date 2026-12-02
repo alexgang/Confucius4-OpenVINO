@@ -1,0 +1,113 @@
+{
+  "suite": "APP-165 §1",
+  "total": 21,
+  "pass": 21,
+  "fail": 0,
+  "results": [
+    {
+      "name": "P1_ready_within_cap",
+      "ok": true,
+      "detail": "waited=430.0 ready=True"
+    },
+    {
+      "name": "P1_timed_out_flag_false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P2_no_pending_returns_now",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P3_drain_cap_bounded",
+      "ok": true,
+      "detail": "cap result=300.0"
+    },
+    {
+      "name": "P3_old_would_be_unbounded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P4_drain_floor",
+      "ok": true,
+      "detail": "result=120.0"
+    },
+    {
+      "name": "N1_old_120s_times_out",
+      "ok": true,
+      "detail": "waited=120.0 ready=False np=21"
+    },
+    {
+      "name": "N2_cap_change_changes_result",
+      "ok": true,
+      "detail": "result=720.0"
+    },
+    {
+      "name": "N3_zero_timeout_single_poll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "WIRE:live_caption_app.py:app165_finalize",
+      "ok": true,
+      "detail": "live_caption/live_caption_app.py"
+    },
+    {
+      "name": "WIRE:live_caption_app.py:wait_ready_bounded",
+      "ok": true,
+      "detail": "live_caption/live_caption_app.py"
+    },
+    {
+      "name": "WIRE:live_caption_app.py:drain_timeout_cap",
+      "ok": true,
+      "detail": "live_caption/live_caption_app.py"
+    },
+    {
+      "name": "WIRE:live_caption_app.py:tts_ready_timeout",
+      "ok": true,
+      "detail": "live_caption/live_caption_app.py"
+    },
+    {
+      "name": "WIRE:live_caption_app.py:tts_drain_cap",
+      "ok": true,
+      "detail": "live_caption/live_caption_app.py"
+    },
+    {
+      "name": "WIRE:live_caption_app.py:return 2",
+      "ok": true,
+      "detail": "live_caption/live_caption_app.py"
+    },
+    {
+      "name": "WIRE:live_caption_app.py:sys.exit(run_cli(args) o",
+      "ok": true,
+      "detail": "live_caption/live_caption_app.py"
+    },
+    {
+      "name": "WIRE:tts_worker.py:app165_finalize",
+      "ok": true,
+      "detail": "live_caption/tts_worker.py"
+    },
+    {
+      "name": "WIRE:tts_worker.py:_eof_ready_timeout",
+      "ok": true,
+      "detail": "live_caption/tts_worker.py"
+    },
+    {
+      "name": "WIRE:tts_worker.py:_eof_drain_cap",
+      "ok": true,
+      "detail": "live_caption/tts_worker.py"
+    },
+    {
+      "name": "WIRE:tts_worker.py:_eof_lost",
+      "ok": true,
+      "detail": "live_caption/tts_worker.py"
+    },
+    {
+      "name": "WIRE:tts_worker.py:kind': 'dropped'",
+      "ok": true,
+      "detail": "live_caption/tts_worker.py"
+    }
+  ]
+}

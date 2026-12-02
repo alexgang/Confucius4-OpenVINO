@@ -1263,6 +1263,11 @@ class TTSWorker:
         self._synth_rem_s = 0.0       # 正在合成的句子的**剩余**预计时长
         self._synth_queue_ids: deque = deque()   # 排队中（尚未开始）的句子 id
         self._synth_queue_est = {}     # 排队句子的**预计时长**（秒）
+        # 🔴🔴🔴 APP-165 §1：模型就绪标志（EOF 有界排空要用）
+        self._model_ready = False
+        self._eof_ready_timeout = 600.0
+        self._eof_drain_cap = 300.0
+        self._eof_lost = 0
         self._synth_text = {}          # 排队句子的原文（估时用）
         # ── BabelVox 路线（APP-004 第 2 条）──
         self.engine = None           # BabelVox 实例
@@ -1470,6 +1475,7 @@ class TTSWorker:
         self._reopen_player(TTS_SR)
 
         log(f'[tts_worker] 模型加载完成 {time.perf_counter() - t0:.1f}s')
+        self._model_ready = True      # APP-165 §1：EOF 有界排空要用
         emit({'kind': 'ready', 'device': self.device, 'voice': self.voice})
 
         # 🔴🔴🔳 APP-067 ①(a)：**补登记**「加载期间排队」的 spk 音色。
@@ -4316,6 +4322,38 @@ class TTSWorker:
                 #     不重新加载模型、不丢在途句子）。
                 self._set_out_device(msg.get('device') or None)
 
+        # 🔴🔴🔴 APP-165 §1：stdin EOF / quit 后的**有界收尾**。
+        #   旧实现直接 `self._stop.set()` ⇒ 冷编译期间的排队句既没合成、
+        #   也没计入 dropped/failed（reviewer 实测 60 s 臂丢 21 句）。
+        #   现在：先等模型就绪（有上限），再排空合成队列（有上限），
+        #   超时仍未合成的句 emit `dropped` ⇒ 主进程计入账本、rc≠0。
+        try:
+            import app165_finalize as _af
+            _t0 = time.perf_counter()
+            _waited, _ready, _np = _af.wait_ready_bounded(
+                lambda: ('ready' if getattr(self, '_model_ready', False) else ''),
+                lambda: self._synth_q.qsize(),
+                float(getattr(self, '_eof_ready_timeout', 600.0)))
+            log('[tts_worker] APP-165 §1 EOF 等就绪 %.1fs ready=%s 队列=%d'
+                % (_waited, _ready, _np))
+            if _np:
+                # 排空窗口：从现在起最多 cap 秒让合成线程消费队列
+                _cap = float(getattr(self, '_eof_drain_cap', 300.0))
+                _deadline = time.perf_counter() + _cap
+                while self._synth_q.qsize() > 0 and time.perf_counter() < _deadline:
+                    time.sleep(0.1)
+                _left = self._synth_q.qsize()
+                if _left:
+                    self._eof_lost = int(_left)
+                    # 逐句 emit dropped ⇒ 主进程 tts_service 计入 n_dropped
+                    for _ in range(_left):
+                        emit({'kind': 'dropped',
+                              'reason': 'APP-165 §1：EOF 收尾超时未合成',
+                              'id': None})
+                    log('[tts_worker] 🔴 APP-165 §1 EOF 排空超时：'
+                        '丢弃 %d 句（rc≠0）' % _left)
+        except Exception as e:
+            log('[tts_worker] APP-165 §1 EOF 收尾异常（忽略）：%r' % (e,))
         self._stop.set()
         # 🔴🔴🔴 APP-028②：**叫停播放看门狗线程**（否则它会一直阻塞在
         #   `wait_consumed` 里 ⇒ 进程退不干净）。
@@ -5058,6 +5096,11 @@ def main():
     ap.add_argument('--late-drop-sec', type=float, default=None,
                     help='滞后超过这个秒数就跳过这句配音（只出字幕）；'
                          '0 = 不跳过（默认，不丢句）')
+    # 🔴🔴🔴 APP-165 §1：EOF 收尾有界等待（参数+日志）
+    ap.add_argument('--eof-ready-timeout', type=float, default=600.0,
+                    help='APP-165 §1：stdin EOF 后等模型就绪的上限秒数（默认 600）')
+    ap.add_argument('--eof-drain-cap', type=float, default=300.0,
+                    help='APP-165 §1：stdin EOF 后排空合成队列的上限秒数（默认 300）')
     args = ap.parse_args()
 
     # 🔴🔴 [APP-FIX-20261023] 主线程**预导入**重依赖（numpy / scipy.linalg）
@@ -5103,6 +5146,9 @@ def main():
         w._late_drop_sec = float(args.late_drop_sec)
     w.dump_dir = args.dump_dir
     w.tts_cache_dir = args.tts_cache_dir
+    # 🔴🔴🔴 APP-165 §1：EOF 收尾有界参数
+    w._eof_ready_timeout = float(args.eof_ready_timeout)
+    w._eof_drain_cap = float(args.eof_drain_cap)
     # jsonl 路径：`--out-wav` 存在时默认 `<out-wav>.tts.jsonl`
     if args.jsonl:
         w._jsonl_path = args.jsonl
@@ -5115,6 +5161,11 @@ def main():
         log('[tts_worker] 异常退出：' + traceback.format_exc())
         w._flush_timeline()
         raise
+    # 🔴🔴🔴 APP-165 §1：EOF 收尾有未合成/超时句 ⇒ rc≠0（不再静默 0）
+    _lost = int(getattr(w, '_eof_lost', 0) or 0)
+    if _lost:
+        log('[tts_worker] APP-165 §1：EOF 收尾丢弃 %d 句 ⇒ rc=2' % _lost)
+        return 2
     return 0
 
 

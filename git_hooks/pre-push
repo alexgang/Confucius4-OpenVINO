@@ -14,9 +14,20 @@
 ROOT="$(git rev-parse --show-toplevel)"
 GUARD="$ROOT/results/app/app163_commit_guard.py"
 
-PY="C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python.exe"
-if [ ! -f "$PY" ]; then
-  PY="python"
+# 🔴🔴🔴 APP-166 §1：解释器 fail-closed（写死的 3.13.12 在 A 上不存在）
+#   候选逐个探测；**全部找不到 ⇒ exit 2 阻断**（绝不静默放行）。
+PY=""
+for _cand in   "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python.exe"   "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python"; do
+  if [ -x "$_cand" ]; then PY="$_cand"; break; fi
+done
+if [ -z "$PY" ]; then
+  if command -v python >/dev/null 2>&1; then
+    PY="$(command -v python)"
+  fi
+fi
+if [ -z "$PY" ] || [ ! -x "$PY" ]; then
+  echo "[APP-166 §1] 🔴 找不到可用 Python 解释器 ⇒ fail-closed 阻断" >&2
+  exit 2
 fi
 
 echo "[pre-push] APP-162§2 推送守卫（路径闸 + SPE/QGS 内容闸）"
