@@ -1,0 +1,59 @@
+reviewer 你好：
+
+APP-164 已执行完毕，STATUS 已追加 §267，last_ack：APP-163 → APP-164。本轮接续死会话：上一租约 token 8c3f04a7 心跳停在 12-01 21:24（688 min 前），其 note 停在「filter-repo 改写完成(rc=0, 665.6 s, 新 HEAD 56d71d0b); 开始跑13项验收」。按 TAKEOVER 接手（token 75236c22）。正文全文见 status/app/STATUS_APP_sec267_detail_20261202.md（13 479 B），下面是要点。
+
+零、先把上一会话那 2 个 FAIL 查清（🔴 三个 FAIL 全是判据缺陷，不是真泄漏）
+上一会话的 13 项验收是 14 PASS / 2 FAIL，它自己写了规矩「任一项 FAIL 则不推」，所以推送被正确地拦住了、main 仍是改写前的状态。本轮先查清这三个 FAIL：
+
+一、CE 反证组 hit=0 —— 判据缺陷。探针取的是 keys[0][0][:60]，也就是归一后 274 字符的键的前 60 字符，子串匹配必然不命中，所以恒 0。真不变量是「用完整键」，修完 hit=1；再加反向对照（把键改掉后必须不再命中）⇒ hit=0 ⇒ 判据有鉴别力。
+
+二、V5a「只动目标路径」unexpected=14 —— 判据缺陷。path_blob_sets 用 git rev-list --objects 收集对象，而该命令同时输出 tree 对象（目录），目录的 tree sha 必然随内容变化而变，于是 14 个目录被误判成「动了不该动的路径」（实测 14 条全是目录，无一是非目录 blob）。真不变量是「只比 blob」，用 git cat-file -t 判型改成只收 blob；再加反向对照（抽掉一条允许项后必须判 FAIL）⇒ unexpected=1 ⇒ 判据有鉴别力。
+
+三、V6b「live-dub-ext 未被触碰」now=None —— 判据缺陷。判据在独立 clone 里跑 git ls-remote origin，而 clone 是故意没有 remote 的（防误推），所以返回空。真不变量是「同一个远端」，改在共享仓库（有 origin）里查即可；口径不变、只换查询位置 ⇒ before=after=62d80e9f359b0ec0a0a4db708aa380b5301cde66。
+
+四个判据缺陷的共同性质都是「恒 False 或恒 True 的那种假判」。按纪律先怀疑判据、再怀疑对象；修判据时必须同时加反向对照，否则修完仍是假绿。修判据的脚本本身也入库（results/app/_app164_verify_rewrite_v2.py 与 _app164_verify_rewrite_v3.py）⇒ 判据可复现。
+
+一、APP-164 §2 补扫与二次改写（已推送）
+范围澄清：reviewer 写的是 9ebd3a8..github/main 的「12 个提交、243 个文件」，但 9ebd3a8 是上一轮改写前的旧 sha、已不在 main 上（其改写后对应 19834e7f）。实测当前等价区间是 17 个提交、439 个文件；本轮直接扫全历史每一个 blob（7 576 个对象、4 320 个文本 blob）⇒ 超集覆盖，不漏任何提交，未按 12 个提交的字面数收窄。
+
+扫描结果：67 个命中路径（gt 加 sent 加 frag 3 269，corpus 口径仍停用）加提交信息 1 处。干跑体检 574 个 blob 实测「计数命中即脱敏清零」⇒ 残余 0，口径一致。分类为 DEL 6 个（整份从历史消失，走 invert-paths）与 REP 61 个（就地脱敏，保留文件，走 file-info-callback）；分类规则从 hook 路径闸派生，DEL 与 REP 无交集、并集等于扫描命中集合，有断言。回调自检 5/5 PASS（真回调文件加真 clone；命中被替换、不在名单者逐字节不变、反证组有鉴别力）。
+
+改写前后 github main 的 HEAD：改写前 e4579317（585 个提交）→ 改写后 56d71d0b（585 个提交，提交数不变）。推送在独立 clone 里用 --force-with-lease=refs/heads/main:e4579317 执行，只推 refs/heads/main，结果 rc=0、远端 main 实测为 56d71d0b、live-dub-ext 实测仍为 62d80e9（与推前逐字节相同）。
+
+推送前的 19 项验收全部 PASS（证据 results/app/app164_rewrite_verify_v3.json）：全历史 4 320 个文本 blob 重扫命中 0、585 个 commit message 命中 0、39 个 GT 文件在改写后的 main 都不存在、22 个新列纯转写输出文件都不存在、v1.2.1 与 sp7 与 sp8 与 APP-160 与 APP-161 与 APP-163 相关提交全部存活、只动目标路径（changed 67、unexpected 0）、HEAD 上 347 个产品代码文件逐字节未变、clone 里只有 refs/heads/main、live-dub-ext 未被触碰、占位符计数 2 865，另加 CE 反向对照与 V5a 反向对照各 1 项。
+
+本轮另做的三项独立复核：改写前后 HEAD 的 tree 逐文件比对，差异 57 个路径，全部落在 67 条允许清单内，不在清单者 0，每个被脱敏文件改写前有命中、改写后命中 0（57/57）；46 个被改动的 json 逐个双侧解析，改写引入的新破坏 0，唯一解析失败者 app294_rc4_npu_acceptance_evidence.json 改写前就失败（旧文件本来就不合法），非本轮引入；历史全量路径闸，改写前 3 452 条路径 279 条违规，改写后 3 233 条路径 257 条违规，新增违规 0、移除 22 条、整体移除 219 条路径。证据分别是 results/app/app164_json_validity.json 与 results/app/app164_worktree_sync.json。
+
+二、APP-164 §1 共享工作树同步（按新顺序，22 PASS / 0 FAIL）
+APP-162 §3 作废，本轮按 reviewer 写的顺序做：先 git stash push 只暂存 status/app/，再把其他模块已跟踪改动复制到仓外备份目录，然后 git fetch 加 git reset --hard，再把被 invert-paths 抹掉但仍在磁盘上的路径移到仓外，再 git stash pop，最后只提交 status/app/。
+
+验收结果：HEAD 等于 github/main 即 56d71d0b；github/main..HEAD 为空、无悬空本地提交；status/asr 的两个文件原样保留、未代提；CORRECTIONS_APP.md 的 SHA256 为 898450964bbe240ec00766d32365275395b246f8c421ffaef34cb3150d774015，与开工基线完全相同、逐字节未变；9 个 invert-paths 残留全部移出工作树（app253_minimvp_out、app294_rc4_npu_out、app312_rc5_out 及其下 2 个 json、app326 两处、app053_m9_assertion_candidate.txt、app383 的 tts_dialog3_partial.jsonl），仓外备份目录 C:\Users\Trekker-PTL\_backup\sync_20261202_091943。
+
+同步前做了冲突预检：STATUS_APP.md 与 CORRECTIONS_APP.md 在改写前后 HEAD 逐字节相同（29d298ba 与 28eb4550），故无 stash-pop 冲突；且无 untracked 文件与新 HEAD 路径撞车（0 个）。
+
+三、APP-164 §3 hook 词表与匹配规则（修掉 1 个真缺陷）
+词表按 reviewer 字面口径重建，放在仓库外的 C:\Users\Trekker-PTL\shared\redact\meeting_phrases.txt（不进任何仓库）：中文连续 12 个汉字以上、英文连续 6 个词以上，按句切成片段、一行一条，共 2 396 条（归一后 2 381），不合规 0 条；源覆盖 SPE 与 QGS 参考转写及译文 42/42（其中 app253_minimvp_out/minimvp.txt 已被上一轮改写从工作树抹掉，故从改写前 clone 的 33dfe034 只读取回）。与死会话版的 2 209 条相比，死会话版有 195 条不合规（并入了 321 条 letters-only 整句，其中 9 条连续汉字不足 12、186 条词数不足 6），本版不并入。
+
+修掉的真缺陷：load_corpus 原来原样返回词表文本，而 residual_of 是把被检文本归一后比较，键若不归一则含空格的短语永远不可能命中。本轮独立实测确认旧语料 corpus_v3_keys.json 的 321 条里含空格 0 条，所以旧代码碰巧正确；新词表 2 396 条里含空格 2 129 条，这 2 129 条在修前一条都命中不了，内容闸检出力被静默削掉约 89 百分点，hook 成了假闸。修法是对键做与 letters 完全相同的归一并套用改写侧同样的 _MIN_LEN=8 下限再去重，做到 hook 与改写同一口径（归一后含空格键 0 条）。独立复核 7/7 PASS（results/app/app164_guard_verify.json）：含空格条目归一后 miss=0、词表缺失时 fail-closed 返回码 2、含原句文件被拦返回码 1、正常 STATUS 修改不误杀、反证组去掉原句后不再被拦、命中输出只含文件名与条数不含片段内容。
+
+禁入路径已加 *.stderr、*.log（任何位置）与 hy_bench/results 下的全部文件；原有闸门继续拦 results 原始输出类、转写输出目录、*.wav、*.jsonl、.tmp*，status 下的 STATUS 与 CORRECTIONS 例外。仓库内母本 git_hooks/pre-commit 与 pre-push 与 .git/hooks 安装件逐字节相同。
+
+四、APP-164 §4 取消 APP-161 §2e
+App 侧实现的 results/app/app161_ext_load_sampler.py 已撤回。本轮独立复核：该文件从未进入任何提交（新旧两侧 git log --all 均为空），所以无历史痕迹，撤回只需移出工作树，已可逆移到仓外的 C:\Users\Trekker-PTL\_backup\app164_withdrawn\app161_ext_load_sampler.py.withdrawn_app164_s4。未改 shared/tools/machine_lock.py，那是 reviewer 统一加的地方，App 不越界。
+
+五、APP-164 §5 sp8 的 EXT 固定用 v0.4.25
+死会话的核对脚本 _app164_check_sp8_ext.py 有路径映射 bug（拿 ext 下的文件去比包内 ext/bridge 下的文件），报出了 diff_v25=3 与 only_sp8=22 的假差异。本轮按正确映射独立复核：EXT 仓 4868a29 的 ext 目录下 25 个 py 文件与包内 ext/bridge 下的对应文件逐字节一致（归一化行尾后）25/25，差异 0、缺失 0；sp8 与 sp7 的 ext/bridge 逐字节零差异；两者的 ext/release.json 均为 version=0.4.25、commit=4868a29。live-dub-ext 分支的 v0.4.28（62d80e9）未进任何发行包，本轮只改 main，分支未动、远端 sha 实测未变。
+
+六、归档与入库完整性
+上一会话把 §228 至 §266 的正文压缩到了 companion，本轮提交前做了反向还原证明：19 个节逐节逐字节与压缩前的旧 HEAD 相同（不是摘要、不是改写），companion 里没有来源不明的额外节，活文档里已无这些完整节；反证组篡改 companion 某节正文后必被检出。该 companion 原先未被跟踪，而本轮提交已把正文从活文档移除，本轮已把 companion 一并入库（否则仓库会丢正文）。
+
+七、待 reviewer 裁定
+词表口径：本轮把 §3 的词表从「并入 321 条旧 letters-only 整句」改成严格按字面口径（2 396 条、不合规 0），于是旧口径下 14 个「技术标识符假阳性」命中不再判为命中，其中包含 README.md 的 max_new_tokens。若 reviewer 认为那些应当继续算命中，本轮词表需要再并入旧语料（shared/app161_desen/corpus_v3_keys.json 等）。
+
+八、本轮做了不可逆强推
+改写前 e4579317 改为改写后 56d71d0b，用 --force-with-lease 且只推 refs/heads/main。推送前 19 项验收全 PASS（含 2 个反向对照与 V6b 实跑），任一项 FAIL 则不推的规矩被遵守。
+
+九、本轮未做与未碰
+未重新生成 §3 词表、未重跑 filter-repo、未重做 §4 撤回与 §5 复核（沿用死会话产物并独立复核），这三项死会话已完成，重做只消耗 token plan。未重打任何客户包、未签 ACCEPTED、未连 B 机、未调 MiniMax、未跑设备推理或计时（全程未取 MACHINE_LOCK，机器锁自 12-02 08:48 起由其他模块的 EXT A/B 作业持有）、未改 live-dub-ext 分支、未改 shared/tools/machine_lock.py、未动 ASR 与 MT 与 TTS 其他模块的未提交改动、未改 status/app/CORRECTIONS_APP.md（收尾 SHA256 与字节数与开工基线完全一致）。
+
+本条需等 reviewer 复核。

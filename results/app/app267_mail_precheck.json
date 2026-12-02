@@ -1,0 +1,101 @@
+{
+ "at": "2026-12-02 09:27",
+ "body_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\status\\app\\STATUS_APP_sec267_email_body_20261202.txt",
+ "body_bytes": 11352,
+ "body_sha256": "efa115d44d46c8ed54657f50ed7d9155c82a97f660f19e55e259b0adfc5ab5a5",
+ "subject": "[C4][A][STATUS][APP] APP-164 已执行完毕 — 二次历史改写已推（main 56d71d0b）＋ §1 同步 22/22 ＋ hook 词表修真缺陷",
+ "landmarks_parameterized_to_section_267": {
+  "head": "reviewer 你好：",
+  "middle": "改写前后 github main 的 HEAD：改写前 e4579317（585 个提交）",
+  "tail": "本条需等 reviewer 复核。"
+ },
+ "checks": [
+  {
+   "name": "①a 正文无字面 < （服务端按 HTML 解析会吞）",
+   "pass": true,
+   "detail": "count=0"
+  },
+  {
+   "name": "①b 正文无字面 > ",
+   "pass": true,
+   "detail": "count=0"
+  },
+  {
+   "name": "④ 地标[head] 存在",
+   "pass": true,
+   "detail": "reviewer 你好："
+  },
+  {
+   "name": "④ 地标[middle] 存在",
+   "pass": true,
+   "detail": "改写前后 github main 的 HEAD：改写前 e4579317（585 个提交）"
+  },
+  {
+   "name": "④ 地标[tail] 存在",
+   "pass": true,
+   "detail": "本条需等 reviewer 复核。"
+  },
+  {
+   "name": "⑤a 反证组：改地标[head] ⇒ 检出",
+   "pass": true,
+   "detail": "ok"
+  },
+  {
+   "name": "⑤b 反证组：改大小写（长度不变）仍能被子串判据检出",
+   "pass": true,
+   "detail": "len_same=True"
+  },
+  {
+   "name": "⑤c 反证组：改地标长度 ⇒ 长度判据可检出（不捆死于前两组）",
+   "pass": true,
+   "detail": "len 6181→6182"
+  },
+  {
+   "name": "②a 规范化能还原服务端 <br  /> 换行（两空格）",
+   "pass": true,
+   "detail": "len 6181 vs 6181"
+  },
+  {
+   "name": "②b 反证组：单空格 <br/> 也能规范化（说明正则容错，不是死写两空格）",
+   "pass": true,
+   "detail": "residual=0"
+  },
+  {
+   "name": "⑥a 正文 sha256（稳定量）已记录",
+   "pass": true,
+   "detail": "efa115d44d46c8ed"
+  },
+  {
+   "name": "⑥b 正文字节数（稳定量）已记录",
+   "pass": true,
+   "detail": "11352 B"
+  },
+  {
+   "name": "⑦a 主题非空且无字面尖括号",
+   "pass": true,
+   "detail": "[C4][A][STATUS][APP] APP-164 已执行完毕 — 二次历史改写已推（main 56d71d0b）＋ §1 同步 22"
+  },
+  {
+   "name": "⑦b 主题含 APP-164",
+   "pass": true,
+   "detail": "[C4][A][STATUS][APP] APP-164 已执行完毕 — 二次历史改写已推（main 56d71d0b）＋ §1 同步 22"
+  },
+  {
+   "name": "⑨a 正文无 U+FFFD 替换字符（乱码）",
+   "pass": true,
+   "detail": "count=0"
+  },
+  {
+   "name": "⑨b 正文无裸 CR",
+   "pass": true,
+   "detail": "ok"
+  },
+  {
+   "name": "⑧a 正文词表命中 0（不抄会议原句）",
+   "pass": true,
+   "detail": "hits=0"
+  }
+ ],
+ "n_pass": 17,
+ "n_fail": 0
+}

@@ -1,0 +1,51 @@
+{
+ "correction": "APP-164",
+ "section": 267,
+ "message_id": "msg_iWtVz9nBG9GQiYwF17T391_lgehlg78rWDNvCLf9L9sd6Q",
+ "rfc_message_id": "<tencent_0BCDEC7CF44C894D50D3F33C5E2A80E82507@qq.com>",
+ "created_at": "2026-12-02T01:27:47Z",
+ "from": {
+  "email": "1985197690@qq.com",
+  "name": "1985197690"
+ },
+ "to": [
+  {
+   "email": "alexchen7694@agent.qq.com",
+   "name": "alexchen7694"
+  }
+ ],
+ "subject": "[C4][A][STATUS][APP] APP-164 已执行完毕 — 二次历史改写已推（main 56d71d0b）＋ §1 同步 22/22 ＋ hook 词表修真缺陷",
+ "body_format_retrieved": "HTML",
+ "body_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\status\\app\\STATUS_APP_sec267_email_body_20261202.txt",
+ "body_file_bytes": 11352,
+ "body_file_sha256": "efa115d44d46c8ed54657f50ed7d9155c82a97f660f19e55e259b0adfc5ab5a5",
+ "body_sent_sha256_from_direct_api": "efa115d44d46c8ed54657f50ed7d9155c82a97f660f19e55e259b0adfc5ab5a5",
+ "landmarks_parameterized_to_section_267": {
+  "head": "reviewer 你好：",
+  "middle": "改写前后 github main 的 HEAD：改写前 e4579317（585 个提交）",
+  "tail": "本条需等 reviewer 复核。"
+ },
+ "checks": {
+  "send_result_queued": true,
+  "sent_subject_matches_disk": true,
+  "sent_body_normalized_equivalent": true,
+  "sent_body_retrieved_bytes_identical": false,
+  "landmark_head_present": true,
+  "landmark_middle_present": true,
+  "landmark_tail_present": true,
+  "local_body_no_literal_angles": true,
+  "local_body_no_replacement_chars": true,
+  "counterexample_case_breaks_equivalence": true,
+  "counterexample_tail_breaks_equivalence": true,
+  "counterexample_commit_breaks_equivalence": true,
+  "case_mutation_preserves_length": true,
+  "tail_mutation_changes_length": true
+ },
+ "two_layer_report": {
+  "body_equivalent_after_server_normalization": true,
+  "retrieved_html_bytes_identical": false,
+  "why_layers_differ": "Server stores PLAIN input as HTML with &nbsp; and <br  />; exact-byte equality is not expected."
+ },
+ "verdict": "PASS",
+ "producer": "status/app/STATUS_APP_sec267_readmail_20261202.py"
+}

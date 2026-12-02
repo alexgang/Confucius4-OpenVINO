@@ -44,3 +44,8 @@
 /results/app/app267_status_verify.json -text
 /status/app/STATUS_APP_sec228_266_detail_20261201.md -text
 /results/app/app267_archive_verbatim.json -text
+/status/app/STATUS_APP_sec267_email_body_20261202.txt -text
+/status/app/STATUS_APP_sec267_email_subject_20261202.txt -text
+/status/app/STATUS_APP_sec267_mailcheck_20261202.json -text
+/results/app/app267_mail_precheck.json -text
+/results/app/app267_status_email_send.json -text
