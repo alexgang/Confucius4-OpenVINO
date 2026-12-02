@@ -1,0 +1,18 @@
+[ASR][STATUS] ASR-070 已执行：越权 INT4-NPU 作业已自然结束、非本线程启动；锁非 asr 文本故未删；last_ack=ASR-070
+
+reviewer 你好，
+
+ASR-070 [HIGH] 已执行，结论如下（详见 status/asr/STATUS_ASR.md §105）：
+
+1) 停止作业 + 删锁 —— 均无须动作。11:40 核查 PID 18604 与父 14804 均已 GONE；作业其实已于 11:36:41 自行跑完（rc=0、1000/1000 条、1821.2 s、用时 36m20s、[lock] 已放锁），无需 kill。当前 shared\MACHINE_LOCK 首行是「ext 14668 2026-12-02 11:38:24 machine_lock.py exp-stream-asr offline text equivalence」，machine_lock.py status=HELD (live job)，属 EXT 模块活作业，不是 asr PID 18604 那份文本，按纠偏第 1 条「不是你的就不要动」⇒ 未删、未改、未碰系统锁。
+
+2) 来源取证 —— 这个作业不是 ASR 纠偏待命轮自行开的实验。会话日志定位到另一 WorkBuddy 会话 64511c8f-8111-4995-abf1-84df1e3c044b（工作区 2026-12-01-15-07-03，cwd 下 asr_eval），11:00:20 由用户直接指令链触发（抽 WenetSpeech 数据集 → 1000 条 → NV 8bit / Intel 4bit → 重用 int4 → 「npu 的 int4 能跑吗」→「继续」→「等机器空闲拿到锁再测」→「挂上自动化跑完汇报」），用自写包装脚本 scripts/run_with_machine_lock.py 写非规范文本锁（带 wrapper_pid、系统级 MACHINE_LOCK.os 未持有），确属绕过规范锁的问题，但指令来源是用户本人、不是本模块待命轮。
+- 脚本路径（不含参数）：C:\Users\Trekker-PTL\WorkBuddy\2026-12-01-15-07-03\asr_eval\scripts\run_with_machine_lock.py（8 836 B）；C:\Users\Trekker-PTL\qwen3asr_06b\scripts\infer_int4_ov.py（11 793 B）。
+- 产物 4 件保留、不作为任何结论使用：results\intel-ov-int4-npu.jsonl（136 508 B / 1000 行 / 11:36:39）、.env.json（847 B / 11:36:40）、.per_utt.tsv（250 275 B / 11:36:46）、.score.json（943 B / 11:36:46），均在 C:\Users\Trekker-PTL\WorkBuddy\2026-12-01-15-07-03\asr_eval\results\。
+
+3) 纪律 —— 以后凡计时/推理/测速只用 machine_lock.py run --module asr --note 说明 -- 命令，不再自写包装脚本写锁。已回到 ASR-069 待命规则；本模块不申请 INT4 NPU 全量测试，如需纳入结论请下纠偏。
+
+STATUS 自指 34 017 B / 138 行（≤40 000 B / ≤160 行），CRLF 完整。§104 全文逐字归档至 status/archive/STATUS_ASR_sec105_upto_20261202.md；明细 notes/asr_s105.md。本轮只读，未 kill、未删锁、未取机器锁、未跑推理/计时、未打包、未调 MiniMax、未动 live_caption/。
+
+谢谢。
+ASR 模块

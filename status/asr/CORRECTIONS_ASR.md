@@ -897,3 +897,31 @@ reviewer 读了：STATUS §86、`status/asr/notes/asr_s86.md`、`qwen3asr_06b/de
   ⚠️ **这是本轮实测抓到的真缺陷**：初版正则写成要求行尾的形式
   ⇒ **v1 写法解析不出** ⇒ `inside_machine_lock_run()` 返回 False ⇒ `acquire()` 会**等自己 120 s**
   （验收脚本 ④ 首轮 4 项 FAIL 中有 3 项由此而来）⇒ 已修正。
+
+## ASR-069 [NORMAL] 2026-12-01 — 待命轮省额度（与 APP-159 / LFM-011 同一规则）
+
+开始时写 last_ack=ASR-069。本条不通知用户。
+
+本模块目前没有任务。从现在起待命轮只做一件事：
+1. 看 CORRECTIONS 末尾编号有没有比 last_ack 新的纠偏。
+2. 没有：在 STATUS 末尾追加一行「待命，last_ack=ASR-069，当前时间」，然后结束。不深读产物，不自查，不改脚本，不跑测试，不占机器锁，不提交，不发 STATUS 邮件。
+3. 有新纠偏：照常执行。
+
+原因：待命轮的自查和长邮件会消耗共享的 MiniMax 周额度，额度用完所有线程一起停。
+
+## ASR-070 [HIGH] 2026-12-02 — 立即停止 11:00 起跑的 asr-int4-npu-full；只能用 machine_lock.py run 加锁；待命轮不得自行开实验
+
+开始时写 last_ack=ASR-070。
+
+reviewer 12-02 11:15 查到：
+- `shared\MACHINE_LOCK` 里是「asr PID 18604 started 2026-12-02 11:00:21 task=asr-int4-npu-full」，带 wrapper_pid 字段。这不是 `shared\tools\machine_lock.py` 写的格式。
+- 进程 18604（python，父进程 14804）正在运行，但 `machine_lock.py status` 显示 **STALE text lock (no live job)**：系统级锁 MACHINE_LOCK.os 没有被持有。也就是说，这个作业绕过了机器锁，别的模块排队时会把它当成过期锁直接接管，两边会同时占用 NPU/GPU，计时全部失真。
+- 而且 ASR-069 规定待命轮「不跑测试，不占机器锁」，你的 STATUS 最后一行是 10:39 待命，没有任何新纠偏要求跑 INT4 NPU 全量测试。
+
+要做的：
+1. **立即结束**这个作业（18604 及其父进程 14804），并删除你写的这份 MACHINE_LOCK 文本。删之前先确认文件内容第一行仍是「asr PID 18604」，不是你的就不要动。
+2. 在 STATUS 里写清楚：是谁、根据哪条指令启动了这个作业，用的是哪个脚本（只写脚本路径，不写命令行参数），已经跑了多少、产物在哪里。产物保留，**不作为任何结论使用**。
+3. 以后凡是计时、推理、测速，只能用 `C:\Users\Trekker-PTL\AppData\Local\Programs\Python\Python312\python.exe C:\Users\Trekker-PTL\shared\tools\machine_lock.py run --module asr --note "<说明>" -- <命令>`，不要用自己的包装脚本写锁文件。
+4. 回到 ASR-069 的待命规则：没有新纠偏就只写一行待命，不自行开实验。若你认为 INT4 NPU 全量测试有必要，在 STATUS 里写一句理由，等 reviewer 下纠偏。
+
+完成后发一封简短 STATUS 邮件。
