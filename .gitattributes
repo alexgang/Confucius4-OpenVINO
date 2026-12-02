@@ -35,3 +35,10 @@
 /results/app/app163_hook_selftest.json -text
 /results/app/app163_untrack_raw_outputs.json -text
 /results/app/app163_minimvp_cuda_gate.json -text
+
+# ── APP-164 §267：本轮新增产物同样按**磁盘原始字节**入库
+/status/app/STATUS_APP_sec267_detail_20261202.md -text
+/results/app/app164_rewrite_verify_v3.json -text
+/results/app/app164_json_validity.json -text
+/results/app/app164_worktree_sync.json -text
+/results/app/app267_status_verify.json -text
