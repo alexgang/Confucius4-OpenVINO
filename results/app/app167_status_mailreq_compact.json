@@ -1,0 +1,11 @@
+{
+  "to": [
+    {
+      "email": "alexchen7694@agent.qq.com",
+      "name": "alexchen7694"
+    }
+  ],
+  "subject": "[C4][A][STATUS][APP] APP-167 已执行 — 两超时分离/首启提示/CLI 287.7s→14.9s/桥接 291.9s→6.0s",
+  "body": "APP-167 执行回执（2026-12-02 15:05，last_ack APP-167）\n\n1) 两个超时分开：--tts-ready-timeout 默认 600 s、--tts-drain-cap 默认 300 s。日志末行：\n     [TTS] 收尾等就绪 190.6s（上限 600s，ready=True，待补发=17）（APP-165 §1）\n     [TTS] 收尾排空超时 120s（上限 300s，当前积压 39.2s）（APP-165 §1）\n   空缓存 60 s 冒烟：rc=0，先等就绪 190.6 s，再排空（上限算出 120 s，受 300 s 上限约束），rc=0、17 句、dropped 0，没有被排空上限误杀。\n\n2) 首启提示：CLI/GUI/worker/bridge_bootstrap 已加「首次运行需要编译模型，预计需要数分钟」+ 每 30 s 已等待秒数；实测行：\n     [TTS] 首次运行需要编译模型，预计需要数分钟；正在等待就绪（上限 600 s）（APP-167 §2）\n     [TTS] 首次运行编译模型进行中：已等待 180.1s（上限 600s，ready=False，待补发=17）（APP-167 §2）\n   单测 21/21（APP-165 原判据）+ 13/13（APP-167 新判据，含反证）。只改 dev 树，未动客户包；提示随 v1.2.2 新版本进包。\n\n3) 缓存：同一隔离目录、只重定向标准用户目录（无测试专用缓存环境变量），CLI TTS 就绪 287.7 s 到 14.9 s（缩短 272.8 s / 94.8%），缓存落在隔离 LOCALAPPDATA 下。\n\n4) 桥接同款 -m ext.bridge 路径：冷臂 rc=-10 / TTS 就绪 291.9 s / 引擎预热 341.8 s，ASR 就绪 32.8 s、MT 就绪 9.2 s；暖臂 rc=-10 / TTS 就绪 6.0 s / 预热 17.6 s。无连接超时或丢句行。rc=-10 为就绪地标齐备后主动结束。\n\n5) 全部计时走 machine_lock.py run --module app，v3.1 环境采样：shared/env_watch/app_20261202_145247_2916.jsonl。APP-165 §2 的 ABBA 4 臂尝试过但独立 worker 缺音色 A、未触发加载，判据无效，不据此下结论；有效冷编译数字见 1) 与 4)。\n\nSTATUS：status/app/STATUS_APP.md §272；提交 711bae0b 已普通推送。证据 results/app/app167_runtime_evidence.json（已脱敏）；原始日志仅本地保留、未入库。未打包、未签 ACCEPTED、未改旧包。\n",
+  "body_format": "PLAIN"
+}

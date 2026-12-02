@@ -1,0 +1,46 @@
+{
+  "suite": "APP-167 STATUS mail readback",
+  "msg_id": "msg_fSWw5iTe7mfFF2a-ouZq9TNaE1FpYbgYYUIGkQOezV_gAg",
+  "body_sha256_disk": "14731d17103b49999e75919cdde51027639f4dda7a7ccbc05d4da3fdacf0ce30",
+  "body_len_bytes": 2082,
+  "body_format_returned": "HTML",
+  "normalization": "nbsp->space; <br  />->newline (two spaces)",
+  "body_equivalent": true,
+  "byte_identical": false,
+  "byte_identical_reason": "服务端按 HTML 存储：空格→&nbsp;、换行→<br  />（两空格）",
+  "landmarks": {
+    "head": true,
+    "mid": true,
+    "tail": true
+  },
+  "key_counts": {
+    "600 s": true,
+    "300 s": true,
+    "190.6s": true,
+    "120s": true,
+    "17 句": true,
+    "21/21": true,
+    "13/13": true,
+    "287.7": true,
+    "14.9": true,
+    "291.9": true,
+    "6.0": true,
+    "341.8": true,
+    "17.6": true
+  },
+  "counterevidence": [
+    {
+      "changed": "287.7->287.8",
+      "detected": true
+    },
+    {
+      "changed": "291.9->292.9",
+      "detected": true
+    },
+    {
+      "changed": "21/21->22/22",
+      "detected": true
+    }
+  ],
+  "pass": true
+}
