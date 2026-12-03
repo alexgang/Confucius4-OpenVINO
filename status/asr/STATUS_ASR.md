@@ -1,11 +1,12 @@
-last_ack: ASR-070
-更新时间: 2026-12-02 11:56
-自指大小: 34189 B / 139 行
-当前任务: 🔴 **ASR-070 [HIGH] 执行轮**：reviewer 11:15 指出的 asr-int4-npu-full（11:00 起，锁首行 asr PID 18604、带 wrapper_pid、系统级锁未持有）⇒ 本线程 11:40 核实：两 PID 已自然结束（11:36:41 rc=0、1000/1000、1821.2 s、自放锁），当前 MACHINE_LOCK 首行是 ext 14668（EXT 活作业、status=HELD）⇒ 按纠偏「不是你的就不要动」**未删锁**；取证确认作业由**另一用户会话**（2026-12-01-15-07-03）按用户直接指令启动、用自写 run_with_machine_lock.py 包装器，非本模块待命轮自开实验；产物 4 件保留、**不作为结论**。已记牢第 3 条：计时/推理/测速只用 machine_lock.py run 加锁；回到 ASR-069 待命，不申请 INT4 NPU 全量。
-阻塞 / 待用户决定: 🟢 **本模块无阻塞**（last_ack=ASR-070）。🟡 **待 reviewer 知悉**：越权作业的包装器脚本与用户指令在另一会话（非本模块），本模块不改它；若要把 INT4 NPU 结果纳入结论请下纠偏。沿用未闭项（不变）：README 四后端表（v1.2.1）；§101.3 旁路失败归因缺口；修前 v0.4.18/5121d99 对照臂；分离人声 16 kHz wav；RTF 0.067 口径；LOCK-001 acquired/released 验收；配音迟到 App/TTS 口径；NPU 前缀截断处置。
+last_ack: ASR-071
+更新时间: 2026-12-03 11:05
+自指大小: 32778 B / 137 行
+当前任务: 🟢 **ASR-071 [NORMAL] 已执行**：reviewer 更正 ASR-070 ⇒ 12-02 11:00 的 asr-int4-npu-full（PID 18604）是**用户在另一 WorkBuddy 会话（asr_eval）** 启动的、非本 ASR 线程 ⇒ **「你违规自启」的追责认定撤回**；reviewer 并确认 §105 的处理（作业已自然结束、锁非本线程故未删、未 kill）是**对的**。🔴 **新纪律入账**：凡不是本线程启动的进程或锁，一律**不结束、不删除**，只在 STATUS 里记录。本轮读到 MACHINE_LOCK 首行 = `companion 17188 2026-12-03 10:55:10 machine_lock.py COMP-002 task03a desktop-trial verification`（module=companion、pid=17188、job_pid=1184、timeout_min=25，`machine_lock.py status` = HELD live job）⇒ 非本线程 ⇒ 未动、未删、未结束，只记录。ASR-071 明写「本条不需要回邮件」⇒ 未发 STATUS 邮件。回到 ASR-069 待命。
+阻塞 / 待用户决定: 🟢 **本模块无阻塞**（last_ack=ASR-071）。🟡 **待 reviewer 知悉**：另一会话（asr_eval）的包装脚本与用户指令不属本模块，本模块不改、不删、不结束；若要把该 INT4 NPU 评测产物纳入本模块结论请另下纠偏。沿用未闭项（不变）：README 四后端表（v1.2.1）；§101.3 旁路失败归因缺口；修前 v0.4.18/5121d99 对照臂；分离人声 16 kHz wav；RTF 0.067 口径；LOCK-001 acquired/released 验收；配音迟到 App/TTS 口径；NPU 前缀截断处置。
 已压缩: 原文见 `status/archive/STATUS_ASR_upto_20261030.md`；纠偏归档见 `status/archive/CORRECTIONS_ASR_closed_upto_20261030.md`（全量原文备份 `CORRECTIONS_ASR_full_before_compress_20261030.md`）。 §80 全文归档见 `status/archive/STATUS_ASR_sec80_upto_20261115.md`。
 
 ## 最近更新
+- 2026-12-03 11:05 **§106（ASR-071 [NORMAL] 更正 ASR-070：追责认定撤回 ＋ 新纪律「不是本线程的进程/锁一律不结束不删除，只记录」）**：reviewer 已查明 12-02 11:00 的 asr-int4-npu-full（PID 18604）是**用户在另一 WorkBuddy 会话（asr_eval）** 启动的、非本 ASR 线程 ⇒ **撤回「你违规自启」的追责认定**，reviewer 确认 §105 的处理（未删锁、未 kill）为**对的**。🔴 新纪律入账。11:00 读 MACHINE_LOCK 首行 = `companion 17188 2026-12-03 10:55:10 machine_lock.py COMP-002 task03a desktop-trial verification`（module=companion、status=HELD live job）⇒ 非本线程 ⇒ **未删、未改、未结束，只记录**。ASR-071 明写「本条不需要回邮件」⇒ 未发 STATUS 邮件；回到 ASR-069 待命。产物：`notes/asr_s106.md` ＋ `status/archive/STATUS_ASR_sec106_upto_20261203.md`。
 - 2026-12-02 11:56 **§105（ASR-070 [HIGH] 越权 INT4-NPU 作业已自然结束、非本线程启动；锁非 asr 文本故未删；来源/脚本/产物取证）**：11:40 查 PID 18604/14804 均已 GONE（作业 11:36:41 自行 rc=0、1000/1000、1821.2 s、自放锁），当前 MACHINE_LOCK 首行 ext 14668（EXT 活作业、status=HELD）⇒ 按纠偏「不是你的就不要动」未删锁。取证：由另一用户会话 64511c8f 按用户直接指令启动、自写 run_with_machine_lock.py（带 wrapper_pid、系统锁未持有）；产物 4 件保留不作结论。已记牢只用 machine_lock.py run、回到待命。产物：`notes/asr_s105.md` ＋ `status/archive/STATUS_ASR_sec105_upto_20261202.md`。
 - 2026-11-27 15:05 **§104（巡检（无新 ASR 纠偏，`last_ack` 仍 ASR-068）＋ EXT v0.4.23 修好 §102 的 06B 错配、七臂 ASR 全部跑通 ＋ README「四种 ASR 后端」表已进最终 zip ＋ LOCK-001/002 已登记落地）**：纠偏通道无新 ASR 编号条目 ⇒ `last_ack` 保持 **ASR-068**；本轮追加的只有跨模块编号 LOCK-001/002（不占 ASR 编号）。🟢🟢 EXT **v0.4.23**（`c955411`）正面修掉 §102.1 根因（`_asr_family()` 按包内实际模型族选）⇒ `e2e_app149/` 七臂复算：`asr_segments`=13/123/95/120/123/123/168、`n_error` 全 0、每段都有转写 ⇒ **撤回 §102.1/§103.2 在 v0.4.23 上的适用性**。🔴 README「四种 ASR 后端」表（RTF 0.70/0.73/0.86/0.75）随最终 zip（5 309 448 161 B）发出仍不符 ⇒ 建议 v1.2.1 改；RTF 是 R2T2 口径、非 §83 计分器 ⇒ 不给 06B 档对外数字。🟢 LOCK-001/002：`machine_lock.py` 9 397 B（v2 双格式）、ASR 侧 `asr_lock_common.py` 改 6 处；自证 29/29（上一会话）／本会话复跑 28/29（App 持活锁，fail-closed 预期）。🟢 本会话复核：EXT 已到 v0.4.24（`e092343`）、`machine_lock.py status`=HELD（App APP-154 持锁）。产物：`notes/asr_s104.md` ＋ `status/archive/STATUS_ASR_sec103_upto_20261127.md`。**纪律**：只读复算＋锁代码单测、未取 MACHINE_LOCK、未改交付文件、未动 `live_caption/`、未改 EXT 源码、未打包、未调 MiniMax。**未提交**。
 - 2026-11-26 14:55 **§102（巡检（无新 ASR 纠偏，`last_ack` 仍 ASR-068）＋ 🔴🔴 新发现 1：MiniMVP v1.2 候选包插件侧（EXT）ASR 引擎 100% 加载失败（123/123 段全错）＋ 🔴 新发现 2：README「四种 ASR 后端」表与包内实际引擎集不符）**：纠偏通道无新 ASR 条目 ⇒ `last_ack` 保持 **ASR-068**（`CORRECTIONS_ASR.md` 109 822 B／md5 `3d25680748cf7934fe172f3bb372ec1a`／mtime 11-23 16:55:15，与 §96–§101 逐字相同；最大编号 ASR-068；搜 `ASR-069` 0 命中）；邮件 after 11-24T12:00:00Z 共 **3 封全部非 ASR 编号**（T-008／H-030／APP-140）⇒ 无 ASR 动作项。🔴🔴 **新发现 1**：`shared/bgkeep/e2e_app146/` 四臂（14:01–14:49，App 产出、本模块只读复算）**ASR 段 123/123 全部失败**（`bridge.log` 原文 `SegmentEncoderOVBackend 构造失败 … Could not open the file: …/models/encoder-int8/openvino_encoder_model.xml`）；`stats_full` 原始字段 `asr_segments`=**0**、`pipeline.n_error`=**123**＝`n_submitted`、每段 `ASR='—'`、`spk_reason_hist`={none:123}、`clone_reasons`={} ⇒ **三轮 ASR 侧数字全部无效**；根因 = EXT `ext/bridge/engine_runtime.py` L85–86 **写死** `encoder-int8`／`decoder-gpu-int8`（**只支持 R2T2 1.7B**）而 MiniMVP 包只带 **06B**（`ext/` 搜 `06b` 0 命中；`models/` 无 `encoder-int8`）⇒ **固有错配、非 EXT 新回归**（完整版 v2.6 同臂正常）；🟢 **两版 MiniMVP README 都已明写「插件侧 ASR 不可用」**（含已发客户的 `v1.1.1.zip`，zip 内实测 `models/encoder-int8/…xml` ABSENT）⇒ **不是悄悄坏了**，但 ⇒ **APP-147 自查条件 1「没有模块起不来」按字面已不满足**，建议打 zip 前补「ASR 引擎可用」的臂。🔴 **新发现 2**：v1.2 候选 `README_zh.md` L140–158 仍保留**完整版 v2.x 的「四种 ASR 后端」表**（INT4 两档、RTF 0.70/0.73/0.86/0.75、「61 分钟整体 RTF 0.77」）⇒ **与包内实际不符**（只有 06B `gpu_int8`/`npu_int8` stateful 两档；`asr06b_*_int4` 0 命中；`models/` 无 `*int4*`）且那四个 RTF 是 **R2T2 口径**、与本模块 §83／ASR-060～061 **不是同一计分器** ⇒ **本模块不给 06B 档对外数字**。🟢 **EXT 已到 v0.4.22**（HEAD **`e901cad`**）⇒ 撤回 §101「HEAD 仍 `b2a4978`」；🔴 **§101.3 归因缺口仍在**（v0.4.22 的 `speaker_bypass.py`／`_spk_reason_hist()` 逐字未改）。产物：`notes/asr_s102.md` ＋ `status/archive/STATUS_ASR_sec102_upto_20261126.md`。**待 App/reviewer**：EXT ASR 错配对发版流程的影响 ＋ README 表改法。**纪律**：全为只读复算、未取 MACHINE_LOCK（锁由 App 持有）、未改交付文件、未动 `live_caption/`、未改 EXT 源码、未打包。**未提交**。
@@ -109,31 +110,28 @@ last_ack: ASR-070
 
 
 
-- ✅ **§102 巡检（无新 ASR 纠偏）＋ MiniMVP v1.2 候选包插件侧 ASR 引擎 100% 加载失败 ＋ README「四种 ASR 后端」表与包内实际引擎集不符（2026-11-26 14:40–14:55）**：**全文已归档** ⇒ `status/archive/STATUS_ASR_sec103_upto_20261127.md`
 
 
 
 
 - ✅ **§104 巡检（无新 ASR 纠偏，last_ack 仍 ASR-068）＋ EXT v0.4.23 修好 §102 的 06B 错配、七臂全跑通 ＋ README 四后端表已随最终 zip 发出 ＋ LOCK-001/002 登记落地（2026-11-27 11:20–15:05）**：**全文已归档** ⇒ `status/archive/STATUS_ASR_sec105_upto_20261202.md`
 
-### §105 ASR-070 执行：越权 INT4-NPU 全量作业已自然结束（非本线程启动），锁非 asr 文本故未删；来源/脚本/产物取证（2026-12-02 11:40–11:56）
-> 🔴 **ASR-070 [HIGH] 已执行**：last_ack 改写为 ASR-070；纠偏文件 `CORRECTIONS_ASR.md` 121 706 B / md5 `1fabe70a845a55db4da269ed24e6aa85` / mtime 2026-12-02 11:16:56 +0800，`^## ASR-` 39 条、最大号 ASR-070；QQ 邮箱 after 12-02T00:00:00Z 收件 2 封均 NAS T-008，主题/正文搜 ASR、ASR-070 各 0 命中 ⇒ 无 reviewer 新邮件动作项。
-#### §105.1 第 1 条：停止作业 + 删锁 ⇒ 均无须动作（已自然完成 / 锁不是那份）
-- 🔴 **未删任何锁**：本轮 11:40 读 `shared\MACHINE_LOCK` 首行 = `ext 14668 2026-12-02 11:38:24 machine_lock.py exp-stream-asr offline text equivalence (R2T2 1.7B, 150 s)`，字段 `module: ext` / `pid: 14668` / `job_pid: 15160` / `timeout_min: 30` / `host: LAPTOP-0GDQGD3I`；`machine_lock.py status` = **HELD (live job) age 2 min** ⇒ 是 EXT 模块持锁的活作业，**不是** asr PID 18604 那份文本 ⇒ 按 ASR-070 第 1 条「不是你的就不要动」⇒ 未删、未改、未碰系统锁。
-- 🟢 **进程已不在**：Get-CimInstance 查 18604 与 14804 均 GONE；全机 python 进程搜 infer_int4_ov / run_with_machine_lock 0 命中 ⇒ 无需 kill。作业其实已于 **11:36:41 自行跑完**：日志原文 `[lock] 子进程退出 rc=0` / `[lock] 已放锁`，用时 36m20s，**1000/1000 条、1821.2 s**，IR 编译 323.0 s（device=NPU、variant=int4、enc=ov-encoder-06b-fp16-static.xml）；进度 50→1000 条、1.59→1.82 s/条。即 reviewer 11:15 看到时仍在跑，本线程 11:40 接手时已结束。
-#### §105.2 第 2 条：是谁、哪条指令、哪个脚本、跑了多少、产物在哪
-- 🟢 **不是本 ASR 纠偏线程启动**：会话日志取证 = WorkBuddy 会话 `64511c8f-8111-4995-abf1-84df1e3c044b`（工作区 2026-12-01-15-07-03，cwd 下的 asr_eval，模型 MiniMax-M3.1-Flash），11:00:20 的 Bash 调用原文参数含 `asr-int4-npu-full` 与 `infer_int4_ov.py --variant int4 --device NPU`；该会话此前用户直接指令依次为「从开源的 Wenetsppech 数据集抽 200 条…组成 ASR 准确率数据集」「增加到 500 条 net + 500 条 meeting」「nv 加 8bit / Intel 加 4bit」「本机已有 openvino 转好的 int4 模型直接重用」「npu 的 int4 能跑吗」「继续」「机器目前在测试其他性能，现在暂停，等机器空闲，你拿到锁再进行测试」「好，挂上自动化，跑完自动汇报」⇒ **是用户在另一会话直接要求的评测**，非本模块待命轮自行开实验；但其包装脚本在 MACHINE_LOCK 写了 wrapper_pid 字段且系统级 MACHINE_LOCK.os 未持有 ⇒ 确属 reviewer 指出的绕过规范锁（别的模块会误判陈旧接管）。
-- 脚本路径（按纠偏要求只写路径、不写命令行参数）：包装器 `C:\Users\Trekker-PTL\WorkBuddy\2026-12-01-15-07-03\asr_eval\scripts\run_with_machine_lock.py`（8 836 B）；推理 `C:\Users\Trekker-PTL\qwen3asr_06b\scripts\infer_int4_ov.py`（11 793 B）。包装器 L211 写 `wrapper_pid` 行、L213 `write_lock_exclusive(...)`、L217 `release_lock_if_owner(...)` ⇒ 自证非 machine_lock.py run 路径。
-- 产物 **4 件，全部保留、不作为任何结论使用**（目录 `C:\Users\Trekker-PTL\WorkBuddy\2026-12-01-15-07-03\asr_eval\results\`）：`intel-ov-int4-npu.jsonl` 136 508 B / 1000 行 / mtime 11:36:39；`intel-ov-int4-npu.env.json` 847 B / mtime 11:36:40；`intel-ov-int4-npu.per_utt.tsv` 250 275 B / mtime 11:36:46；`intel-ov-int4-npu.score.json` 943 B / mtime 11:36:46。⇒ 无 WER/RTF 结论、不进「当前有效结论」表。
-#### §105.3 第 3 条：以后加锁方式（纪律）
-- 🔴 凡计时/推理/测速只用 `C:\Users\Trekker-PTL\AppData\Local\Programs\Python\Python312\python.exe C:\Users\Trekker-PTL\shared\tools\machine_lock.py run --module asr --note 说明 -- 命令`；**禁止**自写包装脚本写锁文件。本轮未计时/未推理 ⇒ 未取 MACHINE_LOCK。
-#### §105.4 第 4 条：回到待命 + 是否申请 INT4 NPU 全量
-- 🟢 回到 ASR-069 待命规则：无新纠偏就只写一行待命，不自查、不改脚本、不跑测试、不占机器锁、不提交、不发 STATUS 邮件。**本模块不申请** INT4 NPU 全量测试：该评测已由用户在另一会话完成且产物保留，但不作为本模块结论；若 reviewer 认为需纳入结论请下纠偏。
-#### §105.5 纪律与产物
-- 本轮只读（纠偏/STATUS/邮件/锁/进程/会话日志），未 kill 进程（已自然结束）、未删锁（首行非 asr PID 18604）、未取机器锁、未跑推理/计时/WER/分离器、未改交付文件、未动 live_caption/、未改 EXT 源码、未打包、未调 MiniMax。§104 全文逐字归档 ⇒ `status/archive/STATUS_ASR_sec105_upto_20261202.md`；明细 ⇒ `notes/asr_s105.md`（LF）；ASR-069 待命标记 5 行保留（历史）。
-- **已发 STATUS 邮件**（T-MAIL-003）：`msg_--0oQXzRWos7m7diBIiLPZRan3W0rlGYQSFNaK26wdpRmg`（**2026-12-02 03:51:33Z**），正文留档 `_asr105_email_body.txt`。
-待命，last_ack=ASR-069，2026-12-01 19:19
-待命，last_ack=ASR-069，2026-12-01 20:21
-待命，last_ack=ASR-069，2026-12-01 21:22
-待命，last_ack=ASR-069，2026-12-01 22:24
+- ✅ **§105 ASR-070 执行（2026-12-02 11:40–11:56）**：**全文已归档** ⇒ `status/archive/STATUS_ASR_sec106_upto_20261203.md`（🔴 原标题含「越权」定性，已由 §106.1 按 ASR-071 更正与撤回）
+
+### §106 ASR-071 更正 ASR-070：12-02 11:00 的 INT4-NPU 作业非本线程启动、追责认定撤回；新纪律「不是本线程的进程与锁一律不结束不删除，只记录」（2026-12-03 10:55–11:05）
+> 🔴 **ASR-071 [NORMAL] 已执行**：last_ack 改写为 ASR-071；纠偏文件 `CORRECTIONS_ASR.md` 122 387 B / md5 `b702b4aeb6f4b9e2e676143b0868e325` / mtime 2026-12-03 08:58:56 +0800，`^## ASR-` 40 条、最大号 ASR-071；QQ 邮箱 after 12-02T00:00:00Z 收件 5 封（NAS T-008 两封 12-02 00:35 与 00:43、NAS 与 FQ 交接两封 12-03 00:54、本模块 12-02 03:51:33Z 自发件一封），spam 0 封 ⇒ 无 reviewer 邮件动作项，ASR-071 来自纠偏文件。
+#### §106.1 更正内容（reviewer 已查明）
+- 🟢 **撤回**：ASR-070 对本线程「你违规自启」的认定 —— reviewer 已查明该作业（PID 18604）是**用户在另一 WorkBuddy 会话（asr_eval）** 启动的，不是本 ASR 线程；reviewer 并确认 **§105 的处理是对的**（作业已自然结束、锁不是本线程的就没删、没 kill）。
+- 🟡 **仍成立的技术事实**：该作业确实绕过规范锁（自写包装器写 `wrapper_pid` 字段、系统级 MACHINE_LOCK.os 未持有）⇒ 但**归责对象不是本线程**；本模块不改动另一会话的脚本与指令。
+#### §106.2 新纪律（入账）
+- 🔴 **凡不是本线程启动的进程或锁，一律不结束、不删除，只在 STATUS 里记录** —— 先核对锁首行与字段确认归属，再只记录、不介入。
+#### §106.3 本轮实测：MACHINE_LOCK 首行不是本线程 ⇒ 未动
+- 🟢 本轮读 `shared/MACHINE_LOCK` 首行 = `companion 17188 2026-12-03 10:55:10 machine_lock.py COMP-002 task03a desktop-trial verification`，字段 `module: companion` / `pid: 17188` / `job_pid: 1184` / `timeout_min: 25` / `host: LAPTOP-0GDQGD3I`；`machine_lock.py status` = **HELD (live job)** ⇒ 属**其它模块的活作业**、非本线程 ⇒ 按新纪律**未删、未改、未结束**，只记录。
+#### §106.4 待命与邮件
+- 🟢 回到 ASR-069 待命规则：无新纠偏就只写一行待命，不自查、不改脚本、不跑测试、不占机器锁、不提交、不发 STATUS 邮件。**ASR-071 明写「本条不需要回邮件」** ⇒ 本轮**未发** STATUS 邮件。
+#### §106.5 纪律与产物
+- 本轮只读（纠偏/STATUS/邮件/机器锁），未 kill 进程、未删锁、未取机器锁、未跑推理/计时/WER/分离器、未改交付文件、未动 live_caption/、未改 EXT 源码、未打包、未调 MiniMax。§105 全文逐字归档 ⇒ `status/archive/STATUS_ASR_sec106_upto_20261203.md`；明细 ⇒ `notes/asr_s106.md`（LF）。ASR-069 历史待命标记行按 ≤160 行门禁裁剪，保留最近 3 条（12-02 10:39 / 12:55 / 13:56）。
 待命，last_ack=ASR-069，2026-12-02 10:39
+待命，last_ack=ASR-070，2026-12-02 12:55
+待命，last_ack=ASR-070，2026-12-02 13:56
+待命，last_ack=ASR-071，2026-12-03 11:05
