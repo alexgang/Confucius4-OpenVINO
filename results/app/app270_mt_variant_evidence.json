@@ -1,0 +1,30 @@
+{
+  "package": {
+    "cwd": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7",
+    "rc": 0,
+    "stderr": "",
+    "result": {
+      "default_model": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\models\\mt\\mt3-int8sym-cw-q",
+      "dir_name": "mt3-int8sym-cw-q",
+      "is_mt3": true,
+      "is_mt2": false,
+      "exists": true,
+      "mt_variant_env": null,
+      "mt_model_env": null
+    }
+  },
+  "isolated_copy": {
+    "cwd": "C:\\Users\\Trekker-PTL\\Temp\\app270_iso_v27",
+    "rc": 0,
+    "stderr": "",
+    "result": {
+      "default_model": "C:\\Users\\Trekker-PTL\\Temp\\app270_iso_v27\\models\\mt\\mt3-int8sym-cw-q",
+      "dir_name": "mt3-int8sym-cw-q",
+      "is_mt3": true,
+      "is_mt2": false,
+      "exists": true,
+      "mt_variant_env": null,
+      "mt_model_env": null
+    }
+  }
+}
