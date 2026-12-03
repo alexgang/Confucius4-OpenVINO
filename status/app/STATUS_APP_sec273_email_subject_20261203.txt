@@ -1,0 +1,1 @@
+[C4][A][STATUS][APP] APP-168/169 已执行完毕 — v2.7 完整版目录已出（MT3 only / EXT v0.4.29 / SoX 入包）＋ 快捷方式改指 v2.7 ＋ 验证全 PASS ＋ hook 路径闸 24/24

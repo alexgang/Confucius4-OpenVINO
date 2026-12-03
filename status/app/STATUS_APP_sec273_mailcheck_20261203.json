@@ -1,0 +1,157 @@
+{
+ "section": "§273",
+ "message_id": "msg_JL6X7X4UdL5ojBTcyAJKsgh_gC3cb-qCU2XfKGb4hh0Grw",
+ "to": "alexchen7694@agent.qq.com",
+ "subject_local": "[C4][A][STATUS][APP] APP-168/169 已执行完毕 — v2.7 完整版目录已出（MT3 only / EXT v0.4.29 / SoX 入包）＋ 快捷方式改指 v2.7 ＋ 验证全 PASS ＋ hook 路径闸 24/24",
+ "local_body_bytes": 14685,
+ "local_body_sha256": "1f7cfd069e033a194975ff0846163b4af004220b95bee41a9bc94f06eb979c17",
+ "sent_body_sha256": "1f7cfd069e033a194975ff0846163b4af004220b95bee41a9bc94f06eb979c17",
+ "queued": true,
+ "layer1_body_equivalent": true,
+ "layer2_byte_identical": false,
+ "two_layer_report": {
+  "body_equivalent_after_server_normalization": true,
+  "retrieved_html_bytes_identical": false,
+  "why_layers_differ": "Server stores PLAIN input as HTML with &nbsp; and <br  />; exact-byte equality is not expected."
+ },
+ "n_pass": 27,
+ "n_fail": 0,
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "local_no_literal_angle_bracket",
+   "pass": true,
+   "detail": "lt=0 gt=0"
+  },
+  {
+   "name": "local_no_replacement_char",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "local_no_bare_cr",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "local_has_no_ufffd_after_send",
+   "pass": true,
+   "detail": "sent_sha=1f7cfd069e033a19 local_sha=1f7cfd069e033a19"
+  },
+  {
+   "name": "landmark_head_in_server",
+   "pass": true,
+   "detail": "'APP-168 + APP-169 已执行完毕'"
+  },
+  {
+   "name": "landmark_head_in_local",
+   "pass": true,
+   "detail": "'APP-168 + APP-169 已执行完毕'"
+  },
+  {
+   "name": "landmark_mid_in_server",
+   "pass": true,
+   "detail": "'mt3-int8sym-cw-q'"
+  },
+  {
+   "name": "landmark_mid_in_local",
+   "pass": true,
+   "detail": "'mt3-int8sym-cw-q'"
+  },
+  {
+   "name": "landmark_tail_in_server",
+   "pass": true,
+   "detail": "'本条状态：APP-168 §1 到 §4 加 APP-169 §1 到 §4 已'"
+  },
+  {
+   "name": "landmark_tail_in_local",
+   "pass": true,
+   "detail": "'本条状态：APP-168 §1 到 §4 加 APP-169 §1 到 §4 已'"
+  },
+  {
+   "name": "count_277_8",
+   "pass": true,
+   "detail": "local=1 server=1"
+  },
+  {
+   "name": "count_11_0",
+   "pass": true,
+   "detail": "local=1 server=1"
+  },
+  {
+   "name": "count_56_54",
+   "pass": true,
+   "detail": "local=1 server=1"
+  },
+  {
+   "name": "count_17_57",
+   "pass": true,
+   "detail": "local=1 server=1"
+  },
+  {
+   "name": "count_0_4_29",
+   "pass": true,
+   "detail": "local=8 server=8"
+  },
+  {
+   "name": "count_24_24",
+   "pass": true,
+   "detail": "local=2 server=2"
+  },
+  {
+   "name": "count_48_834",
+   "pass": true,
+   "detail": "local=1 server=1"
+  },
+  {
+   "name": "count_25_122_689_021",
+   "pass": true,
+   "detail": "local=1 server=1"
+  },
+  {
+   "name": "count_mt3_int8sym_cw_q",
+   "pass": true,
+   "detail": "local=3 server=3"
+  },
+  {
+   "name": "count_6_785_883_470",
+   "pass": true,
+   "detail": "local=1 server=1"
+  },
+  {
+   "name": "count_39_个",
+   "pass": true,
+   "detail": "local=2 server=2"
+  },
+  {
+   "name": "layer1_body_equivalent",
+   "pass": true,
+   "detail": "normalized(server)==local"
+  },
+  {
+   "name": "layer2_byte_identical_OBSERVED_ONLY",
+   "pass": true,
+   "detail": "server stores HTML => byte-identical=False (observation, not a gate)"
+  },
+  {
+   "name": "sent_subject_matches_disk",
+   "pass": true,
+   "detail": "[C4][A][STATUS][APP] APP-168/169 已执行完毕 — v2.7 完整版目录已出（MT3 on"
+  },
+  {
+   "name": "counterexample_token_change_is_detected",
+   "pass": true,
+   "detail": "token count 1 -> 0"
+  },
+  {
+   "name": "counterexample_tail_landmark_breaks",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "counterexample_head_landmark_breaks",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
