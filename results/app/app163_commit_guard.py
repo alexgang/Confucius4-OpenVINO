@@ -65,6 +65,59 @@ RESULTS_ALLOW_NAMES = {'.gitattributes', '.gitignore'}
 RAW_OUT_DIR_SUFFIX = ('_out', '_outs')        # 转写输出目录
 _MIN_LEN = 8      # letters-only 最短长度（与改写侧 _app164_match_lib 一致）
 
+# ══════════════════════════════════════════════════════════════════════
+# 🔴🔴🔳 APP-169 §4（reviewer 2026-12-03，Gemini G-087）：**results/ 下的
+#    转写 / 逐句评测产物按路径直接拦**，不能只靠内容闸。
+# ══════════════════════════════════════════════════════════════════════
+#
+# reviewer 原文：
+#   「`results/**` 下新增的转写和逐句评测产物（含识别文本或译文的
+#     .json/.md/.txt）按路径直接拦，不能只靠内容闸。结论类的小文件
+#     （不含原文）如果要入库，在 hook 里走白名单。做正反测试。」
+#
+# **为什么不能只靠内容闸**（真缺陷）：
+#   内容闸的语料是 `meeting_phrases.txt`（会议转写/译文里的**短语**）⇒
+#   一个**不含那些短语**的转写文件（换了语料、换了语言、只有识别文本）
+#   **完全能通过内容闸** ⇒ 原始转写照样进库 ⇒ 白名单式「保留清单」
+#   等于没有闸。⇒ 必须有**路径闸**兜底。
+#
+# **判据设计**（两层）：
+#   ① **路径形态**：目录名像「转写/评测输出目录」（`_out`/`_outs`/`out`/
+#      `stream`/`replay`/`segment(s)`/`sentence(s)`）⇒ **直接拦**；
+#      ⇒ 这类目录下的**任何**文件（含 `.json`）都拦。
+#   ② **文件名形态**：文件名本身像「转写/逐句评测产物」
+#      （`transcript`/`hypothesis`/`asr_text`/`per_sent*`/`utterance(s)`…）
+#      ⇒ **直接拦**（`.json`/`.md`/`.txt` 三类）。
+#   ⇒ 两层都只针对**新增/修改**的文件（`ACMR`）⇒ 已跟踪的老文件不受影响。
+#
+# 🔴 **白名单**：结论类小文件（**不含原文**）走白名单放行。
+#   但白名单**只豁免路径闸**，**不豁免内容闸** ⇒ 含会议原句照样被拦。
+#   ⇒ 白名单条目额外受**大小上限**约束（`_WHITELIST_MAX_BYTES`）
+#     ⇒ 「小文件」这条要求**由代码强制**，不靠人工自觉。
+RESULTS_PATH_WHITELIST = {
+    # APP-108 §4：查清 SpecialMVP 10 分钟整链「提交 152 / 播完 142 /
+    #   丢弃 10」的**原因结论**（统计 + 字段，不是逐句原文）
+    'results/app/app552_specialmvp_dropped_sentences.json',
+}
+#: 白名单条目的**大小上限**（字节）⇒ 「结论类小文件」由代码强制
+_WHITELIST_MAX_BYTES = 64 * 1024
+#: 路径形态：转写/评测输出目录
+#:   ⚠️ 目录名可带**后缀**（`replay_2026` / `segments_01` / `sentences_out`）
+#:   ⇒ 关键词后面必须允许 `_`/`-`/数字 ⇒ 写成 `(关键词)([_\-0-9]|$)`
+_RESULTS_RAW_DIR_RE = re.compile(
+    r'(^|/)[^/]*(_out|_outs)(/|$)'
+    r'|(^|/)out(/|$)'
+    r'|(^|/)(stream|replay|segments?|sentences?|utterances?)([_\-0-9]|$)', re.I)
+#: 文件名形态：转写 / 逐句评测产物
+_RESULTS_RAW_NAME_RE = re.compile(
+    r'(^|[_.-])'
+    r'(transcript|transcripts|hypothesis|hypotheses|hyp|recognized|rec_text'
+    r'|asr_text|asr_out|mt_text|mt_out|translation|translated|per_sent'
+    r'|per_sentence|utterance|utterances)'
+    r'([_.-]|$)', re.I)
+#: 参与路径闸判定的扩展名（reviewer 明示：含识别文本或译文的 .json/.md/.txt）
+_RESULTS_RAW_EXT = ('.json', '.md', '.txt')
+
 TEXT_EXT = ('.txt', '.json', '.jsonl', '.md', '.tsv', '.csv', '.log', '.patch',
             '.diff', '.err', '.py', '.sh', '.ps1', '.html', '.out', '.yaml',
             '.yml', '.cfg', '.ini', '.toml', '.xml', '.rst')
@@ -111,12 +164,55 @@ def residual_of(text, keys):
     return n
 
 
-def path_violation(path):
+def results_raw_violation(path, size=None):
+    """🔴🔴🔳 APP-169 §4：**results/ 下的转写 / 逐句评测产物按路径直接拦**。
+
+    返回违规说明（None＝通过）。
+
+    ## 两层判据
+    ① **路径形态**：目录名像「转写/评测输出目录」⇒ 直接拦；
+    ② **文件名形态**：文件名像「转写/逐句评测产物」⇒ 直接拦。
+
+    ## 白名单
+    `RESULTS_PATH_WHITELIST` 里的**结论类小文件**放行（豁免路径闸，
+    **不豁免内容闸**）；且大小超过 `_WHITELIST_MAX_BYTES` ⇒ 白名单失效。
+    """
+    p = path.replace('\\', '/')
+    base = p.rsplit('/', 1)[-1]
+    ext = os.path.splitext(base)[1].lower()
+    if ext not in _RESULTS_RAW_EXT:
+        return None
+    # ── 白名单（结论类小文件）──────────────────────────────────
+    if p in RESULTS_PATH_WHITELIST:
+        if size is not None and size > _WHITELIST_MAX_BYTES:
+            return ('白名单文件超过大小上限（%d B > %d B）⇒ 白名单失效'
+                    % (size, _WHITELIST_MAX_BYTES))
+        return None
+    # ── ① 目录形态 ────────────────────────────────────────────
+    for part in p.split('/')[:-1]:
+        if _RESULTS_RAW_DIR_RE.search(part + '/'):
+            return '转写/逐句评测输出目录（`%s/`）下的文件（APP-169 §4 路径闸）' % part
+    if _RESULTS_RAW_DIR_RE.search('/'.join(p.split('/')[:-1]) + '/'):
+        return '转写/逐句评测输出目录下的文件（APP-169 §4 路径闸）'
+    # ── ② 文件名形态 ──────────────────────────────────────────
+    if _RESULTS_RAW_NAME_RE.search(base):
+        return ('转写/逐句评测产物文件名（`%s`）'
+                '（APP-169 §4 路径闸：不能只靠内容闸）' % base)
+    return None
+
+
+def path_violation(path, size=None):
     """路径闸：返回违规说明（None＝通过）。"""
     p = path.replace('\\', '/')
     base = p.rsplit('/', 1)[-1]
     low = p.lower()
     ext = os.path.splitext(base)[1].lower()
+    # 🔴🔴🔳 APP-169 §4：**results/ 下的转写/逐句评测产物按路径直接拦**
+    #   （放在原有 results 规则**之前** ⇒ 优先于「.json/.md 放行」规则）
+    if low.startswith('results/'):
+        v = results_raw_violation(p, size=size)
+        if v:
+            return v
     # 🔴🔴🔴 APP-166 §1：`.tmp*` 按**路径段**拦（旧只看文件名 ⇒ 漏了
     #   `.tmp_recover_app/` 这类目录）⇒ 任一段以 .tmp 开头即拦。
     for seg in p.split('/'):
@@ -206,6 +302,10 @@ def staged_entries():
     return items
 
 
+def _blob_size(blob):
+    return len(blob) if blob is not None else None
+
+
 def push_entries():
     """pre-push：要推的提交范围里**改动过的 blob**。
 
@@ -291,7 +391,7 @@ def main():
     if a.mode == 'staged':
         items = staged_entries()
         for n, blob in items:
-            v = path_violation(n)
+            v = path_violation(n, size=_blob_size(blob))
             if v:
                 path_hits.append({'path': n, 'why': v})
             if blob is None:
@@ -314,7 +414,7 @@ def main():
                 content_hits.append({'path': '<commit-msg:%s>' % c8,
                                      'n_hit_keys': n})
         for n, blob, c in items3:
-            v = path_violation(n)
+            v = path_violation(n, size=_blob_size(blob))
             if v:
                 path_hits.append({'path': n, 'why': v, 'commit': c[:8]})
             if blob is None:

@@ -308,7 +308,53 @@ class CudaTTSError(RuntimeError):
 _TIMEOUT = object()
 
 
-def _child_env():
+def _pkg_root() -> str:
+    """**包根**（`<包根>/app/tts_cuda.py` ⇒ `<包根>`）；开发树返回空串。"""
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        pkg = os.path.dirname(here)
+        if os.path.isdir(os.path.join(pkg, 'app')) and \
+                os.path.isdir(os.path.join(pkg, 'models')):
+            return pkg
+    except Exception:
+        pass
+    return ''
+
+
+def _find_sox_dir(pkg_root: str = '') -> str:
+    """在**包内**找 SoX 目录（`<包根>/tools/sox*`）⇒ 返回目录名；找不到返回 ''。
+
+    🔴🔴🔳 **APP-169 §2**（reviewer 2026-12-03）：
+      「App 自己的 CUDA 边车（app/tts_cuda.py 启动 tts_cuda_sidecar）
+        也要做同样的事：启动子进程前，把 `<包根>\\tools\\sox*` 加到子进程环境的
+        PATH 前面，**不改系统 PATH**。」
+      ⇒ EXT v0.4.29 自己也会在 `<包根>/tools/sox*` 找（`ext/engine_runtime.py`
+        的 `_ensure_sox_on_path`）⇒ **同一个目录** ⇒ 两侧行为一致。
+
+    🔴 **只找包内**（不含开发机路径、不含家目录）⇒ 客户机上行为可预期。
+    ⚠️ 目录名匹配 `sox*`（与 EXT 侧同口径）⇒ `sox-14.4.2` 命中。
+    """
+    if not pkg_root:
+        pkg_root = _pkg_root()
+    if not pkg_root:
+        return ''
+    tools = os.path.join(pkg_root, 'tools')
+    if not os.path.isdir(tools):
+        return ''
+    try:
+        cands = sorted(n for n in os.listdir(tools)
+                       if n.lower().startswith('sox'))
+    except OSError:
+        return ''
+    for n in cands:
+        d = os.path.join(tools, n)
+        if os.path.isfile(os.path.join(d, 'sox.exe')) or \
+                os.path.isfile(os.path.join(d, 'sox')):
+            return d
+    return ''
+
+
+def _child_env(on_log=None):
     """给子进程（`probe` / 边车）用的环境变量。
 
     🔴 APP-163 §2：走「不走 venv 启动器」那条路时，
@@ -316,12 +362,31 @@ def _child_env():
       ⇒ 否则 `<包根>/python/python.exe` 根本找不到 torch。
     ⚠️ `PYTHONPATH` 排在 `sys.path` 的**标准 site-packages 之前**
       ⇒ venv 里的包优先于基础 python 里的同名包。
+
+    🔴🔴🔳 **APP-169 §2**：把**包内** SoX 目录加到**子进程**的 PATH **前面**
+      （**不改系统 PATH、不改本进程 PATH**）
+      ⇒ 边车里的 `qwen_tts` 若用 25 Hz 分词器（`XVectorExtractor.sox_norm`）
+        就能找到 `sox.exe`；当前 12 Hz 模型不需要它，但少了会打印
+        「SoX could not be found」。
+      ⇒ **没有** SoX 目录时**如实记日志**（不静默）。
     """
     env = dict(os.environ)
     if _PKG_SITE:
         _pp = env.get('PYTHONPATH', '')
         env['PYTHONPATH'] = ((_pp + os.pathsep + _PKG_SITE) if _pp
                              else _PKG_SITE)
+    # ── APP-169 §2：SoX（包内优先）────────────────────────────────
+    sox_dir = _find_sox_dir()
+    if sox_dir:
+        parts = (env.get('PATH') or '').split(os.pathsep)
+        if os.path.normcase(sox_dir) not in [os.path.normcase(p) for p in parts]:
+            env['PATH'] = sox_dir + os.pathsep + (env.get('PATH') or '')
+        if on_log:
+            on_log('[tts_cuda] SoX 目录已加入子进程 PATH：%s' % sox_dir)
+    else:
+        if on_log:
+            on_log('[tts_cuda] 未找到包内 SoX 目录（<包根>/tools/sox*）'
+                   ' ⇒ 子进程 PATH 未加 SoX（当前 12 Hz 模型不受影响）')
     return env
 
 
@@ -441,7 +506,7 @@ class CudaTTSEngine:
 
         # 🔴🔴🔳 APP-163 §2：`cuda_env/Lib/site-packages` 必须进 PYTHONPATH
         #   ⇒ 否则走「包内 python」那条路时找不到 torch。
-        env = _child_env()
+        env = _child_env(on_log=self.on_log)
         env.setdefault('HF_HUB_OFFLINE', '1')
         env.setdefault('PYTHONIOENCODING', 'utf-8')
         # 🔴🔴 §48：**统一**推导 —— 原代码这里用「上上级」，

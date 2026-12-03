@@ -1,0 +1,38 @@
+App APP-168/169: v2.7 build tooling, SoX sidecar PATH, hook results path gate
+
+APP-169 §2 - SoX on the CUDA sidecar child PATH:
+- live_caption/tts_cuda.py: new _pkg_root() / _find_sox_dir() / _child_env(on_log=).
+  Before starting the sidecar, prepend <pkg root>/tools/sox* to the CHILD process
+  PATH only (the system PATH and this process' PATH are untouched).
+  No SoX directory => nothing injected and the miss is logged honestly.
+- results/app/test_app169_sox_path.py: 10/10 PASS (positive, negative, counter-example).
+
+APP-169 §4 - hook: results/ transcription and per-sentence evaluation products are
+now blocked BY PATH, not only by the content gate:
+- results/app/app163_commit_guard.py: new results_raw_violation() with two layers
+  (raw output directory shape: _out/_outs/out/stream/replay/segments/sentences;
+  file name shape: transcript/hypothesis/asr_text/per_sent*/utterance*).
+  Conclusion-style small files go through a whitelist that is capped at 64 KB, so
+  "small file" is enforced by code, not by good intentions. The whitelist only
+  exempts the path gate; the content gate still applies.
+- The new gate matches 0 of the 923 already-tracked results/**.json/.md files.
+- results/app/test_app169_hook_results_gate.py: 24/24 PASS (positive, negative,
+  whitelist, counter-examples). The old hook self-test still passes 13/13.
+
+APP-168/169 - v2.7 build tooling:
+- live_caption/_app270_build_v27.py: build the full v2.7 package DIRECTORY (no zip).
+  EXT is taken from commit 4d5bf12 (v0.4.29), never from the working tree.
+  MT3 only (mt2 dropped), SoX copied into tools/, ACCEPTED.json / logs / tokens /
+  clone voices removed, version identity via the production path (sync_pkg_identity).
+  Adds a runtime-dependency gate: every local module imported by the packaged
+  app/*.py must be present in the package.
+- results/app/app270_lock_run.py: queueing wrapper for shared/tools/machine_lock.py.
+  machine_lock.py raises PermissionError instead of waiting when another module
+  holds the OS lock (open(OSF,'a+b') sits outside its try block), so its queueing
+  is broken; this wrapper waits for the OS lock first and retries on a race.
+- results/app/app270_verify_v27.py: isolated runtime verification (package read
+  only), cold/warm CLI, bridge arms, cold-home cache report.
+- results/app/app270_shortcut_v27.py + app270_shortcut_readback.py: point the two
+  desktop shortcuts at v2.7 via WScript.Shell, with COM read-back verification.
+- live_caption/release_notes/v2.7_zh.md + v2.7_en.md: changelog for the version
+  identity sync.
