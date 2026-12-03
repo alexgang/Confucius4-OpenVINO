@@ -23,13 +23,19 @@ import argparse
 import io
 import json
 import os
-import shutil
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 EXT_SRC = os.path.join(REPO, 'ext')
 EXTENSION_SRC = os.path.join(REPO, 'extension')
+# 🔴 APP-161 §2a：发行件**从提交内容生成**（`git show`），不从工作树拷。
+#   原因（实测）：工作树里的 ext/extension 是 **CRLF**，而提交内容是 **LF**
+#   （`.gitattributes` 已声明 `text eol=lf`）⇒ 发行包里带的是 CRLF 副本
+#   ⇒ 与提交内容逐字节不同 ⇒ 「包内文件 == 提交内容」的核对必然失败。
+#   ⇒ 改成 `git show <ref>:<path>` ⇒ 发行件**逐字节等于提交内容**。
+GIT_REF = os.environ.get('EXT_RELEASE_REF', 'HEAD')
 
 
 def _read(p):
@@ -46,18 +52,47 @@ def _write(p, text):
     assert open(p, 'rb').read() == data, '写后逐字节复核失败：%s' % p
 
 
+def _git_show(rel):
+    """取某路径在 `GIT_REF` 的**提交内容**（bytes）；不存在则返回 None。"""
+    r = subprocess.run(['git', '-C', REPO, 'show', '%s:%s' % (GIT_REF, rel)],
+                       capture_output=True)
+    if r.returncode != 0:
+        return None
+    return r.stdout
+
+
 def _copy_tree(src, dst):
-    for root, dirs, files in os.walk(src):
-        dirs[:] = [d for d in dirs if d != '__pycache__']
-        rel = os.path.relpath(root, src)
-        out = os.path.join(dst, rel) if rel != '.' else dst
-        os.makedirs(out, exist_ok=True)
-        for f in files:
-            if f.endswith(('.pyc', '.pyo')):
-                continue
-            if '.bak_' in f:
-                continue
-            shutil.copy2(os.path.join(root, f), os.path.join(out, f))
+    """从**提交内容**生成目录树（不再从工作树拷）。
+
+    🔴 只收 `git ls-tree` 列出的**被跟踪**文件 ⇒ 工作树里的临时/备份文件
+       （`*.bak_*` / `__pycache__` / 未跟踪的新文件）**不会**进发行包。
+    """
+    r = subprocess.run(['git', '-C', REPO, 'ls-tree', '-r', '--name-only',
+                        GIT_REF, '--', src], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit('git ls-tree 失败 rc=%d' % r.returncode)
+    n = 0
+    for rel in r.stdout.splitlines():
+        rel = rel.strip()
+        if not rel:
+            continue
+        base = os.path.basename(rel)
+        if base.endswith(('.pyc', '.pyo')):
+            continue
+        if '.bak_' in base:
+            continue
+        data = _git_show(rel)
+        if data is None:
+            continue
+        out = os.path.join(dst, os.path.relpath(rel, src))
+        d = os.path.dirname(out)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        with io.open(out, 'wb') as f:
+            f.write(data)
+        n += 1
+    print('[build_release] 从提交内容 %s 生成 %d 个文件（%s）'
+          % (GIT_REF, n, src))
 
 
 def main():
