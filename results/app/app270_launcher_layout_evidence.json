@@ -1,0 +1,36 @@
+{
+  "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7",
+  "ext_repo": "C:\\Users\\Trekker-PTL\\live_dub_ext",
+  "commit": "4d5bf12",
+  "rel": "tools/ext_launcher.py",
+  "commit_version": {
+    "bytes": 43742,
+    "sha256": "e85877feef4b78a56c48b1b6f847dfd363c396565e5714607b8b411836311712",
+    "has_bootstrap": false
+  },
+  "pkg_version": {
+    "bytes": 50452,
+    "sha256": "79c8a206e93d0a2137a5561d295aefc4567795a53292e521635271f833dddf59",
+    "has_bootstrap": true
+  },
+  "worktree_version": {
+    "bytes": 50452,
+    "sha256": "79c8a206e93d0a2137a5561d295aefc4567795a53292e521635271f833dddf59",
+    "same_as_pkg": true
+  },
+  "commit_version_in_pkg_layout": {
+    "rc": 0,
+    "stdout": "IMPORT_FAIL ModuleNotFoundError No module named 'ext.utf8_io'",
+    "stderr": ""
+  },
+  "pkg_version_in_pkg_layout": {
+    "rc": 0,
+    "stdout": "IMPORT_OK layout= C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\ext\\bridge",
+    "stderr": ""
+  },
+  "verdict": {
+    "commit_version_breaks_in_pkg": true,
+    "pkg_version_works_in_pkg": true,
+    "pkg_matches_worktree_not_commit": true
+  }
+}

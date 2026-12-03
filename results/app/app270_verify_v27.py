@@ -55,7 +55,13 @@ APPPY = os.path.join(BASE, 'app', 'live_caption_app.py')
 AUDIO = os.path.join(BASE, 'test_en_60s.wav')
 
 #: 冷启动环境（APP-169 §3）：**新建的空临时目录** ⇒ LOCALAPPDATA 与 USERPROFILE 同指它
-COLD_HOME = os.path.join(ROOT, 'Temp', 'app270_coldhome')
+#: 🔴 必须是**本轮新建的空目录** ⇒ 每次跑都带**轮次时间戳**（APP-169 §3「连续启动两次」
+#:   要的是「真冷启动」与「暖缓存」⇒ 两臂必须共用**同一个**目录，
+#:   而这个目录在本轮开始时必须是空的）。
+#:   ⇒ 用时间戳命名 ⇒ 每轮独立 ⇒ 不被上一轮的死会话留下的缓存污染
+#:     （上一轮已用过的 `app270_coldhome` 里已有 6.45 GB 缓存 ⇒ 不是「空目录」）。
+COLD_HOME = os.path.join(ROOT, 'Temp',
+                         'app270_coldhome_%s' % time.strftime('%Y%m%d_%H%M%S'))
 
 
 def log(msg):
@@ -79,6 +85,11 @@ def prepare():
     junction(os.path.join(BASE, 'models'), os.path.join(PKG, 'models'))
     junction(os.path.join(BASE, 'python'), os.path.join(PKG, 'python'))
     junction(os.path.join(BASE, 'cuda_env'), os.path.join(PKG, 'cuda_env'))
+    # 🔴 `.runtime_deps`（websockets / psutil）**必须**一起带过去：
+    #   `tools/ext_launcher.py` 把它加进子进程的 PYTHONPATH
+    #   ⇒ 隔离副本里缺它 ⇒ 桥接臂报「缺少依赖：websockets」⇒ 桥接起不来。
+    junction(os.path.join(BASE, '.runtime_deps'),
+             os.path.join(PKG, '.runtime_deps'))
     for d in ('app', 'tools', 'ext', 'docs', 'results'):
         src_d = os.path.join(PKG, d)
         dst = os.path.join(BASE, d)

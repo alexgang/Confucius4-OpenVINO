@@ -1,37 +1,28 @@
 {
  "script": "app170_version_identity_gate.py",
- "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.6",
- "pkg_version": "2.6",
- "target_version": "2.6",
- "pass": 19,
+ "pkg": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7",
+ "pkg_version": "2.7",
+ "target_version": "2.7",
+ "pass": 20,
  "fail": 0,
  "verdict": "PASS",
- "advisories": [
-  {
-   "name": "I1b MANIFEST.version == 目标版本 2.6（升版未刷新；修法：sync_c172_version_identity_to_pkg.py --pkg <包目录>）",
-   "detail": "manifest=2.5 target=2.6"
-  },
-  {
-   "name": "D4 README_zh 有 v2.6 改动说明段（恰好 1 次）",
-   "detail": "count=2"
-  }
- ],
+ "advisories": [],
  "fails": [],
  "files": {
   "README_zh.md": {
-   "bytes": 57986,
-   "sha256": "0bb23e7cfa39f24dbc567d84a0612d0977b02384dd8939132e65bb162ad3421a",
-   "mtime": 1795497295.3024967
+   "bytes": 60924,
+   "sha256": "0bbf69d41d28a55d62a1e85c0be359a3696ff27e158387c2a16351718d82667a",
+   "mtime": 1796264257.5253386
   },
   "README_en.md": {
-   "bytes": 64782,
-   "sha256": "6d67d4d690b2fc0ca52f78e0783be5ad233ee1336f352aa434e4f99e955287e4",
-   "mtime": 1795497295.3035977
+   "bytes": 68055,
+   "sha256": "06b93ecfa535be38cf1b70870fc3563c23583d85b85fe04abea4be1a37f91470",
+   "mtime": 1796264257.5365722
   },
   "NOTICE": {
    "bytes": 10327,
-   "sha256": "22d70a34316d4e492f479b2c54c6fcfe6b06120d39b07874e17b3931fa14f88b",
-   "mtime": 1795497263.508495
+   "sha256": "79a55c4d43de67a1bc0daa991b3c96ba199a3c51d647b64b1da21e8e1c6c69f0",
+   "mtime": 1796264257.5518491
   }
  }
 }
