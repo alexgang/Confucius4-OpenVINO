@@ -306,6 +306,32 @@ def npu_turbo_props(core=None, base=None, on_log=None) -> dict:
     return props
 
 
+
+def _ensure_sox_on_path(on_log=None) -> str:
+    """v0.4.29 (user 12-03): put a SoX binary on PATH before the CUDA sidecar starts, so qwen_tts's
+    25 Hz tokenizer (speech_vq.XVectorExtractor.sox_norm) works if we ever switch to it. The 12 Hz
+    model in use does not call SoX; without it the sidecar only prints 'SoX could not be found'.
+    Search order: EXT_SOX_DIR, <app root>/tools/sox*, <ext root>/tools/sox*. No developer paths."""
+    import glob as _glob
+    cands = []
+    env = (os.environ.get("EXT_SOX_DIR") or "").strip()
+    if env:
+        cands.append(env)
+    for root in (APP_ROOT, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))):
+        if root:
+            cands += sorted(_glob.glob(os.path.join(root, "tools", "sox*")))
+    for d in cands:
+        if os.path.isfile(os.path.join(d, "sox.exe")) or os.path.isfile(os.path.join(d, "sox")):
+            parts = os.environ.get("PATH", "").split(os.pathsep)
+            if d not in parts:
+                os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
+            if on_log:
+                on_log("SoX：%s" % d)
+            return d
+    if on_log:
+        on_log("SoX 未找到（只有 25 Hz 分词器需要；当前 12 Hz 模型不受影响）")
+    return ""
+
 class EngineNeedsChange(Exception):
     """引擎需要改动 —— **本模块不自己改引擎**，只把诉求上报给主会话。"""
 
@@ -732,6 +758,7 @@ class RuntimeEngine:
                         os.environ.setdefault("LIVECAP_PKG", APP_ROOT)
                         os.environ.setdefault("EXT_TTS_TEMPERATURE", "0.6")
                         os.environ.setdefault("EXT_TTS_TOP_K", "20")
+                    _ensure_sox_on_path(self.on_log)
                     eng = tts_cuda.CudaTTSEngine(on_log=self.on_log)
                     eng.start()
                     self._tts_eng = eng
