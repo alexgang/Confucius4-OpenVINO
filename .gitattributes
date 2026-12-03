@@ -49,3 +49,5 @@
 /status/app/STATUS_APP_sec267_mailcheck_20261202.json -text
 /results/app/app267_mail_precheck.json -text
 /results/app/app267_status_email_send.json -text
+# — APP-279 §279：本轮新增归档件同样按**磁盘原始字节**入库（§279 正文引用其 SHA256）
+/status/app/STATUS_APP_sec275_278_detail_20261203.md -text
