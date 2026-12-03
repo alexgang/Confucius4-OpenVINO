@@ -53,3 +53,5 @@
 /status/app/STATUS_APP_sec275_278_detail_20261203.md -text
 # APP-282 §282：本轮归档 companion（§279–§281 整块逐字归档）→ 同样用 **-text** 保证入库 blob == 磁盘字节（不做行尾转换）
 /status/app/STATUS_APP_sec279_281_detail_20261204.md -text
+# APP-285 §285: 本轮归档 companion（§282–§284 整块逐字归档）→ 同样用 **-text** 保证入库 blob == 磁盘字节
+/status/app/STATUS_APP_sec282_284_detail_20261204.md -text
