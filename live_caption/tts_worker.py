@@ -1203,6 +1203,27 @@ class Player:
                 self._stream = None
 
 
+def compile_cache_present(cache_dir=None):
+    """🔴 APP-170 §3：模块级编译缓存探测（只读、无副作用）。
+
+    tts_worker.load() 与 live_caption_app 的 GUI/CLI 提示共用这一口径，
+    ⇒ 「是否首次编译」只有一个判定来源，不会两处说法不一致。
+    """
+    try:
+        d = cache_dir
+        if not d:
+            import tts_engine as _te
+            d = _te._cache_dir()
+        if not d or not os.path.isdir(d):
+            return False
+        for _fn in os.listdir(d):
+            _low = _fn.lower()
+            if _low.endswith('.blob') or _low.endswith('.cl_cache'):
+                return True
+        return False
+    except Exception:
+        return False
+
 class TTSWorker:
     def __init__(self, device='GPU.0', voice='A', out_device=None, model_dir=None,
                  clone=False, bigvgan_ir=None, precision='f32',
@@ -1441,6 +1462,28 @@ class TTSWorker:
         # 🔴 APP-030⑤：异常句**最多保留 20 个**（FIFO 淘汰）
         self.ANOMALY_KEEP = 20
 
+    # -- 🔴 APP-170 §3：编译缓存探测（**无副作用**：只读，不建目录）--------
+    def compile_cache_present(self, cache_dir=None):
+        """NPU 编译缓存里是否**已有**编译产物（*.blob / *.cl_cache）。
+
+        🔴 只读探测：**不 makedirs、不写任何文件** ⇒ 可在 load() 之前安全调用。
+        判定口径：目录不存在 / 为空 / 只有非编译产物 ⇒ False（真·首次运行）。
+        探测失败 ⇒ 保守当作「未编译」（宁可多提示一次，不漏报真首次编译）。
+        """
+        try:
+            d = cache_dir or self.tts_cache_dir
+            if not d:
+                import tts_engine as _te
+                d = _te._cache_dir()
+            if not d or not os.path.isdir(d):
+                return False
+            for _fn in os.listdir(d):
+                _low = _fn.lower()
+                if _low.endswith('.blob') or _low.endswith('.cl_cache'):
+                    return True
+            return False
+        except Exception:
+            return False
     # -- 模型加载 --------------------------------------------------------
     def load(self):
         t0 = time.perf_counter()
@@ -1465,12 +1508,27 @@ class TTSWorker:
         #      分支 ⇒ 旧分支代码成为死代码（暂留，不动它们以免引入新风险）。
         # 🔴 APP-167 §2：三个入口（CLI / GUI / Start_Bridge）的日志都来自本 worker，
         #    在这里打首启提示 + 每 30 s 已等待秒数，避免客户误以为卡死。
+        # 🔴🔴🔴 APP-170 §3（reviewer 2026-12-04）：**暖启动不再谎报「首次运行需要编译模型」**。
+        #   旧实现每次 load() 都无条件打这行 ⇒ 暖启动（实测 ready 14.9 s，根本没编译）
+        #   也照打 ⇒ 属误报。改为先探测 NPU 编译缓存是否已有产物：
+        #     · 缓存为空 ⇒ 真·首次运行 ⇒ 保留原提示；
+        #     · 缓存已有 *.blob / *.cl_cache ⇒ 只说「正在加载模型」，不声称首次编译。
+        _cache_ready = compile_cache_present(self.tts_cache_dir)
         _hint_stop = threading.Event()
         def _first_run_hint():
             while not _hint_stop.wait(30.0):
-                log('[tts_worker] 首次运行编译模型进行中：已等待 %.0f s（APP-167 §2）'
-                    % (time.perf_counter() - t0))
-        log('[tts_worker] 首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）')
+                if _cache_ready:
+                    log('[tts_worker] 正在加载模型：已等待 %.0f s（APP-170 §3）'
+                        % (time.perf_counter() - t0))
+                else:
+                    log('[tts_worker] 首次运行编译模型进行中：已等待 %.0f s（APP-167 §2）'
+                        % (time.perf_counter() - t0))
+        if _cache_ready:
+            log('[tts_worker] 正在加载模型（编译缓存已存在，无需重新编译）'
+                '（APP-170 §3）')
+        else:
+            log('[tts_worker] 首次运行需要编译模型，预计需要数分钟；已等待 0 s'
+                '（APP-167 §2）')
         threading.Thread(target=_first_run_hint, daemon=True).start()
         try:
             engine = self._try_load_babelvox()   # 🔴 失败即抛（不再返回 None）

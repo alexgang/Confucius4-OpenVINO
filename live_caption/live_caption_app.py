@@ -7127,21 +7127,32 @@ class App:
         elif state == 'loading':
             _waited_app167 = time.monotonic() - getattr(
                 self, '_tts_loading_since', time.monotonic())
+            # 🔴🔴🔴 APP-170 §3：状态条也不再对暖启动谎报「首次编译」。
+            _cache_ready_app167 = _compile_cache_present_safe(tts)
             if _waited_app167 - getattr(self, '_tts_hint_last', -30.0) >= 30.0:
                 self._tts_hint_last = _waited_app167
-                self._ui_log('[TTS] 首次运行编译模型进行中：已等待 %.0f s'
-                             '（APP-167 §2）' % _waited_app167)
+                if _cache_ready_app167 is False:
+                    self._ui_log('[TTS] 首次运行编译模型进行中：已等待 %.0f s'
+                                 '（APP-167 §2）' % _waited_app167)
+                else:
+                    self._ui_log('[TTS] 正在加载模型：已等待 %.0f s'
+                                 '（APP-170 §3）' % _waited_app167)
             # 🔴🔴🔳 APP-069④ / APP-070② A：**首次准备进度**
             #   reviewer 原文：「在 GUI 上显示『语音模型首次准备中 xx%
             #   （约 20 分钟，仅首次）』」
             #   ⇒ 组件名 / 已完成 / 总数 / 预计剩余 全部来自 worker 的遥测。
             _pg = self._tts_prepare_progress(ts)
+            if _cache_ready_app167 is False:
+                _tip_app167 = ('首次运行需要编译模型，预计需要数分钟；'
+                               '已等待 %.0f s（仅首次）' % _waited_app167)
+            else:
+                _tip_app167 = ('正在加载模型（编译缓存已存在）；'
+                               '已等待 %.0f s（APP-170 §3）' % _waited_app167)
             st.set('state', '状态',
                    ('首次准备中 %d%%' % _pg['pct']) if _pg.get('pct') is not None
                    else '首次准备中',
                    priority=1, level='warn',
-                   tip=('首次运行需要编译模型，预计需要数分钟；'
-                        '已等待 %.0f s（仅首次）' % _waited_app167)
+                   tip=_tip_app167
                         + ('\n当前组件：%s' % _pg['component']
                            if _pg.get('component') else ''))
         else:
@@ -7705,11 +7716,19 @@ class App:
         if st == 'loading':
             self._tts_loading_since = time.monotonic()
             self._tts_hint_last = -30.0
-            self._ui_log('[TTS] 首次运行需要编译模型，预计需要数分钟；'
-                         '已等待 0 s（APP-167 §2）')
-            self.var_tts_note.set(
-                f'加载中… 设备 {tts.device} · 精度 {tts.precision}'
-                f'（首次运行需要编译模型，预计需要数分钟，已等待 0 s）')
+            # 🔴🔴🔴 APP-170 §3：按编译缓存状态决定措辞 ⇒ 暖启动不误报。
+            _cached = _compile_cache_present_safe(tts)
+            if _cached is False:
+                self._ui_log('[TTS] 首次运行需要编译模型，预计需要数分钟；'
+                             '已等待 0 s（APP-167 §2）')
+                _note = ('加载中… 设备 %s · 精度 %s'
+                         '（首次运行需要编译模型，预计需要数分钟，已等待 0 s）'
+                         % (tts.device, tts.precision))
+            else:
+                self._ui_log('[TTS] 正在加载模型（编译缓存已存在）（APP-170 §3）')
+                _note = ('加载中… 设备 %s · 精度 %s（正在加载模型）'
+                         % (tts.device, tts.precision))
+            self.var_tts_note.set(_note)
         elif st == 'ready':
             self.var_tts_note.set(
                 f'已就绪 设备 {tts.device} · 精度 {tts.precision} · 音色 {tts.voice}')
@@ -8881,14 +8900,21 @@ def run_cli(args):
             import app165_finalize as _af
             _ready_to = float(getattr(args, 'tts_ready_timeout', 600.0))
             if getattr(tts, 'state', '') != 'ready':
-                print('  [TTS] 首次运行需要编译模型，预计需要数分钟；'
-                      '正在等待就绪（上限 %.0f s）（APP-167 §2）' % _ready_to,
-                      flush=True)
+                # 🔴🔴🔴 APP-170 §3：暖启动（有编译缓存）不再声称「首次运行需要编译模型」。
+                if _compile_cache_present_safe(tts) is False:
+                    print('  [TTS] 首次运行需要编译模型，预计需要数分钟；'
+                          '正在等待就绪（上限 %.0f s）（APP-167 §2）' % _ready_to,
+                          flush=True)
+                else:
+                    print('  [TTS] 正在加载模型；'
+                          '正在等待就绪（上限 %.0f s）（APP-170 §3）' % _ready_to,
+                          flush=True)
 
             def _first_run_tick(_el, _rdy, _np):
-                print(f'  [TTS] 首次运行编译模型进行中：已等待 {_el:.1f}s'
+                # 🔴🔴🔴 APP-170 §3：进度行只报「等待中」，不预设「首次编译」。
+                print(f'  [TTS] 等待语音模型就绪：已等待 {_el:.1f}s'
                       f'（上限 {_ready_to:.0f}s，ready={_rdy}，待补发={_np}）'
-                      f'（APP-167 §2）', flush=True)
+                      f'（APP-170 §3）', flush=True)
 
             _waited, _ready, _np = _af.wait_ready_bounded(
                 lambda: getattr(tts, 'state', ''),
@@ -9451,6 +9477,22 @@ def run_check():
     print('=' * 68)
     return 1 if _fatal else 0
 
+
+def _compile_cache_present_safe(tts=None):
+    """🔴 APP-170 §3：编译缓存是否已有产物（None＝探测不可用）。
+
+    口径与 tts_worker.compile_cache_present 完全一致（同一个函数）；
+    探测不到时返回 None ⇒ 调用方按「不声称首次编译」处理（不误报）。
+    """
+    try:
+        import tts_worker as _tw
+        fn = getattr(_tw, 'compile_cache_present', None)
+        if not callable(fn):
+            return None
+        cdir = getattr(tts, 'tts_cache_dir', None) if tts is not None else None
+        return bool(fn(cdir))
+    except Exception:
+        return None
 
 def main():
     ap = argparse.ArgumentParser(description='%s（多后端）' % _PRODUCT_NAME)

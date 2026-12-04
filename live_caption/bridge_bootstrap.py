@@ -174,7 +174,10 @@ def fail(msg: str) -> int:
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     log('bootstrap 启动 argv=%r' % (argv,))
-    log('首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）')
+    # 🔴🔴🔴 APP-170 §3：bootstrap 阶段**不声称**「首次运行需要编译模型」——
+    #   这里还没到 TTS 加载，是否需要编译由 tts_worker 探测缓存后再说
+    #   （旧实现无条件打这行 ⇒ 暖启动也误报）。
+    log('bootstrap 就绪检查中（APP-170 §3：编译提示改由 tts_worker 按缓存探测给出）')
     pkg = resolve_pkg()
     if pkg is None:
         return fail('未找到可用的实时字幕 App 目录。\n'
@@ -209,8 +212,11 @@ def main(argv=None) -> int:
     _hint_stop = threading.Event()
     _hint_t0 = time.monotonic()
     def _first_run_hint():
+        # 🔴🔴🔴 APP-170 §3：bootstrap 不加载模型、并不知道是否首次编译 ⇒
+        #   原实现每 30 s 无条件打「首次运行编译模型进行中」⇒ 暖启动误报。
+        #   这里改为中性「等待桥接就绪」；真正的编译提示由 tts_worker 按缓存探测给出。
         while not _hint_stop.wait(30.0):
-            log('首次运行编译模型进行中：已等待 %.0f s（APP-167 §2）'
+            log('等待桥接服务就绪：已等待 %.0f s（APP-170 §3）'
                 % (time.monotonic() - _hint_t0))
     threading.Thread(target=_first_run_hint, daemon=True).start()
     try:

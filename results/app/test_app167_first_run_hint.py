@@ -58,7 +58,13 @@ chk('gui_first_run_hint', 'self._tts_loading_since' in cli
 chk('worker_hint_for_all_entries',
     '[tts_worker] 首次运行需要编译模型' in worker
     and '首次运行编译模型进行中：已等待 %.0f s' in worker, '')
-chk('bridge_hint', '首次运行需要编译模型，预计需要数分钟' in bridge, '')
+# APP-170 §3：桥接 bootstrap 不再无条件打「首次运行需要编译模型」（暖启动误报）
+#   ⇒ 该提示只由 tts_worker 按编译缓存探测给出；bridge 里保留「就绪检查中」措辞。
+chk('bridge_no_unconditional_compile_hint',
+    'bootstrap 就绪检查中' in bridge and 'APP-170 §3' in bridge
+    and '首次运行需要编译模型，预计需要数分钟' not in bridge, '')
+chk('worker_has_cache_probe',
+    'def compile_cache_present(' in worker, '')
 chk('bounded_primitive_tick_wired', 'on_tick=_first_run_tick' in cli
     and 'def wait_ready_bounded' in fin, '')
 
