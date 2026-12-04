@@ -2,10 +2,11 @@
 # APP-162 §2（reviewer 2026-12-01）本地 git hook —— pre-push
 #
 # 职责：
-#   ① 路径闸：对要推的提交范围（origin/main..HEAD）里改动过的路径，
-#      套用与 pre-commit 相同的规则；
-#   ② 内容闸：对要推的提交范围里改动过的 blob，跑 SPE + QGS 两套语料扫描，
-#      命中即 exit 1。
+#   ① 路径闸（🔴 APP-170 §2 已改白名单）：对要推的提交范围
+#      （origin/main..HEAD）里改动过的路径，套用与 pre-commit 相同的规则
+#      （results/ 下 .json/.md/.txt 默认拦，白名单 + 大小上限才放行）；
+#   ② 内容闸：对要推的提交范围里改动过的 blob，跑 SPE + QGS 语料
+#      （含中文参考译文）扫描，命中即 exit 1。
 #
 # 🔴 fail-closed：语料缺失 ⇒ 阻断（不得静默放行）。
 # 🔴 这是防第 6 次（会议原句上 GitHub main）的最后一道闸。

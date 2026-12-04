@@ -1,3 +1,14 @@
+RESULTS_PATH_WHITELIST = {
+    # \U0001f534 APP-170 \u00a72\uff1a\u767d\u540d\u5355 = **\u7ed3\u8bba\u7c7b\u5c0f\u6587\u4ef6**\uff08\u4e0d\u542b\u539f\u6587\uff09\u3002
+    #   results/ \u4e0b\u7684 .json/.md/.txt \u73b0\u5728**\u9ed8\u8ba4\u62e6**\uff0c\u53ea\u6709\u5217\u5728\u8fd9\u91cc\u7684\u624d\u653e\u884c\u3002
+    #   \u65b0\u589e\u6761\u76ee\u524d\u5fc5\u987b\u786e\u8ba4\uff1a\u2460 \u4e0d\u542b\u4f1a\u8bae\u539f\u53e5/\u8bd1\u6587 \u2461 \u2264 _WHITELIST_MAX_BYTES\u3002
+    #   \u767d\u540d\u5355\u53ea\u8c41\u514d\u8def\u5f84\u95f8\uff0c\u4e0d\u8c41\u514d\u5185\u5bb9\u95f8\u3002
+    #
+    # APP-108 \u00a74\uff1a\u67e5\u6e05 SpecialMVP 10 \u5206\u949f\u6574\u94fe\u300c\u63d0\u4ea4 152 / \u64ad\u5b8c 142 /
+    #   \u4e22\u5f03 10\u300d\u7684**\u539f\u56e0\u7ed3\u8bba**\uff08\u7edf\u8ba1 + \u5b57\u6bb5\uff0c\u4e0d\u662f\u9010\u53e5\u539f\u6587\uff09
+    'results/app/app552_specialmvp_dropped_sentences.json',
+}
+#: \u767d\u540d\u5355\u6761\u76ee\u7684**\u5927\u5c0f\u4e0a\u9650**\uff08\u5b57\u8282\uff09\u21d2 \u300c\u7ed3\u8bba\u7c7b\u5c0f\u6587\u4ef6\u300d\u7531\u4ee3\u7801\u5f3a\u5236
 # -*- coding: utf-8 -*-
 """APP-162 §2：本地 git hook 的**共用守卫**（pre-commit / pre-push 都调它）。
 
@@ -22,6 +33,11 @@ reviewer 在 **APP-162 §1** 同时写明：
   · **放**：**脚本**（`.py/.sh/.ps1`）与**结论/证据**（`.json/.md/.png`）
     ⇒ 这些仍要过**内容扫描**（SPE+QGS）⇒ 含原句照样拦。
   保留清单见 STATUS。
+
+## 🔴 APP-170 §2（reviewer 2026-12-04）
+  路径闸从黑名单改为**白名单**：results/ 下 .json/.md/.txt
+  **默认拦截**，只有 RESULTS_PATH_WHITELIST 且 ≤ 大小上限的文件放行；
+  内容闸词表已补中文**参考译文**（原词表 CJK 条数＝0）。
 
 ## 两道闸（任一命中 ⇒ exit 1）
 
@@ -165,40 +181,41 @@ def residual_of(text, keys):
 
 
 def results_raw_violation(path, size=None):
-    """🔴🔴🔳 APP-169 §4：**results/ 下的转写 / 逐句评测产物按路径直接拦**。
+    """\U0001f534\U0001f534\U0001f534 APP-170 \u00a72\uff1a**results/ \u9ed8\u8ba4\u62e6\u622a\uff0c\u7ed3\u8bba\u7c7b\u5c0f\u6587\u4ef6\u8d70\u767d\u540d\u5355**\u3002
 
-    返回违规说明（None＝通过）。
+    reviewer \u539f\u6587\uff08APP-170 \u00a72\uff09\uff1a
+      \u300c\u73b0\u5728\u7684\u8def\u5f84\u95f8\u662f\u9ed1\u540d\u5355\u3002results/** \u4e0b\u540d\u5b57\u770b\u4e0d\u51fa\u662f\u8f6c\u5199\u7684
+        .json/.md \u4f1a\u88ab\u76f4\u63a5\u653e\u884c\uff0c\u4f8b\u5982
+        `results/app/app270_verify_v27_evidence.json` \u91cc\u6709\u4f1a\u8bae\u7247\u6bb5\u7684\u8bd1\u6587\uff0c
+        \u76ee\u524d\u53ea\u9760 .gitignore \u6321\u7740\u3002\u6539\u6210\uff1a**results/** \u9ed8\u8ba4\u62e6\u622a\uff0c
+        \u7ed3\u8bba\u7c7b\u5c0f\u6587\u4ef6\u8d70\u767d\u540d\u5355**\u3002\u300d
 
-    ## 两层判据
-    ① **路径形态**：目录名像「转写/评测输出目录」⇒ 直接拦；
-    ② **文件名形态**：文件名像「转写/逐句评测产物」⇒ 直接拦。
+    \u65e7\u53e3\u5f84\uff08\u9ed1\u540d\u5355\uff09\u7684\u771f\u7f3a\u9677\uff1a
+      `results/` \u4e0b `.json/.md/.txt` \u53ea\u8981\u76ee\u5f55\u540d\u4e0e\u6587\u4ef6\u540d\u4e0d\u50cf\u8f6c\u5199\u4ea7\u7269\u5c31\u653e\u884c
+      \u21d2 \u4e00\u4e2a\u540d\u5b57\u50cf\u300c\u9a8c\u8bc1\u62a5\u544a\u300d\u5b9e\u5219\u542b\u4f1a\u8bae\u8bd1\u6587\u7684 .json \u7a7f\u8fc7\u8def\u5f84\u95f8
+      \u21d2 \u53ea\u5269\u5185\u5bb9\u95f8\uff08\u800c\u4e2d\u6587\u8bd1\u6587\u4e4b\u524d\u6839\u672c\u67e5\u4e0d\u51fa\uff09\u548c .gitignore \u6321\u7740\u3002
 
-    ## 白名单
-    `RESULTS_PATH_WHITELIST` 里的**结论类小文件**放行（豁免路径闸，
-    **不豁免内容闸**）；且大小超过 `_WHITELIST_MAX_BYTES` ⇒ 白名单失效。
+    \u65b0\u53e3\u5f84\uff08\u767d\u540d\u5355\uff09\uff1a
+      \u2460 `.json/.md/.txt`\uff08reviewer \u70b9\u540d\u7684\u4e09\u7c7b\uff09\u5728 `results/` \u4e0b **\u9ed8\u8ba4\u62e6**\uff1b
+      \u2461 \u53ea\u6709\u5217\u5165 `RESULTS_PATH_WHITELIST` **\u4e14** \u4e0d\u8d85\u5927\u5c0f\u4e0a\u9650\u7684\u6587\u4ef6\u624d\u653e\u884c\uff1b
+      \u2462 \u767d\u540d\u5355\u53ea\u8c41\u514d**\u8def\u5f84\u95f8**\uff0c**\u4e0d\u8c41\u514d\u5185\u5bb9\u95f8**\uff08\u542b\u4f1a\u8bae\u539f\u53e5\u7167\u6837\u62e6\uff09\u3002
+
+    \u8fd4\u56de\u8fdd\u89c4\u8bf4\u660e\uff08None\uff1d\u901a\u8fc7\uff09\u3002
     """
     p = path.replace('\\', '/')
     base = p.rsplit('/', 1)[-1]
     ext = os.path.splitext(base)[1].lower()
     if ext not in _RESULTS_RAW_EXT:
         return None
-    # ── 白名单（结论类小文件）──────────────────────────────────
+    # \u2500\u2500 \u767d\u540d\u5355\uff08\u7ed3\u8bba\u7c7b\u5c0f\u6587\u4ef6\uff09\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
     if p in RESULTS_PATH_WHITELIST:
         if size is not None and size > _WHITELIST_MAX_BYTES:
-            return ('白名单文件超过大小上限（%d B > %d B）⇒ 白名单失效'
+            return ('\u767d\u540d\u5355\u6587\u4ef6\u8d85\u8fc7\u5927\u5c0f\u4e0a\u9650\uff08%d B > %d B\uff09\u21d2 \u767d\u540d\u5355\u5931\u6548'
                     % (size, _WHITELIST_MAX_BYTES))
         return None
-    # ── ① 目录形态 ────────────────────────────────────────────
-    for part in p.split('/')[:-1]:
-        if _RESULTS_RAW_DIR_RE.search(part + '/'):
-            return '转写/逐句评测输出目录（`%s/`）下的文件（APP-169 §4 路径闸）' % part
-    if _RESULTS_RAW_DIR_RE.search('/'.join(p.split('/')[:-1]) + '/'):
-        return '转写/逐句评测输出目录下的文件（APP-169 §4 路径闸）'
-    # ── ② 文件名形态 ──────────────────────────────────────────
-    if _RESULTS_RAW_NAME_RE.search(base):
-        return ('转写/逐句评测产物文件名（`%s`）'
-                '（APP-169 §4 路径闸：不能只靠内容闸）' % base)
-    return None
+    # \u2500\u2500 \u9ed8\u8ba4\u62e6\u622a\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+    return ('results/ \u4e0b\u7684 %s \u9ed8\u8ba4\u62e6\u622a\uff08APP-170 \u00a72\uff1a\u9ed1\u540d\u5355\u6539\u767d\u540d\u5355\uff09'
+            '\u2014 \u4e0d\u5728 RESULTS_PATH_WHITELIST \u4e14\u672a\u8d85\u5927\u5c0f\u4e0a\u9650' % ext)
 
 
 def path_violation(path, size=None):

@@ -2,10 +2,12 @@
 # APP-162 §2（reviewer 2026-12-01）本地 git hook —— pre-commit
 #
 # 职责：
-#   ① 路径闸：拒绝 results/ 下的原始输出类、*_out/ 转写输出目录、
-#      *.wav、*.jsonl、.tmp* 进暂存区
+#   ① 路径闸（🔴 APP-170 §2 已改白名单）：results/ 下 .json/.md/.txt
+#      **默认拦截**，只有 RESULTS_PATH_WHITELIST 且 ≤ 大小上限的
+#      结论类小文件放行；另拒 *.wav / *.jsonl / .tmp* 任何位置
 #      （status/ 下的 STATUS/CORRECTIONS 例外）；
-#   ② 内容闸：用全部会议转写/译文（SPE + QGS 两套语料）扫暂存区内容，
+#   ② 内容闸：用全部会议转写/译文（含**中文参考译文**，
+#      APP-170 §2 已补；修前词表 CJK 条数＝0）扫暂存区内容，
 #      命中即 exit 1。
 #
 # 🔴 fail-closed：语料缺失 ⇒ 阻断（不得静默放行）。
