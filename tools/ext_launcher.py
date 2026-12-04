@@ -94,6 +94,90 @@ if ROOT not in sys.path:
 if os.path.join(ROOT, "tools") not in sys.path:
     sys.path.insert(0, os.path.join(ROOT, "tools"))
 
+
+# ══════════════════════════════════════════════════════════════════
+# ★★ EXT-042（12-03 复现）：桥接模块的**包布局适配**
+# ══════════════════════════════════════════════════════════════════
+#
+# 【根因（实测，非推测）】
+#   桌面「实时配音桥接 v0.3.9（可局域网）.lnk」→ App 包的
+#   `Start_Bridge.bat` → `python\pythonw.exe tools\ext_launcher.py`
+#   ⇒ 该脚本执行 `from ext.utf8_io import ...` 时**直接崩**：
+#       `ModuleNotFoundError: No module named 'ext.utf8_io'`
+#   ⇒ 双击后**什么都没发生**（pythonw 无控制台 ⇒ 报错被吞）。
+#
+# 【为什么崩】
+#   开发目录 `live_dub_ext/`：`ext/` 是**扁平包**（ext/utf8_io.py …）
+#   App 客户包（`Confucius4_LiveCaption_v2.7/ext/`）：
+#       ext/bridge/   ← ★ 桥接模块被**再包了一层**（是「包」不是「模块」）
+#       ext/extension/
+#       ext/release.json
+#   ⇒ 包内 `ext/` 目录下**没有** utf8_io.py
+#   ⇒ Python 把 `ext` 当**命名空间包**，`ext.utf8_io` 找不到；
+#     而 `ext.bridge.utf8_io` 才找得到（已实测通过）。
+#   ⇒ App 打包侧已经为 `python -m ext.bridge` 补了 `ext/bridge/__main__.py`，
+#     但**漏了启动器自身的 `from ext.utf8_io import ...` 导入**。
+#
+# 【修法】兼容**两种布局**，启动器自己探测，不写死任何路径：
+#   ① 扁平布局：`<ROOT>/ext/utf8_io.py` 存在 ⇒ 现状即可用（开发目录）；
+#   ② 包化布局：`<ROOT>/ext/bridge/utf8_io.py` 存在 ⇒
+#      把 `<ROOT>/ext/bridge` 插到 `sys.path` **最前**，
+#      让 `utf8_io` / `app_root` / `version` 都能被 `ext.<name>` 解析到。
+#   ⚠️ 两种布局**同时存在**时以「扁平优先」（开发目录的 `ext/` 是完整包，
+#      且 `ext/__init__.py` 存在 ⇒ 扁平才是真正的包）。
+#   ⚠️ 绝不改动 App 的任何文件 ⇒ 只改本模块自己的 sys.path。
+_BRIDGE_PKG_DIR = None
+
+
+def _bootstrap_bridge_layout() -> Optional[str]:
+    """★ 让 `from ext.<mod> import ...` 在**两种包布局**下都能工作。
+
+    ★★ 关键坑（实测得出，不是猜的）：
+      仅把 `ext/bridge` 加进 `sys.path` **不够** ——
+      因为 `ext` 是个**命名空间包**，它的 `__path__` 在首次 import 时
+      就固定成 `[<ROOT>/ext]`，**不会**再去 `ext/bridge` 里找子模块
+      ⇒ `ext.utf8_io` 依然 `ModuleNotFoundError`（实测复现）。
+      ⇒ 正确做法：把 `ext` 这个模块对象**合成**出来，
+        让它的 `__path__` 指向桥接模块所在的目录。
+
+    Returns
+    -------
+    str | None
+        实际生效的桥接模块目录（便于日志里写清楚用的是哪种布局）。
+
+    ★ 本函数**只改 sys.path / sys.modules**，不改任何文件。
+    """
+    global _BRIDGE_PKG_DIR
+    ext_dir = os.path.join(ROOT, "ext")
+    # ① 扁平布局：`ext/` 本身就是完整的包（有 utf8_io.py）
+    if os.path.isfile(os.path.join(ext_dir, "utf8_io.py")):
+        _BRIDGE_PKG_DIR = ext_dir
+        return ext_dir
+    # ② 包化布局：桥接模块在 `ext/bridge/`（客户包里是这一种）
+    pkg_dir = os.path.join(ext_dir, "bridge")
+    if os.path.isfile(os.path.join(pkg_dir, "utf8_io.py")):
+        # ★ 合成 `ext` 包：`__path__` 指向 `ext/bridge`
+        #   ⇒ `ext.utf8_io` / `ext.app_root` / `ext.version` 全部可解析；
+        #   ⇒ 同时把 `ext/bridge` 放进 `__path__` 的兜底位置，
+        #     保证 `ext.bridge`（子包）也能被 import（App 打包侧的
+        #     `ext/bridge/__main__.py` 依赖它跑 `python -m ext.bridge`）。
+        try:
+            import types
+            _ext = types.ModuleType("ext")
+            _ext.__path__ = [pkg_dir, ext_dir]
+            _ext.__package__ = "ext"
+            sys.modules["ext"] = _ext
+        except Exception:
+            pass
+        if pkg_dir not in sys.path:
+            sys.path.insert(0, pkg_dir)
+        _BRIDGE_PKG_DIR = pkg_dir
+        return pkg_dir
+    return None
+
+
+_BOOTSTRAP_LAYOUT = _bootstrap_bridge_layout()
+
 # ★★ EXT-017①：启动器自身也必须 UTF-8 安全。
 #   本机中文 Windows 控制台代码页 = gb2312 ⇒ Python 的 stdout 是 GBK
 #   ⇒ 启动器里任何中文/符号输出都可能抛 UnicodeEncodeError。
@@ -108,7 +192,36 @@ try:
 except Exception:
     pass
 
-from ext.utf8_io import configure_process_env, safe_print  # noqa: E402
+try:
+    from ext.utf8_io import configure_process_env, safe_print  # noqa: E402
+except Exception as _e:   # pragma: no cover —— 桥接模块缺失时的兜底
+    # ★ 绝不静默：写文件日志 + 弹 MessageBox（用户一定看得到），
+    #   而不是双击后「什么都没发生」。
+    _msg = ("桥接模块（ext.utf8_io）无法导入：%s\n\n"
+            "已尝试的布局：\n"
+            "  ① 扁平：%s\n"
+            "  ② 包化：%s\n\n"
+            "这说明 EXT 桥接代码没有随包安装，请重新安装/更新该包。"
+            % (_e,
+               os.path.join(ROOT, "ext", "utf8_io.py"),
+               os.path.join(ROOT, "ext", "bridge", "utf8_io.py")))
+    try:
+        _logdir = os.path.join(os.environ.get("LOCALAPPDATA",
+                                              os.path.expanduser("~")),
+                               "LiveDubEXT")
+        os.makedirs(_logdir, exist_ok=True)
+        with open(os.path.join(_logdir, "bridge.log"), "a",
+                  encoding="utf-8") as _f:
+            _f.write("[%s] %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), _msg))
+    except Exception:
+        pass
+    try:
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(
+            None, _msg, "实时配音桥接", 0x10)
+    except Exception:
+        pass
+    raise
 
 # ── 运行时目录（%LOCALAPPDATA%） ──────────────────────────────────
 APPDATA_DIR = os.path.join(os.environ.get("LOCALAPPDATA",
