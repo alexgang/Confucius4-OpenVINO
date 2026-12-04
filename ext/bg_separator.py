@@ -28,6 +28,7 @@ import numpy as np
 SR_IN = 48000          # uplink / player rate
 SR_MODEL = 44100       # htdemucs rate
 SR_SPK = 16000         # speaker / clone paths
+SR_VOC_HI = 24000      # G-093: clone references (the TTS speaker encoder works at 24 kHz, mel up to 12 kHz)
 SEG = 343980           # int(7.8 * 44100): htdemucs training segment (the IR is static at this length)
 NFFT = 4096
 HOP = NFFT // 4
@@ -227,14 +228,17 @@ class StreamingSeparator:
 
     on_bg(t_start_sec, pcm_s16_interleaved_bytes, n_frames)     — contiguous, non-overlapping blocks
     on_vocals(t_start_sec, float32_16k_mono)                     — contiguous
+    on_vocals_hi(t_start_sec, float32_24k_mono)                  — contiguous (G-093, optional)
     """
 
     BLOCK_OUT_SEC = 1.0      # split emitted background into ~1 s messages
 
     def __init__(self, on_bg: Callable, on_vocals: Optional[Callable] = None, *,
-                 model_path: Optional[str] = None, device: Optional[str] = None):
+                 model_path: Optional[str] = None, device: Optional[str] = None,
+                 on_vocals_hi: Optional[Callable] = None):
         self.on_bg = on_bg
         self.on_vocals = on_vocals
+        self.on_vocals_hi = on_vocals_hi
         self.model_path = model_path or default_model_path()
         self.device = (device or os.environ.get("EXT_BG_DEVICE") or "GPU.0").strip()
         self.state = "starting"
@@ -327,6 +331,7 @@ class StreamingSeparator:
         rs_in = BlockResampler(SR_IN, SR_MODEL, 2, block_in=4800)      # 100 ms -> 4410
         rs_out = BlockResampler(SR_MODEL, SR_IN, 2, block_in=4410)     # back to the player rate
         rs_voc = BlockResampler(SR_MODEL, SR_SPK, 1, block_in=4410)    # 4410 -> 1600
+        rs_voc_hi = BlockResampler(SR_MODEL, SR_VOC_HI, 1, block_in=4410) if self.on_vocals_hi else None  # -> 2400
         mix = np.zeros((2, 0), np.float32)       # 44.1 kHz input not yet fully consumed
         mix_base = 0                             # 44.1 kHz index of mix[:, 0]
         acc = np.zeros((4, 2, 0), np.float32)    # weighted source sum for the not-yet-final region
@@ -338,6 +343,7 @@ class StreamingSeparator:
         out48 = np.zeros((2, 0), np.float32)
         out48_t = 0                               # 48 kHz index of out48[:, 0]
         voc_t = 0
+        voc_hi_t = 0
         final = False
 
         def emit_bg(force: bool = False):
@@ -358,7 +364,7 @@ class StreamingSeparator:
 
         def finalize(upto: int):
             """Sources for 44.1 kHz [acc_base, upto) are final: divide by weights, route outputs."""
-            nonlocal acc, wsum, acc_base, out48, voc_t
+            nonlocal acc, wsum, acc_base, out48, voc_t, voc_hi_t
             n = upto - acc_base
             if n <= 0:
                 return
@@ -376,6 +382,14 @@ class StreamingSeparator:
                     except Exception as e:
                         _log(f"on_vocals failed: {e}")
                     voc_t += v16.shape[1]
+            if rs_voc_hi is not None:
+                v24 = rs_voc_hi.push(src[3].mean(0, keepdims=True))
+                if v24.shape[1]:
+                    try:
+                        self.on_vocals_hi(voc_hi_t / SR_VOC_HI + self._origin / SR_IN, v24[0])
+                    except Exception as e:
+                        _log(f"on_vocals_hi failed: {e}")
+                    voc_hi_t += v24.shape[1]
             emit_bg()
 
         while not self._stop.is_set():

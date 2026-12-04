@@ -16,6 +16,9 @@ import wave
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# G-093: the synthetic voices here are continuous tones (no pauses => no measurable floor/SNR); the
+#   reference floor/SNR gate is tested in test_ext0430_g093_clone_ref.py, not here
+os.environ["EXT_CLONE_REF_GATE"] = "0"
 sys.path.insert(0, ROOT)
 from ext import clone_voice as CV  # noqa: E402
 

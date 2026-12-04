@@ -11,10 +11,13 @@ from __future__ import annotations
 
 import os
 import threading
+import time
 import wave
 from typing import Optional
 
 import numpy as np
+
+from . import clone_ref_quality as RQ
 
 SR = 16000
 KEEP_S = 90.0
@@ -39,6 +42,19 @@ ANCHOR_SEC_PER_CHAR = (0.17, 0.32)      # natural Chinese speaking rate (rejects
 SELF_REF_MIN_S = 1.5   # sentence-own-audio x-vector clone (before the speaker has a voice)
 SELF_REF_MIN_VOICED_S = 1.5   # v0.4.17: was 1.0 - user 11-17 run: self_0 (3.5 s, ~1.2 s voiced, mostly music/noise,
                               #   cos 0.12 to the real speaker) became the voice for every sentence
+
+
+def _resample(x, sr_in: int, sr_out: int):
+    if sr_in == sr_out:
+        return np.asarray(x, dtype=np.float32)
+    try:
+        from math import gcd
+        from scipy.signal import resample_poly
+        g = gcd(int(sr_in), int(sr_out))
+        return resample_poly(x, int(sr_out) // g, int(sr_in) // g).astype(np.float32)
+    except Exception:
+        n = int(round(len(x) * sr_out / float(sr_in)))
+        return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
 
 
 def voiced_seconds(pcm, sr: int = SR) -> float:
@@ -217,12 +233,15 @@ class CloneVoices:
         self.dir = os.path.join(os.environ.get("LOCALAPPDATA", "."),
                                 "LiveDubEXT", "clone_voices")
         os.makedirs(self.dir, exist_ok=True)
-        for _f in os.listdir(self.dir):            # references are per session
-            try:
-                os.remove(os.path.join(self.dir, _f))
-            except OSError:
-                pass
+        self._log = on_log
+        self._reasons = {}
+        # G-093 (G-101 3): no longer wipe everything at session start - a page reload / bridge reconnect
+        #   lost the clean voices it had just built. Only stale (> EXT_CLONE_REF_KEEP_MIN), legacy 16 kHz or
+        #   gate-failing references are removed; the rest come back as known voices (prev_*.wav).
+        self._prune_old_refs()
         self.n_reg = 0
+        self._vocals_fn = None         # G-093: bridge.vocals_slice (separated vocals) when bg-keep is on
+        self.ref_log = []              # G-093: quality of every reference considered (floor / SNR / gain)
         try:
             self.br.ensure_started()
         except Exception as e:
@@ -328,9 +347,124 @@ class CloneVoices:
             if float(r.get("spk_conf") or 0) < 0.5 or cover < 0.7 or not (
                     1.5 <= dur <= (REF_MAX_S if CLONE_ICL else XV_MAX_S)):
                 return
+            # G-093: a noisy sentence never becomes (part of) a reference - wait for a cleaner one
+            if not self._ref_gate(item[0], "sentence", "%s/%d" % (r["spk"], seg)):
+                return
             self._cands.setdefault(r["spk"], []).append((seg, dur, item[0], item[1].strip()))
         except Exception as e:
             self._log("[spk] 参考句记录失败：%s" % e)
+
+    # ── G-093: reference quality ─────────────────────────────────────────────
+    def set_vocals_source(self, fn, fn_hi=None, sr_hi: int = 24000) -> None:
+        """fn(t0, t1) -> separated vocals (16 kHz float32) or None; fn_hi the same at sr_hi (24 kHz).
+        References are written from the high-rate vocals when they are there (the TTS speaker encoder
+        works on a 24 kHz mel up to 12 kHz; a 16 kHz reference has nothing above 8 kHz)."""
+        self._vocals_fn = fn
+        self._vocals_hi_fn = fn_hi
+        self._sr_hi = int(sr_hi)
+
+    def _hi_for(self, spans):
+        """(high-rate vocals for these spans with 0.2 s gaps, sr) or None if any part is missing."""
+        fn = self.__dict__.get("_vocals_hi_fn")
+        if fn is None or not spans or any(sp is None for sp in spans):
+            return None
+        sr = self.__dict__.get("_sr_hi", 24000)
+        parts = []
+        for sp in spans:
+            try:
+                x = fn(sp[0], sp[1])
+            except Exception:
+                x = None
+            if x is None:
+                return None
+            parts.append(np.asarray(x, dtype=np.float32).reshape(-1))
+        gap = np.zeros(int(0.2 * sr), dtype=np.float32)
+        return np.concatenate([y for x in parts for y in (x, gap)])[:-gap.size], sr
+
+    def _prune_old_refs(self) -> None:
+        """Session start: keep clean 24 kHz references younger than EXT_CLONE_REF_KEEP_MIN (renamed prev_*,
+        offered as known voices to the guard), delete everything else."""
+        keep_s = 60.0 * RQ.keep_min()
+        now = time.time()
+        kept = []
+        for f in sorted(os.listdir(self.dir), key=lambda f: os.path.getmtime(os.path.join(self.dir, f))):
+            p = os.path.join(self.dir, f)
+            if not f.endswith(".wav"):
+                continue
+            ok = False
+            try:
+                if keep_s > 0 and now - os.path.getmtime(p) <= keep_s:
+                    with wave.open(p, "rb") as w:
+                        sr = w.getframerate()
+                        x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768.0
+                    ok = sr >= 24000 and RQ.is_clean(RQ.ref_stats(x, sr))
+            except Exception:
+                ok = False
+            if not ok:
+                for q in (p, p + ".txt"):
+                    try:
+                        os.remove(q)
+                    except OSError:
+                        pass
+                continue
+            q = p if f.startswith("prev_") else os.path.join(self.dir, "prev_" + f)
+            try:
+                if q != p:
+                    os.replace(p, q)
+                    if os.path.exists(p + ".txt"):
+                        os.replace(p + ".txt", q + ".txt")
+                kept.append(q)
+            except OSError:
+                pass
+        for f in os.listdir(self.dir):                # transcripts without their wav
+            if f.endswith(".txt") and not os.path.exists(os.path.join(self.dir, f[:-4])):
+                try:
+                    os.remove(os.path.join(self.dir, f))
+                except OSError:
+                    pass
+        for q in kept[:-GUARD_MAX_VOICES] if len(kept) > GUARD_MAX_VOICES else []:
+            try:
+                os.remove(q)
+            except OSError:
+                pass
+        self._guard_voices = kept[-GUARD_MAX_VOICES:]
+        self._reasons["ref_kept_prev"] = len(self._guard_voices)
+        if self._guard_voices:
+            self._log("[spk] 保留上次会话的合格参考 %d 个（%.0f 分钟内、24 kHz、过 SNR 门槛）：%s" % (
+                len(self._guard_voices), keep_s / 60.0,
+                ", ".join(os.path.basename(k) for k in self._guard_voices)))
+
+    def _ref_gate(self, pcm, kind: str, who: str, sr: int = SR) -> bool:
+        """Relative SNR (optional floor) gate for a would-be reference. Logs and counts every decision."""
+        st = RQ.ref_stats(pcm, sr)
+        ok = RQ.is_clean(st)
+        log = self.__dict__.setdefault("ref_log", [])
+        log.append(dict(kind=kind, who=who, ok=bool(ok), **(st or {})))
+        if len(log) > 2000:
+            del log[:1000]
+        r = self.__dict__.setdefault("_reasons", {})
+        k = "ref_clean" if ok else "ref_noisy"
+        r[k] = r.get(k, 0) + 1
+        if not ok:
+            self._log("[spk] 参考不登记（%s %s）：%s" % (kind, who, RQ.why_noisy(st)))
+        return ok
+
+    def _write_ref(self, path, pcm, kind: str, who: str, sr: int = SR) -> dict:
+        """Normalise (G-093) and write a mono reference wav (16 kHz, or 24 kHz from the vocals)."""
+        x = np.asarray(pcm, dtype=np.float32).reshape(-1)
+        st = RQ.ref_stats(x, sr)
+        y, g = RQ.normalize(x, sr, st)
+        with wave.open(path, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(int(sr))
+            w.writeframes((np.clip(y, -1, 1) * 32767).astype("<i2").tobytes())
+        st = dict(st or {}, gain=g)
+        r = self.__dict__.setdefault("_reasons", {})
+        r["ref_written"] = r.get("ref_written", 0) + 1
+        k = "ref_%dk" % (int(sr) // 1000)
+        r[k] = r.get(k, 0) + 1
+        self._log("[spk] 参考质量 %s %s：底噪 %s dBFS、SNR %s dB、语音电平 %s dBFS、增益 %+.1f dB、%d Hz => %s" % (
+            kind, who, st.get("floor"), st.get("snr"), st.get("active"), g, int(sr), os.path.basename(path)))
+        return st
 
     def _register_sentences(self) -> None:
         """11-08 test 6: reference = whole clean sentences + their transcript (ICL clone).
@@ -369,9 +503,11 @@ class CloneVoices:
             refined = spk in self.paths
             self.n_reg += 1
             path = os.path.join(self.dir, "%s_%d.wav" % (spk, self.n_reg))
-            with wave.open(path, "wb") as w:
-                w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-                w.writeframes((np.clip(pcm, -1, 1) * 32767).astype("<i2").tobytes())
+            _hi = self._hi_for([self._span.get(c[0]) for c in pick])
+            if _hi is not None:
+                self._write_ref(path, _hi[0], "register", spk, sr=_hi[1])
+            else:
+                self._write_ref(path, pcm, "register", spk)
             if CLONE_ICL:
                 with open(path + ".txt", "w", encoding="utf-8") as f:
                     f.write(text)
@@ -457,11 +593,11 @@ class CloneVoices:
             pcm = self.br.pcm_for_ranges(rngs, keep=buf, max_s=10.0, keep_t0=t0)
             if pcm is None or pcm.size < int(self.sv.MIN_S * SR):
                 continue
+            if not self._ref_gate(pcm, "interim", spk):
+                continue
             self.n_reg += 1
             path = os.path.join(self.dir, "%s_%d.wav" % (spk, self.n_reg))
-            with wave.open(path, "wb") as w:
-                w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-                w.writeframes((np.clip(pcm, -1, 1) * 32767).astype("<i2").tobytes())
+            self._write_ref(path, pcm, "interim", spk)
             a, b = rngs[0]
             self.tab.mark_registered(spk, a, b)
             self.tab.mark_embedded(spk, refined=False)
@@ -647,8 +783,8 @@ class CloneVoices:
                     sr = w.getframerate()
             except Exception:
                 return None
-            if sr != SR:
-                return None
+            if sr != SR:                    # G-093: 24 kHz references => the 16 kHz speaker encoder
+                x = _resample(x, sr, SR)
             for k in [k for k in cache if k[0] == path]:
                 del cache[k]
             e = self._embed(x)
@@ -753,7 +889,16 @@ class CloneVoices:
         with self._lock:
             buf, t0 = self._buf, self._buf_t0
         pcm = None
-        if span:
+        # G-093: the separated vocals first (at TTS time the clone queue may not have them yet and
+        #   _seg_pcm still holds the original mix with music / noise)
+        if span and self.__dict__.get("_vocals_fn") is not None:
+            try:
+                pcm = self._vocals_fn(span[0], span[1])
+            except Exception:
+                pcm = None
+            if pcm is not None:
+                pcm = np.asarray(pcm, dtype=np.float32).reshape(-1)
+        if pcm is None and span:
             i0 = int((span[0] - t0) * SR); i1 = int((span[1] - t0) * SR)
             if 0 <= i0 < i1 <= buf.size:
                 pcm = buf[i0:i1]
@@ -770,10 +915,18 @@ class CloneVoices:
         if pcm.size > int(8.0 * SR):
             m = (pcm.size - int(8.0 * SR)) // 2
             pcm = pcm[m:m + int(8.0 * SR)]
+        sr = SR
+        _hi = self._hi_for([span]) if span else None
+        if _hi is not None:
+            pcm, sr = _hi
+            if pcm.size > int(8.0 * sr):
+                m = (pcm.size - int(8.0 * sr)) // 2
+                pcm = pcm[m:m + int(8.0 * sr)]
+        if not self._ref_gate(pcm, "self", str(seg), sr=sr):
+            self._reasons["self_ref_noisy"] = self._reasons.get("self_ref_noisy", 0) + 1
+            return None
         path = os.path.join(self.dir, "self_%d.wav" % seg)
-        with wave.open(path, "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-            w.writeframes((np.clip(pcm, -1, 1) * 32767).astype("<i2").tobytes())
+        self._write_ref(path, pcm, "self", str(seg), sr=sr)
         q = self.__dict__.setdefault("_self_files", [])
         q.append(path)
         while len(q) > 30:
