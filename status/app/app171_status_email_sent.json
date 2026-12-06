@@ -1,0 +1,21 @@
+{
+  "script": "app171_verify_sent_email.py",
+  "message_id": "msg_Le3DNfIcs6U3HVmOrUG0PzazBDH_lg0fhhfk4OKKrOFHtA",
+  "sent_at": "2026-12-06T12:14:20Z",
+  "body_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\status\\app\\STATUS_APP_sec292_293_email_body_20261206.txt",
+  "sent_html": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\status\\app\\app171_status_email_sent.html",
+  "sha256_body_on_disk": "f259095fd7d5bf8a815b985cba88e5916b827b2f1ba177f8d8673e893866d963",
+  "sha256_sent_normalized": "f259095fd7d5bf8a815b985cba88e5916b827b2f1ba177f8d8673e893866d963",
+  "body_equivalent": true,
+  "bytes_identical": false,
+  "marks": {
+    "head": true,
+    "mid": true,
+    "tail": true
+  },
+  "marks_all_present": true,
+  "counter_evidence_detects_broken": true,
+  "n_chars_disk": 2555,
+  "n_chars_sent_normalized": 2555,
+  "ok": true
+}
