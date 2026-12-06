@@ -2387,8 +2387,8 @@ python scripts/p2_quantize.py --model decoder --int4 --asym --backup-asym \
 | **int4_sym_chan** | 82/504 | **16.27%** | 28.77% | 20 | 0 | 0.0815 | 0.0500 | 2（复读段 20） |
 
 **文本样例（原始字段 `transcript`）**：
-* int8：`"But we're making good progress. Just last week, we powered on our. Our."`
-* int4_asymg128：`"But we are making good progress. Just last week, we powered on our. Our. Our."`
+* int8：`"〔会议片段已移除〕. Our."`
+* int4_asymg128：`"But we are 〔会议片段已移除〕. Our. Our."`
   ⇒ **正常英文**，与 INT8 几乎逐词一致
 * int4_sym_chan：`"â颈âчь蹄nisnistrasnisurenisnisurenisnisurenisnisuris…"` ⇒ **崩坏**
 
@@ -3411,7 +3411,7 @@ INT4 **11.57%**，Δ **+0.63pp**，CI **[+0.16, +1.10]**，重采样 5000 次，
 
 ⇒ ★★ **`prompt_echo_detected` 三格全为 `false`** ⇒ §20 记录的「NPU 上复读 prompt」症状
 （输出把整段 prompt 原样念一遍）在**新图**上**没有出现**；三格 seg01 都是
-`But we're making good progress. Just last week, we powered on our.`（正文）而非 prompt。
+`〔会议片段已移除〕.`（正文）而非 prompt。
 ⇒ 加上 §24 已验证「NPUW 支持双端口 + 编译成功 + 无 NaN」⇒ **§20 的 NPU BLOCKED 解除**。
 ⚠️ 但**质量仍未验**：`latin_ratio` 只有 0.958（含标点/数字），**WER 仍空缺** ⇒ 只能说到「文本正常、无复读」，不能说「NPU 质量达标」。
 

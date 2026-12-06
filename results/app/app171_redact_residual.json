@@ -1,0 +1,10 @@
+{
+ "suite": "APP-171 s3 residual redaction (hook-wordlist criterion)",
+ "path": "status/CORRECTIONS.md",
+ "line": 212,
+ "n_repl": 1,
+ "bytes_before": 262825,
+ "bytes_after": 262817,
+ "span_len": 35,
+ "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\CORRECTIONS.md"
+}

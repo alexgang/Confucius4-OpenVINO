@@ -209,7 +209,7 @@ C-007 结果确认：GPU.0 和 CPU 上 with-past 与 no-past 的 19 个 token �
 **reviewer 判定结果**（`spe_61min_transcript.txt` 对比 MiniMax 云端 asr-1.0 baseline）：
 - 整体 WER **58.3%**（S=3785 / D=1977 / I=629），hyp 9,616 词，ref 10,964 词。判定线是 ≤12%，**不达标**。
 - 226 段中 **30 段（13%）出现重复循环**，例如 600-660 s 附近输出 `really really really …` 几十遍、`how we like the way we like the way …`。
-- **32 段（14%）丢字**，输出词数不到 baseline 的 60%（如 1200 s 段的开头 “We have to continue to support that…” 丢失）。
+- **32 段（14%）丢字**，输出词数不到 baseline 的 60%（如 1200 s 段的开头 “〔会议片段已移除〕…” 丢失）。
 - 去掉这两类后，剩下 165 个“干净”段的 WER 中位数仍是 **51.7%**，所以是系统性问题；另有专有名词替换，例如 agentic → quantum，Crescent Island 段整段乱码。
 - RTF：P50 0.587 / P95 0.699 / 最大 1.126（性能本身 OK）。
 
@@ -407,7 +407,7 @@ Qwen3-ASR-1.7B 的英文能力远好于这个水平，之前的 parity 只在 6.
 ## C-030 [BLOCKING] 2026-10-12 10:35 — 检查点决策：顺序 E → B → A（不是 C）；先做逐 chunk 追踪，n4 的单次对比不足以归因
 **对 4 路结果的判断**：数据显示的是**系统脆弱**，而不是两个干净的“因素”：seg38 的 a=0，c、d 两种扰动反而都变坏（17/18）；seg213 三路都坏；seg39 c 变坏、d 变好。greedy 解码对微小数值扰动很敏感，**任何**扰动都会让一些段的循环消失、另一些段冒出循环。所以单次 n4 计数不能用来归因“INT8 是因素”。真正的问题是：**OV 流式在“重说已确认的内容”这件事上很脆弱，而 audio.cpp 不会**（它每个 chunk 的 stream.text 严格单调增长）。
 
-重复的形态本身就是线索：`…but I think **that's a good question, but I think** …`、`…schedule **for client. So that's in work … schedule** around that` —— 模型在**重新转写 prefix 里已经有的内容**。这通常意味着**送进去的 prefix 和音频的对齐有问题**：prefix 比实际已识别的位置更早（回滚多了，或用了旧的文本），或者 prefix 里有重复。
+重复的形态本身就是线索：`…but I think **〔会议片段已移除〕** …`、`…schedule **for client. So that's in work … schedule** around that` —— 模型在**重新转写 prefix 里已经有的内容**。这通常意味着**送进去的 prefix 和音频的对齐有问题**：prefix 比实际已识别的位置更早（回滚多了，或用了旧的文本），或者 prefix 里有重复。
 
 **执行顺序**：
 1. **E（先做，必须）逐 chunk 追踪**：对 seg172 [2812-2828] 和 seg38，记录 OV a 路每个 chunk 的：送入的 prefix 字符串（rollback 之后）、prefix token 数、生成的 gen_text、raw_decoded、fixed_text；与 `c029_audiocpp_seg172.log` 里 audio.cpp 每个 chunk 的 raw_decoded / fixed_text 逐 chunk 对齐，找到**第一次出现“gen_text 重复 prefix 里已有内容”的 chunk**，贴出该 chunk 前后各 2 个 chunk 的完整记录。重点核对与 r2t2 源码（r2t2_asr.py 302-578）是否一致：
@@ -515,7 +515,7 @@ reviewer 读了 `window_encoder_backend.py`、`streaming_asr.py` 和 `backends.p
 **reviewer 判定**（`spe_61min_transcript.txt` 09:45 版，对比 MiniMax）：WER **18.21%**，S=**335** / D=**152** / I=**1510**，重复 4-gram **991**，51 段 rep≥5。RTF P50 0.576 / P95 0.646 / max 0.956（性能达标）。
 - 对比 cache 修复版（18.32%，S=351/D=159/I=1499）和窗口版（S=771）：**全局 encoder 把替换错误降到了正常水平，但插入一点没变** → encoder 这一层已经解决，剩下的是**另一个独立的根因**。
 - 现象有两类（各举一例，请都用来测）：
-  - **整句重放**：seg 67 [1086-1102]：`…but then where these new businesses are going to be expecting us to deliver. So we thought we'd share…`（约 40 个词重新出现一遍）；seg 163 [2657-2676]、seg 161 [2622-2640] 同类。
+  - **整句重放**：seg 67 [1086-1102]：`…〔会议片段已移除〕…`（约 40 个词重新出现一遍）；seg 163 [2657-2676]、seg 161 [2622-2640] 同类。
   - **短语循环**：seg 118 [1925-1940]：`[REDACTED]` ×约 20。
 - 同一个 OV INT8 decoder 在 hybrid **离线**（一次解码，无 prefix）时这些段都很干净；CUDA 流式（Q8_0）和 torch 流式（C-019 #5）也干净。所以问题只出在 **OV decoder + 带 prefix 的流式**。
 

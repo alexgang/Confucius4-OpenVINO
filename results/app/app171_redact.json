@@ -1,0 +1,197 @@
+{
+ "suite": "APP-171 s2 B-class in-place redaction (span level, v2)",
+ "placeholder": "〔会议片段已移除〕",
+ "apply": true,
+ "files": [
+  {
+   "path": "status/STATUS_ARCHIVE_2026-10.md",
+   "n_repl": 12,
+   "bytes_before": 160462,
+   "bytes_after": 160184,
+   "spans": [
+    {
+     "line": 525,
+     "span_len": 49
+    },
+    {
+     "line": 526,
+     "span_len": 51
+    },
+    {
+     "line": 531,
+     "span_len": 72
+    },
+    {
+     "line": 664,
+     "span_len": 39
+    },
+    {
+     "line": 665,
+     "span_len": 54
+    },
+    {
+     "line": 666,
+     "span_len": 35
+    },
+    {
+     "line": 667,
+     "span_len": 43
+    },
+    {
+     "line": 677,
+     "span_len": 35
+    },
+    {
+     "line": 691,
+     "span_len": 32
+    },
+    {
+     "line": 864,
+     "span_len": 95
+    },
+    {
+     "line": 866,
+     "span_len": 55
+    },
+    {
+     "line": 1067,
+     "span_len": 42
+    }
+   ],
+   "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\STATUS_ARCHIVE_2026-10.md"
+  },
+  {
+   "path": "status/status_history.md",
+   "n_repl": 6,
+   "bytes_before": 81907,
+   "bytes_after": 81807,
+   "spans": [
+    {
+     "line": 659,
+     "span_len": 40
+    },
+    {
+     "line": 660,
+     "span_len": 48
+    },
+    {
+     "line": 661,
+     "span_len": 48
+    },
+    {
+     "line": 691,
+     "span_len": 49
+    },
+    {
+     "line": 710,
+     "span_len": 35
+    },
+    {
+     "line": 712,
+     "span_len": 42
+    }
+   ],
+   "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\status_history.md"
+  },
+  {
+   "path": "status/archive/STATUS_ASR_upto_20261030.md",
+   "n_repl": 3,
+   "bytes_before": 730987,
+   "bytes_after": 730883,
+   "spans": [
+    {
+     "line": 2390,
+     "span_len": 65
+    },
+    {
+     "line": 2391,
+     "span_len": 55
+    },
+    {
+     "line": 3414,
+     "span_len": 65
+    }
+   ],
+   "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\archive\\STATUS_ASR_upto_20261030.md"
+  },
+  {
+   "path": "c046_loop_guard.py",
+   "n_repl": 3,
+   "bytes_before": 4074,
+   "bytes_after": 3956,
+   "spans": [
+    {
+     "line": 5,
+     "span_len": 62
+    },
+    {
+     "line": 6,
+     "span_len": 81
+    },
+    {
+     "line": 7,
+     "span_len": 56
+    }
+   ],
+   "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\c046_loop_guard.py"
+  },
+  {
+   "path": "status/CORRECTIONS.md",
+   "n_repl": 2,
+   "bytes_before": 262907,
+   "bytes_after": 262825,
+   "spans": [
+    {
+     "line": 410,
+     "span_len": 35
+    },
+    {
+     "line": 518,
+     "span_len": 101
+    }
+   ],
+   "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\CORRECTIONS.md"
+  },
+  {
+   "path": "README.md",
+   "n_repl": 1,
+   "bytes_before": 46500,
+   "bytes_after": 46478,
+   "spans": [
+    {
+     "line": 577,
+     "span_len": 49
+    }
+   ],
+   "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\README.md"
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_closed_upto_20261030.md",
+   "n_repl": 1,
+   "bytes_before": 126835,
+   "bytes_after": 126803,
+   "spans": [
+    {
+     "line": 250,
+     "span_len": 59
+    }
+   ],
+   "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\archive\\CORRECTIONS_APP_closed_upto_20261030.md"
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_full_before_compress_20261030.md",
+   "n_repl": 1,
+   "bytes_before": 119532,
+   "bytes_after": 119500,
+   "spans": [
+    {
+     "line": 166,
+     "span_len": 59
+    }
+   ],
+   "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\archive\\CORRECTIONS_APP_full_before_compress_20261030.md"
+  }
+ ],
+ "total_repl": 29,
+ "n_files_changed": 8
+}

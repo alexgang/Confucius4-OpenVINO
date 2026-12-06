@@ -65,14 +65,25 @@ BLOCK_CASES = [
     ('results/app/per_sentence_eval.json', '文件名形态 per_sentence_*.json'),
     ('results/app/utterances.md', '文件名形态 utterances.md'),
     ('results/app/mt_out_result.json', '文件名形态 mt_out_*.json'),
+    # 🔴🔴🔳 **APP-170 §2 新增正组**：results/** 下**名字看不出是转写**的文件
+    #   （旧黑名单口径会放行 ⇒ 正是 reviewer 点名的真缺陷）
+    #   例：results/app/app270_verify_v27_evidence.json（含会议片段译文）
+    ('results/app/app270_verify_v27_evidence.json',
+     'APP-170 §2：名字看不出是转写但含会议译文 ⇒ 默认拦'),
+    ('results/app/some_report.md', 'APP-170 §2：results/ 下的 .md 默认拦'),
+    ('results/app/notes.txt', 'APP-170 §2：results/ 下的 .txt 默认拦'),
+    ('results/app/app270_summary.md',
+     'APP-170 §2：纯汇总 md（名字不含转写关键词）同样默认拦'),
 ]
 
 # ── 反组：结论类小文件（应放行）─────────────────────────────────────
+# 🔴🔴🔳 **APP-170 §2 已改口径**（reviewer 2026-12-04）：
+#   「现在的路径闸是黑名单。results/** 下名字看不出是转写的 .json/.md 会被直接放行
+#     ……改成：**results/** 默认拦截，结论类小文件走**白名单**。」
+#   ⇒ 本组原先的 4 条「results/ 下的结论文件应当放行」**已被新规则推翻**
+#     （results/** 下 .json/.md/.txt 现在**默认拦**，只有白名单且 ≤ 大小上限才放行）。
+#   ⇒ 保留的放行组只剩 **results/ 之外**的路径（status/ live_caption/ …）。
 ALLOW_CASES = [
-    ('results/app/app270_build_v27_evidence.json', '结论证据 json'),
-    ('results/app/app270_status_section.md', 'STATUS 段 md'),
-    ('results/app/app270_gate_report.json', '闸门报告 json'),
-    ('results/app/app270_summary.md', '纯汇总 md（名字不含转写关键词）'),
     ('status/app/STATUS_APP.md', 'status/ 不在 results/ 下'),
     ('live_caption/tts_engine.py', 'live_caption/ 不在 results/ 下'),
 ]
@@ -115,18 +126,24 @@ def main():
     forged2 = 'results/app/app270_out/summary.json'
     v2 = G.path_violation(forged2, size=1024)
     check('反证②：结论文件挪进 _out/ ⇒ 必须被拦', v2 is not None, 'v=%r' % v2)
-    #   ③ 改坏被检规则本身（把 `_RESULTS_RAW_NAME_RE` 换成不匹配的）
+    #   ③ 改坏被检规则本身（把**默认拦截**的口径拆掉）
     #      ⇒ 判据应**失效**（= 判据确实在起作用，不是恒通过）
-    old = G._RESULTS_RAW_NAME_RE
+    #   🔴🔴🔳 APP-170 §2：results/** 默认拦截是**新口径**⇒ 反证要拆的是
+    #      「results/ 前缀 ⇒ 直接拦」这一步，**不是**旧的 `_RESULTS_RAW_NAME_RE`
+    #      （旧文件名判据在新口径下已不是拦截依据 ⇒ 拿它做反证＝假反证）。
+    old_dir_re = getattr(G, '_RESULTS_RAW_DIR_RE', None)
+    old_res = G.results_raw_violation
     try:
-        G._RESULTS_RAW_NAME_RE = __import__('re').compile(r'(?!x)x')
-        v3 = G.path_violation('results/app/transcript.json')
-        check('反证③：改坏文件名判据 ⇒ 该用例不再被拦（证明判据在起作用）',
+        G.results_raw_violation = lambda path, size=None: None
+        v3 = G.path_violation('results/app/app270_verify_v27_evidence.json')
+        check('反证③：拆掉 results/ 默认拦截 ⇒ 该用例不再被拦（证明判据在起作用）',
               v3 is None, 'v=%r' % v3)
     finally:
-        G._RESULTS_RAW_NAME_RE = old
+        G.results_raw_violation = old_res
+        if old_dir_re is not None:
+            G._RESULTS_RAW_DIR_RE = old_dir_re
 
-    n_pass = 13 + len(ALLOW_CASES) + 2 * len(wl) + 3
+    n_pass = 13 + len(BLOCK_CASES) + len(ALLOW_CASES) + 2 * len(wl) + 3
     print('[APP-169 §4] 通过 %d 项 / 失败 %d 项（共 %d 项）'
           % (n_pass - len(FAILS), len(FAILS), n_pass))
     if FAILS:

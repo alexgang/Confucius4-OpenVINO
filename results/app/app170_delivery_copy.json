@@ -1,0 +1,46 @@
+{
+ "suite": "APP-170 s4 delivery copy cleanup",
+ "at": "2026-12-06 19:33:21",
+ "src": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7",
+ "dst": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7_delivery",
+ "stage": "verify",
+ "verify": {
+  "n_files": 41784,
+  "bytes": 24960637649,
+  "excluded_leftovers": [],
+  "excluded_ok": true,
+  "pyvenv": {
+   "home_ok": true,
+   "executable_ok": true,
+   "command_ok": true,
+   "no_specialmvp": true,
+   "text": "home = .\\python\ninclude-system-site-packages = false\nversion = 3.12.10\nexecutable = .\\python\\python.exe\ncommand = .\\python\\python.exe -m venv .\\cuda_env\n"
+  },
+  "pyvenv_ok": true,
+  "readme": {
+   "README_zh.md": {
+    "n_app_refs": 0,
+    "has_int4_mt2_claim": false,
+    "sha256": "596d7351f634f5ef9aea569309bdf0d545a6967a0e4492b93430156b4d8bebde",
+    "bytes": 60675
+   },
+   "README_en.md": {
+    "n_app_refs": 0,
+    "has_int4_mt2_claim": false,
+    "sha256": "b3bca5fcf1b5a7e3a2d31be8795e5598adc7b89093507cc794e7ff05288990fa",
+    "bytes": 67693
+   }
+  },
+  "readme_ok": true,
+  "start_bridge": {
+   "n_app104_105_refs": 0,
+   "sha256": "092eb538823dce7af4cc6e39d34b1f87c48a497cd619f09d49da449fee8c38de"
+  },
+  "start_bridge_ok": true,
+  "src_untouched": {
+   "n_files": 41789,
+   "bytes": 24960656747
+  }
+ },
+ "ok": true
+}

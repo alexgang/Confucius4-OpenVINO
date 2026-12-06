@@ -2,9 +2,9 @@
 
 背景: C-027 引入的 _detect_any_loop 在正常转写文本上系统性误报。
 实测反例(seg60, 完全正确的离线输出, 60 词):
-    "…that whole story is coming together, getting a lot of interest. We've done a
-     lot of discussions and discovery with customers over the last few weeks. A lot of
-     interest, a lot of interest in it. We just need to prove it exists…"
+    "…〔会议片段已移除〕. We've done a
+     〔会议片段已移除〕
+     interest, 〔会议片段已移除〕…"
   -> _detect_any_loop 在第 103 字符处误报循环, 截断后只剩 18 词, D=45。
 
 缺陷根因: _detect_ngram_loop 只要求 3-gram 在文中出现 >=3 次(位置可不连续),

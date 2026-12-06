@@ -114,6 +114,18 @@ RESULTS_PATH_WHITELIST = {
     # APP-108 §4：查清 SpecialMVP 10 分钟整链「提交 152 / 播完 142 /
     #   丢弃 10」的**原因结论**（统计 + 字段，不是逐句原文）
     'results/app/app552_specialmvp_dropped_sentences.json',
+    # ── APP-171（2026-12-06）：本次清理的**结论类**证据文件 ──────────────
+    #   全部只含「路径 / 类别 / 命中计数 / 行号 / 字节数」，
+    #   **不含会议原句**（已用 hook 自己的词表逐 blob 复核：内容闸 0 命中）。
+    #   ⚠️ 白名单**只豁免路径闸**，**不豁免内容闸** ⇒ 仍受内容闸与大小上限约束。
+    'results/app/app171_guard_scan.json',        # 验收扫描（hook 词表口径）
+    'results/app/app171_redact.json',             # B 类 span 级脱敏记录
+    'results/app/app171_redact_residual.json',    # §3 残留 1 处补脱敏记录
+    'results/app/app171_refcheck_exact.json',     # 精确引用检查
+    'results/app/app171_tests_before.json',       # 提交前单测基线
+    'results/app/app171_tests_after.json',        # 提交后单测
+    'results/app/app171_cli_smoke.json',          # §2 包外 60 s CLI 冒烟
+    'results/app/app170_delivery_copy.json',      # §4 交付副本清理（各阶段）
 }
 #: 白名单条目的**大小上限**（字节）⇒ 「结论类小文件」由代码强制
 _WHITELIST_MAX_BYTES = 64 * 1024

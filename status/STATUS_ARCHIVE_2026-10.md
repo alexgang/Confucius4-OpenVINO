@@ -522,13 +522,13 @@ CUDA 长音频上限 → 已证伪路径 → 已知限制 → 文件索引 → �
 **Path b 替代证据**：
 - Hybrid 离线（torch encoder + 同一个 OV INT8 decoder）= WER 9.07%（C-024 已知）→ encoder 不是根因
 - **audiocpp_cli (CUDA Q8_0) on [2812-2828]**：49 chunks, RTF 0.58, **文本干净**（无"but I think"循环）
-  - audiocpp 末段: "...[REDACTED]... but I think just a few points of clarity. One is"
-  - OV path a:   "...So is it going to be different this time?... but I think **that's a good question, but I think that there are learnings... but I think** just a few points of clarity. One is"
+  - audiocpp 末段: "...[REDACTED]... 〔会议片段已移除〕
+  - OV path a:   "...So is it going to be different this time?... but I think **that's a good question, but I think that there are learnings... 〔会议片段已移除〕
   - 唯一直接差异：`How` → `So`（unfixed_token_num 回滚边界的小错，不算根因）
   - audiocpp per-chunk 文本严格单调增长（见 logs/c029_audiocpp_seg172.log，每 chunk 的 `stream.text` 字段）→ 证明 streaming 本身没问题，问题在 OV encoder + decoder 组合
 
 **最差段 [2812-2828] 三路完整输出**（验证 c/d 是否消除 "I think" 循环）：
-- a: `…That's a good question, but I think **that's a good question, but I think that there are learnings from the past that can be applied. Yeah, that's a good question, but I think** just a few points of clarity…`
+- a: `…That's a good question, but I think **that's a good question, but I think that there are learnings from the past that can be applied. 〔会议片段已移除〕…`
 - c: `…[REDACTED] One is`（a 的循环消失）
 - d: `…[REDACTED] One is`（a 的循环消失）
 
@@ -661,10 +661,10 @@ reviewer 选哪个？C-031 之后无 C-030 B 的可行路径：
 **关键 chunk 20**（audio 12.8s, wall 8.8s — wall 是邻居的 2x）：
 
 ```
-prefix(52w): "...subset of the market. So is it going to be different this time? 
-              Are there learnings from the past that can be applied"
-gen   (25w): "? That's a good question, but I think **that's a good question, 
-              but I think that there are learnings from the past that can be applied.**"
+prefix(52w): "...subset of the market. So 〔会议片段已移除〕
+              〔会议片段已移除〕
+gen   (25w): "? 〔会议片段已移除〕 **that's a good question, 
+              but I think that there are 〔会议片段已移除〕.**"
 ```
 
 - 模型在 chunk 20 一次性生成了 25 个词，包含 "but I think" 循环
@@ -674,7 +674,7 @@ gen   (25w): "? That's a good question, but I think **that's a good question,
 
 **chunk 19**（audio 12.2s）：gen = " that can be applied? Yeah, that's" — **正常**，模型给出了自然延续
 
-**chunk 20**（audio 12.8s）：gen = "...but I think that's a good question, but I think..." — **异常**，模型在 partial chunk 边界突然 hallucinate
+**chunk 20**（audio 12.8s）：gen = "...but I think 〔会议片段已移除〕..." — **异常**，模型在 partial chunk 边界突然 hallucinate
 
 **对比 CUDA**（audiocpp Q8_0 同样 audio 12.8s 位置）："...[REDACTED] [REDACTED]"
 
@@ -688,7 +688,7 @@ gen   (25w): "? That's a good question, but I think **that's a good question,
 chunk 13: gen(8w) " software that provisions that into the client for"  (错位)
 chunk 14: gen(7w) " that into the reference design for client."  (prefix 重复)
 chunk 15: gen(6w) " design for client. So that's in"  (prefix 重复，repeat_n=3)
-chunk 16: gen(8w) ". So that's in work and one of the"  (恢复)
+chunk 16: gen(8w) ". 〔会议片段已移除〕"  (恢复)
 ```
 
 - 同样的模式：partial chunk → model hears unclear audio → falls back to repeating prefix
@@ -861,9 +861,9 @@ CUDA 同样参数做到 7.51% → **流式算法本身无 bug**。OV 流式 23% 
 
 | | 文本 |
 |--|--|
-| **MiniMax** | "...yeah, that's a good question, but **I think just a few points of clarity. One is we actually have a very strong team in China**..." |
+| **MiniMax** | "...yeah, that's a good question, 〔会议片段已移除〕**..." |
 | **CUDA** | "[REDACTED] [REDACTED]" |
-| **OV** | "Intel has a cultural history of coming late to the game... [REDACTED] That's a good question, but **I think, I think, I think, I think, I think, ... (54 次)**" |
+| **OV** | "〔会议片段已移除〕... [REDACTED] That's a good question, but **I think, I think, I think, I think, I think, ... (54 次)**" |
 
 OV 听到了"a good question, but I think" 后，INT8 stateful decoder 在该 KV cache 上进入循环没退出来。CUDA GGUF Q8_0 在同样 prompt 上能正确接"Just a few points of clarity"。
 
@@ -1064,7 +1064,7 @@ OV 听到了"a good question, but I think" 后，INT8 stateful decoder 在该 KV
 **已知 seg 文本对比**（手动核对几个关键 seg）：
 - seg 197 [3198-3215] "Crescent Island" — **OV 漏掉**了 "Crescent Island" 这个专有名词（v1 旧 OV 是乱码，新 OV 是不出现），Hybrid 离线有
 - seg 172 [2812-2827] "How is it going to be different" — OV 漏掉了 "How"（流式 unfixed 边界截断）
-- seg 124 [2025-2042] — OV 出现 "until we get to be very far in front of us" 重复（stream repetition）
+- seg 124 [2025-2042] — OV 出现 "〔会议片段已移除〕" 重复（stream repetition）
 
 这些都是**流式 unfixed 边界问题**，非 encoder 问题。Hybrid 是离线（每段整体生成）所以没这些。
 

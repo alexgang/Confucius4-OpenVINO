@@ -574,7 +574,7 @@ for Streaming Speech Translation》）：
 ```
 改造前：...our 28 core has now | hit qs.        <- 切出孤立片段
         译文：「击打。」（模型把 qs 当拼写错误）
-改造后：...[REDACTED], | big milestone in that our 28 core has now hit qs.
+改造后：...[REDACTED], | 〔会议片段已移除〕
         译文：「我们的28个核心模块已经达到了里程碑。」
 ```
 

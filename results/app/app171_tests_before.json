@@ -1,0 +1,241 @@
+{
+ "suite": "APP-171 s2 full unit test run",
+ "phase": "before",
+ "at": "2026-12-06 19:10:05",
+ "python": "C:\\Users\\Trekker-PTL\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+ "n_total": 29,
+ "n_run": 5,
+ "n_skipped": 24,
+ "n_pass": 3,
+ "n_fail": 2,
+ "skipped": [
+  {
+   "file": "results/app\\test_app015_caption_render.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_app167_first_run_hint.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_app169_sox_path.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_app_clear_reset.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_machine_lock_app.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_pack_lock.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_pkg_translator_fixes.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_render_units_candidate.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_close_gui_quit.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_close_gui_quit_pkg.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_close_leak.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_close_orphan.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_cmp_orig.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_drop_crash.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_drop_crash_pkg.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_error_isolation.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_exit_played.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_exit_played_pkg.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_lifecycle_pkg.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_restart_nop.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_restart_regression.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_stderr.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_stderr_old_behavior.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_stderr_pkg.py",
+   "skipped": "writes_disk"
+  }
+ ],
+ "fail_list": [
+  {
+   "file": "results/app\\test_app130_cp_selfcheck.py",
+   "rc": 1,
+   "tail": "PASS 守卫-转发 get_property\nPASS 守卫-NaN ⇒ 抛 CPNaNError  — n_bad=1\nPASS OVDict-自检（dict 形态）⇒ ok=True  — reason=''\nPASS OVDict-逐键比较 ⇒ 余弦 ≈ 1.0  — cos=0.9999999999999998 desc=''\nPASS OVDict-逐键比较 ⇒ 无报错  — desc=''\nPASS OVDict-NaN ⇒ _find_nonfinite 抓得到  — r='hidden_states 含 NaN'\nPASS OVDict-正常 ⇒ _find_nonfinite 返回 None  — r=None\nPASS OVDict-守卫抓到 NaN ⇒ 抛 CPNaNError\nPASS OVDict-反证：无 NaN ⇒ 不抛异常\n\n==== 31/34 PASS ====\nFAILED:\n  - 搬运-自检通过 ⇒ 返回 True  ret=False\n  - 搬运-自检通过 ⇒ eng.cp_prefill 被替换  type=FakeCM\n  - 自检报告已记录 cp_prefill  report={}"
+  },
+  {
+   "file": "results/app\\test_app169_hook_results_gate.py",
+   "rc": 1,
+   "tail": "  PASS 正：results/app/mt_out_result.json ⇒ 被拦（文件名形态 mt_out_*.json）\n  FAIL 反：results/app/app270_build_v27_evidence.json ⇒ 放行（结论证据 json）  <- path_violation='results/ 下的 .json 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n  FAIL 反：results/app/app270_status_section.md ⇒ 放行（STATUS 段 md）  <- path_violation='results/ 下的 .md 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n  FAIL 反：results/app/app270_gate_report.json ⇒ 放行（闸门报告 json）  <- path_violation='results/ 下的 .json 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n  FAIL 反：results/app/app270_summary.md ⇒ 放行（纯汇总 md（名字不含转写关键词））  <- path_violation='results/ 下的 .md 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n  PASS 反：status/app/STATUS_APP.md ⇒ 放行（status/ 不在 results/ 下）\n  PASS 反：live_caption/tts_engine.py ⇒ 放行（live_caption/ 不在 results/ 下）\n  PASS 白名单非空\n  PASS 白名单小文件放行：results/app/app552_specialmvp_dropped_sentences.json\n  PASS 白名单超上限 ⇒ 失效被拦：results/app/app552_specialmvp_dropped_sentences.json\n  PASS 反证①：白名单文件改名成 transcript_* ⇒ 必须被拦\n  PASS 反证②：结论文件挪进 _out/ ⇒ 必须被拦\n  FAIL 反证③：改坏文件名判据 ⇒ 该用例不再被拦（证明判据在起作用）  <- v='results/ 下的 .json 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n[APP-169 §4] 通过 19 项 / 失败 5 项（共 24 项）\n[FAIL] ['反：results/app/app270_build_v27_evidence.json ⇒ 放行（结论证据 json）', '反：results/app/app270_status_section.md ⇒ 放行（STATUS 段 md）', '反：results/app/app270_gate_report.json ⇒ 放行（闸门报告 json）', '反：results/app/app270_summary.md ⇒ 放行（纯汇总 md（名字不含转写关键词））', '反证③：改坏文件名判据 ⇒ 该用例不再被拦（证明判据在起作用）']"
+  }
+ ],
+ "results": [
+  {
+   "file": "results/app\\test_app015_caption_render.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_app130_cp_selfcheck.py",
+   "rc": 1,
+   "tail": "PASS 守卫-转发 get_property\nPASS 守卫-NaN ⇒ 抛 CPNaNError  — n_bad=1\nPASS OVDict-自检（dict 形态）⇒ ok=True  — reason=''\nPASS OVDict-逐键比较 ⇒ 余弦 ≈ 1.0  — cos=0.9999999999999998 desc=''\nPASS OVDict-逐键比较 ⇒ 无报错  — desc=''\nPASS OVDict-NaN ⇒ _find_nonfinite 抓得到  — r='hidden_states 含 NaN'\nPASS OVDict-正常 ⇒ _find_nonfinite 返回 None  — r=None\nPASS OVDict-守卫抓到 NaN ⇒ 抛 CPNaNError\nPASS OVDict-反证：无 NaN ⇒ 不抛异常\n\n==== 31/34 PASS ====\nFAILED:\n  - 搬运-自检通过 ⇒ 返回 True  ret=False\n  - 搬运-自检通过 ⇒ eng.cp_prefill 被替换  type=FakeCM\n  - 自检报告已记录 cp_prefill  report={}"
+  },
+  {
+   "file": "results/app\\test_app165_finalize.py",
+   "rc": 0
+  },
+  {
+   "file": "results/app\\test_app166_hook.py",
+   "rc": 0
+  },
+  {
+   "file": "results/app\\test_app167_first_run_hint.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_app169_hook_results_gate.py",
+   "rc": 1,
+   "tail": "  PASS 正：results/app/mt_out_result.json ⇒ 被拦（文件名形态 mt_out_*.json）\n  FAIL 反：results/app/app270_build_v27_evidence.json ⇒ 放行（结论证据 json）  <- path_violation='results/ 下的 .json 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n  FAIL 反：results/app/app270_status_section.md ⇒ 放行（STATUS 段 md）  <- path_violation='results/ 下的 .md 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n  FAIL 反：results/app/app270_gate_report.json ⇒ 放行（闸门报告 json）  <- path_violation='results/ 下的 .json 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n  FAIL 反：results/app/app270_summary.md ⇒ 放行（纯汇总 md（名字不含转写关键词））  <- path_violation='results/ 下的 .md 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n  PASS 反：status/app/STATUS_APP.md ⇒ 放行（status/ 不在 results/ 下）\n  PASS 反：live_caption/tts_engine.py ⇒ 放行（live_caption/ 不在 results/ 下）\n  PASS 白名单非空\n  PASS 白名单小文件放行：results/app/app552_specialmvp_dropped_sentences.json\n  PASS 白名单超上限 ⇒ 失效被拦：results/app/app552_specialmvp_dropped_sentences.json\n  PASS 反证①：白名单文件改名成 transcript_* ⇒ 必须被拦\n  PASS 反证②：结论文件挪进 _out/ ⇒ 必须被拦\n  FAIL 反证③：改坏文件名判据 ⇒ 该用例不再被拦（证明判据在起作用）  <- v='results/ 下的 .json 默认拦截（APP-170 §2：黑名单改白名单）— 不在 RESULTS_PATH_WHITELIST 且未超大小上限'\n[APP-169 §4] 通过 19 项 / 失败 5 项（共 24 项）\n[FAIL] ['反：results/app/app270_build_v27_evidence.json ⇒ 放行（结论证据 json）', '反：results/app/app270_status_section.md ⇒ 放行（STATUS 段 md）', '反：results/app/app270_gate_report.json ⇒ 放行（闸门报告 json）', '反：results/app/app270_summary.md ⇒ 放行（纯汇总 md（名字不含转写关键词））', '反证③：改坏文件名判据 ⇒ 该用例不再被拦（证明判据在起作用）']"
+  },
+  {
+   "file": "results/app\\test_app169_sox_path.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_app_clear_reset.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_machine_lock_app.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_pack_lock.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_pkg_translator_fixes.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_render_units_candidate.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_close_gui_quit.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_close_gui_quit_pkg.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_close_leak.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_close_orphan.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_cmp_orig.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_drop_crash.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_drop_crash_pkg.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_error_isolation.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_error_isolation_pkg.py",
+   "rc": 0
+  },
+  {
+   "file": "results/app\\test_tts_exit_played.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_exit_played_pkg.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_lifecycle_pkg.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_restart_nop.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_restart_regression.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_stderr.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_stderr_old_behavior.py",
+   "skipped": "writes_disk"
+  },
+  {
+   "file": "results/app\\test_tts_stderr_pkg.py",
+   "skipped": "writes_disk"
+  }
+ ]
+}

@@ -656,9 +656,9 @@ C-012 NORMAL 16:55 决策走 INT8（路径 a），后被 **C-013 取代**：
 - b substitute: Hybrid 离线 WER 9.07%（C-024 已知）
 
 **最差段 [2812-2828] 三路对比**：
-- a: "...but I think that's a good question, but I think that there are learnings... but I think just a few points of clarity..." (含 3 次 "but I think" 循环)
-- c: "...but I think just a few points of clarity. One is" (循环消失)
-- d: "...but I think just a few points of clarity. One is" (循环消失)
+- a: "...but I think that's a good question, but I think that there are learnings... 〔会议片段已移除〕..." (含 3 次 "but I think" 循环)
+- c: "...〔会议片段已移除〕" (循环消失)
+- d: "...〔会议片段已移除〕" (循环消失)
 
 **按 C-028 判定规则的诊断**：
 - b 干净 + Hybrid 9.07% → encoder 是 1 个因素
@@ -688,7 +688,7 @@ C-012 NORMAL 16:55 决策走 INT8（路径 a），后被 **C-013 取代**：
 
 跑 audiocpp_cli.exe (CUDA Q8_0) on seg172 [2812-2828]（15.4s）：
 - 49 chunks, wall 8977ms, RTF 0.58（与 OV RTF 同量级）
-- 末段: "...[REDACTED]... but I think just a few points of clarity. One is"
+- 末段: "...[REDACTED]... 〔会议片段已移除〕
 - 无 "but I think" 循环，文本干净
 - per-chunk text 单调增长（每 chunk 多 1-3 词）
 - 与 OV path a 唯一实质差异：'How' → 'So'（unfixed 边界小错，不算根因）
@@ -707,9 +707,9 @@ C-012 NORMAL 16:55 决策走 INT8（路径 a），后被 **C-013 取代**：
 **E 步完成**（reports/c030_chunk_trace/）：
 
 seg172 [2812-2828] 24 chunks：
-- 关键 chunk 20 (audio 12.8s, wall 8.8s — 邻居 2x)：gen 25w "...That's a good question, but I think **that's a good question, but I think that there are learnings...**" — 循环一次性写入 prefix
+- 关键 chunk 20 (audio 12.8s, wall 8.8s — 邻居 2x)：gen 25w "...〔会议片段已移除〕 **that's a good question, but I think that there are learnings...**" — 循环一次性写入 prefix
 - chunk 21-24：prefix 从 73w 涨到 92w，循环 self-reinforcing
-- CUDA Q8_0 同位置（logs/c029_audiocpp_seg172.log）："...but I think just a few points of clarity."
+- CUDA Q8_0 同位置（logs/c029_audiocpp_seg172.log）："...〔会议片段已移除〕
 
 seg38 [607-624] 26 chunks：
 - 关键 chunk 13-15 (audio 8.3-9.6s)：gen "[chunk-A]" / "[chunk-B]" / "[chunk-C]" — prefix 重复

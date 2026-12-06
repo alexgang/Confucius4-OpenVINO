@@ -1,0 +1,8 @@
+{
+ "suite": "APP-171 s3 acceptance scan (hook wordlist + hook criterion)",
+ "mode": "work",
+ "n_phrase_keys": 3230,
+ "n_files_scanned": 2997,
+ "n_hit_paths": 0,
+ "rows": []
+}

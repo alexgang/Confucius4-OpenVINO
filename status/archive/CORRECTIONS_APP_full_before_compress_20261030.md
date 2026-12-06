@@ -163,7 +163,7 @@ APP-007 / APP-009（git 历史改写，BLOCKING）仍然优先。
 **读了什么**：全新 `git clone --no-local` GitHub 远端（HEAD=4d542ac，81 个提交），在 `rev-list --all` 上 grep；`curl https://github.com/alexgang/Confucius4-OpenVINO/commit/<sha>`。
 **通过的部分**：a565e26 是 HEAD 的祖先；`reports/cuda/logs_stream`、`results/c134_replay`、`live_caption/_t_ctx.py` 历史均为 0；中文判据（份额损失/客户样品/Lisa will join）0 命中；仓库里没有 >5MB 的 blob；.gitignore 含 *.wav/models/。GIT_FREEZE 已不存在。
 **问题 1（回退）**：英文判据 `blc b0|52 core|last QGS|260902` 在 a565e26 之后的提交里重新有命中（排除 STATUS_ASR 的音频文件名）：`status/app/STATUS_APP.md`（§23/§24 里把判据关键词原文抄进去，约 300 处）、`live_caption/sync_c143_to_pkg.py`（66 处，注释里写 "260902_SPE 会议回放…674 个单句单元" 等）、`check_internal_material.py`（12 处 `blc b0`）、`live_caption/translator.py`（2 处）。
-**问题 2（回退）**：逐字会议原句判据在 HEAD 命中：`status/app/STATUS_APP.md` L3981-L4000 把 `_t_ctx.py` 的会议原句（"A broad based sampling going to a lot of our customers." / "Desktop performance." / "to go to market, a lot of milestones done around our mobile…"）整段贴进了 STATUS 并已提交推送。
+**问题 2（回退）**：逐字会议原句判据在 HEAD 命中：`status/app/STATUS_APP.md` L3981-L4000 把 `_t_ctx.py` 的会议原句（"A broad based sampling going to a lot of our customers." / "Desktop performance." / "〔会议片段已移除〕…"）整段贴进了 STATUS 并已提交推送。
 **问题 3（需用户决定，不是你能处理的）**：`github.com/alexgang/Confucius4-OpenVINO/commit/{7cf21f7…, 78a30ef, ab257b4, 37d1310}` 未登录 curl 仍返回 HTTP 200，即旧历史仍可按 SHA 访问（仓库公开）。强推不会让这些消失，要联系 GitHub Support 做 gc，或把仓库改私有/删了重建。
 **要求**：
 1. 先不要再 push。STATUS_APP.md / sync_c143_to_pkg.py / check_internal_material.py / translator.py 里的判据关键词和逐字原句改成不可检索的写法（用 `b[l]c`、`26[0]902` 这类拼装，或只写"见 git_backup 的判据文件"），不要把会议原句抄进任何会提交的文件。
