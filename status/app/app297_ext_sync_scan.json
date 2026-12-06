@@ -1,0 +1,153 @@
+{
+ "tool": "app297_ext_sync_scan",
+ "generated_at": "2026-12-07 01:10:54",
+ "purpose": "compare EXT repo origin/live-dub-ext HEAD against the shipped v2.7 delivery package (read-only)",
+ "ext_repo_head": "360011bca54c3e54d32b21d835de0de8546dac2b",
+ "ext_repo_head_meta": "360011bca54c3e54d32b21d835de0de8546dac2b|2026-12-06 22:06:49 +0800|EXT v0.4.30: hotfix only - startup banner shows the real ASR/MT models",
+ "pkg_root": "C:/Users/Trekker-PTL/Confucius4_LiveCaption_v2.7_delivery",
+ "compared_files": 44,
+ "normalized_equal_count": 41,
+ "differing_count": 3,
+ "differing": [
+  {
+   "repo_path": "ext/bridge.py",
+   "pkg_path": "ext/bridge/bridge.py",
+   "pkg_bytes": 293091,
+   "pkg_sha256": "ed377e92ff86768295f34729ad9a0eefc664256f8430bd01b6a8ae8c71cfbdb3",
+   "pkg_mtime": "2026-12-03 10:47:11",
+   "normalized_equal": false
+  },
+  {
+   "repo_path": "ext/version.py",
+   "pkg_path": "ext/bridge/version.py",
+   "pkg_bytes": 333,
+   "pkg_sha256": "9677c46df31181252856d34ee9ed2899052d2a740a7a16091284afead019978a",
+   "pkg_mtime": "2026-12-03 10:47:11",
+   "normalized_equal": false
+  },
+  {
+   "repo_path": "extension/manifest.json",
+   "pkg_path": "ext/extension/manifest.json",
+   "pkg_bytes": 2552,
+   "pkg_sha256": "a7ffff1e82075520ed49f41fe89a8c8f05c79fa72bad78a84278af944cd5eedf",
+   "pkg_mtime": "2026-12-03 10:47:12",
+   "normalized_equal": false
+  }
+ ],
+ "missing_in_pkg_count": 25,
+ "missing_in_pkg": [
+  {
+   "repo_path": "ext/tts_cuda_sidecar_ext.py",
+   "expected_pkg_path": "ext/bridge/tts_cuda_sidecar_ext.py"
+  },
+  {
+   "repo_path": "tools/bgkeep_e2e.py",
+   "expected_pkg_path": "tools/bgkeep_e2e.py"
+  },
+  {
+   "repo_path": "tools/bridge_echo_server.py",
+   "expected_pkg_path": "tools/bridge_echo_server.py"
+  },
+  {
+   "repo_path": "tools/bridge_server.py",
+   "expected_pkg_path": "tools/bridge_server.py"
+  },
+  {
+   "repo_path": "tools/browser_probe.py",
+   "expected_pkg_path": "tools/browser_probe.py"
+  },
+  {
+   "repo_path": "tools/chrome_profile.py",
+   "expected_pkg_path": "tools/chrome_profile.py"
+  },
+  {
+   "repo_path": "tools/compare_ext011_cores.py",
+   "expected_pkg_path": "tools/compare_ext011_cores.py"
+  },
+  {
+   "repo_path": "tools/cpu_watch.py",
+   "expected_pkg_path": "tools/cpu_watch.py"
+  },
+  {
+   "repo_path": "tools/echo_sched_probe.py",
+   "expected_pkg_path": "tools/echo_sched_probe.py"
+  },
+  {
+   "repo_path": "tools/engine_smoke.py",
+   "expected_pkg_path": "tools/engine_smoke.py"
+  },
+  {
+   "repo_path": "tools/ext039_sync_curve.py",
+   "expected_pkg_path": "tools/ext039_sync_curve.py"
+  },
+  {
+   "repo_path": "tools/machine_lock.py",
+   "expected_pkg_path": "tools/machine_lock.py"
+  },
+  {
+   "repo_path": "tools/make_icons.py",
+   "expected_pkg_path": "tools/make_icons.py"
+  },
+  {
+   "repo_path": "tools/next_instruction.py",
+   "expected_pkg_path": "tools/next_instruction.py"
+  },
+  {
+   "repo_path": "tools/p1_pipeline.py",
+   "expected_pkg_path": "tools/p1_pipeline.py"
+  },
+  {
+   "repo_path": "tools/player_perf_bench.js",
+   "expected_pkg_path": "tools/player_perf_bench.js"
+  },
+  {
+   "repo_path": "tools/recompute_lag.py",
+   "expected_pkg_path": "tools/recompute_lag.py"
+  },
+  {
+   "repo_path": "tools/run_p0_suite.py",
+   "expected_pkg_path": "tools/run_p0_suite.py"
+  },
+  {
+   "repo_path": "tools/run_p1_real.py",
+   "expected_pkg_path": "tools/run_p1_real.py"
+  },
+  {
+   "repo_path": "tools/run_probe_locked.py",
+   "expected_pkg_path": "tools/run_probe_locked.py"
+  },
+  {
+   "repo_path": "tools/src_server.py",
+   "expected_pkg_path": "tools/src_server.py"
+  },
+  {
+   "repo_path": "tools/start_bridge_dev.cmd",
+   "expected_pkg_path": "tools/start_bridge_dev.cmd"
+  },
+  {
+   "repo_path": "tools/start_ext.ps1",
+   "expected_pkg_path": "tools/start_ext.ps1"
+  },
+  {
+   "repo_path": "tools/throughput_bench.py",
+   "expected_pkg_path": "tools/throughput_bench.py"
+  },
+  {
+   "repo_path": "tools/video_lipsync_probe.py",
+   "expected_pkg_path": "tools/video_lipsync_probe.py"
+  }
+ ],
+ "banner_fact": {
+  "pkg_bridge_py_line": "ext/bridge/bridge.py:4723",
+  "pkg_hardcoded_banner": "真实引擎已接线：ASR(R2T2 INT8@...) -> MT(Hy-MT2 INT8@...) -> TTS(Qwen3-TTS@...)",
+  "pkg_models_mt_dirs": [
+   "mt3-int8sym-cw-q"
+  ],
+  "measured_asr_family": "r2t2",
+  "measured_asr_label": "R2T2 INT8",
+  "measured_mt_dir": "models/mt/mt3-int8sym-cw-q",
+  "measured_mt_name": "Hy-MT3",
+  "conclusion": "package banner says Hy-MT2 but the package actually loads Hy-MT3 => customer-visible wrong banner; fixed upstream in 360011bc (EXT v0.4.30); package still 0.4.29"
+ },
+ "missing_sidecar_note": "ext/tts_cuda_sidecar_ext.py absent from package is BENIGN: it is the EXT ICL (ref_text) variant; absence makes EXT use the App sidecar app/tts_cuda_sidecar.py (xvec_only=True), which matches APP-089 2a / TTS 80-83 policy => do NOT add it"
+}
