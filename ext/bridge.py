@@ -4720,8 +4720,14 @@ def main(argv=None) -> int:
                 _log("实时配音桥接 " + _vl())
             except Exception:
                 pass
-            _log(f"真实引擎已接线：ASR(R2T2 INT8@{C.DEVICE_ASR}) → "
-                 f"MT(Hy-MT2 INT8@{C.DEVICE_MT}) → "
+            try:
+                from . import engine_runtime as _er
+                _asr_name = _er._asr_label(_er._asr_family())
+                _mt_name = _er._mt_model_name(_er._resolve_mt_model_dir())
+            except Exception:
+                _asr_name, _mt_name = "ASR", "MT"
+            _log(f"真实引擎已接线：ASR({_asr_name}@{C.DEVICE_ASR}) → "
+                 f"MT({_mt_name}@{C.DEVICE_MT}) → "
                  f"TTS(Qwen3-TTS@{C.DEVICE_TTS})，目标语言={args.target_lang}")
         except Exception as e:
             # ★ 不静默回落到回声模式 —— 否则 P1 验收会拿到假数据
