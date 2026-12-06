@@ -631,3 +631,13 @@ results/app/zip_verify_v14.txt
 !results/app/app172_fix_tests.py
 #   APP-172 §3 f：测试脚本的第二处定点修复器
 !results/app/app172_fix_tests2.py
+#   APP-172 §4（补 4）：README_en 导言残留 Hy-MT2 的定点修复器（唯一命中断言）
+!results/app/app172_delivery_fix5.py
+#   APP-172 §6：STATUS 邮件正文的构建器（含发前三闸：尖括号 / U+FFFD / 裸 CR）
+!results/app/app172_build_email_body.py
+#   APP-172 §6：实发件两层核对（正文等价 / 字节相同 + 地标 + 反证组）
+!results/app/app172_verify_sent_email.py
+#   APP-172 收尾：STATUS §296 追加 + §295 归档（真不变量 + 反向还原证明）
+!results/app/app172_write_status296.py
+#   APP-172 收尾：本轮 5 个判定/构建脚本的登记器（gitignore + 白名单 + 理由表）
+!results/app/app172_register_scripts.py

@@ -182,6 +182,16 @@ RESULTS_PATH_WHITELIST = {
     'results/app/app172_fix_tests.py',
     # ── APP-172 §3 e：必要的**工具脚本**（逐条登记理由）──
     'results/app/app172_fix_tests2.py',
+    # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
+    'results/app/app172_delivery_fix5.py',
+    # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
+    'results/app/app172_build_email_body.py',
+    # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
+    'results/app/app172_verify_sent_email.py',
+    # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
+    'results/app/app172_write_status296.py',
+    # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
+    'results/app/app172_register_scripts.py',
     # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
     'results/app/app120_accept_v11_chain.json',
     # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
@@ -289,6 +299,16 @@ RESULTS_PATH_WHITELIST_REASONS = {
         'APP-172 §3 f：hook 测试脚本的定点修复器（Windows 上 .sh 不能直接 exec）',
     'results/app/app172_fix_tests2.py':
         'APP-172 §3 f：hook 测试脚本的第二处定点修复器（克隆里要装守卫本体）',
+    'results/app/app172_delivery_fix5.py':
+        'APP-172 §4：README_en 导言 Hy-MT2→Hy-MT3 的定点修复器（精确字符串替换 + 唯一命中断言；含备份一律放仓库外的约定）',
+    'results/app/app172_build_email_body.py':
+        'APP-172 §6：STATUS 邮件正文构建器（尖括号替身 + 两处数字订正 + 路径订正 + 发前三闸；正文从磁盘读）',
+    'results/app/app172_verify_sent_email.py':
+        'APP-172 §6：实发件两层核对器（反向规范化 + 本节参数化地标 + 反证组；不含会议原文）',
+    'results/app/app172_write_status296.py':
+        'APP-172 收尾：STATUS §296 追加与 §295 归档器（字节/行数上限、last_ack 唯一、反向还原证明；不含会议原文）',
+    'results/app/app172_register_scripts.py':
+        'APP-172 收尾：脚本登记器（gitignore 放行 + 白名单 + 逐条理由表；白名单⇔理由双向一致校验；不含会议原文）',
     'results/app/app120_accept_v11_chain.json':
         'APP-172 §2：已脱敏的整链验收记录（片段位置 = 〔会议片段已移除〕）',
     'results/app/app184_app051_accel_listen_manifest.json':
