@@ -2140,7 +2140,23 @@ class Session:
                               if getattr(self, "_clone", None) is not None else {}),
             "spk_reason_hist": self._spk_reason_hist(),
             "n_gender_splits": int(getattr(self, "n_gender_splits", 0)),
+            # 12-06: speaker device, real-label latency and the TTS stage's actual label waits
+            "spk_labels": self._spk_label_stats(),
         }
+
+    def _spk_label_stats(self) -> dict:
+        out = {"device": C.spk_device(), "seg_device": C.spk_seg_device(), "bgsep_device": C.bgsep_device()}
+        cv = getattr(self, "_clone", None)
+        if cv is not None and hasattr(cv, "label_stats"):
+            try:
+                out.update(cv.label_stats())
+            except Exception as e:
+                out["error"] = "%s: %s" % (type(e).__name__, e)
+        w = sorted(getattr(self, "_label_waits", []) or [])
+        q = (lambda p: round(w[min(len(w) - 1, int(p * (len(w) - 1) + 0.5))], 3) if w else None)
+        out.update({"wait_n": len(w), "wait_p50": q(0.5), "wait_p90": q(0.9),
+                    "wait_max": (round(w[-1], 3) if w else None), "wait_sum": round(sum(w), 2)})
+        return out
 
     def _spk_reason_hist(self) -> dict:
         h = {}
@@ -3372,6 +3388,7 @@ class PipelineSession(Session):
             try:
                 from .speaker_bypass import SpeakerBypass
                 self.spk_bypass = SpeakerBypass(
+                    device=C.spk_device(),          # 12-06: EXT_SPK_DEVICE (default GPU.0)
                     device_lock=self._device_lock,
                     on_label=self._on_spk_label,
                     on_log=lambda m: _log("旁路：%s" % m))
@@ -3509,7 +3526,9 @@ class PipelineSession(Session):
             try:
                 # 11-08 测试3：有余量时短等这一句的说话人标签（旁路窗口 5 s，标签常晚到）
                 _wait = self._clone_label_wait(job)
+                _tw = time.perf_counter()
                 _v = _cv.voice_for(job.seg_id, wait=_wait)
+                _waited = time.perf_counter() - _tw
                 # 11-09 user: "first clone > 10 s" => no registered voice for this sentence yet
                 #   => clone it from its own audio (x-vector) right away
                 # v0.4.11 (user 11-12: voice switched between sentences of one speaker): a
@@ -3548,10 +3567,14 @@ class PipelineSession(Session):
                     self._last_clone_voice = job.voice
                 job.spk = job.spk or (_cv.spk_of(job.seg_id) or None)
                 _plan = getattr(job, "label_wait_plan", None) or (0.0, 0.0, False)
-                _log("[spk] 段 %s 标签=%s 音色=%s（等标签 %.1f s；余量 %.1f s，预留 %.1f s%s）" % (
+                _log("[spk] 段 %s 标签=%s 音色=%s（等标签 %.1f s，实等 %.2f s；余量 %.1f s，预留 %.1f s%s）" % (
                     job.seg_id, _cv.spk_of(job.seg_id) or "-",
-                    os.path.basename(job.voice) if job.voice else "-", _wait,
+                    os.path.basename(job.voice) if job.voice else "-", _wait, _waited,
                     _plan[0], _plan[1], "，TTS 有排队" if _plan[2] else ""))
+                _lw = self.__dict__.setdefault("_label_waits", [])
+                _lw.append(_waited)
+                if len(_lw) > 5000:
+                    del _lw[:1000]
             except Exception as e:
                 _log(f"克隆选音色失败（段 {job.seg_id}）: {e}")
                 job.voice = C.PRESET_VOICE

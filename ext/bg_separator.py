@@ -236,7 +236,10 @@ class StreamingSeparator:
         self.on_bg = on_bg
         self.on_vocals = on_vocals
         self.model_path = model_path or default_model_path()
-        self.device = (device or os.environ.get("EXT_BG_DEVICE") or "GPU.0").strip()
+        if not device:
+            from .config import bgsep_device      # 12-06: EXT_BGSEP_DEVICE=GPU.0|CPU, else EXT_BG_DEVICE
+            device = bgsep_device()
+        self.device = device.strip()
         self.state = "starting"
         self.reason = ""
         self._q: "queue.Queue" = queue.Queue(maxsize=4000)

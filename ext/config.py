@@ -246,6 +246,36 @@ DEVICE_TTS = (_os.environ.get("EXT_TTS_DEVICE", "AUTO").strip().upper() or "AUTO
 DEVICE_MT = (_os.environ.get("EXT_MT_DEVICE", "AUTO").strip().upper() or "AUTO")
 if DEVICE_MT == "GPU":
     DEVICE_MT = "GPU.0"
+# 12-06 (user): ASR, speaker (WeSpeaker ResNet34 embedding + pyannote segmentation of the App's
+#   SpeakerBridge) and Demucs all ran concurrently on GPU.0. Forcing them serial or prioritising them
+#   made the dub fall far behind, so they stay concurrent (no serialising lock is added) and the
+#   speaker models can move to the CPU instead. Default stays GPU.0 until the A/B result is in.
+SPK_DEVICES = ("GPU.0", "CPU")
+
+
+def _dev_env(name: str, allowed, default: str) -> str:
+    v = (_os.environ.get(name) or "").strip().upper()
+    if v == "GPU":
+        v = "GPU.0"
+    return v if v in allowed else default
+
+
+def spk_device() -> str:
+    """Speaker embedding (WeSpeaker) device: env EXT_SPK_DEVICE=GPU.0|CPU, default GPU.0."""
+    return _dev_env("EXT_SPK_DEVICE", SPK_DEVICES, "GPU.0")
+
+
+def spk_seg_device() -> str:
+    """Speaker segmentation (pyannote) device of the clone SpeakerBridge: env EXT_SPK_SEG_DEVICE, else
+    the same device as the embedding (the bridge runs both in one worker)."""
+    return _dev_env("EXT_SPK_SEG_DEVICE", SPK_DEVICES + ("NPU",), spk_device())
+
+
+def bgsep_device() -> str:
+    """Demucs device: env EXT_BGSEP_DEVICE=GPU.0|CPU (comparison arm only), else the older
+    EXT_BG_DEVICE (any OpenVINO device name, unchanged), default GPU.0."""
+    v = _dev_env("EXT_BGSEP_DEVICE", ("GPU.0", "CPU"), "")
+    return v or (_os.environ.get("EXT_BG_DEVICE") or "GPU.0").strip()
 # 11-08: a dub that would start more than this many seconds after its picture slot is not
 #   played (subtitle only) - playing it would put the voice on the wrong picture.
 # v0.4.9 (user 11-12: whole passages without dub): 6 -> 12 s; late dubs catch up at <=1.5x

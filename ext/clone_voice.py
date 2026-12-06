@@ -196,8 +196,16 @@ class CloneVoices:
         import speaker_voice
         self._log = on_log
         self.sv = speaker_voice
+        # 12-06 (user): speaker models may run on the CPU (EXT_SPK_DEVICE), ASR/Demucs stay on GPU.0
+        from .config import spk_device, spk_seg_device
+        self.spk_device, self.spk_seg_device = spk_device(), spk_seg_device()
         self.br = speaker_tracker.SpeakerBridge(
-            on_log=lambda m: on_log("[spk] %s" % m), enabled=True)
+            on_log=lambda m: on_log("[spk] %s" % m), enabled=True,
+            device=self.spk_device, seg_device=self.spk_seg_device)
+        on_log("[spk] 说话人模型设备：嵌入 %s、分段 %s" % (self.spk_device, self.spk_seg_device))
+        self._fin_t = {}               # seg -> time.monotonic() when handed to the bypass (label latency)
+        self.label_lat = {}            # seg -> seconds from hand-over to the first real bypass label
+        self.first_label = None        # (seg, spk, latency_s, monotonic) of the session's first real label
         self.tab = speaker_voice.SpeakerVoiceTable(
             on_event=lambda k, p: on_log("[spk] %s %s" % (k, p)))
         self._lock = threading.Lock()
@@ -264,6 +272,9 @@ class CloneVoices:
                     self._span[seg] = (t_start, t_end)
                     self.br.feed(a, t_end)
                     self._unlabelled[seg] = _t.monotonic()
+                    self._fin_t[seg] = self._unlabelled[seg]
+                    if len(self._fin_t) > 400:
+                        self._fin_t.pop(next(iter(self._fin_t)))
                     self._seg_pcm[seg] = (a, text)
                     if len(self._seg_pcm) > 80:
                         self._seg_pcm.pop(next(iter(self._seg_pcm)))
@@ -422,8 +433,36 @@ class CloneVoices:
 
     def _note(self, seg, spk, conf, ranges) -> None:
         self.__dict__.setdefault("_provisional", set()).discard(seg)      # v0.4.28: real bypass label
+        self._note_label_latency(seg, spk)
         self._spks.add(spk)
         self.tab.note_final(seg, spk, ranges or [], spk_conf=conf)
+
+    def _note_label_latency(self, seg, spk) -> None:
+        """12-06: seconds from handing the sentence to the bypass until its first real label."""
+        import time as _t
+        t = self.__dict__.get("_fin_t", {}).get(seg)
+        lat = self.__dict__.setdefault("label_lat", {})
+        if t is None or seg in lat:
+            return
+        now = _t.monotonic()
+        lat[seg] = now - t
+        if len(lat) > 2000:
+            lat.pop(next(iter(lat)))
+        if self.__dict__.get("first_label") is None:
+            self.first_label = (seg, spk, lat[seg], now)
+            self._log("[spk] 首个真实标签：段 %s 标签=%s（媒体 %.1f s；交给旁路后 %.2f s）"
+                      % (seg, spk, seg / float(SR), lat[seg]))
+
+    def label_stats(self) -> dict:
+        """12-06: device + real-label latency summary for the bridge stats."""
+        v = sorted((self.__dict__.get("label_lat") or {}).values())
+        q = (lambda p: round(v[min(len(v) - 1, int(p * (len(v) - 1) + 0.5))], 3) if v else None)
+        fl = self.__dict__.get("first_label")
+        return {"device": getattr(self, "spk_device", None), "seg_device": getattr(self, "spk_seg_device", None),
+                "n_labels": len(v), "lat_p50": q(0.5), "lat_p90": q(0.9), "lat_max": (round(v[-1], 3) if v else None),
+                "first_label_seg": (fl[0] if fl else None),
+                "first_label_media_s": (round(fl[0] / float(SR), 2) if fl else None),
+                "first_label_lat_s": (round(fl[2], 3) if fl else None)}
 
     def pump(self) -> None:
         """kept for callers; the clone thread pumps continuously."""
