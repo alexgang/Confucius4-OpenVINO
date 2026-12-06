@@ -1,0 +1,14 @@
+{
+  "suite": "APP-171 s1: GT-sentence scan of HEAD tree",
+  "gt_file": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app155_desens_ground_truth.json",
+  "n_gt_sentences_meta": 580,
+  "n_gt_norm_keys": 73,
+  "reviewer": {
+    "n_hit_paths": 54,
+    "n_hit_paths_ge20": 12
+  },
+  "n_hit_paths": 0,
+  "n_ge20": 0,
+  "total_hits": 0,
+  "hits": []
+}

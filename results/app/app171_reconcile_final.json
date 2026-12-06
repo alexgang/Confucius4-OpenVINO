@@ -1,0 +1,168 @@
+{
+  "suite": "APP-171 s1: final reconciliation accounting",
+  "n_keys": 3230,
+  "n_keys_pre170": 2846,
+  "named": [
+    {
+      "path": "results/app/app024_stopword_audit.json",
+      "in_head": true,
+      "hits": 42,
+      "hits_pre170": 42
+    },
+    {
+      "path": "results/app/app024_seam_guard_design.json",
+      "in_head": true,
+      "hits": 22,
+      "hits_pre170": 22
+    },
+    {
+      "path": "results/app/app024_seam_rule_design.json",
+      "in_head": true,
+      "hits": 17,
+      "hits_pre170": 17
+    },
+    {
+      "path": "results/app/app024_stitch_offline.json",
+      "in_head": true,
+      "hits": 7,
+      "hits_pre170": 7
+    },
+    {
+      "path": "results/app/app252_app067_gui_arm_evidence.json",
+      "in_head": true,
+      "hits": 84,
+      "hits_pre170": 84
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_NPU.json",
+      "in_head": true,
+      "hits": 24,
+      "hits_pre170": 24
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_GPU0.json",
+      "in_head": true,
+      "hits": 23,
+      "hits_pre170": 23
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+      "in_head": true,
+      "hits": 23,
+      "hits_pre170": 23
+    },
+    {
+      "path": "c046_loop_guard.py",
+      "in_head": true,
+      "hits": 3,
+      "hits_pre170": 3
+    },
+    {
+      "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+      "in_head": true,
+      "hits": 3,
+      "hits_pre170": 3
+    },
+    {
+      "path": "results/app/app249_desen_scan_full.json",
+      "in_head": true,
+      "hits": 37,
+      "hits_pre170": 36
+    },
+    {
+      "path": "results/app/app551_open1_two_arm.json",
+      "in_head": true,
+      "hits": 3,
+      "hits_pre170": 2
+    },
+    {
+      "path": "status/STATUS.md",
+      "in_head": true,
+      "hits": 0,
+      "hits_pre170": 0
+    },
+    {
+      "path": "status/STATUS_ARCHIVE_2026-10.md",
+      "in_head": true,
+      "hits": 7,
+      "hits_pre170": 7
+    },
+    {
+      "path": "status/STATUS.md.c027bak",
+      "in_head": true,
+      "hits": 3,
+      "hits_pre170": 3
+    },
+    {
+      "path": "status/CORRECTIONS.md",
+      "in_head": true,
+      "hits": 2,
+      "hits_pre170": 2
+    },
+    {
+      "path": "status/app/STATUS_APP.md",
+      "in_head": true,
+      "hits": 0,
+      "hits_pre170": 0
+    }
+  ],
+  "n_tmp_recover": 38,
+  "n_tmp_recover_hit": 0,
+  "mine": [
+    "README.md",
+    "c046_loop_guard.py",
+    "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+    "results/app/app023_build_round2.py",
+    "results/app/app024_seam_guard_design.json",
+    "results/app/app024_seam_rule_design.json",
+    "results/app/app024_stitch_offline.json",
+    "results/app/app024_stopword_audit.json",
+    "results/app/app121_asr_app_3mat_GPU0.json",
+    "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+    "results/app/app121_asr_app_3mat_NPU.json",
+    "results/app/app129_chain_v26_evidence.json",
+    "results/app/app249_desen_analysis.json",
+    "results/app/app249_desen_scan_full.json",
+    "results/app/app252_app067_gui_arm_evidence.json",
+    "results/app/app540_teardown_abort_isolation.json",
+    "results/app/app551_open1_two_arm.json",
+    "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+    "status/CORRECTIONS.md",
+    "status/STATUS.md.c027bak",
+    "status/STATUS_ARCHIVE_2026-10.md",
+    "status/status_history.md"
+  ],
+  "reviewer_named": [
+    "c046_loop_guard.py",
+    "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+    "results/app/app024_seam_guard_design.json",
+    "results/app/app024_seam_rule_design.json",
+    "results/app/app024_stitch_offline.json",
+    "results/app/app024_stopword_audit.json",
+    "results/app/app121_asr_app_3mat_GPU0.json",
+    "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+    "results/app/app121_asr_app_3mat_NPU.json",
+    "results/app/app249_desen_scan_full.json",
+    "results/app/app252_app067_gui_arm_evidence.json",
+    "results/app/app551_open1_two_arm.json",
+    "status/CORRECTIONS.md",
+    "status/STATUS.md",
+    "status/STATUS.md.c027bak",
+    "status/STATUS_ARCHIVE_2026-10.md",
+    "status/app/STATUS_APP.md"
+  ],
+  "reviewer_named_not_mine": [
+    "status/STATUS.md",
+    "status/app/STATUS_APP.md"
+  ],
+  "mine_not_reviewer_named": [
+    "README.md",
+    "results/app/app023_build_round2.py",
+    "results/app/app129_chain_v26_evidence.json",
+    "results/app/app249_desen_analysis.json",
+    "results/app/app540_teardown_abort_isolation.json",
+    "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+    "status/status_history.md"
+  ],
+  "my_hit_paths": 22
+}

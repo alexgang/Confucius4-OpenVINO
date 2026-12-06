@@ -1,0 +1,118 @@
+{
+ "suite": "APP-171 s1 independent shingle verification",
+ "n": 5,
+ "min_len": 8,
+ "n_shingles": 19606,
+ "n_head_files": 3097,
+ "n_hit_paths": 76,
+ "n_ge20": 26,
+ "reviewer_ge20_all_matched": true,
+ "reviewer_ge20_missing": [],
+ "counter_evidence_discriminating": true,
+ "rows": [
+  {
+   "path": "results/app/app024_stopword_audit.json",
+   "hits": 995
+  },
+  {
+   "path": "results/app/app024_seam_guard_design.json",
+   "hits": 776
+  },
+  {
+   "path": "results/app/app024_seam_rule_design.json",
+   "hits": 664
+  },
+  {
+   "path": "results/app/app249_desen_scan_full.json",
+   "hits": 536
+  },
+  {
+   "path": "results/app/app252_app067_gui_arm_evidence.json",
+   "hits": 428
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_NPU.json",
+   "hits": 356
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+   "hits": 354
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_GPU0.json",
+   "hits": 354
+  },
+  {
+   "path": "results/app/app024_stitch_offline.json",
+   "hits": 184
+  },
+  {
+   "path": "status/STATUS_ARCHIVE_2026-10.md",
+   "hits": 116
+  },
+  {
+   "path": "results/app/app551_open1_two_arm.json",
+   "hits": 91
+  },
+  {
+   "path": "results/app/app249_desen_analysis.json",
+   "hits": 54
+  },
+  {
+   "path": "results/app/app129_chain_v26_evidence.json",
+   "hits": 50
+  },
+  {
+   "path": "status/STATUS.md.c027bak",
+   "hits": 47
+  },
+  {
+   "path": "results/app/app581_open1_sp1_rerun.json",
+   "hits": 46
+  },
+  {
+   "path": "results/app/app023_build_round2.py",
+   "hits": 43
+  },
+  {
+   "path": "status/status_history.md",
+   "hits": 42
+  },
+  {
+   "path": "results/app/app121_accept_v111_devswitch.json",
+   "hits": 42
+  },
+  {
+   "path": "results/app/app133_chain_v26_evidence.json",
+   "hits": 40
+  },
+  {
+   "path": "status/archive/STATUS_ASR_upto_20261030.md",
+   "hits": 33
+  },
+  {
+   "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+   "hits": 32
+  },
+  {
+   "path": "c046_loop_guard.py",
+   "hits": 32
+  },
+  {
+   "path": "results/app/app121_asr_npu_longseg_new_v111.json",
+   "hits": 31
+  },
+  {
+   "path": "status/CORRECTIONS.md",
+   "hits": 27
+  },
+  {
+   "path": "results/app/app536_specialmvp_acceptance.json",
+   "hits": 24
+  },
+  {
+   "path": "reports/WER_ANALYSIS_2026-10-13.md",
+   "hits": 23
+  }
+ ]
+}

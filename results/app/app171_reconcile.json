@@ -1,0 +1,444 @@
+{
+  "suite": "APP-171 s1 reconcile with reviewer 54-path figure",
+  "reviewer_figure": {
+    "n_hit_paths": 54,
+    "n_hit_paths_ge20": 12,
+    "reviewed_at": "2026-12-02"
+  },
+  "runs": [
+    {
+      "wordlist": "C:\\Users\\Trekker-PTL\\shared\\redact\\meeting_phrases.txt",
+      "wordlist_basename": "meeting_phrases.txt",
+      "n_keys": 3230,
+      "rev": "56d71d0b",
+      "n_hit_paths": 22,
+      "n_hit_paths_ge20": 7,
+      "total_hits": 318,
+      "hits": [
+        {
+          "path": "results/app/app252_app067_gui_arm_evidence.json",
+          "hits": 84
+        },
+        {
+          "path": "results/app/app024_stopword_audit.json",
+          "hits": 42
+        },
+        {
+          "path": "results/app/app249_desen_scan_full.json",
+          "hits": 37
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_NPU.json",
+          "hits": 24
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app024_seam_guard_design.json",
+          "hits": 22
+        },
+        {
+          "path": "results/app/app024_seam_rule_design.json",
+          "hits": 17
+        },
+        {
+          "path": "results/app/app024_stitch_offline.json",
+          "hits": 7
+        },
+        {
+          "path": "status/STATUS_ARCHIVE_2026-10.md",
+          "hits": 7
+        },
+        {
+          "path": "results/app/app129_chain_v26_evidence.json",
+          "hits": 6
+        },
+        {
+          "path": "c046_loop_guard.py",
+          "hits": 3
+        },
+        {
+          "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app249_desen_analysis.json",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app551_open1_two_arm.json",
+          "hits": 3
+        },
+        {
+          "path": "status/STATUS.md.c027bak",
+          "hits": 3
+        },
+        {
+          "path": "status/status_history.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app023_build_round2.py",
+          "hits": 2
+        },
+        {
+          "path": "results/app/app540_teardown_abort_isolation.json",
+          "hits": 2
+        },
+        {
+          "path": "status/CORRECTIONS.md",
+          "hits": 2
+        },
+        {
+          "path": "README.md",
+          "hits": 1
+        },
+        {
+          "path": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "wordlist": "C:\\Users\\Trekker-PTL\\shared\\redact\\meeting_phrases.txt",
+      "wordlist_basename": "meeting_phrases.txt",
+      "n_keys": 3230,
+      "rev": "HEAD",
+      "n_hit_paths": 22,
+      "n_hit_paths_ge20": 7,
+      "total_hits": 318,
+      "hits": [
+        {
+          "path": "results/app/app252_app067_gui_arm_evidence.json",
+          "hits": 84
+        },
+        {
+          "path": "results/app/app024_stopword_audit.json",
+          "hits": 42
+        },
+        {
+          "path": "results/app/app249_desen_scan_full.json",
+          "hits": 37
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_NPU.json",
+          "hits": 24
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app024_seam_guard_design.json",
+          "hits": 22
+        },
+        {
+          "path": "results/app/app024_seam_rule_design.json",
+          "hits": 17
+        },
+        {
+          "path": "results/app/app024_stitch_offline.json",
+          "hits": 7
+        },
+        {
+          "path": "status/STATUS_ARCHIVE_2026-10.md",
+          "hits": 7
+        },
+        {
+          "path": "results/app/app129_chain_v26_evidence.json",
+          "hits": 6
+        },
+        {
+          "path": "c046_loop_guard.py",
+          "hits": 3
+        },
+        {
+          "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app249_desen_analysis.json",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app551_open1_two_arm.json",
+          "hits": 3
+        },
+        {
+          "path": "status/STATUS.md.c027bak",
+          "hits": 3
+        },
+        {
+          "path": "status/status_history.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app023_build_round2.py",
+          "hits": 2
+        },
+        {
+          "path": "results/app/app540_teardown_abort_isolation.json",
+          "hits": 2
+        },
+        {
+          "path": "status/CORRECTIONS.md",
+          "hits": 2
+        },
+        {
+          "path": "README.md",
+          "hits": 1
+        },
+        {
+          "path": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "wordlist": "C:\\Users\\Trekker-PTL\\shared\\redact\\meeting_phrases.txt.app170.bak",
+      "wordlist_basename": "meeting_phrases.txt.app170.bak",
+      "n_keys": 2846,
+      "rev": "56d71d0b",
+      "n_hit_paths": 20,
+      "n_hit_paths_ge20": 7,
+      "total_hits": 308,
+      "hits": [
+        {
+          "path": "results/app/app252_app067_gui_arm_evidence.json",
+          "hits": 84
+        },
+        {
+          "path": "results/app/app024_stopword_audit.json",
+          "hits": 42
+        },
+        {
+          "path": "results/app/app249_desen_scan_full.json",
+          "hits": 36
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_NPU.json",
+          "hits": 24
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app024_seam_guard_design.json",
+          "hits": 22
+        },
+        {
+          "path": "results/app/app024_seam_rule_design.json",
+          "hits": 17
+        },
+        {
+          "path": "results/app/app024_stitch_offline.json",
+          "hits": 7
+        },
+        {
+          "path": "status/STATUS_ARCHIVE_2026-10.md",
+          "hits": 7
+        },
+        {
+          "path": "c046_loop_guard.py",
+          "hits": 3
+        },
+        {
+          "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app249_desen_analysis.json",
+          "hits": 3
+        },
+        {
+          "path": "status/STATUS.md.c027bak",
+          "hits": 3
+        },
+        {
+          "path": "status/status_history.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app023_build_round2.py",
+          "hits": 2
+        },
+        {
+          "path": "results/app/app551_open1_two_arm.json",
+          "hits": 2
+        },
+        {
+          "path": "status/CORRECTIONS.md",
+          "hits": 2
+        },
+        {
+          "path": "README.md",
+          "hits": 1
+        },
+        {
+          "path": "results/app/app540_teardown_abort_isolation.json",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "wordlist": "C:\\Users\\Trekker-PTL\\shared\\redact\\meeting_phrases.txt.app170.bak",
+      "wordlist_basename": "meeting_phrases.txt.app170.bak",
+      "n_keys": 2846,
+      "rev": "HEAD",
+      "n_hit_paths": 20,
+      "n_hit_paths_ge20": 7,
+      "total_hits": 308,
+      "hits": [
+        {
+          "path": "results/app/app252_app067_gui_arm_evidence.json",
+          "hits": 84
+        },
+        {
+          "path": "results/app/app024_stopword_audit.json",
+          "hits": 42
+        },
+        {
+          "path": "results/app/app249_desen_scan_full.json",
+          "hits": 36
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_NPU.json",
+          "hits": 24
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app024_seam_guard_design.json",
+          "hits": 22
+        },
+        {
+          "path": "results/app/app024_seam_rule_design.json",
+          "hits": 17
+        },
+        {
+          "path": "results/app/app024_stitch_offline.json",
+          "hits": 7
+        },
+        {
+          "path": "status/STATUS_ARCHIVE_2026-10.md",
+          "hits": 7
+        },
+        {
+          "path": "c046_loop_guard.py",
+          "hits": 3
+        },
+        {
+          "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app249_desen_analysis.json",
+          "hits": 3
+        },
+        {
+          "path": "status/STATUS.md.c027bak",
+          "hits": 3
+        },
+        {
+          "path": "status/status_history.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app023_build_round2.py",
+          "hits": 2
+        },
+        {
+          "path": "results/app/app551_open1_two_arm.json",
+          "hits": 2
+        },
+        {
+          "path": "status/CORRECTIONS.md",
+          "hits": 2
+        },
+        {
+          "path": "README.md",
+          "hits": 1
+        },
+        {
+          "path": "results/app/app540_teardown_abort_isolation.json",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "wordlist": "C:\\Users\\Trekker-PTL\\shared\\redact\\meeting_phrases.txt.app165.bak",
+      "wordlist_basename": "meeting_phrases.txt.app165.bak",
+      "n_keys": 2381,
+      "rev": "56d71d0b",
+      "n_hit_paths": 4,
+      "n_hit_paths_ge20": 0,
+      "total_hits": 16,
+      "hits": [
+        {
+          "path": "results/app/app171_app027_v3_cer_compare_evidence.json",
+          "hits": 10
+        },
+        {
+          "path": "results/app/app129_chain_v26_evidence.json",
+          "hits": 4
+        },
+        {
+          "path": "results/app/app249_desen_scan_full.json",
+          "hits": 1
+        },
+        {
+          "path": "results/app/app273_mt_int4_vs_int8_evidence.json",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "wordlist": "C:\\Users\\Trekker-PTL\\shared\\redact\\meeting_phrases.txt.app165.bak",
+      "wordlist_basename": "meeting_phrases.txt.app165.bak",
+      "n_keys": 2381,
+      "rev": "HEAD",
+      "n_hit_paths": 4,
+      "n_hit_paths_ge20": 0,
+      "total_hits": 16,
+      "hits": [
+        {
+          "path": "results/app/app171_app027_v3_cer_compare_evidence.json",
+          "hits": 10
+        },
+        {
+          "path": "results/app/app129_chain_v26_evidence.json",
+          "hits": 4
+        },
+        {
+          "path": "results/app/app249_desen_scan_full.json",
+          "hits": 1
+        },
+        {
+          "path": "results/app/app273_mt_int4_vs_int8_evidence.json",
+          "hits": 1
+        }
+      ]
+    }
+  ]
+}

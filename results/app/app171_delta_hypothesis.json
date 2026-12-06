@@ -1,0 +1,1228 @@
+{
+  "suite": "APP-171 s1 delta hypothesis round 2",
+  "n_keys": 3230,
+  "reviewer": {
+    "n_hit_paths": 54,
+    "n_hit_paths_ge20": 12,
+    "ge20_paths": [
+      "results/app/app024_stopword_audit.json",
+      "results/app/app024_seam_guard_design.json",
+      "results/app/app024_seam_rule_design.json",
+      "results/app/app024_stitch_offline.json",
+      "results/app/app252_app067_gui_arm_evidence.json",
+      "results/app/app121_asr_app_3mat_NPU.json",
+      "results/app/app121_asr_app_3mat_GPU0.json",
+      "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+      "c046_loop_guard.py",
+      "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+      "results/app/app249_desen_scan_full.json",
+      "results/app/app551_open1_two_arm.json"
+    ]
+  },
+  "runs": [
+    {
+      "source": "HEAD",
+      "unit": "scope",
+      "n_files_scanned": 3058,
+      "n_hit_paths": 22,
+      "n_ge20": 7,
+      "n_ge20_matching_reviewer": 7,
+      "reviewer_only_ge20": [
+        "c046_loop_guard.py",
+        "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+        "results/app/app024_seam_rule_design.json",
+        "results/app/app024_stitch_offline.json",
+        "results/app/app551_open1_two_arm.json"
+      ],
+      "total_hits": 318,
+      "rows": [
+        {
+          "path": "results/app/app252_app067_gui_arm_evidence.json",
+          "hits": 84
+        },
+        {
+          "path": "results/app/app024_stopword_audit.json",
+          "hits": 42
+        },
+        {
+          "path": "results/app/app249_desen_scan_full.json",
+          "hits": 37
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_NPU.json",
+          "hits": 24
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+          "hits": 23
+        },
+        {
+          "path": "results/app/app024_seam_guard_design.json",
+          "hits": 22
+        },
+        {
+          "path": "results/app/app024_seam_rule_design.json",
+          "hits": 17
+        },
+        {
+          "path": "results/app/app024_stitch_offline.json",
+          "hits": 7
+        },
+        {
+          "path": "status/STATUS_ARCHIVE_2026-10.md",
+          "hits": 7
+        },
+        {
+          "path": "results/app/app129_chain_v26_evidence.json",
+          "hits": 6
+        },
+        {
+          "path": "c046_loop_guard.py",
+          "hits": 3
+        },
+        {
+          "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app249_desen_analysis.json",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app551_open1_two_arm.json",
+          "hits": 3
+        },
+        {
+          "path": "status/STATUS.md.c027bak",
+          "hits": 3
+        },
+        {
+          "path": "status/status_history.md",
+          "hits": 3
+        },
+        {
+          "path": "results/app/app023_build_round2.py",
+          "hits": 2
+        },
+        {
+          "path": "results/app/app540_teardown_abort_isolation.json",
+          "hits": 2
+        },
+        {
+          "path": "status/CORRECTIONS.md",
+          "hits": 2
+        },
+        {
+          "path": "README.md",
+          "hits": 1
+        },
+        {
+          "path": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "source": "HEAD",
+      "unit": "fragment",
+      "n_files_scanned": 3058,
+      "n_hit_paths": 21,
+      "n_ge20": 7,
+      "n_ge20_matching_reviewer": 7,
+      "reviewer_only_ge20": [
+        "c046_loop_guard.py",
+        "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+        "results/app/app024_seam_rule_design.json",
+        "results/app/app024_stitch_offline.json",
+        "results/app/app551_open1_two_arm.json"
+      ],
+      "total_hits": 263,
+      "rows": [
+        {
+          "path": "results/app/app252_app067_gui_arm_evidence.json",
+          "hits": 46
+        },
+        {
+          "path": "results/app/app024_stopword_audit.json",
+          "hits": 39
+        },
+        {
+          "path": "results/app/app249_desen_scan_full.json",
+          "hits": 37
+        },
+        {
+          "path": "results/app/app024_seam_guard_design.json",
+          "hits": 21
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0.json",
+          "hits": 20
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+          "hits": 20
+        },
+        {
+          "path": "results/app/app121_asr_app_3mat_NPU.json",
+          "hits": 20
+        },
+        {
+          "path": "results/app/app024_seam_rule_design.json",
+          "hits": 14
+        },
+        {
+          "path": "results/app/app551_open1_two_arm.json",
+          "hits": 12
+        },
+        {
+          "path": "results/app/app024_stitch_offline.json",
+          "hits": 6
+        },
+        {
+          "path": "results/app/app129_chain_v26_evidence.json",
+          "hits": 6
+        },
+        {
+          "path": "results/app/app540_teardown_abort_isolation.json",
+          "hits": 5
+        },
+        {
+          "path": "results/app/app249_desen_analysis.json",
+          "hits": 3
+        },
+        {
+          "path": "status/STATUS_ARCHIVE_2026-10.md",
+          "hits": 3
+        },
+        {
+          "path": "c046_loop_guard.py",
+          "hits": 2
+        },
+        {
+          "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+          "hits": 2
+        },
+        {
+          "path": "results/app/app023_build_round2.py",
+          "hits": 2
+        },
+        {
+          "path": "status/CORRECTIONS.md",
+          "hits": 2
+        },
+        {
+          "path": "README.md",
+          "hits": 1
+        },
+        {
+          "path": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+          "hits": 1
+        },
+        {
+          "path": "status/STATUS.md.c027bak",
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "source": "worktree",
+      "unit": "scope",
+      "n_files_scanned": 40974,
+      "n_hit_paths": 886,
+      "n_ge20": 257,
+      "n_ge20_matching_reviewer": 7,
+      "reviewer_only_ge20": [
+        "c046_loop_guard.py",
+        "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+        "results/app/app024_seam_rule_design.json",
+        "results/app/app024_stitch_offline.json",
+        "results/app/app551_open1_two_arm.json"
+      ],
+      "total_hits": 101115,
+      "rows": [
+        {
+          "path": "reports/spe_61min_offline_ov-int8-past.json",
+          "hits": 3944
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-mix12-past.json",
+          "hits": 3942
+        },
+        {
+          "path": "reports/c057_61min_encoder/summary.json",
+          "hits": 2836
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-fp16-past.json",
+          "hits": 2676
+        },
+        {
+          "path": "reports/c026_minimax_raw.json",
+          "hits": 1542
+        },
+        {
+          "path": "reports/c048_61min_adaptive/segments_baseline.json",
+          "hits": 1524
+        },
+        {
+          "path": "reports/c048_61min_adaptive/transcript_baseline.txt",
+          "hits": 1524
+        },
+        {
+          "path": "reports/spe_61min_segments.json",
+          "hits": 1524
+        },
+        {
+          "path": "reports/spe_61min_segments_v3_segenc_int8.json",
+          "hits": 1524
+        },
+        {
+          "path": "reports/spe_61min_transcript.txt",
+          "hits": 1524
+        },
+        {
+          "path": "reports/spe_61min_transcript_v3_segenc_int8.txt",
+          "hits": 1524
+        },
+        {
+          "path": "reports/spe_61min_segments_c043_int8lmfp16.json",
+          "hits": 1459
+        },
+        {
+          "path": "reports/spe_61min_transcript_c043_int8lmfp16.txt",
+          "hits": 1459
+        },
+        {
+          "path": "reports/spe_61min_segments_ov-mix12-past.json",
+          "hits": 1416
+        },
+        {
+          "path": "reports/spe_61min_transcript_ov-mix12-past.txt",
+          "hits": 1416
+        },
+        {
+          "path": "reports/c048_61min_adaptive/segments_adaptive.json",
+          "hits": 1395
+        },
+        {
+          "path": "reports/c048_61min_adaptive/transcript_adaptive.txt",
+          "hits": 1395
+        },
+        {
+          "path": "reports/c057_61min_encoder/transcript_enc_fp16.txt",
+          "hits": 1395
+        },
+        {
+          "path": "reports/spe_61min_segments_noreset.json",
+          "hits": 1357
+        },
+        {
+          "path": "reports/spe_61min_transcript_noreset.txt",
+          "hits": 1357
+        },
+        {
+          "path": "reports/c048_61min_adaptive/segments_finish_first.json",
+          "hits": 1349
+        },
+        {
+          "path": "reports/c048_61min_adaptive/transcript_finish_first.txt",
+          "hits": 1349
+        },
+        {
+          "path": "reports/c086_full61/transcript_all_npu_full.txt",
+          "hits": 1322
+        },
+        {
+          "path": "reports/cuda/spe_cuda_stream.txt",
+          "hits": 1294
+        },
+        {
+          "path": "reports/cuda/spe_cuda_stream_segments.json",
+          "hits": 1294
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-int8-past.txt",
+          "hits": 1264
+        },
+        {
+          "path": "reports/spe_hybrid_offline.txt",
+          "hits": 1264
+        },
+        {
+          "path": "reports/spe_hybrid_offline_segments.json",
+          "hits": 1264
+        },
+        {
+          "path": "reports/spe_hybrid_offline_segments.json.bak",
+          "hits": 1264
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-mix12-past.txt",
+          "hits": 1263
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-fp16-past.txt",
+          "hits": 1260
+        },
+        {
+          "path": "reports/c057_61min_encoder/transcript_enc_int4.txt",
+          "hits": 1258
+        },
+        {
+          "path": "reports/cuda_q4/spe_cuda_stream.txt",
+          "hits": 1177
+        },
+        {
+          "path": "reports/cuda_q4/spe_cuda_stream_segments.json",
+          "hits": 1177
+        },
+        {
+          "path": "reports/c089_int4/transcript_R4_npu_full.txt",
+          "hits": 1168
+        },
+        {
+          "path": "reports/c089_int8_r4full_polluted_C096/transcript_R4_npu_full.txt",
+          "hits": 1168
+        },
+        {
+          "path": "reports/c058_61min/transcript_int4lmhead_dec.txt",
+          "hits": 1162
+        },
+        {
+          "path": "reports/c058_61min_rerun/transcript_int4lmhead_dec_rerun.txt",
+          "hits": 1162
+        },
+        {
+          "path": "reports/c053_61min_int4/segments_adaptive.json",
+          "hits": 1152
+        },
+        {
+          "path": "reports/c053_61min_int4/transcript_adaptive.txt",
+          "hits": 1152
+        },
+        {
+          "path": "reports/c061_61min_combo/transcript_int4_combo.txt",
+          "hits": 1096
+        },
+        {
+          "path": "reports/spe_61min_segments_v2_window_stream.json",
+          "hits": 776
+        },
+        {
+          "path": "reports/spe_61min_transcript_v2_window_stream.txt",
+          "hits": 776
+        },
+        {
+          "path": "reports/asr004_ab/singleproc_segments_A.json",
+          "hits": 673
+        },
+        {
+          "path": "reports/asr004_ab/singleproc_transcript_A.txt",
+          "hits": 673
+        },
+        {
+          "path": "reports/asr004_ab/segments_A.json",
+          "hits": 652
+        },
+        {
+          "path": "reports/asr004_ab/segments_A.json.bak_prefix",
+          "hits": 652
+        },
+        {
+          "path": "reports/asr004_ab/transcript_A.txt",
+          "hits": 652
+        },
+        {
+          "path": "reports/asr004_ab/transcript_A.txt.bak_prefix",
+          "hits": 652
+        },
+        {
+          "path": "reports/asr004_ab/segments_B.json",
+          "hits": 623
+        },
+        {
+          "path": "reports/asr004_ab/segments_B.json.bak_prefix",
+          "hits": 623
+        },
+        {
+          "path": "reports/asr004_ab/transcript_B.txt",
+          "hits": 623
+        },
+        {
+          "path": "reports/asr004_ab/transcript_B.txt.bak_prefix",
+          "hits": 623
+        },
+        {
+          "path": "reports/c043_int4_verify/results_15seg.json",
+          "hits": 410
+        },
+        {
+          "path": "results/app/_app591_app118_v25_zh_cuda_run20261120-164527.log",
+          "hits": 343
+        },
+        {
+          "path": "results/app/_app591_app118_v25_zh_run20261120-162601.log",
+          "hits": 343
+        },
+        {
+          "path": "results/app/_app591_app119_default_run20261121-030855.log",
+          "hits": 343
+        },
+        {
+          "path": "results/app/_app591_app119_default_run20261121-032253.log",
+          "hits": 343
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep0.txt",
+          "hits": 334
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep11.txt",
+          "hits": 334
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep5.txt",
+          "hits": 334
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep6.txt",
+          "hits": 334
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep999.txt",
+          "hits": 334
+        },
+        {
+          "path": "results/app/app259_minimvp_gui/selftest_cold/gpu_int8_gui.txt",
+          "hits": 328
+        },
+        {
+          "path": "reports/c040_3dec/results_15seg.json",
+          "hits": 323
+        },
+        {
+          "path": "reports/c043_verify/results_15seg.json",
+          "hits": 323
+        },
+        {
+          "path": "reports/c085_e2e/transcript_all_npu.txt",
+          "hits": 316
+        },
+        {
+          "path": "reports/c087_int4_npu_900s/transcript_int8_npu.txt",
+          "hits": 316
+        },
+        {
+          "path": "reports/c089_int4/transcript_int8_selfcheck.txt",
+          "hits": 316
+        },
+        {
+          "path": "reports/c080_e2e/transcript_int8_npu.txt",
+          "hits": 314
+        },
+        {
+          "path": "results/app/_app591_app119_allnpu_run20261121-033422.log",
+          "hits": 296
+        },
+        {
+          "path": "results/app/_app591_app119_allnpu_run20261121-035443.log",
+          "hits": 296
+        },
+        {
+          "path": "results/app/_app591_app119_allnpu_run20261121-040755.log",
+          "hits": 296
+        },
+        {
+          "path": "results/asr/asr160/offline_NPU_spe.json",
+          "hits": 296
+        },
+        {
+          "path": "results/asr/asr160/offline_GPU0_spe.json",
+          "hits": 293
+        },
+        {
+          "path": "results/app/_app551_A_mt_npu_tts_off.log",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app581_sp1_rerun.log",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app582_sp3_acceptance.log",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app588_sp4_zh.log",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app588_sp4_zh.log.prev",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app588_sp4_zh_serial.log",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app591_sp5_cold_zh_run20261117-093348.log",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app591_sp5_zh_run20261117-094715.log",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app591_sp5_zh_run20261117-100823.log",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app591_spsp5_zh_run20261117-140853.log",
+          "hits": 291
+        },
+        {
+          "path": "results/app/_app591_app121_v111_default_run20261123-1000.log",
+          "hits": 290
+        },
+        {
+          "path": "results/app/_app551_B_mt_gpu0_tts_cuda.log",
+          "hits": 289
+        },
+        {
+          "path": "results/app/_app551_C_mt_npu_tts_cuda.log",
+          "hits": 288
+        },
+        {
+          "path": "results/app/_app591_app120_v11_default_run20261122-143100.log",
+          "hits": 286
+        },
+        {
+          "path": "results/app/_app588_sp4_en.log",
+          "hits": 285
+        },
+        {
+          "path": "results/app/_app591_sp5_en_run20261117-101859.log",
+          "hits": 285
+        },
+        {
+          "path": "results/app/_app591_sp5_en_run20261117-095732.log",
+          "hits": 281
+        },
+        {
+          "path": "reports/c089_int4/transcript_R4_npu_1227.txt",
+          "hits": 276
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_B_rep1.txt",
+          "hits": 272
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_B_rep10.txt",
+          "hits": 272
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_B_rep4.txt",
+          "hits": 272
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_B_rep7.txt",
+          "hits": 272
+        },
+        {
+          "path": "reports/c089_int4/transcript_R1_npu_1227.txt",
+          "hits": 266
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_C_rep2.txt",
+          "hits": 255
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_C_rep3.txt",
+          "hits": 255
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_C_rep8.txt",
+          "hits": 255
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_C_rep9.txt",
+          "hits": 255
+        },
+        {
+          "path": "reports/c089_int4/transcript_R2_npu_1227.txt",
+          "hits": 250
+        },
+        {
+          "path": "reports/c047_cuda_parity/cuda_parity.json",
+          "hits": 240
+        },
+        {
+          "path": "reports/c026_minimax_segjson/seg_03.json",
+          "hits": 234
+        },
+        {
+          "path": "reports/c026_minimax_segjson/seg_06.json",
+          "hits": 221
+        },
+        {
+          "path": "reports/c026_minimax_segjson/seg_02.json",
+          "hits": 209
+        },
+        {
+          "path": "reports/c026_minimax_segjson/seg_05.json",
+          "hits": 209
+        },
+        {
+          "path": "results/asr_diag/asr006_rule1_cut_diag.json",
+          "hits": 209
+        },
+        {
+          "path": "reports/c026_minimax_segjson/seg_01.json",
+          "hits": 206
+        },
+        {
+          "path": "reports/c026_minimax_segjson_10min/seg_01.json",
+          "hits": 206
+        },
+        {
+          "path": "reports/c026_minimax_segjson/seg_04.json",
+          "hits": 194
+        },
+        {
+          "path": "status/logs/c029_audiocpp_seg172.log",
+          "hits": 193
+        },
+        {
+          "path": "reports/c026_minimax_segjson/seg_00.json",
+          "hits": 190
+        },
+        {
+          "path": "reports/c026_minimax_segjson_10min/seg_00.json",
+          "hits": 190
+        },
+        {
+          "path": "results/app/app526_app107_rc11_acceptance/chain10min.log",
+          "hits": 190
+        },
+        {
+          "path": "results/app/app526_app107_rc11_acceptance/chain10min_run2.log",
+          "hits": 190
+        },
+        {
+          "path": "results/app/app501_app105_rc10_acceptance/chain10min.log",
+          "hits": 180
+        },
+        {
+          "path": "results/app/app461_app100_device/gpu_same_asr_mt.log",
+          "hits": 177
+        },
+        {
+          "path": "results/app/app250_device_out/tts_on_clone_1.log",
+          "hits": 176
+        }
+      ]
+    },
+    {
+      "source": "worktree",
+      "unit": "fragment",
+      "n_files_scanned": 40974,
+      "n_hit_paths": 873,
+      "n_ge20": 255,
+      "n_ge20_matching_reviewer": 7,
+      "reviewer_only_ge20": [
+        "c046_loop_guard.py",
+        "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+        "results/app/app024_seam_rule_design.json",
+        "results/app/app024_stitch_offline.json",
+        "results/app/app551_open1_two_arm.json"
+      ],
+      "total_hits": 81485,
+      "rows": [
+        {
+          "path": "reports/spe_61min_offline_ov-int8-past.json",
+          "hits": 3015
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-mix12-past.json",
+          "hits": 2995
+        },
+        {
+          "path": "reports/c057_61min_encoder/summary.json",
+          "hits": 2036
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-fp16-past.json",
+          "hits": 2030
+        },
+        {
+          "path": "reports/c048_61min_adaptive/segments_baseline.json",
+          "hits": 1223
+        },
+        {
+          "path": "reports/c048_61min_adaptive/transcript_baseline.txt",
+          "hits": 1223
+        },
+        {
+          "path": "reports/spe_61min_segments.json",
+          "hits": 1223
+        },
+        {
+          "path": "reports/spe_61min_segments_v3_segenc_int8.json",
+          "hits": 1223
+        },
+        {
+          "path": "reports/spe_61min_transcript.txt",
+          "hits": 1223
+        },
+        {
+          "path": "reports/spe_61min_transcript_v3_segenc_int8.txt",
+          "hits": 1223
+        },
+        {
+          "path": "reports/spe_61min_segments_c043_int8lmfp16.json",
+          "hits": 1183
+        },
+        {
+          "path": "reports/spe_61min_transcript_c043_int8lmfp16.txt",
+          "hits": 1183
+        },
+        {
+          "path": "reports/c026_minimax_raw.json",
+          "hits": 1093
+        },
+        {
+          "path": "reports/spe_61min_segments_ov-mix12-past.json",
+          "hits": 1083
+        },
+        {
+          "path": "reports/spe_61min_transcript_ov-mix12-past.txt",
+          "hits": 1083
+        },
+        {
+          "path": "reports/spe_61min_segments_noreset.json",
+          "hits": 1079
+        },
+        {
+          "path": "reports/spe_61min_transcript_noreset.txt",
+          "hits": 1079
+        },
+        {
+          "path": "reports/c048_61min_adaptive/segments_adaptive.json",
+          "hits": 1050
+        },
+        {
+          "path": "reports/c048_61min_adaptive/transcript_adaptive.txt",
+          "hits": 1050
+        },
+        {
+          "path": "reports/c057_61min_encoder/transcript_enc_fp16.txt",
+          "hits": 1050
+        },
+        {
+          "path": "reports/c048_61min_adaptive/segments_finish_first.json",
+          "hits": 1016
+        },
+        {
+          "path": "reports/c048_61min_adaptive/transcript_finish_first.txt",
+          "hits": 1016
+        },
+        {
+          "path": "reports/c086_full61/transcript_all_npu_full.txt",
+          "hits": 1001
+        },
+        {
+          "path": "reports/cuda/spe_cuda_stream.txt",
+          "hits": 977
+        },
+        {
+          "path": "reports/cuda/spe_cuda_stream_segments.json",
+          "hits": 977
+        },
+        {
+          "path": "reports/spe_hybrid_offline.txt",
+          "hits": 968
+        },
+        {
+          "path": "reports/spe_hybrid_offline_segments.json",
+          "hits": 968
+        },
+        {
+          "path": "reports/spe_hybrid_offline_segments.json.bak",
+          "hits": 968
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-int8-past.txt",
+          "hits": 966
+        },
+        {
+          "path": "reports/c057_61min_encoder/transcript_enc_int4.txt",
+          "hits": 961
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-mix12-past.txt",
+          "hits": 956
+        },
+        {
+          "path": "reports/spe_61min_offline_ov-fp16-past.txt",
+          "hits": 947
+        },
+        {
+          "path": "reports/c089_int4/transcript_R4_npu_full.txt",
+          "hits": 931
+        },
+        {
+          "path": "reports/c089_int8_r4full_polluted_C096/transcript_R4_npu_full.txt",
+          "hits": 931
+        },
+        {
+          "path": "reports/cuda_q4/spe_cuda_stream.txt",
+          "hits": 931
+        },
+        {
+          "path": "reports/cuda_q4/spe_cuda_stream_segments.json",
+          "hits": 931
+        },
+        {
+          "path": "reports/c053_61min_int4/segments_adaptive.json",
+          "hits": 803
+        },
+        {
+          "path": "reports/c053_61min_int4/transcript_adaptive.txt",
+          "hits": 803
+        },
+        {
+          "path": "reports/c058_61min/transcript_int4lmhead_dec.txt",
+          "hits": 772
+        },
+        {
+          "path": "reports/c058_61min_rerun/transcript_int4lmhead_dec_rerun.txt",
+          "hits": 772
+        },
+        {
+          "path": "reports/c061_61min_combo/transcript_int4_combo.txt",
+          "hits": 744
+        },
+        {
+          "path": "reports/spe_61min_segments_v2_window_stream.json",
+          "hits": 654
+        },
+        {
+          "path": "reports/spe_61min_transcript_v2_window_stream.txt",
+          "hits": 654
+        },
+        {
+          "path": "reports/asr004_ab/singleproc_segments_A.json",
+          "hits": 568
+        },
+        {
+          "path": "reports/asr004_ab/singleproc_transcript_A.txt",
+          "hits": 568
+        },
+        {
+          "path": "reports/asr004_ab/segments_A.json",
+          "hits": 552
+        },
+        {
+          "path": "reports/asr004_ab/segments_A.json.bak_prefix",
+          "hits": 552
+        },
+        {
+          "path": "reports/asr004_ab/transcript_A.txt",
+          "hits": 552
+        },
+        {
+          "path": "reports/asr004_ab/transcript_A.txt.bak_prefix",
+          "hits": 552
+        },
+        {
+          "path": "reports/asr004_ab/segments_B.json",
+          "hits": 515
+        },
+        {
+          "path": "reports/asr004_ab/segments_B.json.bak_prefix",
+          "hits": 515
+        },
+        {
+          "path": "reports/asr004_ab/transcript_B.txt",
+          "hits": 515
+        },
+        {
+          "path": "reports/asr004_ab/transcript_B.txt.bak_prefix",
+          "hits": 515
+        },
+        {
+          "path": "results/app/_app591_app118_v25_zh_cuda_run20261120-164527.log",
+          "hits": 323
+        },
+        {
+          "path": "results/app/_app591_app118_v25_zh_run20261120-162601.log",
+          "hits": 323
+        },
+        {
+          "path": "results/app/_app591_app119_default_run20261121-030855.log",
+          "hits": 323
+        },
+        {
+          "path": "results/app/_app591_app119_default_run20261121-032253.log",
+          "hits": 323
+        },
+        {
+          "path": "reports/c043_int4_verify/results_15seg.json",
+          "hits": 309
+        },
+        {
+          "path": "results/app/app259_minimvp_gui/selftest_cold/gpu_int8_gui.txt",
+          "hits": 308
+        },
+        {
+          "path": "results/app/_app591_app119_allnpu_run20261121-033422.log",
+          "hits": 257
+        },
+        {
+          "path": "results/app/_app591_app119_allnpu_run20261121-035443.log",
+          "hits": 257
+        },
+        {
+          "path": "results/app/_app591_app119_allnpu_run20261121-040755.log",
+          "hits": 257
+        },
+        {
+          "path": "results/app/_app551_A_mt_npu_tts_off.log",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app581_sp1_rerun.log",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app582_sp3_acceptance.log",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app588_sp4_zh.log",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app588_sp4_zh.log.prev",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app588_sp4_zh_serial.log",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app591_sp5_cold_zh_run20261117-093348.log",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app591_sp5_zh_run20261117-094715.log",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app591_sp5_zh_run20261117-100823.log",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app591_spsp5_zh_run20261117-140853.log",
+          "hits": 255
+        },
+        {
+          "path": "results/app/_app591_app121_v111_default_run20261123-1000.log",
+          "hits": 254
+        },
+        {
+          "path": "results/app/_app551_B_mt_gpu0_tts_cuda.log",
+          "hits": 253
+        },
+        {
+          "path": "results/app/app526_app107_rc11_acceptance/chain10min.log",
+          "hits": 253
+        },
+        {
+          "path": "results/app/app526_app107_rc11_acceptance/chain10min_run2.log",
+          "hits": 253
+        },
+        {
+          "path": "results/app/_app551_C_mt_npu_tts_cuda.log",
+          "hits": 252
+        },
+        {
+          "path": "results/app/_app591_app120_v11_default_run20261122-143100.log",
+          "hits": 250
+        },
+        {
+          "path": "results/app/_app588_sp4_en.log",
+          "hits": 249
+        },
+        {
+          "path": "results/app/_app591_sp5_en_run20261117-101859.log",
+          "hits": 249
+        },
+        {
+          "path": "reports/c043_verify/results_15seg.json",
+          "hits": 248
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep0.txt",
+          "hits": 248
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep11.txt",
+          "hits": 248
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep5.txt",
+          "hits": 248
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep6.txt",
+          "hits": 248
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_A_rep999.txt",
+          "hits": 248
+        },
+        {
+          "path": "reports/c040_3dec/results_15seg.json",
+          "hits": 246
+        },
+        {
+          "path": "results/app/_app591_sp5_en_run20261117-095732.log",
+          "hits": 245
+        },
+        {
+          "path": "results/app/app458_app100_device/gpu_control_asr_npu.log",
+          "hits": 242
+        },
+        {
+          "path": "results/app/app461_app100_device/gpu_control_asr_npu.log",
+          "hits": 242
+        },
+        {
+          "path": "reports/c085_e2e/transcript_all_npu.txt",
+          "hits": 241
+        },
+        {
+          "path": "reports/c087_int4_npu_900s/transcript_int8_npu.txt",
+          "hits": 241
+        },
+        {
+          "path": "reports/c089_int4/transcript_int8_selfcheck.txt",
+          "hits": 241
+        },
+        {
+          "path": "reports/c080_e2e/transcript_int8_npu.txt",
+          "hits": 240
+        },
+        {
+          "path": "results/app/app501_app105_rc10_acceptance/chain10min.log",
+          "hits": 240
+        },
+        {
+          "path": "results/app/app458_app100_device/gpu_same_asr_mt.log",
+          "hits": 239
+        },
+        {
+          "path": "results/app/app461_app100_device/gpu_same_asr_mt.log",
+          "hits": 239
+        },
+        {
+          "path": "reports/c089_int4/transcript_R4_npu_1227.txt",
+          "hits": 226
+        },
+        {
+          "path": "reports/c047_cuda_parity/cuda_parity.json",
+          "hits": 217
+        },
+        {
+          "path": "results/asr/asr160/offline_GPU0_spe.json",
+          "hits": 214
+        },
+        {
+          "path": "results/asr/asr160/offline_NPU_spe.json",
+          "hits": 214
+        },
+        {
+          "path": "reports/c089_int4/transcript_R2_npu_1227.txt",
+          "hits": 198
+        },
+        {
+          "path": "results/app/app250_device_out/tts_off_0.log",
+          "hits": 191
+        },
+        {
+          "path": "results/app/app250_device_out/tts_off_3.log",
+          "hits": 191
+        },
+        {
+          "path": "results/app/app250_device_out/tts_on_clone_1.log",
+          "hits": 191
+        },
+        {
+          "path": "results/app/app250_device_out/tts_on_clone_2.log",
+          "hits": 191
+        },
+        {
+          "path": "results/app/app250_device_out/tts_on_preset_4.log",
+          "hits": 191
+        },
+        {
+          "path": "reports/c089_int4/transcript_R1_npu_1227.txt",
+          "hits": 189
+        },
+        {
+          "path": "results/app/app301_device_out/tts_on_clone_0.log",
+          "hits": 189
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_B_rep1.txt",
+          "hits": 182
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_B_rep10.txt",
+          "hits": 182
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_B_rep4.txt",
+          "hits": 182
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_B_rep7.txt",
+          "hits": 182
+        },
+        {
+          "path": "status/logs/c029_audiocpp_seg172.log",
+          "hits": 179
+        },
+        {
+          "path": "results/asr_diag/asr006_rule1_cut_diag.json",
+          "hits": 178
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_C_rep2.txt",
+          "hits": 173
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_C_rep3.txt",
+          "hits": 173
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_C_rep8.txt",
+          "hits": 173
+        },
+        {
+          "path": "reports/c062_abba/transcripts/transcript_C_rep9.txt",
+          "hits": 173
+        },
+        {
+          "path": "results/app/app208_out/arm_off.txt",
+          "hits": 169
+        }
+      ]
+    }
+  ]
+}

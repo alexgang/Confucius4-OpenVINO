@@ -1,0 +1,1058 @@
+{
+ "suite": "APP-171 s2 B-class per-line inventory",
+ "n": 5,
+ "files": [
+  {
+   "path": "status/STATUS_ARCHIVE_2026-10.md",
+   "n_bytes": 157672,
+   "n_hit_lines": 16,
+   "hits": [
+    {
+     "line": 525,
+     "line_len": 88,
+     "n_shingles": 7,
+     "n_phrase": 1,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 65,
+       "sha8": "e6a62b2c"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 526,
+     "line_len": 195,
+     "n_shingles": 15,
+     "n_phrase": 1,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 176,
+       "sha8": "7fa88b60"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 531,
+     "line_len": 219,
+     "n_shingles": 15,
+     "n_phrase": 1,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 664,
+     "line_len": 81,
+     "n_shingles": 4,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 665,
+     "line_len": 68,
+     "n_shingles": 6,
+     "n_phrase": 1,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 666,
+     "line_len": 78,
+     "n_shingles": 4,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 667,
+     "line_len": 88,
+     "n_shingles": 4,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 677,
+     "line_len": 159,
+     "n_shingles": 4,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 53,
+       "sha8": "16802a5f"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 688,
+     "line_len": 80,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 50,
+       "sha8": "691f6b9a"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 691,
+     "line_len": 64,
+     "n_shingles": 5,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 34,
+       "sha8": "d645808a"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 864,
+     "line_len": 153,
+     "n_shingles": 22,
+     "n_phrase": 1,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 133,
+       "sha8": "271a4804"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 866,
+     "line_len": 174,
+     "n_shingles": 11,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 159,
+       "sha8": "a2d6f3ef"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 868,
+     "line_len": 197,
+     "n_shingles": 4,
+     "n_phrase": 0,
+     "n_func_strings": 2,
+     "func_fps": [
+      {
+       "len": 28,
+       "sha8": "3ef98b56"
+      },
+      {
+       "len": 28,
+       "sha8": "1f06933d"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 1066,
+     "line_len": 111,
+     "n_shingles": 3,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 31,
+       "sha8": "313ef5b8"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 1067,
+     "line_len": 110,
+     "n_shingles": 7,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 42,
+       "sha8": "fa3dc0ea"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 1561,
+     "line_len": 107,
+     "n_shingles": 3,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 31,
+       "sha8": "313ef5b8"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/status_history.md",
+   "n_bytes": 80273,
+   "n_hit_lines": 7,
+   "hits": [
+    {
+     "line": 659,
+     "line_len": 162,
+     "n_shingles": 9,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 122,
+       "sha8": "23cd4bef"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 660,
+     "line_len": 73,
+     "n_shingles": 7,
+     "n_phrase": 1,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 51,
+       "sha8": "611fb810"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 661,
+     "line_len": 73,
+     "n_shingles": 7,
+     "n_phrase": 1,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 51,
+       "sha8": "611fb810"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 691,
+     "line_len": 77,
+     "n_shingles": 7,
+     "n_phrase": 1,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 65,
+       "sha8": "e6a62b2c"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 710,
+     "line_len": 208,
+     "n_shingles": 4,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 106,
+       "sha8": "0b9cdc54"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 712,
+     "line_len": 105,
+     "n_shingles": 5,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 44,
+       "sha8": "785c5ce5"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 901,
+     "line_len": 107,
+     "n_shingles": 3,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 31,
+       "sha8": "313ef5b8"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/archive/STATUS_ASR_upto_20261030.md",
+   "n_bytes": 722780,
+   "n_hit_lines": 10,
+   "hits": [
+    {
+     "line": 109,
+     "line_len": 84,
+     "n_shingles": 3,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 113,
+     "line_len": 65,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 114,
+     "line_len": 39,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 181,
+     "line_len": 74,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 421,
+     "line_len": 72,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 2390,
+     "line_len": 84,
+     "n_shingles": 9,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 71,
+       "sha8": "ad1bbc5b"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 2391,
+     "line_len": 99,
+     "n_shingles": 6,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 77,
+       "sha8": "2871cf13"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 3414,
+     "line_len": 96,
+     "n_shingles": 9,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 3432,
+     "line_len": 145,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 3433,
+     "line_len": 143,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "c046_loop_guard.py",
+   "n_bytes": 3969,
+   "n_hit_lines": 3,
+   "hits": [
+    {
+     "line": 5,
+     "line_len": 84,
+     "n_shingles": 11,
+     "n_phrase": 1,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 6,
+     "line_len": 86,
+     "n_shingles": 11,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 7,
+     "line_len": 75,
+     "n_shingles": 10,
+     "n_phrase": 1,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/CORRECTIONS.md",
+   "n_bytes": 261080,
+   "n_hit_lines": 4,
+   "hits": [
+    {
+     "line": 212,
+     "line_len": 149,
+     "n_shingles": 3,
+     "n_phrase": 1,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 410,
+     "line_len": 422,
+     "n_shingles": 5,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 518,
+     "line_len": 244,
+     "n_shingles": 16,
+     "n_phrase": 1,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 1343,
+     "line_len": 94,
+     "n_shingles": 3,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 37,
+       "sha8": "279644dd"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "README.md",
+   "n_bytes": 45715,
+   "n_hit_lines": 2,
+   "hits": [
+    {
+     "line": 575,
+     "line_len": 73,
+     "n_shingles": 3,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 577,
+     "line_len": 78,
+     "n_shingles": 7,
+     "n_phrase": 1,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/archive/STATUS_APP_upto_20261030.md",
+   "n_bytes": 1418855,
+   "n_hit_lines": 5,
+   "hits": [
+    {
+     "line": 4000,
+     "line_len": 96,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 5682,
+     "line_len": 153,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 7429,
+     "line_len": 246,
+     "n_shingles": 3,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 26,
+       "sha8": "917a6540"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 7450,
+     "line_len": 374,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 7524,
+     "line_len": 137,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "live_caption/live_caption_app.py",
+   "n_bytes": 542187,
+   "n_hit_lines": 3,
+   "hits": [
+    {
+     "line": 1695,
+     "line_len": 77,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": true,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 1697,
+     "line_len": 83,
+     "n_shingles": 5,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": true,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 1704,
+     "line_len": 87,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": true,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_closed_upto_20261030.md",
+   "n_bytes": 125977,
+   "n_hit_lines": 1,
+   "hits": [
+    {
+     "line": 250,
+     "line_len": 338,
+     "n_shingles": 9,
+     "n_phrase": 0,
+     "n_func_strings": 3,
+     "func_fps": [
+      {
+       "len": 55,
+       "sha8": "edb5d019"
+      },
+      {
+       "len": 20,
+       "sha8": "2d0f0323"
+      },
+      {
+       "len": 62,
+       "sha8": "c3ec3c31"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_full_before_compress_20261030.md",
+   "n_bytes": 118845,
+   "n_hit_lines": 1,
+   "hits": [
+    {
+     "line": 166,
+     "line_len": 338,
+     "n_shingles": 9,
+     "n_phrase": 0,
+     "n_func_strings": 3,
+     "func_fps": [
+      {
+       "len": 55,
+       "sha8": "edb5d019"
+      },
+      {
+       "len": 20,
+       "sha8": "2d0f0323"
+      },
+      {
+       "len": 62,
+       "sha8": "c3ec3c31"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "live_caption/caption_render.py",
+   "n_bytes": 28044,
+   "n_hit_lines": 3,
+   "hits": [
+    {
+     "line": 37,
+     "line_len": 61,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 26,
+       "sha8": "917a6540"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 319,
+     "line_len": 76,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 26,
+       "sha8": "917a6540"
+      }
+     ],
+     "is_comment": true,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 467,
+     "line_len": 82,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 26,
+       "sha8": "917a6540"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "verify_segmentation.py",
+   "n_bytes": 9361,
+   "n_hit_lines": 2,
+   "hits": [
+    {
+     "line": 168,
+     "line_len": 64,
+     "n_shingles": 3,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 53,
+       "sha8": "5dbcfe0f"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 169,
+     "line_len": 86,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 74,
+       "sha8": "b4854612"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "c080e_npu_prompt_check.py",
+   "n_bytes": 7601,
+   "n_hit_lines": 2,
+   "hits": [
+    {
+     "line": 4,
+     "line_len": 63,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 37,
+       "sha8": "f30a2b72"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 5,
+     "line_len": 64,
+     "n_shingles": 2,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 39,
+       "sha8": "6d7c517a"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "live_caption/translator.py",
+   "n_bytes": 99732,
+   "n_hit_lines": 1,
+   "hits": [
+    {
+     "line": 563,
+     "line_len": 76,
+     "n_shingles": 3,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 30,
+       "sha8": "3e298bf5"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/STATUS.md",
+   "n_bytes": 185917,
+   "n_hit_lines": 3,
+   "hits": [
+    {
+     "line": 1737,
+     "line_len": 86,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 1739,
+     "line_len": 60,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 1740,
+     "line_len": 60,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "live_caption/diag_c111_half.py",
+   "n_bytes": 10664,
+   "n_hit_lines": 2,
+   "hits": [
+    {
+     "line": 97,
+     "line_len": 60,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 102,
+     "line_len": 73,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "live_caption/diag_c111_own.py",
+   "n_bytes": 8936,
+   "n_hit_lines": 2,
+   "hits": [
+    {
+     "line": 91,
+     "line_len": 79,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    },
+    {
+     "line": 92,
+     "line_len": 77,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "c080f_int4_stability.py",
+   "n_bytes": 8859,
+   "n_hit_lines": 1,
+   "hits": [
+    {
+     "line": 5,
+     "line_len": 62,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 37,
+       "sha8": "f30a2b72"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/app/STATUS_APP_sec213_detail_20261117.md",
+   "n_bytes": 21927,
+   "n_hit_lines": 1,
+   "hits": [
+    {
+     "line": 176,
+     "line_len": 155,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 0,
+     "func_fps": [],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/archive/CORRECTIONS_ASR_closed_upto_20261030.md",
+   "n_bytes": 83055,
+   "n_hit_lines": 1,
+   "hits": [
+    {
+     "line": 462,
+     "line_len": 336,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 42,
+       "sha8": "8830a1ee"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  },
+  {
+   "path": "status/archive/CORRECTIONS_ASR_full_before_compress_20261030.md",
+   "n_bytes": 84715,
+   "n_hit_lines": 1,
+   "hits": [
+    {
+     "line": 454,
+     "line_len": 336,
+     "n_shingles": 1,
+     "n_phrase": 0,
+     "n_func_strings": 1,
+     "func_fps": [
+      {
+       "len": 42,
+       "sha8": "8830a1ee"
+      }
+     ],
+     "is_comment": false,
+     "is_docstring_ish": false
+    }
+   ]
+  }
+ ]
+}

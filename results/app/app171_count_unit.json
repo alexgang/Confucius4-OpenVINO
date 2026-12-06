@@ -1,0 +1,258 @@
+{
+  "suite": "APP-171 s1: count-unit reconciliation",
+  "n_keys": 3230,
+  "n_hit_any_unit": 22,
+  "reviewer": {
+    "n_hit_paths": 54,
+    "n_hit_paths_ge20": 12,
+    "ge20_paths": [
+      "results/app/app024_stopword_audit.json",
+      "results/app/app024_seam_guard_design.json",
+      "results/app/app024_seam_rule_design.json",
+      "results/app/app024_stitch_offline.json",
+      "results/app/app252_app067_gui_arm_evidence.json",
+      "results/app/app121_asr_app_3mat_NPU.json",
+      "results/app/app121_asr_app_3mat_GPU0.json",
+      "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+      "c046_loop_guard.py",
+      "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+      "results/app/app249_desen_scan_full.json",
+      "results/app/app551_open1_two_arm.json"
+    ],
+    "status_paths": [
+      "status/STATUS.md",
+      "status/STATUS_ARCHIVE_2026-10.md",
+      "status/STATUS.md.c027bak",
+      "status/CORRECTIONS.md",
+      "status/app/STATUS_APP.md"
+    ],
+    "tmp_recover_n": 38
+  },
+  "units": {
+    "u1": {
+      "label": "scope-level (guard residual_of)",
+      "n_hit_paths": 22,
+      "n_ge20": 7,
+      "ge20_paths": [
+        "results/app/app024_seam_guard_design.json",
+        "results/app/app024_stopword_audit.json",
+        "results/app/app121_asr_app_3mat_GPU0.json",
+        "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+        "results/app/app121_asr_app_3mat_NPU.json",
+        "results/app/app249_desen_scan_full.json",
+        "results/app/app252_app067_gui_arm_evidence.json"
+      ],
+      "n_ge20_matching_reviewer": 7,
+      "reviewer_only_ge20": [
+        "c046_loop_guard.py",
+        "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+        "results/app/app024_seam_rule_design.json",
+        "results/app/app024_stitch_offline.json",
+        "results/app/app551_open1_two_arm.json"
+      ],
+      "extra_ge20": []
+    },
+    "u2": {
+      "label": "occurrence-per-scope",
+      "n_hit_paths": 22,
+      "n_ge20": 7,
+      "ge20_paths": [
+        "results/app/app024_seam_guard_design.json",
+        "results/app/app024_stopword_audit.json",
+        "results/app/app121_asr_app_3mat_GPU0.json",
+        "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+        "results/app/app121_asr_app_3mat_NPU.json",
+        "results/app/app249_desen_scan_full.json",
+        "results/app/app252_app067_gui_arm_evidence.json"
+      ],
+      "n_ge20_matching_reviewer": 7,
+      "reviewer_only_ge20": [
+        "c046_loop_guard.py",
+        "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+        "results/app/app024_seam_rule_design.json",
+        "results/app/app024_stitch_offline.json",
+        "results/app/app551_open1_two_arm.json"
+      ],
+      "extra_ge20": []
+    },
+    "u3": {
+      "label": "whole-text occurrence",
+      "n_hit_paths": 22,
+      "n_ge20": 7,
+      "ge20_paths": [
+        "results/app/app024_seam_guard_design.json",
+        "results/app/app024_stopword_audit.json",
+        "results/app/app121_asr_app_3mat_GPU0.json",
+        "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+        "results/app/app121_asr_app_3mat_NPU.json",
+        "results/app/app249_desen_scan_full.json",
+        "results/app/app252_app067_gui_arm_evidence.json"
+      ],
+      "n_ge20_matching_reviewer": 7,
+      "reviewer_only_ge20": [
+        "c046_loop_guard.py",
+        "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+        "results/app/app024_seam_rule_design.json",
+        "results/app/app024_stitch_offline.json",
+        "results/app/app551_open1_two_arm.json"
+      ],
+      "extra_ge20": []
+    }
+  },
+  "rows": [
+    {
+      "path": "results/app/app252_app067_gui_arm_evidence.json",
+      "u1": 84,
+      "u2": 84,
+      "u3": 55,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app024_stopword_audit.json",
+      "u1": 42,
+      "u2": 42,
+      "u3": 42,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app249_desen_scan_full.json",
+      "u1": 37,
+      "u2": 37,
+      "u3": 37,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_NPU.json",
+      "u1": 24,
+      "u2": 24,
+      "u3": 24,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_GPU0.json",
+      "u1": 23,
+      "u2": 23,
+      "u3": 23,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+      "u1": 23,
+      "u2": 23,
+      "u3": 23,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app024_seam_guard_design.json",
+      "u1": 22,
+      "u2": 22,
+      "u3": 24,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app024_seam_rule_design.json",
+      "u1": 17,
+      "u2": 17,
+      "u3": 17,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app551_open1_two_arm.json",
+      "u1": 3,
+      "u2": 12,
+      "u3": 12,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app024_stitch_offline.json",
+      "u1": 7,
+      "u2": 7,
+      "u3": 7,
+      "kind": "json"
+    },
+    {
+      "path": "status/STATUS_ARCHIVE_2026-10.md",
+      "u1": 7,
+      "u2": 7,
+      "u3": 7,
+      "kind": "text"
+    },
+    {
+      "path": "results/app/app129_chain_v26_evidence.json",
+      "u1": 6,
+      "u2": 6,
+      "u3": 6,
+      "kind": "json"
+    },
+    {
+      "path": "results/app/app540_teardown_abort_isolation.json",
+      "u1": 2,
+      "u2": 5,
+      "u3": 5,
+      "kind": "json"
+    },
+    {
+      "path": "c046_loop_guard.py",
+      "u1": 3,
+      "u2": 3,
+      "u3": 6,
+      "kind": "text"
+    },
+    {
+      "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+      "u1": 3,
+      "u2": 3,
+      "u3": 6,
+      "kind": "text"
+    },
+    {
+      "path": "results/app/app249_desen_analysis.json",
+      "u1": 3,
+      "u2": 3,
+      "u3": 3,
+      "kind": "json"
+    },
+    {
+      "path": "status/STATUS.md.c027bak",
+      "u1": 3,
+      "u2": 3,
+      "u3": 3,
+      "kind": "text"
+    },
+    {
+      "path": "status/status_history.md",
+      "u1": 3,
+      "u2": 3,
+      "u3": 3,
+      "kind": "text"
+    },
+    {
+      "path": "results/app/app023_build_round2.py",
+      "u1": 2,
+      "u2": 2,
+      "u3": 2,
+      "kind": "text"
+    },
+    {
+      "path": "status/CORRECTIONS.md",
+      "u1": 2,
+      "u2": 2,
+      "u3": 2,
+      "kind": "text"
+    },
+    {
+      "path": "README.md",
+      "u1": 1,
+      "u2": 1,
+      "u3": 1,
+      "kind": "text"
+    },
+    {
+      "path": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+      "u1": 1,
+      "u2": 1,
+      "u3": 1,
+      "kind": "json"
+    }
+  ]
+}

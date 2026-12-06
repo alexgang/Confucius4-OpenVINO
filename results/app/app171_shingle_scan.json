@@ -1,0 +1,138 @@
+{
+  "suite": "APP-171 s1: shingle-unit reconciliation",
+  "rows": [
+    {
+      "path": "results/app/app024_stopword_audit.json",
+      "phrase": 42,
+      "sh4": 801,
+      "sh5": 682,
+      "sh6": 572
+    },
+    {
+      "path": "results/app/app024_seam_guard_design.json",
+      "phrase": 22,
+      "sh4": 648,
+      "sh5": 535,
+      "sh6": 435
+    },
+    {
+      "path": "results/app/app024_seam_rule_design.json",
+      "phrase": 17,
+      "sh4": 567,
+      "sh5": 462,
+      "sh6": 369
+    },
+    {
+      "path": "results/app/app024_stitch_offline.json",
+      "phrase": 7,
+      "sh4": 153,
+      "sh5": 136,
+      "sh6": 121
+    },
+    {
+      "path": "results/app/app252_app067_gui_arm_evidence.json",
+      "phrase": 84,
+      "sh4": 558,
+      "sh5": 520,
+      "sh6": 483
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_NPU.json",
+      "phrase": 24,
+      "sh4": 509,
+      "sh5": 430,
+      "sh6": 359
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_GPU0.json",
+      "phrase": 23,
+      "sh4": 509,
+      "sh5": 430,
+      "sh6": 357
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+      "phrase": 23,
+      "sh4": 509,
+      "sh5": 430,
+      "sh6": 357
+    },
+    {
+      "path": "c046_loop_guard.py",
+      "phrase": 3,
+      "sh4": 44,
+      "sh5": 42,
+      "sh6": 39
+    },
+    {
+      "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+      "phrase": 3,
+      "sh4": 39,
+      "sh5": 40,
+      "sh6": 38
+    },
+    {
+      "path": "results/app/app249_desen_scan_full.json",
+      "phrase": 37,
+      "sh4": 151,
+      "sh5": 106,
+      "sh6": 73
+    },
+    {
+      "path": "results/app/app551_open1_two_arm.json",
+      "phrase": 3,
+      "sh4": 89,
+      "sh5": 74,
+      "sh6": 59
+    },
+    {
+      "path": "status/STATUS.md",
+      "phrase": 0,
+      "sh4": 2,
+      "sh5": 1,
+      "sh6": 0
+    },
+    {
+      "path": "status/STATUS_ARCHIVE_2026-10.md",
+      "phrase": 7,
+      "sh4": 70,
+      "sh5": 54,
+      "sh6": 47
+    },
+    {
+      "path": "status/STATUS.md.c027bak",
+      "phrase": 3,
+      "sh4": 44,
+      "sh5": 39,
+      "sh6": 35
+    },
+    {
+      "path": "status/CORRECTIONS.md",
+      "phrase": 2,
+      "sh4": 33,
+      "sh5": 27,
+      "sh6": 22
+    },
+    {
+      "path": "status/app/STATUS_APP.md",
+      "phrase": 0,
+      "sh4": 0,
+      "sh5": 0,
+      "sh6": 0
+    }
+  ],
+  "reviewer_ge20": [
+    "results/app/app024_stopword_audit.json",
+    "results/app/app024_seam_guard_design.json",
+    "results/app/app024_seam_rule_design.json",
+    "results/app/app024_stitch_offline.json",
+    "results/app/app252_app067_gui_arm_evidence.json",
+    "results/app/app121_asr_app_3mat_NPU.json",
+    "results/app/app121_asr_app_3mat_GPU0.json",
+    "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+    "c046_loop_guard.py",
+    "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+    "results/app/app249_desen_scan_full.json",
+    "results/app/app551_open1_two_arm.json"
+  ]
+}

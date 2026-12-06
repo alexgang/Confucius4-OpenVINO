@@ -1,0 +1,37 @@
+{
+  "suite": "APP-171 s1: sentence-level corpus scan of HEAD tree",
+  "sent_file": "C:\\Users\\Trekker-PTL\\shared\\redact\\meeting_sentences.txt",
+  "n_raw": 457,
+  "n_normed": 457,
+  "min_len": 12,
+  "reviewer": {
+    "n_hit_paths": 54,
+    "n_hit_paths_ge20": 12
+  },
+  "rows": [
+    {
+      "path": "results/app/app171_app027_v3_cer_compare_evidence.json",
+      "n_norm": 10,
+      "n_raw": 10,
+      "n_distinct": 2
+    },
+    {
+      "path": "results/app/app129_chain_v26_evidence.json",
+      "n_norm": 4,
+      "n_raw": 4,
+      "n_distinct": 2
+    },
+    {
+      "path": "results/app/app249_desen_scan_full.json",
+      "n_norm": 1,
+      "n_raw": 1,
+      "n_distinct": 1
+    },
+    {
+      "path": "results/app/app273_mt_int4_vs_int8_evidence.json",
+      "n_norm": 1,
+      "n_raw": 1,
+      "n_distinct": 1
+    }
+  ]
+}

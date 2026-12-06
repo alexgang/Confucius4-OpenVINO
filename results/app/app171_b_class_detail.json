@@ -1,0 +1,201 @@
+{
+  "suite": "APP-171 s1: B-class hit detail (no raw sentences)",
+  "n_keys": 3230,
+  "files": {
+    "status/STATUS_ARCHIVE_2026-10.md": {
+      "n_bytes": 157672,
+      "n_lines": 2791,
+      "n_hits": 7,
+      "hits": [
+        {
+          "line": 525,
+          "line_len": 84,
+          "key": {
+            "len": 37,
+            "head": "buti",
+            "tail": "neis"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 526,
+          "line_len": 195,
+          "key": {
+            "len": 37,
+            "head": "buti",
+            "tail": "neis"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 531,
+          "line_len": 215,
+          "key": {
+            "len": 54,
+            "head": "yeah",
+            "tail": "rity"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 665,
+          "line_len": 68,
+          "key": {
+            "len": 44,
+            "head": "aret",
+            "tail": "lied"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 864,
+          "line_len": 153,
+          "key": {
+            "len": 55,
+            "head": "that",
+            "tail": "neis"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 864,
+          "line_len": 153,
+          "key": {
+            "len": 54,
+            "head": "yeah",
+            "tail": "rity"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 864,
+          "line_len": 153,
+          "key": {
+            "len": 37,
+            "head": "buti",
+            "tail": "neis"
+          },
+          "n_occurrences": 1
+        }
+      ]
+    },
+    "c046_loop_guard.py": {
+      "n_bytes": 3969,
+      "n_lines": 106,
+      "n_hits": 3,
+      "hits": [
+        {
+          "line": 5,
+          "line_len": 82,
+          "key": {
+            "len": 51,
+            "head": "that",
+            "tail": "rest"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 5,
+          "line_len": 82,
+          "key": {
+            "len": 30,
+            "head": "that",
+            "tail": "ther"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 7,
+          "line_len": 73,
+          "key": {
+            "len": 43,
+            "head": "alot",
+            "tail": "ists"
+          },
+          "n_occurrences": 1
+        }
+      ]
+    },
+    "status/status_history.md": {
+      "n_bytes": 80273,
+      "n_lines": 1635,
+      "n_hits": 3,
+      "hits": [
+        {
+          "line": 660,
+          "line_len": 65,
+          "key": {
+            "len": 37,
+            "head": "buti",
+            "tail": "neis"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 661,
+          "line_len": 65,
+          "key": {
+            "len": 37,
+            "head": "buti",
+            "tail": "neis"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 691,
+          "line_len": 73,
+          "key": {
+            "len": 37,
+            "head": "buti",
+            "tail": "neis"
+          },
+          "n_occurrences": 1
+        }
+      ]
+    },
+    "status/CORRECTIONS.md": {
+      "n_bytes": 261080,
+      "n_lines": 1828,
+      "n_hits": 2,
+      "hits": [
+        {
+          "line": 212,
+          "line_len": 97,
+          "key": {
+            "len": 29,
+            "head": "weha",
+            "tail": "that"
+          },
+          "n_occurrences": 1
+        },
+        {
+          "line": 518,
+          "line_len": 196,
+          "key": {
+            "len": 29,
+            "head": "goin",
+            "tail": "iver"
+          },
+          "n_occurrences": 1
+        }
+      ]
+    },
+    "README.md": {
+      "n_bytes": 45715,
+      "n_lines": 786,
+      "n_hits": 1,
+      "hits": [
+        {
+          "line": 577,
+          "line_len": 70,
+          "key": {
+            "len": 38,
+            "head": "bigm",
+            "tail": "itqs"
+          },
+          "n_occurrences": 1
+        }
+      ]
+    }
+  }
+}

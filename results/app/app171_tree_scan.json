@@ -1,0 +1,148 @@
+{
+  "suite": "APP-171 s1: full HEAD tree scan with hook wordlist",
+  "phrases": "C:\\Users\\Trekker-PTL\\shared\\redact\\meeting_phrases.txt",
+  "n_keys": 3230,
+  "n_head_files": 3097,
+  "n_hit_paths": 22,
+  "n_hit_paths_ge20": 7,
+  "total_hits": 318,
+  "by_category": {
+    "A": 17,
+    "B": 5,
+    "C": 0
+  },
+  "hits": [
+    {
+      "path": "results/app/app252_app067_gui_arm_evidence.json",
+      "hits": 84,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app024_stopword_audit.json",
+      "hits": 42,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app249_desen_scan_full.json",
+      "hits": 37,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_NPU.json",
+      "hits": 24,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_GPU0.json",
+      "hits": 23,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+      "hits": 23,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app024_seam_guard_design.json",
+      "hits": 22,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app024_seam_rule_design.json",
+      "hits": 17,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app024_stitch_offline.json",
+      "hits": 7,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "status/STATUS_ARCHIVE_2026-10.md",
+      "hits": 7,
+      "category": "B",
+      "why": "B：status/ 下要保留的文档（就地脱敏）"
+    },
+    {
+      "path": "results/app/app129_chain_v26_evidence.json",
+      "hits": 6,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "c046_loop_guard.py",
+      "hits": 3,
+      "category": "B",
+      "why": "B：仓库内代码文件（就地脱敏）"
+    },
+    {
+      "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+      "hits": 3,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app249_desen_analysis.json",
+      "hits": 3,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app551_open1_two_arm.json",
+      "hits": 3,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "status/STATUS.md.c027bak",
+      "hits": 3,
+      "category": "A",
+      "why": "A：STATUS.md.c027bak 这类备份（reviewer 点名）"
+    },
+    {
+      "path": "status/status_history.md",
+      "hits": 3,
+      "category": "B",
+      "why": "B：status/ 下要保留的文档（就地脱敏）"
+    },
+    {
+      "path": "results/app/app023_build_round2.py",
+      "hits": 2,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "results/app/app540_teardown_abort_isolation.json",
+      "hits": 2,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    },
+    {
+      "path": "status/CORRECTIONS.md",
+      "hits": 2,
+      "category": "B",
+      "why": "B：status/ 下要保留的文档（就地脱敏）"
+    },
+    {
+      "path": "README.md",
+      "hits": 1,
+      "category": "B",
+      "why": "B：其它文本文件（就地脱敏）"
+    },
+    {
+      "path": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+      "hits": 1,
+      "category": "A",
+      "why": "A：results/ 或 reports/ 下的产物文件"
+    }
+  ]
+}

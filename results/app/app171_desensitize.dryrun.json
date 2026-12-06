@@ -1,0 +1,46 @@
+{
+  "suite": "APP-171 s2: B-class in-place desensitization",
+  "placeholder": "〔会议片段已移除〕",
+  "n_phrase_keys": 3230,
+  "n_corpus_shingles": 36264,
+  "apply": false,
+  "files": [
+    {
+      "path": "status/STATUS_ARCHIVE_2026-10.md",
+      "n_repl": 16,
+      "bytes_before": 160462,
+      "bytes_after": 159122,
+      "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\STATUS_ARCHIVE_2026-10.md"
+    },
+    {
+      "path": "c046_loop_guard.py",
+      "n_repl": 3,
+      "bytes_before": 4074,
+      "bytes_after": 3910,
+      "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\c046_loop_guard.py"
+    },
+    {
+      "path": "status/status_history.md",
+      "n_repl": 7,
+      "bytes_before": 81907,
+      "bytes_after": 81505,
+      "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\status_history.md"
+    },
+    {
+      "path": "status/CORRECTIONS.md",
+      "n_repl": 4,
+      "bytes_before": 262907,
+      "bytes_after": 262292,
+      "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\status\\CORRECTIONS.md"
+    },
+    {
+      "path": "README.md",
+      "n_repl": 2,
+      "bytes_before": 46500,
+      "bytes_after": 46447,
+      "backup": "C:\\Users\\Trekker-PTL\\shared\\app171_desens_backup\\README.md"
+    }
+  ],
+  "total_repl": 32,
+  "n_files_changed": 5
+}

@@ -1,0 +1,528 @@
+{
+ "suite": "APP-171 authoritative scan + classification",
+ "n": 5,
+ "min_phrase": 8,
+ "n_phrase_keys": 3230,
+ "n_shingles": 36264,
+ "n_head_files": 3097,
+ "n_hit_paths": 84,
+ "by_category": {
+  "A": 62,
+  "B": 21,
+  "C": 1
+ },
+ "n_ge20": 27,
+ "reviewer_ge20_all_matched": true,
+ "reviewer_ge20_missing": [],
+ "reviewer_figure": {
+  "n_hit_paths": 54,
+  "n_hit_paths_ge20": 12
+ },
+ "rows": [
+  {
+   "path": "results/app/app024_stopword_audit.json",
+   "shingle_hits": 1011,
+   "phrase_lines": 41,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app024_seam_guard_design.json",
+   "shingle_hits": 788,
+   "phrase_lines": 24,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app249_desen_scan_full.json",
+   "shingle_hits": 736,
+   "phrase_lines": 37,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app024_seam_rule_design.json",
+   "shingle_hits": 676,
+   "phrase_lines": 17,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app252_app067_gui_arm_evidence.json",
+   "shingle_hits": 433,
+   "phrase_lines": 1,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_GPU0.json",
+   "shingle_hits": 363,
+   "phrase_lines": 16,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json",
+   "shingle_hits": 363,
+   "phrase_lines": 16,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app121_asr_app_3mat_NPU.json",
+   "shingle_hits": 363,
+   "phrase_lines": 17,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app024_stitch_offline.json",
+   "shingle_hits": 186,
+   "phrase_lines": 7,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app249_desen_analysis.json",
+   "shingle_hits": 150,
+   "phrase_lines": 3,
+   "category": "A"
+  },
+  {
+   "path": "status/STATUS_ARCHIVE_2026-10.md",
+   "shingle_hits": 116,
+   "phrase_lines": 5,
+   "category": "B"
+  },
+  {
+   "path": "results/app/app326_app097_lang_acceptance.json",
+   "shingle_hits": 108,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app551_open1_two_arm.json",
+   "shingle_hits": 90,
+   "phrase_lines": 1,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app129_chain_v26_evidence.json",
+   "shingle_hits": 60,
+   "phrase_lines": 3,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app133_chain_v26_evidence.json",
+   "shingle_hits": 50,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "status/STATUS.md.c027bak",
+   "shingle_hits": 47,
+   "phrase_lines": 1,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app581_open1_sp1_rerun.json",
+   "shingle_hits": 46,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app023_build_round2.py",
+   "shingle_hits": 43,
+   "phrase_lines": 2,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app121_accept_v111_devswitch.json",
+   "shingle_hits": 42,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "status/status_history.md",
+   "shingle_hits": 42,
+   "phrase_lines": 3,
+   "category": "B"
+  },
+  {
+   "path": "status/archive/STATUS_ASR_upto_20261030.md",
+   "shingle_hits": 33,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "c046_loop_guard.py",
+   "shingle_hits": 32,
+   "phrase_lines": 2,
+   "category": "B"
+  },
+  {
+   "path": "reports/C046_STREAM_GAP_ROOTCAUSE.md",
+   "shingle_hits": 32,
+   "phrase_lines": 2,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app121_asr_npu_longseg_new_v111.json",
+   "shingle_hits": 32,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "status/CORRECTIONS.md",
+   "shingle_hits": 27,
+   "phrase_lines": 2,
+   "category": "B"
+  },
+  {
+   "path": "results/app/app536_specialmvp_acceptance.json",
+   "shingle_hits": 24,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "reports/WER_ANALYSIS_2026-10-13.md",
+   "shingle_hits": 23,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app171_app027_v3_cer_compare_evidence.json",
+   "shingle_hits": 19,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app249_desen_skeleton_verify.json",
+   "shingle_hits": 18,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app121_asr_npu_longseg_old_v11.json",
+   "shingle_hits": 16,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app199_app054_ab_evidence.json",
+   "shingle_hits": 16,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app551_open1_armC.json",
+   "shingle_hits": 16,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app024_stitch_accept.py",
+   "shingle_hits": 13,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "README.md",
+   "shingle_hits": 10,
+   "phrase_lines": 1,
+   "category": "B"
+  },
+  {
+   "path": "results/app/_app065_status_backup.md",
+   "shingle_hits": 10,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app053_draft_prefix_boundary_evidence.json",
+   "shingle_hits": 10,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app540_teardown_abort_isolation.json",
+   "shingle_hits": 10,
+   "phrase_lines": 1,
+   "category": "A"
+  },
+  {
+   "path": "status/archive/STATUS_APP_upto_20261030.md",
+   "shingle_hits": 10,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "live_caption/live_caption_app.py",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "results/app/_app425_hist/broken_874924a_app.py",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/_app425_hist/fixed_ba76ea5_app.py",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/_app425_hist/parent_app.py",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/_app425_hist/rc5zip/live_caption_app.py",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app294_rc4_npu_acceptance_evidence.json",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app582_specialmvp_sp3_acceptance.json",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app582_specialmvp_sp3_acceptance.run1.json",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app588_sp4_acceptance_sp4_en.json",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app588_sp4_acceptance_sp4_zh.json",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app588_sp4_acceptance_sp4_zh_serial.json",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_closed_upto_20261030.md",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_full_before_compress_20261030.md",
+   "shingle_hits": 9,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "results/app/app273_mt_int4_vs_int8_evidence.json",
+   "shingle_hits": 8,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/_sec44_body.md",
+   "shingle_hits": 7,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "live_caption/caption_render.py",
+   "shingle_hits": 6,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "results/app/app591_app114_speed_cap_audit.json",
+   "shingle_hits": 6,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app053_draft_prefix_boundary_probe.py",
+   "shingle_hits": 5,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json",
+   "shingle_hits": 5,
+   "phrase_lines": 1,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_en_run20261117-095732.json",
+   "shingle_hits": 5,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_en_run20261117-101859.json",
+   "shingle_hits": 5,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_zh_run20261117-094715.json",
+   "shingle_hits": 5,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_zh_run20261117-094715_v2.json",
+   "shingle_hits": 5,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app591_acceptance_spsp5_zh_run20261117-140853.json",
+   "shingle_hits": 5,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app053_caption_render_segcap_candidate.py",
+   "shingle_hits": 4,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "verify_segmentation.py",
+   "shingle_hits": 4,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "c080e_npu_prompt_check.py",
+   "shingle_hits": 3,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "live_caption/translator.py",
+   "shingle_hits": 3,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "results/app/app024_seam_guard_design.py",
+   "shingle_hits": 3,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app128b_e2e7_src/off_bgkeep_e2e.json",
+   "shingle_hits": 3,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app128b_e2e7_src/on_cpu_bgkeep_e2e.json",
+   "shingle_hits": 3,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app128b_e2e7_src/on_gpu_bgkeep_e2e.json",
+   "shingle_hits": 3,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/sp6_defect_snapshot_20261130/app__translator.py",
+   "shingle_hits": 3,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "status/STATUS.md",
+   "shingle_hits": 3,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "live_caption/diag_c111_half.py",
+   "shingle_hits": 2,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "live_caption/diag_c111_own.py",
+   "shingle_hits": 2,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "results/app/app023_worktree_apply.json",
+   "shingle_hits": 2,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app073_C_event_contract_test.py",
+   "shingle_hits": 2,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "c080f_int4_stability.py",
+   "shingle_hits": 1,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "results/app/app332_v23_cli.json",
+   "shingle_hits": 1,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_zh_run20261117-100823.json",
+   "shingle_hits": 1,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "results/app/app591_acceptance_sp5_zh_run20261117-100823_v2.json",
+   "shingle_hits": 1,
+   "phrase_lines": 0,
+   "category": "A"
+  },
+  {
+   "path": "status/app/CORRECTIONS_APP.md",
+   "shingle_hits": 1,
+   "phrase_lines": 0,
+   "category": "C"
+  },
+  {
+   "path": "status/app/STATUS_APP_sec213_detail_20261117.md",
+   "shingle_hits": 1,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "status/archive/CORRECTIONS_ASR_closed_upto_20261030.md",
+   "shingle_hits": 1,
+   "phrase_lines": 0,
+   "category": "B"
+  },
+  {
+   "path": "status/archive/CORRECTIONS_ASR_full_before_compress_20261030.md",
+   "shingle_hits": 1,
+   "phrase_lines": 0,
+   "category": "B"
+  }
+ ],
+ "note": "rows 已压成摘要（path / shingle_hits / phrase_lines / category）；逐 blob 明细见 results/app/app171_final_scan_full.json"
+}

@@ -1,0 +1,1057 @@
+{
+  "suite": "APP-171: code-file hit detail (fingerprints only)",
+  "n": 5,
+  "files": {
+    "live_caption/translator.py": {
+      "n_bytes": 99732,
+      "hits": [
+        {
+          "line": 563,
+          "line_len": 54,
+          "n_shingles": 3,
+          "fp": [
+            {
+              "len": 19,
+              "head": "our ",
+              "tail": " now"
+            },
+            {
+              "len": 19,
+              "head": "28 c",
+              "tail": " hit"
+            },
+            {
+              "len": 19,
+              "head": "core",
+              "tail": "t qs"
+            }
+          ]
+        }
+      ]
+    },
+    "live_caption/live_caption_app.py": {
+      "n_bytes": 542187,
+      "hits": [
+        {
+          "line": 1695,
+          "line_len": 77,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 25,
+              "head": "our ",
+              "tail": " has"
+            },
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 1697,
+          "line_len": 83,
+          "n_shingles": 5,
+          "fp": [
+            {
+              "len": 31,
+              "head": "a di",
+              "tail": "that"
+            },
+            {
+              "len": 38,
+              "head": "diff",
+              "tail": "oach"
+            },
+            {
+              "len": 31,
+              "head": "pers",
+              "tail": "h so"
+            },
+            {
+              "len": 18,
+              "head": "so t",
+              "tail": "st a"
+            },
+            {
+              "len": 23,
+              "head": "this",
+              "tail": "mary"
+            }
+          ]
+        },
+        {
+          "line": 1704,
+          "line_len": 87,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 36,
+              "head": "scal",
+              "tail": "iple"
+            },
+            {
+              "len": 42,
+              "head": "and ",
+              "tail": "ions"
+            }
+          ]
+        }
+      ]
+    },
+    "live_caption/caption_render.py": {
+      "n_bytes": 28044,
+      "hits": [
+        {
+          "line": 37,
+          "line_len": 49,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 19,
+              "head": "that",
+              "tail": " are"
+            },
+            {
+              "len": 20,
+              "head": "s wh",
+              "tail": "oday"
+            }
+          ]
+        },
+        {
+          "line": 319,
+          "line_len": 64,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 19,
+              "head": "that",
+              "tail": " are"
+            },
+            {
+              "len": 20,
+              "head": "s wh",
+              "tail": "oday"
+            }
+          ]
+        },
+        {
+          "line": 467,
+          "line_len": 56,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 19,
+              "head": "that",
+              "tail": " are"
+            },
+            {
+              "len": 20,
+              "head": "s wh",
+              "tail": "oday"
+            }
+          ]
+        }
+      ]
+    },
+    "live_caption/diag_c111_half.py": {
+      "n_bytes": 10664,
+      "hits": [
+        {
+          "line": 97,
+          "line_len": 60,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 20,
+              "head": "so w",
+              "tail": "r q3"
+            }
+          ]
+        },
+        {
+          "line": 102,
+          "line_len": 73,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 20,
+              "head": "so w",
+              "tail": "r q3"
+            }
+          ]
+        }
+      ]
+    },
+    "live_caption/diag_c111_own.py": {
+      "n_bytes": 8936,
+      "hits": [
+        {
+          "line": 91,
+          "line_len": 63,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 20,
+              "head": "welc",
+              "tail": "3 26"
+            }
+          ]
+        },
+        {
+          "line": 92,
+          "line_len": 59,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 20,
+              "head": "welc",
+              "tail": "3 26"
+            }
+          ]
+        }
+      ]
+    },
+    "c080e_npu_prompt_check.py": {
+      "n_bytes": 7601,
+      "hits": [
+        {
+          "line": 4,
+          "line_len": 61,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 25,
+              "head": "just",
+              "tail": "ered"
+            }
+          ]
+        },
+        {
+          "line": 5,
+          "line_len": 62,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 25,
+              "head": "just",
+              "tail": "ered"
+            },
+            {
+              "len": 23,
+              "head": "last",
+              "tail": "d on"
+            }
+          ]
+        }
+      ]
+    },
+    "c080f_int4_stability.py": {
+      "n_bytes": 8859,
+      "hits": [
+        {
+          "line": 5,
+          "line_len": 54,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 25,
+              "head": "just",
+              "tail": "ered"
+            }
+          ]
+        }
+      ]
+    },
+    "verify_segmentation.py": {
+      "n_bytes": 9361,
+      "hits": [
+        {
+          "line": 168,
+          "line_len": 64,
+          "n_shingles": 3,
+          "fp": [
+            {
+              "len": 25,
+              "head": "just",
+              "tail": "ered"
+            },
+            {
+              "len": 23,
+              "head": "last",
+              "tail": "d on"
+            },
+            {
+              "len": 22,
+              "head": "week",
+              "tail": " our"
+            }
+          ]
+        },
+        {
+          "line": 169,
+          "line_len": 86,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 25,
+              "head": "big ",
+              "tail": " our"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/app023_build_round2.py": {
+      "n_bytes": 5884,
+      "hits": [
+        {
+          "line": 41,
+          "line_len": 147,
+          "n_shingles": 3,
+          "fp": [
+            {
+              "len": 21,
+              "head": "next",
+              "tail": "n do"
+            },
+            {
+              "len": 19,
+              "head": "clic",
+              "tail": "o is"
+            },
+            {
+              "len": 16,
+              "head": "down",
+              "tail": "s an"
+            }
+          ]
+        },
+        {
+          "line": 58,
+          "line_len": 71,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 22,
+              "head": "a lo",
+              "tail": "mers"
+            }
+          ]
+        },
+        {
+          "line": 59,
+          "line_len": 93,
+          "n_shingles": 12,
+          "fp": [
+            {
+              "len": 17,
+              "head": "to g",
+              "tail": "et a"
+            },
+            {
+              "len": 18,
+              "head": "go t",
+              "tail": " lot"
+            },
+            {
+              "len": 18,
+              "head": "to m",
+              "tail": "t of"
+            },
+            {
+              "len": 26,
+              "head": "mark",
+              "tail": "ones"
+            },
+            {
+              "len": 24,
+              "head": "a lo",
+              "tail": "done"
+            },
+            {
+              "len": 29,
+              "head": "lot ",
+              "tail": "ound"
+            }
+          ]
+        },
+        {
+          "line": 60,
+          "line_len": 106,
+          "n_shingles": 12,
+          "fp": [
+            {
+              "len": 34,
+              "head": "prog",
+              "tail": "rong"
+            },
+            {
+              "len": 29,
+              "head": "has ",
+              "tail": " and"
+            },
+            {
+              "len": 28,
+              "head": "been",
+              "tail": "d we"
+            },
+            {
+              "len": 27,
+              "head": "extr",
+              "tail": " are"
+            },
+            {
+              "len": 20,
+              "head": "stro",
+              "tail": "e on"
+            },
+            {
+              "len": 17,
+              "head": "and ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 61,
+          "line_len": 109,
+          "n_shingles": 15,
+          "fp": [
+            {
+              "len": 24,
+              "head": "just",
+              "tail": " the"
+            },
+            {
+              "len": 25,
+              "head": "got ",
+              "tail": "ocus"
+            },
+            {
+              "len": 29,
+              "head": "to m",
+              "tail": "ween"
+            },
+            {
+              "len": 30,
+              "head": "main",
+              "tail": " now"
+            },
+            {
+              "len": 25,
+              "head": "the ",
+              "tail": " and"
+            },
+            {
+              "len": 25,
+              "head": "focu",
+              "tail": " the"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/_app425_hist/broken_874924a_app.py": {
+      "n_bytes": 431642,
+      "hits": [
+        {
+          "line": 1070,
+          "line_len": 77,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 25,
+              "head": "our ",
+              "tail": " has"
+            },
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 1072,
+          "line_len": 83,
+          "n_shingles": 5,
+          "fp": [
+            {
+              "len": 31,
+              "head": "a di",
+              "tail": "that"
+            },
+            {
+              "len": 38,
+              "head": "diff",
+              "tail": "oach"
+            },
+            {
+              "len": 31,
+              "head": "pers",
+              "tail": "h so"
+            },
+            {
+              "len": 18,
+              "head": "so t",
+              "tail": "st a"
+            },
+            {
+              "len": 23,
+              "head": "this",
+              "tail": "mary"
+            }
+          ]
+        },
+        {
+          "line": 1079,
+          "line_len": 87,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 36,
+              "head": "scal",
+              "tail": "iple"
+            },
+            {
+              "len": 42,
+              "head": "and ",
+              "tail": "ions"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/_app425_hist/fixed_ba76ea5_app.py": {
+      "n_bytes": 458919,
+      "hits": [
+        {
+          "line": 1074,
+          "line_len": 77,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 25,
+              "head": "our ",
+              "tail": " has"
+            },
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 1076,
+          "line_len": 83,
+          "n_shingles": 5,
+          "fp": [
+            {
+              "len": 31,
+              "head": "a di",
+              "tail": "that"
+            },
+            {
+              "len": 38,
+              "head": "diff",
+              "tail": "oach"
+            },
+            {
+              "len": 31,
+              "head": "pers",
+              "tail": "h so"
+            },
+            {
+              "len": 18,
+              "head": "so t",
+              "tail": "st a"
+            },
+            {
+              "len": 23,
+              "head": "this",
+              "tail": "mary"
+            }
+          ]
+        },
+        {
+          "line": 1083,
+          "line_len": 87,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 36,
+              "head": "scal",
+              "tail": "iple"
+            },
+            {
+              "len": 42,
+              "head": "and ",
+              "tail": "ions"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/_app425_hist/parent_app.py": {
+      "n_bytes": 426232,
+      "hits": [
+        {
+          "line": 1066,
+          "line_len": 77,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 25,
+              "head": "our ",
+              "tail": " has"
+            },
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 1068,
+          "line_len": 83,
+          "n_shingles": 5,
+          "fp": [
+            {
+              "len": 31,
+              "head": "a di",
+              "tail": "that"
+            },
+            {
+              "len": 38,
+              "head": "diff",
+              "tail": "oach"
+            },
+            {
+              "len": 31,
+              "head": "pers",
+              "tail": "h so"
+            },
+            {
+              "len": 18,
+              "head": "so t",
+              "tail": "st a"
+            },
+            {
+              "len": 23,
+              "head": "this",
+              "tail": "mary"
+            }
+          ]
+        },
+        {
+          "line": 1075,
+          "line_len": 87,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 36,
+              "head": "scal",
+              "tail": "iple"
+            },
+            {
+              "len": 42,
+              "head": "and ",
+              "tail": "ions"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/_app425_hist/rc5zip/live_caption_app.py": {
+      "n_bytes": 418478,
+      "hits": [
+        {
+          "line": 1069,
+          "line_len": 77,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 25,
+              "head": "our ",
+              "tail": " has"
+            },
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 1071,
+          "line_len": 83,
+          "n_shingles": 5,
+          "fp": [
+            {
+              "len": 31,
+              "head": "a di",
+              "tail": "that"
+            },
+            {
+              "len": 38,
+              "head": "diff",
+              "tail": "oach"
+            },
+            {
+              "len": 31,
+              "head": "pers",
+              "tail": "h so"
+            },
+            {
+              "len": 18,
+              "head": "so t",
+              "tail": "st a"
+            },
+            {
+              "len": 23,
+              "head": "this",
+              "tail": "mary"
+            }
+          ]
+        },
+        {
+          "line": 1078,
+          "line_len": 87,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 36,
+              "head": "scal",
+              "tail": "iple"
+            },
+            {
+              "len": 42,
+              "head": "and ",
+              "tail": "ions"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/sp6_defect_snapshot_20261130/app__translator.py": {
+      "n_bytes": 99732,
+      "hits": [
+        {
+          "line": 563,
+          "line_len": 54,
+          "n_shingles": 3,
+          "fp": [
+            {
+              "len": 19,
+              "head": "our ",
+              "tail": " now"
+            },
+            {
+              "len": 19,
+              "head": "28 c",
+              "tail": " hit"
+            },
+            {
+              "len": 19,
+              "head": "core",
+              "tail": "t qs"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/app024_seam_guard_design.py": {
+      "n_bytes": 5795,
+      "hits": [
+        {
+          "line": 10,
+          "line_len": 59,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 25,
+              "head": "our ",
+              "tail": " has"
+            }
+          ]
+        },
+        {
+          "line": 12,
+          "line_len": 42,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 18,
+              "head": "so t",
+              "tail": "st a"
+            },
+            {
+              "len": 23,
+              "head": "this",
+              "tail": "mary"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/app024_stitch_accept.py": {
+      "n_bytes": 13039,
+      "hits": [
+        {
+          "line": 161,
+          "line_len": 48,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 16,
+              "head": "to o",
+              "tail": " qgs"
+            }
+          ]
+        },
+        {
+          "line": 164,
+          "line_len": 70,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 165,
+          "line_len": 45,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 25,
+              "head": "our ",
+              "tail": " has"
+            }
+          ]
+        },
+        {
+          "line": 170,
+          "line_len": 73,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 17,
+              "head": "ther",
+              "tail": "t of"
+            },
+            {
+              "len": 18,
+              "head": "is a",
+              "tail": "lume"
+            }
+          ]
+        },
+        {
+          "line": 173,
+          "line_len": 66,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 17,
+              "head": "ther",
+              "tail": "t of"
+            },
+            {
+              "len": 18,
+              "head": "is a",
+              "tail": "lume"
+            }
+          ]
+        },
+        {
+          "line": 200,
+          "line_len": 63,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 25,
+              "head": "our ",
+              "tail": " has"
+            }
+          ]
+        },
+        {
+          "line": 214,
+          "line_len": 76,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 216,
+          "line_len": 66,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 217,
+          "line_len": 74,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 219,
+          "line_len": 66,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        },
+        {
+          "line": 220,
+          "line_len": 76,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 24,
+              "head": "has ",
+              "tail": " the"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/app053_caption_render_segcap_candidate.py": {
+      "n_bytes": 23097,
+      "hits": [
+        {
+          "line": 214,
+          "line_len": 73,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 19,
+              "head": "that",
+              "tail": " are"
+            },
+            {
+              "len": 20,
+              "head": "s wh",
+              "tail": "oday"
+            }
+          ]
+        },
+        {
+          "line": 217,
+          "line_len": 72,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 19,
+              "head": "that",
+              "tail": " are"
+            },
+            {
+              "len": 20,
+              "head": "s wh",
+              "tail": "oday"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/app053_draft_prefix_boundary_probe.py": {
+      "n_bytes": 28746,
+      "hits": [
+        {
+          "line": 29,
+          "line_len": 86,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 19,
+              "head": "that",
+              "tail": " are"
+            },
+            {
+              "len": 20,
+              "head": "s wh",
+              "tail": "oday"
+            }
+          ]
+        },
+        {
+          "line": 45,
+          "line_len": 67,
+          "n_shingles": 2,
+          "fp": [
+            {
+              "len": 19,
+              "head": "that",
+              "tail": " are"
+            },
+            {
+              "len": 20,
+              "head": "s wh",
+              "tail": "oday"
+            }
+          ]
+        }
+      ]
+    },
+    "results/app/app073_C_event_contract_test.py": {
+      "n_bytes": 15149,
+      "hits": [
+        {
+          "line": 246,
+          "line_len": 52,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 21,
+              "head": "that",
+              "tail": "n we"
+            }
+          ]
+        },
+        {
+          "line": 248,
+          "line_len": 57,
+          "n_shingles": 1,
+          "fp": [
+            {
+              "len": 21,
+              "head": "that",
+              "tail": "n we"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

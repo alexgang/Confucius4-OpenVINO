@@ -1,0 +1,785 @@
+{
+ "suite": "APP-171 s2 genuine-vs-collision discriminator",
+ "overlap_threshold": 8,
+ "min_n": 4,
+ "max_n": 40,
+ "n_corpus_lines": 3814,
+ "files": [
+  {
+   "path": "status/STATUS_ARCHIVE_2026-10.md",
+   "category": "B",
+   "n_hit_lines": 24,
+   "n_genuine_lines": 12,
+   "n_collision_lines": 12,
+   "hits": [
+    {
+     "line": 218,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 78
+    },
+    {
+     "line": 525,
+     "max_overlap": 11,
+     "genuine": true,
+     "line_len": 88
+    },
+    {
+     "line": 526,
+     "max_overlap": 11,
+     "genuine": true,
+     "line_len": 195
+    },
+    {
+     "line": 531,
+     "max_overlap": 15,
+     "genuine": true,
+     "line_len": 219
+    },
+    {
+     "line": 664,
+     "max_overlap": 8,
+     "genuine": true,
+     "line_len": 81
+    },
+    {
+     "line": 665,
+     "max_overlap": 10,
+     "genuine": true,
+     "line_len": 68
+    },
+    {
+     "line": 666,
+     "max_overlap": 8,
+     "genuine": true,
+     "line_len": 78
+    },
+    {
+     "line": 667,
+     "max_overlap": 8,
+     "genuine": true,
+     "line_len": 88
+    },
+    {
+     "line": 671,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 110
+    },
+    {
+     "line": 675,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 119
+    },
+    {
+     "line": 677,
+     "max_overlap": 8,
+     "genuine": true,
+     "line_len": 159
+    },
+    {
+     "line": 681,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 287
+    },
+    {
+     "line": 688,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 80
+    },
+    {
+     "line": 689,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 80
+    },
+    {
+     "line": 690,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 82
+    },
+    {
+     "line": 691,
+     "max_overlap": 9,
+     "genuine": true,
+     "line_len": 64
+    },
+    {
+     "line": 864,
+     "max_overlap": 20,
+     "genuine": true,
+     "line_len": 153
+    },
+    {
+     "line": 866,
+     "max_overlap": 11,
+     "genuine": true,
+     "line_len": 174
+    },
+    {
+     "line": 868,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 197
+    },
+    {
+     "line": 1066,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 111
+    },
+    {
+     "line": 1067,
+     "max_overlap": 11,
+     "genuine": true,
+     "line_len": 110
+    },
+    {
+     "line": 1265,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 188
+    },
+    {
+     "line": 1561,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 107
+    },
+    {
+     "line": 2492,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 97
+    }
+   ]
+  },
+  {
+   "path": "status/status_history.md",
+   "category": "B",
+   "n_hit_lines": 7,
+   "n_genuine_lines": 6,
+   "n_collision_lines": 1,
+   "hits": [
+    {
+     "line": 659,
+     "max_overlap": 9,
+     "genuine": true,
+     "line_len": 162
+    },
+    {
+     "line": 660,
+     "max_overlap": 11,
+     "genuine": true,
+     "line_len": 73
+    },
+    {
+     "line": 661,
+     "max_overlap": 11,
+     "genuine": true,
+     "line_len": 73
+    },
+    {
+     "line": 691,
+     "max_overlap": 11,
+     "genuine": true,
+     "line_len": 77
+    },
+    {
+     "line": 710,
+     "max_overlap": 8,
+     "genuine": true,
+     "line_len": 208
+    },
+    {
+     "line": 712,
+     "max_overlap": 9,
+     "genuine": true,
+     "line_len": 105
+    },
+    {
+     "line": 901,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 107
+    }
+   ]
+  },
+  {
+   "path": "status/archive/STATUS_ASR_upto_20261030.md",
+   "category": "B",
+   "n_hit_lines": 12,
+   "n_genuine_lines": 3,
+   "n_collision_lines": 9,
+   "hits": [
+    {
+     "line": 108,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 59
+    },
+    {
+     "line": 109,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 84
+    },
+    {
+     "line": 113,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 65
+    },
+    {
+     "line": 114,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 39
+    },
+    {
+     "line": 181,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 74
+    },
+    {
+     "line": 421,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 72
+    },
+    {
+     "line": 2390,
+     "max_overlap": 13,
+     "genuine": true,
+     "line_len": 84
+    },
+    {
+     "line": 2391,
+     "max_overlap": 10,
+     "genuine": true,
+     "line_len": 99
+    },
+    {
+     "line": 3057,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 63
+    },
+    {
+     "line": 3414,
+     "max_overlap": 13,
+     "genuine": true,
+     "line_len": 96
+    },
+    {
+     "line": 3432,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 145
+    },
+    {
+     "line": 3433,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 143
+    }
+   ]
+  },
+  {
+   "path": "c046_loop_guard.py",
+   "category": "B",
+   "n_hit_lines": 6,
+   "n_genuine_lines": 3,
+   "n_collision_lines": 3,
+   "hits": [
+    {
+     "line": 5,
+     "max_overlap": 11,
+     "genuine": true,
+     "line_len": 84
+    },
+    {
+     "line": 6,
+     "max_overlap": 15,
+     "genuine": true,
+     "line_len": 86
+    },
+    {
+     "line": 7,
+     "max_overlap": 13,
+     "genuine": true,
+     "line_len": 75
+    },
+    {
+     "line": 11,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 93
+    },
+    {
+     "line": 25,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 67
+    },
+    {
+     "line": 26,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 71
+    }
+   ]
+  },
+  {
+   "path": "status/CORRECTIONS.md",
+   "category": "B",
+   "n_hit_lines": 4,
+   "n_genuine_lines": 2,
+   "n_collision_lines": 2,
+   "hits": [
+    {
+     "line": 212,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 149
+    },
+    {
+     "line": 410,
+     "max_overlap": 8,
+     "genuine": true,
+     "line_len": 422
+    },
+    {
+     "line": 518,
+     "max_overlap": 20,
+     "genuine": true,
+     "line_len": 244
+    },
+    {
+     "line": 1343,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 94
+    }
+   ]
+  },
+  {
+   "path": "README.md",
+   "category": "B",
+   "n_hit_lines": 3,
+   "n_genuine_lines": 1,
+   "n_collision_lines": 2,
+   "hits": [
+    {
+     "line": 229,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 84
+    },
+    {
+     "line": 575,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 73
+    },
+    {
+     "line": 577,
+     "max_overlap": 11,
+     "genuine": true,
+     "line_len": 78
+    }
+   ]
+  },
+  {
+   "path": "status/archive/STATUS_APP_upto_20261030.md",
+   "category": "B",
+   "n_hit_lines": 8,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 8,
+   "hits": [
+    {
+     "line": 3823,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 95
+    },
+    {
+     "line": 3867,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 147
+    },
+    {
+     "line": 4000,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 96
+    },
+    {
+     "line": 4010,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 62
+    },
+    {
+     "line": 5682,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 153
+    },
+    {
+     "line": 7429,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 246
+    },
+    {
+     "line": 7450,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 374
+    },
+    {
+     "line": 7524,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 137
+    }
+   ]
+  },
+  {
+   "path": "live_caption/live_caption_app.py",
+   "category": "B",
+   "n_hit_lines": 5,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 5,
+   "hits": [
+    {
+     "line": 1695,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 77
+    },
+    {
+     "line": 1696,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 46
+    },
+    {
+     "line": 1697,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 83
+    },
+    {
+     "line": 1703,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 66
+    },
+    {
+     "line": 1704,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 87
+    }
+   ]
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_closed_upto_20261030.md",
+   "category": "B",
+   "n_hit_lines": 3,
+   "n_genuine_lines": 1,
+   "n_collision_lines": 2,
+   "hits": [
+    {
+     "line": 154,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 437
+    },
+    {
+     "line": 164,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 682
+    },
+    {
+     "line": 250,
+     "max_overlap": 12,
+     "genuine": true,
+     "line_len": 338
+    }
+   ]
+  },
+  {
+   "path": "status/archive/CORRECTIONS_APP_full_before_compress_20261030.md",
+   "category": "B",
+   "n_hit_lines": 3,
+   "n_genuine_lines": 1,
+   "n_collision_lines": 2,
+   "hits": [
+    {
+     "line": 82,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 437
+    },
+    {
+     "line": 92,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 682
+    },
+    {
+     "line": 166,
+     "max_overlap": 12,
+     "genuine": true,
+     "line_len": 338
+    }
+   ]
+  },
+  {
+   "path": "live_caption/caption_render.py",
+   "category": "B",
+   "n_hit_lines": 3,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 3,
+   "hits": [
+    {
+     "line": 37,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 61
+    },
+    {
+     "line": 319,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 76
+    },
+    {
+     "line": 467,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 82
+    }
+   ]
+  },
+  {
+   "path": "verify_segmentation.py",
+   "category": "B",
+   "n_hit_lines": 2,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 2,
+   "hits": [
+    {
+     "line": 168,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 64
+    },
+    {
+     "line": 169,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 86
+    }
+   ]
+  },
+  {
+   "path": "c080e_npu_prompt_check.py",
+   "category": "B",
+   "n_hit_lines": 2,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 2,
+   "hits": [
+    {
+     "line": 4,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 63
+    },
+    {
+     "line": 5,
+     "max_overlap": 6,
+     "genuine": false,
+     "line_len": 64
+    }
+   ]
+  },
+  {
+   "path": "live_caption/translator.py",
+   "category": "B",
+   "n_hit_lines": 2,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 2,
+   "hits": [
+    {
+     "line": 563,
+     "max_overlap": 7,
+     "genuine": false,
+     "line_len": 76
+    },
+    {
+     "line": 564,
+     "max_overlap": 4,
+     "genuine": false,
+     "line_len": 81
+    }
+   ]
+  },
+  {
+   "path": "status/STATUS.md",
+   "category": "B",
+   "n_hit_lines": 3,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 3,
+   "hits": [
+    {
+     "line": 1737,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 86
+    },
+    {
+     "line": 1739,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 60
+    },
+    {
+     "line": 1740,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 60
+    }
+   ]
+  },
+  {
+   "path": "live_caption/diag_c111_half.py",
+   "category": "B",
+   "n_hit_lines": 2,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 2,
+   "hits": [
+    {
+     "line": 97,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 60
+    },
+    {
+     "line": 102,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 73
+    }
+   ]
+  },
+  {
+   "path": "live_caption/diag_c111_own.py",
+   "category": "B",
+   "n_hit_lines": 2,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 2,
+   "hits": [
+    {
+     "line": 91,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 79
+    },
+    {
+     "line": 92,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 77
+    }
+   ]
+  },
+  {
+   "path": "c080f_int4_stability.py",
+   "category": "B",
+   "n_hit_lines": 1,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 1,
+   "hits": [
+    {
+     "line": 5,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 62
+    }
+   ]
+  },
+  {
+   "path": "status/app/CORRECTIONS_APP.md",
+   "category": "C",
+   "n_hit_lines": 1,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 1,
+   "hits": [
+    {
+     "line": 211,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 267
+    }
+   ]
+  },
+  {
+   "path": "status/app/STATUS_APP_sec213_detail_20261117.md",
+   "category": "B",
+   "n_hit_lines": 1,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 1,
+   "hits": [
+    {
+     "line": 176,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 155
+    }
+   ]
+  },
+  {
+   "path": "status/archive/CORRECTIONS_ASR_closed_upto_20261030.md",
+   "category": "B",
+   "n_hit_lines": 1,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 1,
+   "hits": [
+    {
+     "line": 462,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 336
+    }
+   ]
+  },
+  {
+   "path": "status/archive/CORRECTIONS_ASR_full_before_compress_20261030.md",
+   "category": "B",
+   "n_hit_lines": 1,
+   "n_genuine_lines": 0,
+   "n_collision_lines": 1,
+   "hits": [
+    {
+     "line": 454,
+     "max_overlap": 5,
+     "genuine": false,
+     "line_len": 336
+    }
+   ]
+  }
+ ],
+ "n_genuine_lines": 29,
+ "n_collision_lines": 67
+}

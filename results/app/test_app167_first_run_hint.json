@@ -1,7 +1,7 @@
 {
   "suite": "APP-167 §2 first-run hint",
-  "total": 13,
-  "pass": 13,
+  "total": 14,
+  "pass": 14,
   "fail": 0,
   "checks": [
     {
@@ -50,7 +50,12 @@
       "detail": ""
     },
     {
-      "name": "bridge_hint",
+      "name": "bridge_no_unconditional_compile_hint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker_has_cache_probe",
       "ok": true,
       "detail": ""
     },
@@ -62,7 +67,7 @@
     {
       "name": "worker_crlf_preserved",
       "ok": true,
-      "detail": "(5185, 5185)"
+      "detail": "(5243, 5243)"
     },
     {
       "name": "reverse_bad_claim_rejected",

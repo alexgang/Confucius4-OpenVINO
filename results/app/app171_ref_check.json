@@ -1,0 +1,35 @@
+{
+  "suite": "APP-171 s2: reference check before deletion",
+  "n_code_files_scanned": 646,
+  "refs": {
+    "results/app/app252_app067_gui_arm_evidence.json": [],
+    "results/app/app024_stopword_audit.json": [],
+    "results/app/app249_desen_scan_full.json": [],
+    "results/app/app121_asr_app_3mat_NPU.json": [
+      "live_caption/_app121_sec221_body.py",
+      "live_caption/_app222_closure_evidence.py"
+    ],
+    "results/app/app121_asr_app_3mat_GPU0.json": [
+      "live_caption/_app121_sec221_body.py"
+    ],
+    "results/app/app121_asr_app_3mat_GPU0_OLD_v11.json": [
+      "live_caption/_app121_sec221_body.py"
+    ],
+    "results/app/app024_seam_guard_design.json": [],
+    "results/app/app024_seam_rule_design.json": [],
+    "results/app/app024_stitch_offline.json": [],
+    "results/app/app129_chain_v26_evidence.json": [
+      "live_caption/_app129_email_body.py"
+    ],
+    "reports/C046_STREAM_GAP_ROOTCAUSE.md": [],
+    "results/app/app249_desen_analysis.json": [],
+    "results/app/app551_open1_two_arm.json": [],
+    "status/STATUS.md.c027bak": [
+      "live_caption/_app291_write_status.py"
+    ],
+    "results/app/app023_build_round2.py": [],
+    "results/app/app540_teardown_abort_isolation.json": [],
+    "results/app/app591_acceptance_sp5_cold_zh_run20261117-093348.json": []
+  },
+  "n_a_without_ref": 12
+}

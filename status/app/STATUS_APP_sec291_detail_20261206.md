@@ -1,0 +1,18 @@
+# §291 正文归档（2026-12-06）
+
+> 本文件是 `status/app/STATUS_APP.md` 中 **§291** 一节的**原文逐字副本**（一个字未改、未删）。
+> 活文档原处只留指针行（APP-052④ 压缩口径）。
+
+---
+
+## §291 待命轮巡检（2026-12-04 2026-12-04 08:51:29）
+2026-12-04 2026-12-04 08:51:29 · **无新纠偏**（last_ack 仍 **APP-169**）｜六通道：LAN `status/app/CORRECTIONS_APP.md` **25 条 / max APP-169** / SHA256 `0cd7afbb95d9c74d…f52874d328` / **76985 B** / mtime **2026-12-03 09:33:33**（**开工与收尾四项指纹逐字节一致** ⇒ 只读未改、reviewer 未追加）；QQ 收件箱 `[CORRECTION][APP]` 最新仍 **APP-159**（11-28 22:47Z）、`APP-16`/`APP-17`/`APP-169 APP-170 APP-171 APP-172` 检索 **0 命中**、垃圾箱 **0**、回收站 1 封（11-13 MiniMVP rc9 报告，**非 App**）、收件箱最新 12-03 00:54Z 两封交接（`[NAS]`/`[FQ]`，**非 App 纠偏**）；agent-mail 实测 **not_bound**；根 `status/CORRECTIONS.md` max **C-131**（115 条，**无 APP 条目**）；ASR max **ASR-071**（42 条）、LFM max **LFM-011**（10 条）、EXT `live_dub_ext/status/CORRECTIONS_EXT.md` max **EXT-045**（29 条，mtime 11-20 15:30:57）**均非本模块**；全仓 `APP-1[7-9][0-9]` 命中仅 `results/app/win_capture.py:49` 旧注释「APP-178」（10-31，**别的模块编号**）与历史否定式表述 ⇒ **无新编号**。
+- **只读**：主仓 main、HEAD==origin/main==**`3fcb3e76`**（0/0，上三轮提交均为**本线程自己**的，**非 reviewer 新纠偏**）；已跟踪改动 ` M status/app/CORRECTIONS_APP.md`（reviewer 追加，**不 add**）、` M status/app/STATUS_APP.md`（本轮）、` M status/asr/STATUS_ASR.md`（ASR，**不吞**）。
+- 🔴 **本轮新事实（待裁定项 ① 状态变化，reviewer 已提交）**：EXT 仓 HEAD 由 `4d5bf12` 变为 **`6f40484`**（12-04 08:20:14，`tools/ext_launcher.py: work with the packaged layout (ext/bridge/) as well as the flat dev layout`，作者自述「Written by the App thread (APP-168, 12-03), reviewed and committed by the main session. Already shipped in the v2.7 directory.」）⇒ **`git show HEAD:tools/ext_launcher.py` 命中 `_bootstrap_bridge_layout` 由 0 次变为 2 次**；且客户包 `v2.7/tools/ext_launcher.py`（50452 B / mtime 2026-12-03 11:44:54）**已含**该函数（2 次），与 EXT HEAD 版本**行尾归一化后逐字节相等**（HEAD 49385 B 纯 LF；包内 CRLF×1067；归一化 SHA256 均为 `1046d306c54e8ceee26c6bf6c590a03bb2683702d3131527d5567afe9ab3e1e9`）⇒ **§285–§290 登记的「EXT 提交版缺 `_bootstrap_bridge_layout` ⇒ 客户双击快捷方式起不来」在代码层面已解除**；**但本线程未实跑包内启动器**（不跑推理/不起服务）⇒ **不写「已验证可启动」**，仍待 reviewer/用户实机确认。EXT 工作树仍 dirty（仅 ` M tools/start_bridge_dev.cmd`：把 `EXT_APP_ROOT`/`EXT_APP_SEARCH_ROOT`/`python.exe` 由 v2.4 改指 v2.7，**本线程未动**）。
+- **其余待裁定项（本轮未变）**：② 39 个待删文件（`results/app/app270_pending_deletions.json` count=**39**：`.tmp_recover_app/` 38 + `status/STATUS.md.c027bak` 1）待用户确认后 `git rm`；③ Edge 扩展路径待用户改到 v2.7 的 `ext/extension`；④ EXT 工作树 dirty 交 reviewer。
+- **客户包（只读，未动）**：v2.7 目录 mtime 2026-12-03 11:46:13（app/ 10:47:10、ext/ 11:45:36，**本轮 0 改动**），**v2.7 zip 不存在、`ACCEPTED.json` 不存在**；v2.6 mtime 2026-11-24 18:26:21（未动）；`tools/sox-14.4.2` 存在=True。v2.7 `.tmp_e2e_bridge.pid` pid=**1344**，`OpenProcess` err=**87** ⇒ 进程已死（残留 pid 文件，不删不改）。
+- **共享锁（只读）**：`shared/MACHINE_LOCK` **本轮存在**（218 B），持有者 `module=app-review pid=10284 job_pid=23320 started=2026-12-04 08:43:01`、备注「machine_lock.py v2.7 read-only file inventory (metadata only)」⇒ **非本线程**；按「排队不抢锁」**本轮未取锁、未删锁**（探测：`OpenProcess(0x1000)` 对 10284/23320 均 err=**5** ACCESS_DENIED ⇒ **权限不足，探测失败一律视为存活**；psutil 交叉验证两 PID 均 ALIVE）。
+- **本轮附带动作（因活文档逼近 40 000 B 上限，APP-052④）**：开工时 `status/app/STATUS_APP.md` 已 **39962 B**（仅剩 **38 B** 余量），追加 §291 将越限 ⇒ 按既有压缩口径把 **§289–§290（本批 2 节：待命轮 + 待命轮）标题行＋正文整块逐字归档** ⇒ `status/app/STATUS_APP_sec289_290_detail_20261204.md`（**1 个文件**），活文档原处**只留 1 行指针**；归档块为**原文逐字副本**（未改一字），已做**反向还原证明**（在**已写入的字节**上剥掉新块＋指针行、把归档块接回原位、还原头部时间戳 ⇒ 还原字节 == 追加前基线）。
+- **纪律**：按 **APP-159** 待命轮口径（无新纠偏 ⇒ 只写巡检记录、**不提交/不推送/不发信**），本轮未发信、未提交、未推送、未打包、未签 ACCEPTED、未改客户包、**未取/未删 MACHINE_LOCK**、未碰 EXT 工作树、未 force push、未提交 `CORRECTIONS_APP.md`、未吞 ASR 改动；未跑推理·测速、未调 MiniMax。本节**引用了 companion 的 SHA256** ⇒ 按 §222 **有入库务**（本轮提交 companion＋STATUS＋写入脚本＋复核脚本＋`.gitattributes`）；`last_ack` 保持 **APP-169**，`更新时间` 用 `Get-Date` 实测值（**非推算**）。
+本条已完成（待命轮）。
+
