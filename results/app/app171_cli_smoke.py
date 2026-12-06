@@ -116,7 +116,10 @@ def main():
     t0 = time.time()
     prepare()
     cmd = [PY, APPPY, '--cli', '--source', 'file', '--file', AUDIO,
-           '--max-seconds', '60', '--translate', 'zh', '--tts', 'on']
+           '--max-seconds', '60', '--translate', 'zh', '--tts', 'on',
+           # 🔴 逐句遥测 JSONL **必须显式给路径**（默认 None ⇒ 不写）
+           #   ⇒ 验收项「有 tts.jsonl」否则恒为 0（APP-163 §3 同源问题）。
+           '--tts-jsonl', os.path.join(BASE, 'tts.jsonl')]
     log('启动 CLI 60 s 冒烟…')
     lp = os.path.join(LOGDIR, 'app171_cli_smoke_%s.log' % STAMP)
     with io.open(lp, 'w', encoding='utf-8', newline='\n') as lf:
@@ -127,7 +130,27 @@ def main():
     log('CLI 结束 rc=%s wall=%.1fs' % (r.returncode, wall))
 
     logtxt = io.open(lp, encoding='utf-8', errors='replace').read()
-    n_err = len(re.findall(r'(?i)\b(error|失败|异常|traceback)\b', logtxt))
+    # 🔴 **误报排除**：统计口径必须区分「失败 0」（成功）与真错误。
+    #   粗正则会把「失败 0」这类**成功统计行**也算成错误 ⇒ 假 FAIL。
+    #   ⇒ 只统计：① 真 Traceback ② `失败 N`（N>0）③ error/exception 行。
+    n_err = 0
+    err_lines = []
+    for i, ln in enumerate(logtxt.split('\n'), 1):
+        s = ln.strip()
+        if not s:
+            continue
+        hit = False
+        if re.search(r'(?i)\btraceback\b', s):
+            hit = True
+        if re.search(r'(?i)\b(error|exception)\b', s) \
+                and 'error=0' not in s.lower() and 'error: 0' not in s.lower():
+            hit = True
+        m = re.search(r'失败\s*(\d+)', s)
+        if m and int(m.group(1)) > 0:
+            hit = True
+        if hit:
+            n_err += 1
+            err_lines.append(i)
     tj = find_tts_jsonl(BASE)
     n_tts_lines = 0
     n_nonempty = 0
@@ -155,6 +178,7 @@ def main():
         'rc': r.returncode,
         'wall_s': round(wall, 1),
         'n_error_log_hits': n_err,
+        'n_error_log_lines': err_lines[:20],
         'n_tts_jsonl_files': len(tj),
         'n_tts_jsonl_lines': n_tts_lines,
         'n_tts_lines_nonempty_text': n_nonempty,

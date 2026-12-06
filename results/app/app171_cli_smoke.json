@@ -1,14 +1,15 @@
 {
  "suite": "APP-171 s2 CLI 60s out-of-package smoke",
- "at": "2026-12-06 19:24:02",
+ "at": "2026-12-06 19:39:07",
  "pkg_readonly": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7",
- "isolated_base": "C:\\Users\\Trekker-PTL\\Temp\\app171_smoke_20261206_191819",
- "cmd": "C:\\Users\\Trekker-PTL\\Temp\\app171_smoke_20261206_191819\\python\\python.exe C:\\Users\\Trekker-PTL\\Temp\\app171_smoke_20261206_191819\\app\\live_caption_app.py --cli --source file --file C:\\Users\\Trekker-PTL\\Temp\\app171_smoke_20261206_191819\\test_en_60s.wav --max-seconds 60 --translate zh --tts on",
+ "isolated_base": "C:\\Users\\Trekker-PTL\\Temp\\app171_smoke_20261206_193327",
+ "cmd": "C:\\Users\\Trekker-PTL\\Temp\\app171_smoke_20261206_193327\\python\\python.exe C:\\Users\\Trekker-PTL\\Temp\\app171_smoke_20261206_193327\\app\\live_caption_app.py --cli --source file --file C:\\Users\\Trekker-PTL\\Temp\\app171_smoke_20261206_193327\\test_en_60s.wav --max-seconds 60 --translate zh --tts on --tts-jsonl C:\\Users\\Trekker-PTL\\Temp\\app171_smoke_20261206_193327\\tts.jsonl",
  "rc": 0,
- "wall_s": 342.5,
- "n_error_log_hits": 1,
- "n_tts_jsonl_files": 0,
- "n_tts_jsonl_lines": 0,
- "n_tts_lines_nonempty_text": 0,
- "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app171_smoke_logs\\app171_cli_smoke_20261206_191819.log"
+ "wall_s": 339.4,
+ "n_error_log_hits": 0,
+ "n_error_log_lines": [],
+ "n_tts_jsonl_files": 1,
+ "n_tts_jsonl_lines": 15,
+ "n_tts_lines_nonempty_text": 15,
+ "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app171_smoke_logs\\app171_cli_smoke_20261206_193327.log"
 }
