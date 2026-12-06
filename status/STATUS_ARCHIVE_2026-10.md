@@ -1262,7 +1262,7 @@ TOTAL                      183     1 -182  (99.5% 减少)
 - **11 段最差测试 183→1** n4 (99.5% 减) — 微基准 (microbenchmark) 看起来极好.
 - **61-min 全长 n4 反而升 51** — 总体微升.
 - **n4_max 降 35** (54→19) — 没有"i think" 循环 54 次那种灾难, 但更多 segments 有中度循环.
-- 文本样本 (新): seg 275-293 "[REDACTED] [会议片段] done today, job one, noble at scale, right? [会议片段] done today, job one, noble at scale, right?" — 仍有 2-3x 重复.
+- 文本样本 (新): seg 275-293 "[REDACTED] [会议片段] 〔会议片段已移除〕 [会议片段] 〔会议片段已移除〕" — 仍有 2-3x 重复.
 
 ### 解读
 - **System fragility** (per C-028 早期观察): 任何数值扰动都改变哪些 segments loop, 总体 n4 数量级稳定.

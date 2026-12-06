@@ -1,44 +1,72 @@
 #!/bin/sh
-# APP-162 §2（reviewer 2026-12-01）本地 git hook —— pre-push
+# APP-172 §3（reviewer 2026-12-06 20:30）本地 git hook —— pre-push
 #
-# 职责：
-#   ① 路径闸（🔴 APP-170 §2 已改白名单）：对要推的提交范围
-#      （origin/main..HEAD）里改动过的路径，套用与 pre-commit 相同的规则
-#      （results/ 下 .json/.md/.txt 默认拦，白名单 + 大小上限才放行）；
+# 职责（沿用 APP-162 §2 的两道闸）：
+#   ① 路径闸（🔴 APP-170 §2 白名单制，🔴 APP-172 §3 e 收紧）：对要推的
+#      提交范围里改动过的路径，套用与 pre-commit 相同的规则
+#      （results/ 下 .json/.md/.txt **以及 .py/.sh/.ps1** 默认拦，
+#        白名单 + 大小上限才放行；*.tmp 扩展名也拦）；
 #   ② 内容闸：对要推的提交范围里改动过的 blob，跑 SPE + QGS 语料
 #      （含中文参考译文）扫描，命中即 exit 1。
+#
+# 🔴🔴🔴 §3 b：**扫描范围由 stdin 的每一条 ref 决定**
+#   stdin 每行：`<local_ref> <local_sha> <remote_ref> <remote_sha>`
+#   · `remote_sha` 全 0（新分支）⇒ 按 `local_sha --not --remotes` 扫；
+#   · 否则 ⇒ 按 `remote_sha..local_sha` 扫；
+#   · 删除 ref（`local_sha` 全 0）⇒ 跳过。
+#   🔴 旧实现写死 `origin/main..HEAD` ⇒ **推非当前分支时范围是错的**
+#      （reviewer 实测：stdin 的 ref 只被记录下来，没有用来决定扫描范围）。
 #
 # 🔴 fail-closed：语料缺失 ⇒ 阻断（不得静默放行）。
 # 🔴 这是防第 6 次（会议原句上 GitHub main）的最后一道闸。
 # 🔴 本脚本里不许出现反引号（sh 会当命令替换执行）。
 
-ROOT="$(git rev-parse --show-toplevel)"
+# ── §3 a：仓库根用 `git rev-parse --show-toplevel`（不写死路径）─────────
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -z "$ROOT" ] || [ ! -d "$ROOT" ]; then
+  echo "[pre-push] [APP-172 3a] 无法确定仓库根 => 阻断" >&2
+  exit 2
+fi
 GUARD="$ROOT/results/app/app163_commit_guard.py"
 
-# 🔴🔴🔴 APP-166 §1：解释器 fail-closed（写死的 3.13.12 在 A 上不存在）
-#   候选逐个探测；**全部找不到 ⇒ exit 2 阻断**（绝不静默放行）。
+# 🔴🔴🔴 §3 d：解释器**按顺序探测**，并**打印实际用到的路径**
 PY=""
-for _cand in   "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python.exe"   "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python"; do
-  if [ -x "$_cand" ]; then PY="$_cand"; break; fi
+PY_DESC=""
+for _cand in \
+  "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python.exe" \
+  "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python"
+do
+  if [ -x "$_cand" ]; then PY="$_cand"; PY_DESC="固定路径: $_cand"; break; fi
 done
 if [ -z "$PY" ]; then
-  if command -v python >/dev/null 2>&1; then
-    PY="$(command -v python)"
+  if command -v py >/dev/null 2>&1; then
+    if py -3 -c "import sys" >/dev/null 2>&1; then
+      PY="py -3"; PY_DESC="py -3（PATH 启动器）"
+    fi
   fi
 fi
-if [ -z "$PY" ] || [ ! -x "$PY" ]; then
-  echo "[APP-166 §1] 🔴 找不到可用 Python 解释器 ⇒ fail-closed 阻断" >&2
+if [ -z "$PY" ] && command -v python >/dev/null 2>&1; then
+  if python -c "import sys" >/dev/null 2>&1; then
+    PY="python"; PY_DESC="PATH 里的 python"
+  fi
+fi
+if [ -z "$PY" ]; then
+  echo "[pre-push] [APP-172 3d] 找不到可用 Python 解释器" >&2
+  echo "[pre-push]   探测顺序: 固定路径 -> py -3 -> PATH python" >&2
+  echo "[pre-push]   => fail-closed 阻断（APP-172 §3 d）" >&2
   exit 2
 fi
 
+echo "[pre-push] 仓库根: $ROOT"
+echo "[pre-push] 解释器: $PY_DESC"
 echo "[pre-push] APP-162§2 推送守卫（路径闸 + SPE/QGS 内容闸）"
-"$PY" "$GUARD" --mode push
+$PY "$GUARD" --mode push
 rc=$?
 if [ $rc -ne 0 ]; then
   echo ""
   echo "[pre-push] 阻断（rc=$rc）：要推的提交范围里存在"
   echo "[pre-push]   · 路径类违规文件，或"
   echo "[pre-push]   · 含会议原句的 blob（SPE/QGS 语料命中）"
-  echo "[pre-push]   ⇒ 请先清理后再推；不要用 force push 绕过。"
+  echo "[pre-push]   => 请先清理后再推；不要用 force push 绕过。"
 fi
 exit $rc

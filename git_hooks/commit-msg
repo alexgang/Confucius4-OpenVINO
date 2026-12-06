@@ -1,0 +1,66 @@
+#!/bin/sh
+# APP-172 §3 c（reviewer 2026-12-06 20:30）本地 git hook —— commit-msg
+#
+# 职责：用**同一词表、同一判据**扫**提交说明** ⇒ **提交时就拦**，
+#       不要等到 push。
+#       （reviewer §3 c：「新增 commit-msg 钩子，用同一词表、同一判据
+#         扫提交说明，提交时就拦，不要等到 push。」）
+#
+# 🔴 fail-closed：语料缺失 ⇒ 阻断（不得静默放行）。
+# 🔴 本脚本里不许出现反引号（sh 会当命令替换执行）。
+#
+# 用法：git 会把待提交的说明文件路径作为 $1 传进来。
+
+# ── §3 a：仓库根用 `git rev-parse --show-toplevel`（不写死路径）─────────
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -z "$ROOT" ] || [ ! -d "$ROOT" ]; then
+  echo "[commit-msg] [APP-172 3a] 无法确定仓库根 => 阻断" >&2
+  exit 2
+fi
+GUARD="$ROOT/results/app/app163_commit_guard.py"
+
+MSG_FILE="$1"
+if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ]; then
+  echo "[commit-msg] 用法: commit-msg <说明文件路径>；缺少参数 => 阻断" >&2
+  exit 2
+fi
+
+# 🔴🔴🔴 §3 d：解释器**按顺序探测**，并**打印实际用到的路径**
+PY=""
+PY_DESC=""
+for _cand in \
+  "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python.exe" \
+  "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python"
+do
+  if [ -x "$_cand" ]; then PY="$_cand"; PY_DESC="固定路径: $_cand"; break; fi
+done
+if [ -z "$PY" ]; then
+  if command -v py >/dev/null 2>&1; then
+    if py -3 -c "import sys" >/dev/null 2>&1; then
+      PY="py -3"; PY_DESC="py -3（PATH 启动器）"
+    fi
+  fi
+fi
+if [ -z "$PY" ] && command -v python >/dev/null 2>&1; then
+  if python -c "import sys" >/dev/null 2>&1; then
+    PY="python"; PY_DESC="PATH 里的 python"
+  fi
+fi
+if [ -z "$PY" ]; then
+  echo "[commit-msg] [APP-172 3d] 找不到可用 Python 解释器" >&2
+  echo "[commit-msg]   探测顺序: 固定路径 -> py -3 -> PATH python" >&2
+  echo "[commit-msg]   => fail-closed 阻断（APP-172 §3 d）" >&2
+  exit 2
+fi
+
+echo "[commit-msg] 仓库根: $ROOT"
+echo "[commit-msg] 解释器: $PY_DESC"
+echo "[commit-msg] APP-172 §3 c 提交说明守卫（同一词表 + 同一判据）"
+$PY "$GUARD" --mode commit-msg --msg-file "$MSG_FILE"
+rc=$?
+if [ $rc -ne 0 ]; then
+  echo ""
+  echo "[commit-msg] 阻断（rc=$rc）：提交说明里命中会议原句特征串"
+  echo "[commit-msg]   => 请改写提交说明后重试。"
+fi
+exit $rc

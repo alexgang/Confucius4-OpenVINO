@@ -605,3 +605,29 @@ results/app/zip_verify_v14.txt
 .tmp_*/
 *.c027bak
 *.c027bak.*
+
+# ── APP-172 §3 e：**必要的工具脚本**逐条例外（不是通配）──────────
+#   reviewer §3 e：「results/** 下的 .py/.sh/.ps1 同样默认拦，
+#     **只给必要的工具脚本开白名单**」
+#   ⇒ 下面每一条都是**判定脚本本身**（守卫 / 扫描器 / 测试 / 定点修复器）
+#   ⇒ 必须入库 ⇒ reviewer 才能独立复核；每条理由见 STATUS §N。
+#   APP-162 §2 / APP-172 §3：共用守卫本体（pre-commit / pre-push / commit-msg）
+!results/app/app163_commit_guard.py
+#   APP-172 §2：独立词表扫描器
+!results/app/app172_scan_lib.py
+#   APP-172 §2：滑窗扫描器（reviewer 口径）
+!results/app/app172_slide_scan.py
+#   APP-172 §2：逐条定位器
+!results/app/app172_locate.py
+#   APP-172 §3 f：hook 正反测试
+!results/app/app172_hook_tests.py
+#   APP-172 §3：守卫定点改写器（幂等）
+!results/app/app172_guard_patch.py
+#   APP-172 §3 b：rev-list 参数列表缺陷的定点修复器
+!results/app/app172_fix_guard_revlist.py
+#   APP-172 §3 e：工具脚本白名单缺陷的定点修复器
+!results/app/app172_fix_guard_toolscripts.py
+#   APP-172 §3 f：测试脚本的定点修复器
+!results/app/app172_fix_tests.py
+#   APP-172 §3 f：测试脚本的第二处定点修复器
+!results/app/app172_fix_tests2.py

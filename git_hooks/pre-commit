@@ -1,13 +1,13 @@
 #!/bin/sh
-# APP-162 §2（reviewer 2026-12-01）本地 git hook —— pre-commit
+# APP-172 §3（reviewer 2026-12-06 20:30）本地 git hook —— pre-commit
 #
-# 职责：
-#   ① 路径闸（🔴 APP-170 §2 已改白名单）：results/ 下 .json/.md/.txt
-#      **默认拦截**，只有 RESULTS_PATH_WHITELIST 且 ≤ 大小上限的
-#      结论类小文件放行；另拒 *.wav / *.jsonl / .tmp* 任何位置
-#      （status/ 下的 STATUS/CORRECTIONS 例外）；
-#   ② 内容闸：用全部会议转写/译文（含**中文参考译文**，
-#      APP-170 §2 已补；修前词表 CJK 条数＝0）扫暂存区内容，
+# 职责（沿用 APP-162 §2 的两道闸）：
+#   ① 路径闸（🔴 APP-170 §2 白名单制，🔴 APP-172 §3 e 收紧）：
+#      results/ 下的 .json/.md/.txt **以及 .py/.sh/.ps1** 都**默认拦截**，
+#      只有 RESULTS_PATH_WHITELIST 且 ≤ 大小上限的条目才放行；
+#      另拒 *.wav / *.jsonl / *.tmp*（任何位置，含 `.tmp` **扩展名**）；
+#      status/ 下的 STATUS/CORRECTIONS 例外。
+#   ② 内容闸：用全部会议转写/译文（含**中文参考译文**）扫暂存区内容，
 #      命中即 exit 1。
 #
 # 🔴 fail-closed：语料缺失 ⇒ 阻断（不得静默放行）。
@@ -15,41 +15,64 @@
 #    仓库内的母本在 git_hooks/ ⇒ 换机器时重新安装即可。
 #
 # 安装：
-#   cp git_hooks/pre-commit .git/hooks/pre-commit
-#   cp git_hooks/pre-push   .git/hooks/pre-push
-#   chmod +x .git/hooks/pre-commit .git/hooks/pre-push
+#   cp git_hooks/pre-commit   .git/hooks/pre-commit
+#   cp git_hooks/pre-push     .git/hooks/pre-push
+#   cp git_hooks/commit-msg   .git/hooks/commit-msg
+#   chmod +x .git/hooks/pre-commit .git/hooks/pre-push .git/hooks/commit-msg
 #
 # 🔴 本脚本里**不许出现反引号**：sh 会把反引号当命令替换执行
 #    （曾导致 hook 报错行变成 “results/: Is a directory”）。
 
-ROOT="$(git rev-parse --show-toplevel)"
+# ── §3 a：仓库根用 `git rev-parse --show-toplevel`（不写死路径）─────────
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -z "$ROOT" ] || [ ! -d "$ROOT" ]; then
+  echo "[pre-commit] [APP-172 3a] 无法确定仓库根（git rev-parse --show-toplevel 失败）=> 阻断" >&2
+  exit 2
+fi
 GUARD="$ROOT/results/app/app163_commit_guard.py"
 
-# 🔴🔴🔴 APP-166 §1：解释器 fail-closed（写死的 3.13.12 在 A 上不存在）
-#   候选逐个探测；**全部找不到 ⇒ exit 2 阻断**（绝不静默放行）。
+# 🔴🔴🔴 §3 d：解释器**按顺序探测**，并**打印实际用到的路径**
+#   顺序：① 固定路径（当前 WorkBuddy 版本）→ ② `py -3` → ③ PATH `python`
+#   **全都找不到 ⇒ exit 2 阻断**（绝不静默放行）。
+#   🔴 写死版本号会随 WorkBuddy 升级失效 ⇒ 固定路径只是**第一候选**。
 PY=""
-for _cand in   "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python.exe"   "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python"; do
-  if [ -x "$_cand" ]; then PY="$_cand"; break; fi
+PY_DESC=""
+for _cand in \
+  "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python.exe" \
+  "C:/Users/Trekker-PTL/.workbuddy/binaries/python/versions/3.13.12/python"
+do
+  if [ -x "$_cand" ]; then PY="$_cand"; PY_DESC="固定路径: $_cand"; break; fi
 done
 if [ -z "$PY" ]; then
-  if command -v python >/dev/null 2>&1; then
-    PY="$(command -v python)"
+  if command -v py >/dev/null 2>&1; then
+    if py -3 -c "import sys" >/dev/null 2>&1; then
+      PY="py -3"; PY_DESC="py -3（PATH 启动器）"
+    fi
   fi
 fi
-if [ -z "$PY" ] || [ ! -x "$PY" ]; then
-  echo "[APP-166 §1] 🔴 找不到可用 Python 解释器 ⇒ fail-closed 阻断" >&2
+if [ -z "$PY" ] && command -v python >/dev/null 2>&1; then
+  if python -c "import sys" >/dev/null 2>&1; then
+    PY="python"; PY_DESC="PATH 里的 python"
+  fi
+fi
+if [ -z "$PY" ]; then
+  echo "[pre-commit] [APP-172 3d] 找不到可用 Python 解释器" >&2
+  echo "[pre-commit]   探测顺序: 固定路径 -> py -3 -> PATH python" >&2
+  echo "[pre-commit]   => fail-closed 阻断（APP-172 §3 d）" >&2
   exit 2
 fi
 
+echo "[pre-commit] 仓库根: $ROOT"
+echo "[pre-commit] 解释器: $PY_DESC"
 echo "[pre-commit] APP-162§2 入库守卫（路径闸 + SPE/QGS 内容闸）"
-"$PY" "$GUARD" --mode staged
+$PY "$GUARD" --mode staged
 rc=$?
 if [ $rc -ne 0 ]; then
   echo ""
   echo "[pre-commit] 阻断（rc=$rc）"
-  echo "[pre-commit]   · 路径类违规：results/ 原始输出类、*_out/ 目录、*.wav、*.jsonl、.tmp*"
+  echo "[pre-commit]   · 路径类违规：results/ 原始输出类、*_out/ 目录、*.wav、*.jsonl、*.tmp*"
   echo "[pre-commit]   · 内容类违规：含会议原句（SPE/QGS 语料命中）"
-  echo "[pre-commit]   ⇒ 请先按 STATUS 的保留清单处理；测试文件请用完即删。"
-  echo "[pre-commit]   ⇒ 确实需要入库的结论文件请先确认已脱敏。"
+  echo "[pre-commit]   => 请先按 STATUS 的保留清单处理；测试文件请用完即删。"
+  echo "[pre-commit]   => 确实需要入库的结论文件请先确认已脱敏。"
 fi
 exit $rc

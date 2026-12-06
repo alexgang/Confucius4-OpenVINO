@@ -1,13 +1,3 @@
-RESULTS_PATH_WHITELIST = {
-    # \U0001f534 APP-170 \u00a72\uff1a\u767d\u540d\u5355 = **\u7ed3\u8bba\u7c7b\u5c0f\u6587\u4ef6**\uff08\u4e0d\u542b\u539f\u6587\uff09\u3002
-    #   results/ \u4e0b\u7684 .json/.md/.txt \u73b0\u5728**\u9ed8\u8ba4\u62e6**\uff0c\u53ea\u6709\u5217\u5728\u8fd9\u91cc\u7684\u624d\u653e\u884c\u3002
-    #   \u65b0\u589e\u6761\u76ee\u524d\u5fc5\u987b\u786e\u8ba4\uff1a\u2460 \u4e0d\u542b\u4f1a\u8bae\u539f\u53e5/\u8bd1\u6587 \u2461 \u2264 _WHITELIST_MAX_BYTES\u3002
-    #   \u767d\u540d\u5355\u53ea\u8c41\u514d\u8def\u5f84\u95f8\uff0c\u4e0d\u8c41\u514d\u5185\u5bb9\u95f8\u3002
-    #
-    # APP-108 \u00a74\uff1a\u67e5\u6e05 SpecialMVP 10 \u5206\u949f\u6574\u94fe\u300c\u63d0\u4ea4 152 / \u64ad\u5b8c 142 /
-    #   \u4e22\u5f03 10\u300d\u7684**\u539f\u56e0\u7ed3\u8bba**\uff08\u7edf\u8ba1 + \u5b57\u6bb5\uff0c\u4e0d\u662f\u9010\u53e5\u539f\u6587\uff09
-    'results/app/app552_specialmvp_dropped_sentences.json',
-}
 #: \u767d\u540d\u5355\u6761\u76ee\u7684**\u5927\u5c0f\u4e0a\u9650**\uff08\u5b57\u8282\uff09\u21d2 \u300c\u7ed3\u8bba\u7c7b\u5c0f\u6587\u4ef6\u300d\u7531\u4ee3\u7801\u5f3a\u5236
 # -*- coding: utf-8 -*-
 """APP-162 §2：本地 git hook 的**共用守卫**（pre-commit / pre-push 都调它）。
@@ -61,7 +51,21 @@ import re
 import subprocess
 import sys
 
-REPO = r'C:\Users\Trekker-PTL\confucius4-openvino'
+#: 🔴 APP-172 §3 a：**不再写死仓库路径** ⇒ 用 `git rev-parse --show-toplevel`
+#:   （reviewer：「hook 在仓库之外的克隆里完全不生效」的真因）
+def _detect_repo():
+    r = subprocess.run(['git', 'rev-parse', '--show-toplevel'],
+                       capture_output=True)
+    if r.returncode == 0:
+        p = r.stdout.decode('utf-8', 'replace').strip()
+        if p and os.path.isdir(p):
+            return os.path.abspath(p)
+    # 退路：脚本所在的仓库根（results/app/ ⇒ 上溯两级）
+    return os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                        '..', '..'))
+
+
+REPO = _detect_repo()
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ── 短语词表（**仓库外** ⇒ 不进任何仓库）──────────────────────────
@@ -74,9 +78,14 @@ PHRASE_FILE = r'C:\Users\Trekker-PTL\shared\redact\meeting_phrases.txt'
 # ── 路径闸规则 ───────────────────────────────────────────────────────
 GLOBAL_BLOCK_EXT = {'.wav', '.jsonl'}        # 任何位置都禁
 GLOBAL_BLOCK_PREFIX = ('.tmp',)              # `.tmp*` 任何位置都禁
+#: 🔴 APP-172 §3 e：**扩展名**是 `.tmp` 的也拦（原来只拦「路径段以 .tmp 开头」）
+GLOBAL_BLOCK_TMP_EXT = '.tmp'
 RESULTS_BLOCK_EXT = {'.txt', '.log', '.csv', '.html', '.patch', '.diff',
                      '.err', '.pid', '.ogg'}   # results/ 下的原始输出类
-RESULTS_ALLOW_EXT = {'.py', '.json', '.md', '.png', '.sh', '.ps1'}
+# 🔴 APP-172 §3 e：`results/**` 下的 `.py/.sh/.ps1` **也默认拦**
+#   （reviewer：「results/** 下的 .py/.sh/.ps1 同样默认拦，
+#     只给必要的工具脚本开白名单」）
+RESULTS_ALLOW_EXT = {'.json', '.md', '.png'}
 RESULTS_ALLOW_NAMES = {'.gitattributes', '.gitignore'}
 RAW_OUT_DIR_SUFFIX = ('_out', '_outs')        # 转写输出目录
 _MIN_LEN = 8      # letters-only 最短长度（与改写侧 _app164_match_lib 一致）
@@ -111,6 +120,7 @@ _MIN_LEN = 8      # letters-only 最短长度（与改写侧 _app164_match_lib �
 #   ⇒ 白名单条目额外受**大小上限**约束（`_WHITELIST_MAX_BYTES`）
 #     ⇒ 「小文件」这条要求**由代码强制**，不靠人工自觉。
 RESULTS_PATH_WHITELIST = {
+
     # APP-108 §4：查清 SpecialMVP 10 分钟整链「提交 152 / 播完 142 /
     #   丢弃 10」的**原因结论**（统计 + 字段，不是逐句原文）
     'results/app/app552_specialmvp_dropped_sentences.json',
@@ -138,66 +148,6 @@ RESULTS_PATH_WHITELIST = {
     'results/app/app171_tests_before2.json',
     'results/app/app171_tree_scan.json',
     'results/app/test_app167_first_run_hint.json',
-    'results/app/app171_b_class_detail.json',
-    'results/app/app171_bclass_review.json',
-    'results/app/app171_code_hit_inspect.json',
-    'results/app/app171_count_unit.json',
-    'results/app/app171_delta_hypothesis.json',
-    'results/app/app171_desensitize.dryrun.json',
-    'results/app/app171_final_scan.json',
-    'results/app/app171_gt_scan.json',
-    'results/app/app171_loose_match.json',
-    'results/app/app171_matrix.json',
-    'results/app/app171_reconcile.json',
-    'results/app/app171_reconcile_final.json',
-    'results/app/app171_sentence_scan.json',
-    'results/app/app171_shingle_perline.json',
-    'results/app/app171_shingle_scan.json',
-    'results/app/app171_shingle_tree.json',
-    'results/app/app171_shingle_variants.json',
-    'results/app/app171_shingle_verify.json',
-    'results/app/app171_tests_before2.json',
-    'results/app/app171_tree_scan.json',
-    'results/app/test_app167_first_run_hint.json',
-    'results/app/app171_b_class_detail.json',
-    'results/app/app171_bclass_review.json',
-    'results/app/app171_code_hit_inspect.json',
-    'results/app/app171_count_unit.json',
-    'results/app/app171_delta_hypothesis.json',
-    'results/app/app171_desensitize.dryrun.json',
-    'results/app/app171_final_scan.json',
-    'results/app/app171_gt_scan.json',
-    'results/app/app171_matrix.json',
-    'results/app/app171_reconcile.json',
-    'results/app/app171_reconcile_final.json',
-    'results/app/app171_sentence_scan.json',
-    'results/app/app171_shingle_perline.json',
-    'results/app/app171_shingle_scan.json',
-    'results/app/app171_shingle_tree.json',
-    'results/app/app171_shingle_variants.json',
-    'results/app/app171_shingle_verify.json',
-    'results/app/app171_tests_before2.json',
-    'results/app/app171_tree_scan.json',
-    'results/app/test_app167_first_run_hint.json',
-    'results/app/app171_b_class_detail.json',
-    'results/app/app171_bclass_review.json',
-    'results/app/app171_code_hit_inspect.json',
-    'results/app/app171_count_unit.json',
-    'results/app/app171_delta_hypothesis.json',
-    'results/app/app171_desensitize.dryrun.json',
-    'results/app/app171_gt_scan.json',
-    'results/app/app171_matrix.json',
-    'results/app/app171_reconcile.json',
-    'results/app/app171_reconcile_final.json',
-    'results/app/app171_sentence_scan.json',
-    'results/app/app171_shingle_perline.json',
-    'results/app/app171_shingle_scan.json',
-    'results/app/app171_shingle_tree.json',
-    'results/app/app171_shingle_variants.json',
-    'results/app/app171_shingle_verify.json',
-    'results/app/app171_tests_before2.json',
-    'results/app/app171_tree_scan.json',
-    'results/app/test_app167_first_run_hint.json',
     #   全部只含「路径 / 类别 / 命中计数 / 行号 / 字节数」，
     #   **不含会议原句**（已用 hook 自己的词表逐 blob 复核：内容闸 0 命中）。
     #   ⚠️ 白名单**只豁免路径闸**，**不豁免内容闸** ⇒ 仍受内容闸与大小上限约束。
@@ -209,9 +159,153 @@ RESULTS_PATH_WHITELIST = {
     'results/app/app171_tests_after.json',        # 提交后单测
     'results/app/app171_cli_smoke.json',          # §2 包外 60 s CLI 冒烟
     'results/app/app170_delivery_copy.json',      # §4 交付副本清理（各阶段）
+
+    # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
+    'results/app/app163_commit_guard.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
+    'results/app/app172_scan_lib.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
+    'results/app/app172_slide_scan.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
+    'results/app/app172_locate.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
+    'results/app/app172_hook_tests.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
+    'results/app/app172_guard_patch.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
+    'results/app/test_app169_hook_results_gate.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（逐条登记理由）──
+    'results/app/app172_fix_guard_revlist.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（逐条登记理由）──
+    'results/app/app172_fix_guard_toolscripts.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（逐条登记理由）──
+    'results/app/app172_fix_tests.py',
+    # ── APP-172 §3 e：必要的**工具脚本**（逐条登记理由）──
+    'results/app/app172_fix_tests2.py',
+    # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
+    'results/app/app120_accept_v11_chain.json',
+    # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
+    'results/app/app184_app051_accel_listen_manifest.json',
+    # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
+    'results/app/app251_app067_deliverables_evidence.json',
+    # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
+    'results/app/app501_app105_rc10_acceptance.json',
+    # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
+    'results/app/app591_acceptance_app119_allnpu_run20261121-033422.json',
+    # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
+    'results/app/app591_acceptance_app119_allnpu_run20261121-035443.json',
+    # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
+    'results/app/app591_acceptance_app119_allnpu_run20261121-040755.json',
 }
 #: 白名单条目的**大小上限**（字节）⇒ 「结论类小文件」由代码强制
 _WHITELIST_MAX_BYTES = 64 * 1024
+#: 🔴 APP-172 §3 e：**每条白名单都要登记理由**（结论类 / 不含原文 / ≤64 KB）
+#:   未登记的条目 ⇒ 代码报错（fail-closed）⇒ 不能「为了推自己的产物批量加」。
+RESULTS_PATH_WHITELIST_REASONS = {
+    'results/app/app552_specialmvp_dropped_sentences.json':
+        'APP-108 §4：10 分钟整链「提交 152 / 播完 142 / 丢弃 10」的原因结论'
+        '（统计 + 字段，非逐句原文）',
+    'results/app/app171_b_class_detail.json':
+        'APP-171：B 类逐条脱敏明细（路径 / 类别 / 命中计数 / 行号 / 字节数）',
+    'results/app/app171_bclass_review.json':
+        'APP-171：B 类复核结论（计数 + 判定，不含原文）',
+    'results/app/app171_code_hit_inspect.json':
+        'APP-171：代码命中位置检查（路径 + 行号 + 计数）',
+    'results/app/app171_count_unit.json':
+        'APP-171：计数单位核对（数字 + 口径说明）',
+    'results/app/app171_delta_hypothesis.json':
+        'APP-171：差值假设检验（统计量，不含原文）',
+    'results/app/app171_desensitize.dryrun.json':
+        'APP-171：脱敏 dry-run 预演结果（路径 + 计数）',
+    'results/app/app171_final_scan.json':
+        'APP-171：最终扫描结论（命中路径数 + 判定）',
+    'results/app/app171_gt_scan.json':
+        'APP-171：GT 口径扫描结论（计数）',
+    'results/app/app171_genuine.json':
+        'APP-171：真片段判定结果（路径 + 计数）',
+    'results/app/app171_ref_check.json':
+        'APP-171：引用检查结果（路径 + 计数）',
+    'results/app/app171_loose_match.json':
+        'APP-171：宽松匹配对照（计数）',
+    'results/app/app171_matrix.json':
+        'APP-171：词表矩阵（各口径命中数）',
+    'results/app/app171_reconcile.json':
+        'APP-171：对账结果（路径 + 计数）',
+    'results/app/app171_reconcile_final.json':
+        'APP-171：对账最终结果（路径 + 计数）',
+    'results/app/app171_sentence_scan.json':
+        'APP-171：逐句扫描结果（路径 + 计数）',
+    'results/app/app171_shingle_perline.json':
+        'APP-171：逐行 shingle 扫描（路径 + 计数）',
+    'results/app/app171_shingle_scan.json':
+        'APP-171：shingle 扫描（路径 + 计数）',
+    'results/app/app171_shingle_tree.json':
+        'APP-171：整树 shingle 扫描（路径 + 计数）',
+    'results/app/app171_shingle_variants.json':
+        'APP-171：shingle 变体扫描（路径 + 计数）',
+    'results/app/app171_shingle_verify.json':
+        'APP-171：shingle 复核（路径 + 计数）',
+    'results/app/app171_tests_before2.json':
+        'APP-171：提交前单测基线（用例数 + 通过数）',
+    'results/app/app171_tree_scan.json':
+        'APP-171：整树扫描（路径 + 计数）',
+    'results/app/test_app167_first_run_hint.json':
+        'APP-167：首次运行提示（结论 + 字段，不含原文）',
+    'results/app/app171_guard_scan.json':
+        'APP-171：验收扫描结果（命中路径数 + 判定）',
+    'results/app/app171_redact.json':
+        'APP-171：B 类 span 级脱敏记录（路径 + 行号 + 计数）',
+    'results/app/app171_redact_residual.json':
+        'APP-171：§3 残留 1 处补脱敏记录（路径 + 计数）',
+    'results/app/app171_refcheck_exact.json':
+        'APP-171：精确引用检查（路径 + 计数）',
+    'results/app/app171_tests_before.json':
+        'APP-171：提交前单测基线（用例数 + 通过数）',
+    'results/app/app171_tests_after.json':
+        'APP-171：提交后单测（用例数 + 通过数）',
+    'results/app/app171_cli_smoke.json':
+        'APP-171：§2 包外 60 s CLI 冒烟（计数 + 判定）',
+    'results/app/app170_delivery_copy.json':
+        'APP-170 §4：交付副本清理各阶段（文件数 + 字节数）',
+    'results/app/app163_commit_guard.py':
+        'APP-162 §2：共用守卫本体（pre-commit / pre-push / commit-msg 都调它）',
+    'results/app/app172_scan_lib.py':
+        'APP-172 §2：独立词表扫描器（工具脚本，本身不含会议原文）',
+    'results/app/app172_slide_scan.py':
+        'APP-172 §2：滑窗扫描器（工具脚本，本身不含会议原文）',
+    'results/app/app172_locate.py':
+        'APP-172 §2：逐条定位器（工具脚本，本身不含会议原文）',
+    'results/app/app172_hook_tests.py':
+        'APP-172 §3 f：hook 正反测试（测试数据不含会议文本）',
+    'results/app/app172_guard_patch.py':
+        'APP-172 §3：守卫定点改写器（幂等改写器本身）',
+    'results/app/test_app169_hook_results_gate.py':
+        'APP-169 §4：路径闸单测（测试数据不含会议文本）',
+    'results/app/app172_fix_guard_revlist.py':
+        'APP-172 §3 b：`rev-list` 参数列表缺陷的定点修复器（含反证组）',
+    'results/app/app172_fix_guard_toolscripts.py':
+        'APP-172 §3 e：工具脚本白名单缺陷的定点修复器（含 6 项真不变量）',
+    'results/app/app172_fix_tests.py':
+        'APP-172 §3 f：hook 测试脚本的定点修复器（Windows 上 .sh 不能直接 exec）',
+    'results/app/app172_fix_tests2.py':
+        'APP-172 §3 f：hook 测试脚本的第二处定点修复器（克隆里要装守卫本体）',
+    'results/app/app120_accept_v11_chain.json':
+        'APP-172 §2：已脱敏的整链验收记录（片段位置 = 〔会议片段已移除〕）',
+    'results/app/app184_app051_accel_listen_manifest.json':
+        'APP-172 §2：已脱敏的加速器监听清单（片段位置 = 〔会议片段已移除〕）',
+    'results/app/app251_app067_deliverables_evidence.json':
+        'APP-172 §2：已脱敏的交付物证据（片段位置 = 〔会议片段已移除〕）',
+    'results/app/app501_app105_rc10_acceptance.json':
+        'APP-172 §2：已脱敏的 rc10 验收记录（output_head 里的原句已脱敏）',
+    'results/app/app591_acceptance_app119_allnpu_run20261121-033422.json':
+        'APP-172 §2：已脱敏的 all-NPU 验收记录（run 033422）',
+    'results/app/app591_acceptance_app119_allnpu_run20261121-035443.json':
+        'APP-172 §2：已脱敏的 all-NPU 验收记录（run 035443）',
+    'results/app/app591_acceptance_app119_allnpu_run20261121-040755.json':
+        'APP-172 §2：已脱敏的 all-NPU 验收记录（run 040755）',
+}
+#: 白名单里**允许的工具脚本扩展名**（§3 e：只给必要的工具脚本开白名单）
+_TOOL_SCRIPT_EXTS = ('.py', '.sh', '.ps1')
 #: 路径形态：转写/评测输出目录
 #:   ⚠️ 目录名可带**后缀**（`replay_2026` / `segments_01` / `sentences_out`）
 #:   ⇒ 关键词后面必须允许 `_`/`-`/数字 ⇒ 写成 `(关键词)([_\-0-9]|$)`
@@ -227,7 +321,9 @@ _RESULTS_RAW_NAME_RE = re.compile(
     r'|per_sentence|utterance|utterances)'
     r'([_.-]|$)', re.I)
 #: 参与路径闸判定的扩展名（reviewer 明示：含识别文本或译文的 .json/.md/.txt）
-_RESULTS_RAW_EXT = ('.json', '.md', '.txt')
+#: 🔴 APP-172 §3 e：`.py/.sh/.ps1` **同样默认拦** ⇒ 也纳入判定范围
+#:   （否则它们会**绕过白名单检查** ⇒ 「默认拦」形同虚设）
+_RESULTS_RAW_EXT = ('.json', '.md', '.txt') + _TOOL_SCRIPT_EXTS
 
 TEXT_EXT = ('.txt', '.json', '.jsonl', '.md', '.tsv', '.csv', '.log', '.patch',
             '.diff', '.err', '.py', '.sh', '.ps1', '.html', '.out', '.yaml',
@@ -303,14 +399,21 @@ def results_raw_violation(path, size=None):
     if ext not in _RESULTS_RAW_EXT:
         return None
     # \u2500\u2500 \u767d\u540d\u5355\uff08\u7ed3\u8bba\u7c7b\u5c0f\u6587\u4ef6\uff09\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+    # ── 白名单（结论类小文件 / 必要的工具脚本）──────────────────
+    #   🔴 APP-172 §3 e：**必须登记理由**（fail-closed）
     if p in RESULTS_PATH_WHITELIST:
+        # 🔴 APP-172 §3 e：**必须登记理由**（fail-closed）
+        if p not in RESULTS_PATH_WHITELIST_REASONS:
+            return ('白名单条目**未登记理由**（APP-172 §3 e）'
+                    '⇒ 必须在 RESULTS_PATH_WHITELIST_REASONS 逐条写明')
         if size is not None and size > _WHITELIST_MAX_BYTES:
             return ('\u767d\u540d\u5355\u6587\u4ef6\u8d85\u8fc7\u5927\u5c0f\u4e0a\u9650\uff08%d B > %d B\uff09\u21d2 \u767d\u540d\u5355\u5931\u6548'
                     % (size, _WHITELIST_MAX_BYTES))
         return None
     # \u2500\u2500 \u9ed8\u8ba4\u62e6\u622a\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
     return ('results/ \u4e0b\u7684 %s \u9ed8\u8ba4\u62e6\u622a\uff08APP-170 \u00a72\uff1a\u9ed1\u540d\u5355\u6539\u767d\u540d\u5355\uff09'
-            '\u2014 \u4e0d\u5728 RESULTS_PATH_WHITELIST \u4e14\u672a\u8d85\u5927\u5c0f\u4e0a\u9650' % ext)
+            '\u2014 \u4e0d\u5728 RESULTS_PATH_WHITELIST \u4e14\u672a\u8d85\u5927\u5c0f\u4e0a\u9650' 
+            '（APP-172 §3 e：.py/.sh/.ps1 同样默认拦）' % ext)
 
 
 def path_violation(path, size=None):
@@ -336,6 +439,8 @@ def path_violation(path, size=None):
         return '日志/ stderr 原始输出（`%s`）' % ext
     if low.startswith('hy_bench/results/'):
         return 'hy_bench/results/ 下的评测原始输出'
+    if ext == GLOBAL_BLOCK_TMP_EXT:
+        return '`.tmp` 扩展名（APP-172 §3 e）'
     if ext in GLOBAL_BLOCK_EXT:
         return '原始音频/转写流（`%s`）' % ext
     if low.startswith('results/'):
@@ -344,6 +449,17 @@ def path_violation(path, size=None):
             if pl.endswith(RAW_OUT_DIR_SUFFIX) or pl == 'out':
                 return '转写输出目录（`%s/`）下的文件' % part
         if base.lower() in RESULTS_ALLOW_NAMES:
+            return None
+        # ── 白名单（结论类小文件 / 必要的工具脚本）─────────────
+        #   🔴 APP-172 §3 e：`.py/.sh/.ps1` 默认拦 ⇒ 工具脚本必须
+        #     **登记进白名单**才放行 ⇒ 这里显式认白名单。
+        if p in RESULTS_PATH_WHITELIST:
+            if p not in RESULTS_PATH_WHITELIST_REASONS:
+                return ('白名单条目**未登记理由**（APP-172 §3 e）'
+                        '⇒ 必须在 RESULTS_PATH_WHITELIST_REASONS 逐条写明')
+            if size is not None and size > _WHITELIST_MAX_BYTES:
+                return ('白名单文件超过大小上限（%d B > %d B）⇒ 白名单失效'
+                        % (size, _WHITELIST_MAX_BYTES))
             return None
         if ext in RESULTS_ALLOW_EXT:
             return None
@@ -418,6 +534,56 @@ def _blob_size(blob):
     return len(blob) if blob is not None else None
 
 
+def push_entries_by_ref(local_sha, remote_sha):
+    """🔴 APP-172 §3 b：按**一条 ref** 计算要扫的提交范围。
+
+    · `remote_sha` 全 0（新分支）⇒ 按 `local_sha --not --remotes` 扫；
+    · 否则 ⇒ 按 `remote_sha..local_sha` 扫；
+    · 删除 ref（local_sha 全 0）⇒ 跳过（调用方负责）。
+    """
+    ZERO = '0' * 40
+    if local_sha == ZERO:
+        return [], []
+    if remote_sha == ZERO:
+        # 🔴 APP-172 §3 b：`--not` 必须是**独立参数**（不能拼进一个字符串）
+        rng_args = [local_sha, '--not', '--remotes']
+    else:
+        rng_args = ['%s..%s' % (remote_sha, local_sha)]
+    rc, out = run(['git', 'rev-list'] + rng_args)
+    commits = [x.strip() for x in out.decode('utf-8', 'replace').splitlines()
+               if x.strip()]
+    items = []
+    seen = set()
+    for c in commits:
+        rc, out = run(['git', 'diff-tree', '-r', '--no-commit-id',
+                       '--name-only', '--diff-filter=ACMR', c])
+        names = [x.strip() for x in out.decode('utf-8', 'replace').splitlines()
+                 if x.strip()]
+        for n in names:
+            rc, blob = run(['git', 'show', '%s:%s' % (c, n)])
+            key = (c, n)
+            if key in seen:
+                continue
+            seen.add(key)
+            items.append((n, blob if rc == 0 else None, c))
+    return commits, items
+
+
+def commit_messages_range(rng_args):
+    """扫描**指定范围**内的 commit message（§3 b/c 共用）。
+
+    🔴 `rng_args` 必须是**参数列表**（`--not` 是独立参数）。
+    """
+    rc, out = run(['git', 'log', '--format=%H%x00%B%x00'] + list(rng_args))
+    raw = out.decode('utf-8', 'replace')
+    parts = raw.split(chr(0))
+    msgs = []
+    for i in range(1, len(parts), 2):
+        if i < len(parts):
+            msgs.append((parts[i - 1][:8], parts[i]))
+    return msgs
+
+
 def push_entries():
     """pre-push：要推的提交范围里**改动过的 blob**。
 
@@ -463,6 +629,17 @@ def commit_messages(base):
     return msgs
 
 
+def stdin_push_refs_fallback():
+    """stdin 没有 ref 时的兜底：`origin/main..HEAD`（老口径）。"""
+    rc, out = run(['git', 'rev-parse', '--verify', 'origin/main'])
+    if rc != 0:
+        return [('HEAD', 'HEAD', 'origin/main', '0' * 40)]
+    base = out.decode('utf-8', 'replace').strip()
+    rc, out = run(['git', 'rev-parse', 'HEAD'])
+    head = out.decode('utf-8', 'replace').strip()
+    return [('HEAD', head, 'origin/main', base)]
+
+
 def stdin_push_refs():
     """APP-166 §1：pre-push 读 stdin 里实际要推的 refs（不写死 origin/main..HEAD）。
 
@@ -481,7 +658,9 @@ def stdin_push_refs():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--mode', choices=['staged', 'push'], default='staged')
+    ap.add_argument('--mode', choices=['staged', 'push', 'commit-msg'],
+                    default='staged')
+    ap.add_argument('--msg-file', default='')
     ap.add_argument('--json-out', default='')
     a = ap.parse_args()
 
@@ -500,7 +679,18 @@ def main():
     n_scan = 0
     refs = []
 
-    if a.mode == 'staged':
+    if a.mode == 'commit-msg':
+        # 🔴 APP-172 §3 c：提交说明也过**同一词表、同一判据**
+        #   （提交时就拦，不要等到 push）
+        msg = ''
+        if a.msg_file and os.path.isfile(a.msg_file):
+            with io.open(a.msg_file, encoding='utf-8', errors='replace') as f:
+                msg = f.read()
+        n = residual_of(msg, keys)
+        if n:
+            content_hits.append({'path': '<commit-msg>', 'n_hit_keys': n})
+        n_scan = 1
+    elif a.mode == 'staged':
         items = staged_entries()
         for n, blob in items:
             v = path_violation(n, size=_blob_size(blob))
@@ -513,28 +703,40 @@ def main():
             if c:
                 content_hits.append({'path': n, 'n_hit_keys': c})
     else:
-        base, commits, items3 = push_entries()
-        # APP-166 §1：读 stdin 里实际要推的 refs（写进证据，不写死范围）
+        # 🔴 APP-172 §3 b：**按 stdin 里每一条 ref 逐条扫**
+        #   （不再用 `origin/main..HEAD`）
         refs = stdin_push_refs()
-        print('[commit_guard] pre-push stdin refs（APP-166 §1）：%d 条' % len(refs))
-        print('[commit_guard] 推送范围 %s..HEAD ＝ %d 个提交 / %d 个改动 blob'
-              % (base, len(commits), len(items3)))
-        # APP-166 §1：提交说明纳入内容闸
-        for c8, msg in commit_messages(base):
-            n = residual_of(msg, keys)
-            if n:
-                content_hits.append({'path': '<commit-msg:%s>' % c8,
-                                     'n_hit_keys': n})
-        for n, blob, c in items3:
-            v = path_violation(n, size=_blob_size(blob))
-            if v:
-                path_hits.append({'path': n, 'why': v, 'commit': c[:8]})
-            if blob is None:
+        print('[commit_guard] pre-push stdin refs（§3 b）：%d 条' % len(refs))
+        if not refs:
+            print('[commit_guard] stdin 无 ref ⇒ 用 origin/main..HEAD 兜底')
+            refs = stdin_push_refs_fallback()
+        for (lref, lsha, rref, rsha) in refs:
+            if lsha == '0' * 40:
+                print('[commit_guard] 跳过删除 ref：%s' % lref)
                 continue
-            n_scan += 1
-            k = content_violation(n, blob, keys)
-            if k:
-                content_hits.append({'path': n, 'n_hit_keys': k, 'commit': c[:8]})
+            commits, items3 = push_entries_by_ref(lsha, rsha)
+            rng_args = ([lsha, '--not', '--remotes'] if rsha == '0' * 40
+                        else ['%s..%s' % (rsha, lsha)])
+            rng_show = ' '.join(rng_args)
+            print('[commit_guard] ref %s → %s ＝ %d 提交 / %d blob'
+                  % (lref, rng_show, len(commits), len(items3)))
+            for c8, msg in commit_messages_range(rng_args):
+                n = residual_of(msg, keys)
+                if n:
+                    content_hits.append({'path': '<commit-msg:%s>' % c8,
+                                         'n_hit_keys': n})
+            for n, blob, c in items3:
+                v = path_violation(n, size=_blob_size(blob))
+                if v:
+                    path_hits.append({'path': n, 'why': v, 'commit': c[:8],
+                                      'ref': lref})
+                if blob is None:
+                    continue
+                n_scan += 1
+                k = content_violation(n, blob, keys)
+                if k:
+                    content_hits.append({'path': n, 'n_hit_keys': k,
+                                         'commit': c[:8], 'ref': lref})
 
     print('[commit_guard] 闸A 路径：拦截 %d 个；闸B 内容：已扫 %d 个 blob，命中 %d 个'
           % (len(path_hits), n_scan, len(content_hits)))
