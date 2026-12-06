@@ -2,7 +2,7 @@
  "suite": "APP-171 s3 acceptance scan (hook wordlist + hook criterion)",
  "mode": "head",
  "n_phrase_keys": 3230,
- "n_files_scanned": 3020,
+ "n_files_scanned": 3071,
  "n_hit_paths": 0,
  "rows": []
 }
