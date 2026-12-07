@@ -297,29 +297,44 @@ def test_d():
     ok = all('exit 2' in t for t in texts.values())
     rec('d. 解释器缺失 ⇒ exit 2', ok, '三份 hook 都有 exit 2 分支')
 
-    # ② 真跑：把 PATH 清空 ⇒ 应 exit 2（**解释器缺失 ⇒ 阻断**）
-    tmp = tempfile.mkdtemp(prefix='app172_d_')
+    # ② 🔴 APP-173 §2 b：**真跑**解释器缺失。
+    # 旧判据「exit 2 或走固定路径」在 A 机上固定路径一直存在 ⇒ 恒 PASS
+    # ⇒ 没有鉴别力（reviewer §0 不实项 5）。
+    # 新判据：复制 hook ⇒ 把两条固定路径换成**不存在的路径** ⇒ PATH 只放 git
+    # ⇒ 必须真触发 exit 2 分支。
+    tmp = tempfile.mkdtemp(prefix='app173_d_')
     try:
         clone = os.path.join(tmp, 'clone')
         rc, out, err = sh(['git', 'clone', '--shared', REPO, clone], REPO)
         if rc != 0:
-            return rec('d. 临时克隆建立', False, err[:200])
-        dst = os.path.join(clone, '.git', 'hooks', 'pre-commit')
-        shutil.copy2(os.path.join(HOOKS_DIR, 'pre-commit'), dst)
-        os.chmod(dst, 0o755)
-        # 守卫本体也要装（§3 a 的真判据：克隆里不能写死仓库路径）
+            return rec('d. [APP-173] 临时克隆建立', False, err[:200])
         shutil.copy2(os.path.join(REPO, GUARD_REL),
                      os.path.join(clone, GUARD_REL))
-        # 空 PATH ⇒ 固定路径若不存在、`py`/`python` 都找不到 ⇒ exit 2
-        env = {'PATH': os.path.join(tmp, 'empty_bin')}
-        os.makedirs(env['PATH'], exist_ok=True)
-        rc, out, err = run_hook(dst, clone, env=env)
-        # 🔴 固定路径若在本机存在 ⇒ 仍能跑 ⇒ 这不是「缺失」场景
-        #    ⇒ 判据改成：**要么 exit 2，要么打印了固定路径**
-        used_fixed = '固定路径' in out
-        ok = (rc == 2) or used_fixed
-        rec('d. 空 PATH 下：exit 2 或走固定路径', ok,
-            'rc=%d；走固定路径=%s' % (rc, used_fixed))
+        git_bin = os.path.dirname(shutil.which('git') or 'git')
+        only_git = os.path.join(tmp, 'only_git')
+        os.makedirs(only_git, exist_ok=True)
+        for exe in ('git.exe', 'git'):
+            src = os.path.join(git_bin, exe)
+            if os.path.isfile(src):
+                shutil.copy2(src, os.path.join(only_git, exe))
+        for h in ('pre-commit', 'pre-push', 'commit-msg'):
+            with io.open(os.path.join(HOOKS_DIR, h), encoding='utf-8',
+                         newline='') as f:
+                body = f.read()
+            body2 = re.sub(
+                r'C:/Users/Trekker-PTL/\.workbuddy/binaries/python/'
+                r'versions/[0-9.]+/python(\.exe)?',
+                'C:/nonexistent_app173/python', body)
+            if body2 == body:
+                return rec('d. [APP-173] 固定路径未被替换（%s）' % h, False,
+                           '判据失效：hook 里没有预期的固定路径')
+            dst = os.path.join(clone, '.git', 'hooks', h)
+            with io.open(dst, 'w', encoding='utf-8', newline='') as f:
+                f.write(body2)
+            os.chmod(dst, 0o755)
+            rc, out, err = run_hook(dst, clone, env={'PATH': only_git})
+            rec('d. [APP-173] 真跑：解释器缺失 ⇒ rc=2 (%s)' % h, rc == 2,
+                'rc=%d' % rc)
         return True
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -394,11 +409,88 @@ def test_e():
     return True
 
 
+# ══════════════════════════════════════════════════════════════════════
+# APP-173 §2 a：pre-push 放行漏洞回归测试
+#   `remote_sha` 本地不存在时 `git rev-list` 失败但旧实现不看返回码
+#   ⇒ 按 0 个提交 PASS（reviewer 实测 rc=0）。
+# ══════════════════════════════════════════════════════════════════════
+def test_f():
+    tmp = tempfile.mkdtemp(prefix='app173_f_')
+    try:
+        clone = os.path.join(tmp, 'clone')
+        rc, out, err = sh(['git', 'clone', '--shared', REPO, clone], REPO)
+        if rc != 0:
+            return rec('f. [APP-173] 临时克隆建立', False, err[:200])
+        install_hook_set(clone)
+        sh(['git', 'config', 'user.email', 'a@b.c'], clone)
+        sh(['git', 'config', 'user.name', 'app173'], clone)
+        d = os.path.join(clone, 'results', 'app')
+        os.makedirs(d, exist_ok=True)
+        with io.open(os.path.join(d, 'app173_violation_probe.py'), 'w',
+                     encoding='utf-8', newline='\n') as f:
+            f.write('# app173 probe: not registered in whitelist\n')
+        sh(['git', 'add', '-f', 'results/app/app173_violation_probe.py'], clone)
+        # 🔴 本组测的是 **pre-push**，不是 pre-commit ⇒ 造夹具时必须绕过
+        #    pre-commit（否则违规提交根本建不出来，测不到 pre-push 的闸）。
+        rc, out, err = sh(['git', 'commit', '--no-verify',
+                           '-m', 'app173 probe commit'], clone)
+        if rc != 0:
+            return rec('f. [APP-173] 违规提交建立', False, err[:200])
+        rc, out, err = sh(['git', 'rev-parse', 'HEAD'], clone)
+        local_sha = out.strip()
+        rc, out, err = sh(['git', 'rev-parse', 'HEAD~1'], clone)
+        parent = out.strip()
+        hook = os.path.join(clone, '.git', 'hooks', 'pre-push')
+
+        # ① 反面：`remote_sha` = 本地**不存在**的 40 位值 ⇒ 必须被拦
+        bogus = '0' * 39 + '1'
+        if len(bogus) != 40 or bogus in (local_sha, parent):
+            return rec('f. [APP-173] 构造 bogus sha', False, 'sha 冲突')
+        stdin = ('refs/heads/main %s refs/heads/main %s\n'
+                 % (local_sha, bogus)).encode('utf-8')
+        rc, out, err = run_hook(hook, clone, stdin=stdin)
+        rec('f. [APP-173] remote_sha 本地不存在 ⇒ 阻断（rc≠0）', rc != 0,
+            'rc=%d（漏洞版本会是 0）' % rc)
+
+        # ② 正面：正常 remote_sha（本地存在）⇒ 违规文件被扫到 ⇒ 也拦
+        stdin = ('refs/heads/main %s refs/heads/main %s\n'
+                 % (local_sha, parent)).encode('utf-8')
+        rc, out, err = run_hook(hook, clone, stdin=stdin)
+        rec('f. [APP-173] 正常范围含违规文件 ⇒ 阻断（rc≠0）', rc != 0,
+            'rc=%d' % rc)
+
+        # ③ 反证：范围里**没有**任何 results/ 路径 ⇒ 放行 rc=0
+        # 🔴 不能靠「git rm 违规文件」造干净范围 —— 删除同样会让该路径
+        #    出现在 `remote..local` 的变更里，路径闸照样拦（rc=1 是正确的）。
+        #    所以改用**与 results/ 无关**的一次提交作为干净范围。
+        with io.open(os.path.join(clone, 'app173_clean_probe.txt'), 'w',
+                     encoding='utf-8', newline='\n') as f:
+            f.write('app173 clean probe\n')
+        sh(['git', 'add', '-f', 'app173_clean_probe.txt'], clone)
+        sh(['git', 'commit', '--no-verify', '-m', 'app173 clean commit'],
+           clone)
+        rc, out, err = sh(['git', 'rev-parse', 'HEAD'], clone)
+        clean_sha = out.strip()
+        # 🔴 干净范围必须是**紧邻**的那一次提交：clean_sha^..clean_sha。
+        #    若用 clone 基线 `parent` 当 remote_sha，则范围含 p1（违规提交）
+        #    ⇒ 拦是正确的，判据会假 FAIL。
+        rc, out, err = sh(['git', 'rev-parse', 'HEAD~1'], clone)
+        clean_parent = out.strip()
+        stdin = ('refs/heads/main %s refs/heads/main %s\n'
+                 % (clean_sha, clean_parent)).encode('utf-8')
+        rc, out, err = run_hook(hook, clone, stdin=stdin)
+        rec('f. [APP-173] 干净范围（无 results/ 变更）⇒ 放行（rc=0）',
+            rc == 0, 'rc=%d' % rc)
+        return True
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     print('=' * 78)
     print('APP-172 §3 f：hook 正反测试')
     print('=' * 78)
-    for fn in (test_a, test_b, test_c, test_d, test_e):
+    for fn in (test_a, test_b, test_c, test_d, test_e, test_f):
         print('\n--- %s ---' % fn.__name__)
         try:
             fn()

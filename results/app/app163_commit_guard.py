@@ -167,31 +167,20 @@ RESULTS_PATH_WHITELIST = {
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
     'results/app/app172_slide_scan.py',
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
-    'results/app/app172_locate.py',
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
     'results/app/app172_hook_tests.py',
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
-    'results/app/app172_guard_patch.py',
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
     'results/app/test_app169_hook_results_gate.py',
     # ── APP-172 §3 e：必要的**工具脚本**（逐条登记理由）──
-    'results/app/app172_fix_guard_revlist.py',
     # ── APP-172 §3 e：必要的**工具脚本**（逐条登记理由）──
-    'results/app/app172_fix_guard_toolscripts.py',
     # ── APP-172 §3 e：必要的**工具脚本**（逐条登记理由）──
-    'results/app/app172_fix_tests.py',
     # ── APP-172 §3 e：必要的**工具脚本**（逐条登记理由）──
-    'results/app/app172_fix_tests2.py',
     # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
-    'results/app/app172_delivery_fix5.py',
     # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
-    'results/app/app172_build_email_body.py',
     # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
-    'results/app/app172_verify_sent_email.py',
     # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
-    'results/app/app172_write_status296.py',
     # ── APP-172 收尾轮（§296）：本轮的判定/构建脚本 ──────────
-    'results/app/app172_register_scripts.py',
     # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
     'results/app/app120_accept_v11_chain.json',
     # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
@@ -283,32 +272,10 @@ RESULTS_PATH_WHITELIST_REASONS = {
         'APP-172 §2：独立词表扫描器（工具脚本，本身不含会议原文）',
     'results/app/app172_slide_scan.py':
         'APP-172 §2：滑窗扫描器（工具脚本，本身不含会议原文）',
-    'results/app/app172_locate.py':
-        'APP-172 §2：逐条定位器（工具脚本，本身不含会议原文）',
     'results/app/app172_hook_tests.py':
         'APP-172 §3 f：hook 正反测试（测试数据不含会议文本）',
-    'results/app/app172_guard_patch.py':
-        'APP-172 §3：守卫定点改写器（幂等改写器本身）',
     'results/app/test_app169_hook_results_gate.py':
         'APP-169 §4：路径闸单测（测试数据不含会议文本）',
-    'results/app/app172_fix_guard_revlist.py':
-        'APP-172 §3 b：`rev-list` 参数列表缺陷的定点修复器（含反证组）',
-    'results/app/app172_fix_guard_toolscripts.py':
-        'APP-172 §3 e：工具脚本白名单缺陷的定点修复器（含 6 项真不变量）',
-    'results/app/app172_fix_tests.py':
-        'APP-172 §3 f：hook 测试脚本的定点修复器（Windows 上 .sh 不能直接 exec）',
-    'results/app/app172_fix_tests2.py':
-        'APP-172 §3 f：hook 测试脚本的第二处定点修复器（克隆里要装守卫本体）',
-    'results/app/app172_delivery_fix5.py':
-        'APP-172 §4：README_en 导言 Hy-MT2→Hy-MT3 的定点修复器（精确字符串替换 + 唯一命中断言；含备份一律放仓库外的约定）',
-    'results/app/app172_build_email_body.py':
-        'APP-172 §6：STATUS 邮件正文构建器（尖括号替身 + 两处数字订正 + 路径订正 + 发前三闸；正文从磁盘读）',
-    'results/app/app172_verify_sent_email.py':
-        'APP-172 §6：实发件两层核对器（反向规范化 + 本节参数化地标 + 反证组；不含会议原文）',
-    'results/app/app172_write_status296.py':
-        'APP-172 收尾：STATUS §296 追加与 §295 归档器（字节/行数上限、last_ack 唯一、反向还原证明；不含会议原文）',
-    'results/app/app172_register_scripts.py':
-        'APP-172 收尾：脚本登记器（gitignore 放行 + 白名单 + 逐条理由表；白名单⇔理由双向一致校验；不含会议原文）',
     'results/app/app120_accept_v11_chain.json':
         'APP-172 §2：已脱敏的整链验收记录（片段位置 = 〔会议片段已移除〕）',
     'results/app/app184_app051_accel_listen_manifest.json':
@@ -554,12 +521,23 @@ def _blob_size(blob):
     return len(blob) if blob is not None else None
 
 
+class PushRangeError(Exception):
+    """🔴 APP-173 §2 a：**无法确定扫描范围** ⇒ 不得当 0 个提交放行。"""
+
+
 def push_entries_by_ref(local_sha, remote_sha):
     """🔴 APP-172 §3 b：按**一条 ref** 计算要扫的提交范围。
 
     · `remote_sha` 全 0（新分支）⇒ 按 `local_sha --not --remotes` 扫；
     · 否则 ⇒ 按 `remote_sha..local_sha` 扫；
     · 删除 ref（local_sha 全 0）⇒ 跳过（调用方负责）。
+
+    🔴🔴 APP-173 §2 a：`git rev-list` 返回码**必须检查**。
+      `remote_sha` 在本地不存在时（远端被别人推过、本地没 fetch
+      就 force push）`rev-list remote..local` 会失败；旧实现不看返回码
+      ⇒ 按 0 个提交 PASS（放行漏洞，reviewer 实测 rc=0）。
+      现在：① rc != 0 ⇒ 降级按 `local_sha --not --remotes` 扫；
+      ② 降级也失败 ⇒ 抛 PushRangeError ⇒ 调用方 rc=2 **阻断**。
     """
     ZERO = '0' * 40
     if local_sha == ZERO:
@@ -570,6 +548,18 @@ def push_entries_by_ref(local_sha, remote_sha):
     else:
         rng_args = ['%s..%s' % (remote_sha, local_sha)]
     rc, out = run(['git', 'rev-list'] + rng_args)
+    if rc != 0:
+        # 🔴🔴 APP-173 §2 a ①：remote_sha 本地不存在 ⇒ 降级
+        print('[commit_guard] [APP-173 2a] rev-list %s 失败（rc=%d）'
+              '⇒ 降级按 %s --not --remotes'
+              % (' '.join(rng_args), rc, local_sha))
+        rng_args = [local_sha, '--not', '--remotes']
+        rc, out = run(['git', 'rev-list'] + rng_args)
+        if rc != 0:
+            # 🔴🔴 APP-173 §2 a ②：降级也失败 ⇒ 阻断（不得当 0 个提交）
+            raise PushRangeError(
+                'rev-list 降级也失败（rc=%d）：local=%s remote=%s'
+                % (rc, local_sha, remote_sha))
     commits = [x.strip() for x in out.decode('utf-8', 'replace').splitlines()
                if x.strip()]
     items = []
@@ -734,7 +724,14 @@ def main():
             if lsha == '0' * 40:
                 print('[commit_guard] 跳过删除 ref：%s' % lref)
                 continue
-            commits, items3 = push_entries_by_ref(lsha, rsha)
+            try:
+                commits, items3 = push_entries_by_ref(lsha, rsha)
+            except PushRangeError as e:
+                # 🔴🔴 APP-173 §2 a：范围无法确定 ⇒ **阻断**（rc=2）
+                print('[commit_guard] [FAIL-CLOSED][APP-173 2a] %s' % e)
+                print('[commit_guard]   ⇒ 无法确定要推的提交范围，不得当 0 个提交放行')
+                print('[commit_guard]   ⇒ 请先 `git fetch` 后重试；不要用 force push 绕过')
+                return 2
             rng_args = ([lsha, '--not', '--remotes'] if rsha == '0' * 40
                         else ['%s..%s' % (rsha, lsha)])
             rng_show = ' '.join(rng_args)
