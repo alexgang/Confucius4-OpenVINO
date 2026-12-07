@@ -371,12 +371,12 @@ if __name__ == '__main__':
     log('④ ext/release.json：release=true')
 
     # ── ⑤ Start_Bridge.bat ───────────────────────────────────────
+    # 🔴🔴 APP-175 §4 4：客户可见文件**不得带内部注释/APP 编号/reviewer 字样**
+    #   （APP-173 §3 已在交付副本里删掉第 10–27 行的内部注释块，但**仓库源模板
+    #   这里还在写** ⇒ 下一版出包会把它带回来）。现在源模板只留面向客户的说明。
     bat = (b'@echo off\n'
            b'REM Start_Bridge.bat - launch the EXT real-time dubbing bridge '
            b'(EXT v' + EXT_VERSION.encode('ascii') + b')\n'
-           b'REM (APP-104 s3: relative paths only, no developer-machine paths)\n'
-           b'REM (APP-105 s1: CRLF line endings + ASCII only, so it also runs '
-           b'on codepage 936)\n'
            b'setlocal\n'
            b'cd /d "%~dp0"\n'
            b'if not exist "python\\pythonw.exe" (\n'

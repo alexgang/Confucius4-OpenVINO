@@ -169,6 +169,8 @@ RESULTS_PATH_WHITELIST = {
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
     'results/app/app172_hook_tests.py',
+    # ── APP-175 §2 (G-128)：pre-push 收紧的**长期回归测试**（.py 默认拦 ⇒ 显式开白名单）──
+    'results/app/app175_g128_hook_tests.py',
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
     'results/app/test_app169_hook_results_gate.py',
@@ -274,6 +276,8 @@ RESULTS_PATH_WHITELIST_REASONS = {
         'APP-172 §2：滑窗扫描器（工具脚本，本身不含会议原文）',
     'results/app/app172_hook_tests.py':
         'APP-172 §3 f：hook 正反测试（测试数据不含会议文本）',
+    'results/app/app175_g128_hook_tests.py':
+        'APP-175 §2 (G-128)：pre-push 收紧的长期回归测试（测试数据不含会议文本）',
     'results/app/test_app169_hook_results_gate.py':
         'APP-169 §4：路径闸单测（测试数据不含会议文本）',
     'results/app/app120_accept_v11_chain.json':
@@ -532,12 +536,14 @@ def push_entries_by_ref(local_sha, remote_sha):
     · 否则 ⇒ 按 `remote_sha..local_sha` 扫；
     · 删除 ref（local_sha 全 0）⇒ 跳过（调用方负责）。
 
-    🔴🔴 APP-173 §2 a：`git rev-list` 返回码**必须检查**。
-      `remote_sha` 在本地不存在时（远端被别人推过、本地没 fetch
-      就 force push）`rev-list remote..local` 会失败；旧实现不看返回码
-      ⇒ 按 0 个提交 PASS（放行漏洞，reviewer 实测 rc=0）。
-      现在：① rc != 0 ⇒ 降级按 `local_sha --not --remotes` 扫；
-      ② 降级也失败 ⇒ 抛 PushRangeError ⇒ 调用方 rc=2 **阻断**。
+    🔴🔴 APP-175 §2（G-128）：**非全 0 的 remote_sha 在本地不存在时直接阻断**。
+      APP-173 §2 a 的兜底（降级按 `local_sha --not --remotes` 扫）被 reviewer 判定
+      为**放行漏洞**：`--not --remotes` 会把该 remote 上**别人推的提交**排除在
+      扫描范围外 ⇒ 远端已被别人推过、而本次要推的提交里含违规文件时，仍可能 PASS。
+      现在：**不降级**，直接抛 PushRangeError ⇒ 调用方 **rc=2 阻断**，
+      并提示先对该 remote 执行 `git fetch`。
+      （`remote_sha` **全 0** 的新分支场景仍走 `--not --remotes` —— 那是
+        「本地完全没有该 remote 跟踪分支」的正确口径，不是未知 remote。）
     """
     ZERO = '0' * 40
     if local_sha == ZERO:
@@ -549,17 +555,13 @@ def push_entries_by_ref(local_sha, remote_sha):
         rng_args = ['%s..%s' % (remote_sha, local_sha)]
     rc, out = run(['git', 'rev-list'] + rng_args)
     if rc != 0:
-        # 🔴🔴 APP-173 §2 a ①：remote_sha 本地不存在 ⇒ 降级
-        print('[commit_guard] [APP-173 2a] rev-list %s 失败（rc=%d）'
-              '⇒ 降级按 %s --not --remotes'
-              % (' '.join(rng_args), rc, local_sha))
-        rng_args = [local_sha, '--not', '--remotes']
-        rc, out = run(['git', 'rev-list'] + rng_args)
-        if rc != 0:
-            # 🔴🔴 APP-173 §2 a ②：降级也失败 ⇒ 阻断（不得当 0 个提交）
-            raise PushRangeError(
-                'rev-list 降级也失败（rc=%d）：local=%s remote=%s'
-                % (rc, local_sha, remote_sha))
+        # 🔴🔴 APP-175 §2（G-128）：**不再降级** ⇒ 直接阻断。
+        #   `remote_sha` 本地不存在 = 本地没有该 remote 的对象 ⇒ 范围无法确定。
+        #   旧兜底 `--not --remotes` 会把「别人推上去的提交」排除在扫描范围外
+        #   ⇒ reviewer 实测可放行含违规文件的提交 ⇒ 漏洞。
+        raise PushRangeError(
+            'rev-list %s 失败（rc=%d）：本地不存在 remote_sha %s'
+            % (' '.join(rng_args), rc, remote_sha))
     commits = [x.strip() for x in out.decode('utf-8', 'replace').splitlines()
                if x.strip()]
     items = []
@@ -727,10 +729,10 @@ def main():
             try:
                 commits, items3 = push_entries_by_ref(lsha, rsha)
             except PushRangeError as e:
-                # 🔴🔴 APP-173 §2 a：范围无法确定 ⇒ **阻断**（rc=2）
-                print('[commit_guard] [FAIL-CLOSED][APP-173 2a] %s' % e)
+                # 🔴🔴 APP-175 §2（G-128）：范围无法确定 ⇒ **阻断**（rc=2）
+                print('[commit_guard] [FAIL-CLOSED][APP-175 2a] %s' % e)
                 print('[commit_guard]   ⇒ 无法确定要推的提交范围，不得当 0 个提交放行')
-                print('[commit_guard]   ⇒ 请先 `git fetch` 后重试；不要用 force push 绕过')
+                print('[commit_guard]   ⇒ 请先对该 remote 执行 `git fetch` 后重试；不要用 force push 绕过')
                 return 2
             rng_args = ([lsha, '--not', '--remotes'] if rsha == '0' * 40
                         else ['%s..%s' % (rsha, lsha)])
