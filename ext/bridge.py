@@ -1359,6 +1359,8 @@ class Session:
         self._voc_lock = threading.Lock()
         self._voc16 = np.zeros((0,), dtype=np.float32)
         self._voc16_base = 0                   # 16 kHz sample index of _voc16[0]
+        self._voc24 = np.zeros((0,), dtype=np.float32)   # G-093: 24 kHz vocals for clone references
+        self._voc24_base = 0
         self._clone_pending = collections.deque()
         self._clone_pending_lock = threading.Lock()
         self.bg_clone_from_vocals = 0
@@ -1829,6 +1831,11 @@ class Session:
             try:
                 from .clone_voice import CloneVoices
                 self._clone = CloneVoices(on_log=_log)
+                # G-093: self_ref references from the separated vocals when bg-keep separation runs
+                self._clone.set_vocals_source(
+                    lambda t0, t1: self.vocals_slice(t0, t1) if self._bg_wants_vocals() else None,
+                    lambda t0, t1: self.vocals_slice_hi(t0, t1) if self._bg_wants_vocals() else None,
+                    _bgsep.SR_VOC_HI)
                 _log("克隆说话人已启用（说话人旁路 + 按句绑定音色）")
             except Exception as e:
                 self._clone_failed = True
@@ -1898,7 +1905,8 @@ class Session:
 
     def _ensure_bg_sep(self):
         if self._bg_sep is None and self.bg_keep and not self._bg_fail:
-            self._bg_sep = _bgsep.StreamingSeparator(self._on_bg_block, self._on_bg_vocals).start()
+            self._bg_sep = _bgsep.StreamingSeparator(self._on_bg_block, self._on_bg_vocals,
+                                                     on_vocals_hi=self._on_bg_vocals_hi).start()
             _log("背景分离器启动（模型 %s，设备 %s）" % (self._bg_sep.model_path, self._bg_sep.device))
         return self._bg_sep
 
@@ -1953,6 +1961,31 @@ class Session:
             except Exception as e:
                 _log("说话人旁路喂人声失败（忽略）：%s" % e)
         self._pump_clone_pending()
+
+    def _on_bg_vocals_hi(self, t_start: float, v24) -> None:                    # separator thread
+        """G-093: 24 kHz vocals (last 120 s) - clone references at the TTS speaker encoder's rate."""
+        v24 = np.asarray(v24, dtype=np.float32)
+        sr = _bgsep.SR_VOC_HI
+        with self._voc_lock:
+            i0 = int(round(t_start * sr))
+            if self._voc24.size == 0:
+                self._voc24_base = i0
+            self._voc24 = np.concatenate([self._voc24, v24])
+            keep = int(120 * sr)
+            if self._voc24.size > keep:
+                cut = self._voc24.size - keep
+                self._voc24 = self._voc24[cut:]
+                self._voc24_base += cut
+
+    def vocals_slice_hi(self, t0: float, t1: float):
+        """G-093: separated vocals at 24 kHz for [t0, t1), or None if not (yet) available."""
+        sr = _bgsep.SR_VOC_HI
+        with self._voc_lock:
+            a = int(round(t0 * sr)) - self._voc24_base
+            b = int(round(t1 * sr)) - self._voc24_base
+            if a < 0 or b > self._voc24.size or b <= a:
+                return None
+            return self._voc24[a:b].copy()
 
     def _spk_feed(self, arr, start_idx: int) -> None:
         """Feed the speaker bypass on ONE continuous 16 kHz time axis (ASR-093 risk 1/3): the tracker

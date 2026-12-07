@@ -1021,14 +1021,24 @@ class RuntimeEngine:
         if path is None:
             return self._tts_spk_embed
         cache = self.__dict__.setdefault('_clone_embeds', {})
-        if path not in cache:
+        # G-093: key by (path, mtime, size) - the EXT rewrites the same names every session
+        #   (S1_1.wav, self_0.wav); keyed by path alone the NPU kept the previous session's x-vector
+        #   (the CUDA sidecar already drops its cache on change, v0.4.14)
+        try:
+            _st = os.stat(path)
+            key = (path, _st.st_mtime_ns, _st.st_size)
+        except OSError:
+            key = (path, None, None)
+        if key not in cache:
+            for _k in [k for k in cache if isinstance(k, tuple) and k[0] == path]:
+                del cache[_k]
             try:
                 from tts_engine import speaker_embedding
-                cache[path] = speaker_embedding(eng, ref_wav=path, on_log=self.on_log)
+                cache[key] = speaker_embedding(eng, ref_wav=path, on_log=self.on_log)
             except Exception as e:
                 self.on_log('克隆 x-vector 失败（用预设 A）：%s' % e)
-                cache[path] = None
-        return cache[path] if cache[path] is not None else self._tts_spk_embed
+                cache[key] = None
+        return cache[key] if cache[key] is not None else self._tts_spk_embed
 
     def _preset_embed(self):
         """**预设音色 A** 的 speaker embedding（重合成时用；CUDA 侧车返回 None）。
