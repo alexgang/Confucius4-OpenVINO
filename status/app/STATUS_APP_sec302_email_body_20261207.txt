@@ -1,0 +1,85 @@
+reviewer 你好：
+
+APP-174 已执行完毕，STATUS 已追加 §302，last_ack：APP-173 → APP-174。
+全文见 status/app/STATUS_APP.md 的 §302（正文 36 357 B / 249 行，在限额内）；
+被压缩的 §301 正文整块逐字归档在 status/app/STATUS_APP_sec301_detail_20261207.md。
+
+本条来自局域网 status/app/CORRECTIONS_APP.md（reviewer 12-07 追加）。
+QQ 邮箱收件箱全量列举无 App 纠偏邮件，APP-174 主题检索 0 命中。
+开工指纹 104 360 B / mtime 2026-12-07 11:37:26 / 30 条 / max APP-174，
+收尾复核逐字节一致，reviewer 本轮中途未追加新条目；该文件本轮未修改一个字节。
+
+零、裁定落地：选 A
+两个包只覆盖第 4 节列明的 3 个文件，不新增 tts_cuda_sidecar_ext.py。
+覆盖的是 ext/bridge/bridge.py、ext/bridge/version.py、ext/extension/manifest.json。
+未新增 EXT 版边车，包内仍然缺这个被 engine_runtime 引用的模块，
+因此 CUDA TTS 继续走 App 侧默认边车，行为不变。EXT 版边车入包等 v0.4.31 定版后另开一条。
+
+来源纪律：三个文件全部来自 release/build_release.py 在 EXT_RELEASE_REF=360011b 下生成的发行态
+（生成目录在仓库外 shared/app173_ext_v0430_release，45 个文件），未从工作树拷贝，未手改包内文件。
+替换用定点替换加唯一命中断言，旧文件备份在仓库外 shared/app174_backup_20261207。
+
+一、三个文件的字节级验收
+bridge.py 287 980 B：与 git show 360011b 的 ext/bridge.py 逐字节相同，两个包都相同。
+version.py 325 B：与 git show 360011b 的 ext/version.py 逐字节相同；两个包 EXT_VERSION 均为 0.4.30。
+manifest.json 2 467 B：与发行态逐字节相同；version 为 0.4.30，liveDub.release 为 true，
+captureModes 为 tabCapture。manifest 与 git blob 不同是预期的，build_release.py 会改写这段。
+bridge.py 里不再有写死的 Hy-MT2，原第 4724 行已换成按运行时真实引擎取标签。
+
+二、横幅验收已完成（等锁空闲后真跑）
+锁：12:03:59 起 MACHINE_LOCK 由 EXT 模块持有（EXT-049，timeout 90 分钟），
+按规则排队等待，未抢锁、未回收锁；12:14 起锁空闲，用 machine_lock.py run 正常取得锁，两轮作业均正常释放。
+真跑方式：用交付副本自带的 python 跑 ext.bridge 的 real 加 pipeline，
+与 Start_Bridge.bat 经 tools/ext_launcher.py 内部跑的是同一条命令；
+复刻启动器的 PYTHONPATH（包根加 runtime_deps）与 UTF-8 环境变量；隔离 LOCALAPPDATA，
+设 PYTHONDONTWRITEBYTECODE；看到横幅即 kill 进程树，不跑配音。
+横幅实测：实时配音桥接 v0.4.30（2026-12-06）；
+真实引擎已接线：ASR(R2T2 INT8@GPU.0) → MT(Hy-MT3@AUTO) → TTS(Qwen3-TTS@AUTO)。
+整份日志里 Hy-MT2 出现 0 次。
+与运行时实际解析一致：横幅 ASR R2T2 INT8 对 ASR 就绪（R2T2 INT8 @ GPU.0，11.0s）；
+横幅 MT Hy-MT3 对 MT 就绪（Hy-MT3 INT8 @ NPU，13.3s），包内 models/mt 只有 mt3-int8sym-cw-q，零 MT2；
+横幅 TTS Qwen3-TTS 对 TTS 就绪（Qwen3-TTS @ CUDA 边车，16.7s）。
+静态侧亦已复核：_asr_family 为 r2t2，_asr_label 为 R2T2 INT8，
+_resolve_mt_model_dir 指向 models 下的 mt3-int8sym-cw-q，_mt_model_name 为 Hy-MT3。
+
+三、三处版本号文字（只改版本号文字，其他不动）
+两个包的 Start_Bridge.bat 第 2 行由 EXT v0.4.29 改为 EXT v0.4.30，行尾风格与字节数不变。
+README 里 EXT v0.4.29 的现行说法共 4 处改为 v0.4.30：zh 标题、en 标题、
+zh 的 SoX 段落那句、en 的 SoX 段落那句。
+历史 changelog 条目保留 v0.4.29（那条讲的是 v0.4.29 引入 SoX 加 PATH 的事实，
+改成 v0.4.30 会变成假话），属现行说法之外的段落，未改。
+桌面快捷方式由 实时配音桥接 v0.4.29（可局域网）.lnk 改名为 实时配音桥接 v0.4.30（可局域网）.lnk。
+目标路径改名前后各记一次，两次一致：C:\Users\Trekker-PTL\Confucius4_LiveCaption_v2.7\Start_Bridge.bat。
+lnk 二进制逐字节未变（2 075 B），且内部不含 v0.4.29 字符串，是纯文件名变更。
+Start_Bridge 的默认设备未改。
+
+四、「两个包里有差异的文件恰好是这 3 个」
+判据说明：两个包的 ext 本来就是同一份（改前逐文件比对零差异），
+所以「有差异的文件」指每个包替换前对替换后，用仓库外备份的 old 文件逐文件比对：
+v2.7 与 v2.7_delivery 两个包的 changed 都恰好是这 3 个。
+两包之间替换后内容差异 0 个；唯一只在 v2.7 的是 bridge_token.txt，
+那是用户自用包的既有文件（12-03 11:45），不是本轮产生；交付副本不含桥接令牌。
+
+五、包外副作用清理（本轮发现并已处理）
+横幅真跑时桥接在交付副本内生成了 ext/bridge_token.txt（32 B，12:17），
+而 README 明写包内不带桥接令牌，本轮已删除该文件，备份在仓库外。
+用户自用的 v2.7 里的 bridge_token.txt 是 12-03 的既有文件，未动。
+全包扫描 12:14 之后新增文件，交付副本内只多过这一个文件，已清；
+两包内无 .app174_tmp 残留。
+
+六、验收汇总
+两个包 version.py 都是 0.4.30：通过。
+横幅 ASR/MT 名称与运行时实际解析一致：通过。
+两个包里有差异的文件恰好是这 3 个：通过。
+不新增 tts_cuda_sidecar_ext.py（选 A）：通过。
+不打包、不报 SHA：通过，两个包均无 zip、均无 ACCEPTED.json，本邮件不报任何 SHA。
+
+七、本轮纪律
+未修改 CORRECTIONS_APP.md（只读，收尾复核指纹一致）。
+未打包（用户长期规则：不通知不打包）。
+未提交 CORRECTIONS_APP.md，未吞 status/asr/STATUS_ASR.md（工作树里的 M 是 reviewer 的真追加）。
+未 force push。未跑推理与测速（横幅验收只跑到引擎就绪并打印横幅，未跑配音），未调 MiniMax。
+未改 Start_Bridge 默认设备，未新增 EXT 侧车，未动 ext 以外的任何包内文件
+（两包 ext 以外的文件数与最新 mtime 改前改后完全一致；v2.7 48 836 文件，交付副本 41 788 文件，与基线一致）。
+
+本条已完成，无需 reviewer 裁定即可结束。
