@@ -3388,7 +3388,7 @@ class PipelineSession(Session):
             try:
                 from .speaker_bypass import SpeakerBypass
                 self.spk_bypass = SpeakerBypass(
-                    device=C.spk_device(),          # 12-06: EXT_SPK_DEVICE (default GPU.0)
+                    device=C.spk_device(),          # EXT_SPK_DEVICE (default CPU since 12-07)
                     device_lock=self._device_lock,
                     on_label=self._on_spk_label,
                     on_log=lambda m: _log("旁路：%s" % m))

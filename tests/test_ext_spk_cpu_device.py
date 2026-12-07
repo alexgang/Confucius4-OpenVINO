@@ -2,7 +2,7 @@
 can run on the CPU; ASR and Demucs stay on GPU.0; the three keep running concurrently.
 
 Script-style test (python tests/test_ext_spk_cpu_device.py), exit 1 on any failure.
-1) EXT_SPK_DEVICE=GPU.0|CPU (default GPU.0), EXT_SPK_SEG_DEVICE follows it unless set.
+1) EXT_SPK_DEVICE=GPU.0|CPU (default CPU since 12-07), EXT_SPK_SEG_DEVICE follows it unless set.
 2) EXT_BGSEP_DEVICE=GPU.0|CPU for Demucs, EXT_BG_DEVICE still honoured, default GPU.0.
 3) CloneVoices hands the devices to the App's SpeakerBridge (default = the App's own GPU.0/GPU.0).
 4) Real-label latency / first real label / actual label waits are reported in the stats.
@@ -37,8 +37,8 @@ def env(**kw):
 
 # 1) speaker device
 env()
-check("default speaker device is GPU.0", C.spk_device() == "GPU.0", C.spk_device())
-check("default segmentation device follows it", C.spk_seg_device() == "GPU.0", C.spk_seg_device())
+check("default speaker device is CPU (user 12-07)", C.spk_device() == "CPU", C.spk_device())
+check("default segmentation device follows it", C.spk_seg_device() == "CPU", C.spk_seg_device())
 env(EXT_SPK_DEVICE="CPU")
 check("EXT_SPK_DEVICE=CPU", C.spk_device() == "CPU", C.spk_device())
 check("... segmentation follows to CPU", C.spk_seg_device() == "CPU", C.spk_seg_device())
@@ -47,7 +47,7 @@ check("lower case accepted", C.spk_device() == "CPU", C.spk_device())
 env(EXT_SPK_DEVICE="gpu")
 check("GPU means GPU.0", C.spk_device() == "GPU.0", C.spk_device())
 env(EXT_SPK_DEVICE="GPU.1")
-check("unsupported value => default GPU.0 (never the dGPU)", C.spk_device() == "GPU.0", C.spk_device())
+check("unsupported value => default CPU (never the dGPU)", C.spk_device() == "CPU", C.spk_device())
 env(EXT_SPK_DEVICE="CPU", EXT_SPK_SEG_DEVICE="GPU.0")
 check("EXT_SPK_SEG_DEVICE overrides the segmentation device only",
       (C.spk_device(), C.spk_seg_device()) == ("CPU", "GPU.0"), (C.spk_device(), C.spk_seg_device()))
@@ -109,7 +109,7 @@ with tempfile.TemporaryDirectory() as d:
             os.environ.pop("LOCALAPPDATA", None)
         else:
             os.environ["LOCALAPPDATA"] = old_lad
-check("default: SpeakerBridge gets GPU.0/GPU.0 (same as the App default)", seen[0] == ("GPU.0", "GPU.0"), seen)
+check("default: SpeakerBridge gets CPU/CPU", seen[0] == ("CPU", "CPU"), seen)
 check("EXT_SPK_DEVICE=CPU: SpeakerBridge gets CPU/CPU", seen[1] == ("CPU", "CPU"), seen)
 check("device logged", any("说话人模型设备：嵌入 CPU、分段 CPU" in m for m in logs), logs)
 

@@ -261,8 +261,8 @@ def _dev_env(name: str, allowed, default: str) -> str:
 
 
 def spk_device() -> str:
-    """Speaker embedding (WeSpeaker) device: env EXT_SPK_DEVICE=GPU.0|CPU, default GPU.0."""
-    return _dev_env("EXT_SPK_DEVICE", SPK_DEVICES, "GPU.0")
+    """Speaker embedding (WeSpeaker) device: env EXT_SPK_DEVICE=GPU.0|CPU, default CPU (user 12-07)."""
+    return _dev_env("EXT_SPK_DEVICE", SPK_DEVICES, "CPU")
 
 
 def spk_seg_device() -> str:
