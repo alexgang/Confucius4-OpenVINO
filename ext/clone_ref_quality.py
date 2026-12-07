@@ -21,6 +21,11 @@ taken at 1.7 s from the original mix before the separator was up) and used it fo
 All thresholds come from the environment so they can be retuned without a release:
   EXT_CLONE_REF_GATE=0               no gate
   EXT_CLONE_REF_SNR_MIN_DB           reject when snr is below this (default 25)
+  EXT_CLONE_REF_INTERIM_SNR_MIN_DB   gate for the TEMPORARY voices only - the per-sentence self reference
+                                     and the interim voice (default 20). User 12-07: ~21 s on the preset
+                                     voice is too long (EXT-046: the first self references were 20.3 and
+                                     23.4 dB). The registered speaker reference keeps the 25 dB gate and
+                                     replaces them as soon as it exists.
   EXT_CLONE_REF_FLOOR_MAX_DBFS       optional absolute floor gate (default: off)
   EXT_CLONE_REF_KEEP_MIN             clean 24 kHz references younger than this survive a new session (10)
   EXT_CLONE_REF_NORM=0               no loudness normalisation
@@ -68,6 +73,12 @@ def snr_min() -> float:
     return _envf("EXT_CLONE_REF_SNR_MIN_DB", 25.0)
 
 
+def interim_snr_min() -> float:
+    """Lower SNR gate for the temporary voices (self reference, interim voice; user 12-07).
+    Never above the main gate."""
+    return min(_envf("EXT_CLONE_REF_INTERIM_SNR_MIN_DB", 20.0), snr_min())
+
+
 def keep_min() -> float:
     """Clean references younger than this (minutes) survive a new session (page reload / reconnect)."""
     return _envf("EXT_CLONE_REF_KEEP_MIN", 10.0)
@@ -105,25 +116,27 @@ def ref_stats(pcm, sr: int = 16000) -> Optional[dict]:
             "peak": round(20.0 * np.log10(peak), 1) if peak > 0 else -120.0}
 
 
-def is_clean(st: Optional[dict]) -> bool:
-    """Floor / SNR gate. No stats (too little sound) => not clean. Gate off => always clean."""
+def is_clean(st: Optional[dict], snr_db: Optional[float] = None) -> bool:
+    """Floor / SNR gate (snr_db overrides EXT_CLONE_REF_SNR_MIN_DB). No stats => not clean.
+    Gate off => always clean."""
     if not gate_on():
         return True
     if not st:
         return False
     fm = floor_max()
-    return (fm is None or st["floor"] <= fm) and st["snr"] >= snr_min()
+    return (fm is None or st["floor"] <= fm) and st["snr"] >= (snr_min() if snr_db is None else snr_db)
 
 
-def why_noisy(st: Optional[dict]) -> str:
+def why_noisy(st: Optional[dict], snr_db: Optional[float] = None) -> str:
     if not st:
         return "声音太少"
     out = []
     fm = floor_max()
     if fm is not None and st["floor"] > fm:
         out.append("底噪 %.1f dBFS > %.1f" % (st["floor"], fm))
-    if st["snr"] < snr_min():
-        out.append("SNR %.1f dB < %.1f" % (st["snr"], snr_min()))
+    lim = snr_min() if snr_db is None else snr_db
+    if st["snr"] < lim:
+        out.append("SNR %.1f dB < %.1f" % (st["snr"], lim))
     return "，".join(out) or "-"
 
 

@@ -154,10 +154,11 @@ if p:
     check("reference quality logged", any("参考质量 register S1" in s for s in m.logs))
 check("ref_log keeps both decisions", [r["ok"] for r in m.ref_log] == [False, True])
 
+very_noisy = voice(noise_dbfs=-40.0, seed=3)            # ~12 dB: below the temporary-voice gate too
 m2 = manager()
 m2._span[5] = (50.0, 54.0)
-m2._seg_pcm[5] = (noisy, "x")
-check("self_ref refuses a noisy sentence", m2.self_ref("seg_5") is None)
+m2._seg_pcm[5] = (very_noisy, "x")
+check("self_ref refuses a very noisy sentence", m2.self_ref("seg_5") is None)
 check("self_ref_noisy counted", m2._reasons.get("self_ref_noisy") == 1)
 asked = []
 m2.set_vocals_source(lambda a, b: (asked.append((a, b)), clean)[1])
@@ -192,9 +193,12 @@ p7 = m3.self_ref("seg_7")
 check("self_ref with 24 kHz vocals ⇒ 24 kHz reference", bool(p7) and wav_sr(p7) == SR24)
 if p7:
     check("24 kHz reference normalised", abs(RQ.ref_stats(read_wav(p7), SR24)["active"] - RQ.target_dbfs()) < 0.7)
-m3.set_vocals_source(lambda a, b: clean, lambda a, b: voice24(b - a, noise_dbfs=-50.0), SR24)
+m3.set_vocals_source(lambda a, b: clean, lambda a, b: voice24(b - a, noise_dbfs=-40.0), SR24)
 m3._span[8] = (80.0, 84.0)
-check("noisy 24 kHz vocals ⇒ refused", m3.self_ref("seg_8") is None)
+check("very noisy 24 kHz vocals ⇒ refused", m3.self_ref("seg_8") is None)
+m3.set_vocals_source(lambda a, b: clean, lambda a, b: voice24(b - a, noise_dbfs=-50.0), SR24)
+m3._span[9] = (90.0, 94.0)
+check("20-25 dB vocals ⇒ accepted as a temporary self reference (user 12-07)", bool(m3.self_ref("seg_9")))
 m4 = manager()
 m4.set_vocals_source(lambda a, b: clean, lambda a, b: voice24(b - a), SR24)
 for seg in (2, 3):
@@ -281,6 +285,53 @@ check("same file ⇒ cached (one x-vector)", n_first == 1 and float(a1[0]) == fl
 check(f"rewritten S1_1.wav ⇒ new x-vector ({float(a1[0]):.0f} → {float(a2[0]):.0f})",
       float(a2[0]) == 2 * SR and float(a1[0]) == SR)
 check("old cache entry dropped", len([k for k in e._clone_embeds if k[0] == ref]) == 1)
+
+print("5. interim voice: lower SNR gate (user 12-07), replaced by the first clean sentence reference")
+check("interim gate default 20 dB, main gate 25 dB", RQ.interim_snr_min() == 20.0 and RQ.snr_min() == 25.0)
+os.environ["EXT_CLONE_REF_INTERIM_SNR_MIN_DB"] = "30"
+check("interim gate never above the main gate", RQ.interim_snr_min() == 25.0)
+del os.environ["EXT_CLONE_REF_INTERIM_SNR_MIN_DB"]
+
+
+class _TabI(_Tab):
+    def __init__(self, ticket):
+        super().__init__()
+        self.ticket, self.registered = ticket, []
+
+    def registration_ticket(self, spk):
+        return self.ticket, None
+
+    def mark_registered(self, spk, a, b):
+        self.registered.append(spk)
+
+
+def interim_mgr(pcm):
+    mi = manager()
+    mi._spks = {"S1"}
+    mi.tab = _TabI([(0.0, 4.0)])
+    mi.br = types.SimpleNamespace(pcm_for_ranges=lambda rngs, keep=None, max_s=10.0, keep_t0=0.0: pcm)
+    mi.sv = types.SimpleNamespace(MIN_S=1.0)
+    mi.dir = tempfile.mkdtemp()
+    return mi
+
+
+mid = voice(4.0, noise_dbfs=-50.0, seed=11)               # SNR between 20 and 25 dB
+st_mid = RQ.ref_stats(mid)
+check(f"test signal SNR {st_mid['snr']} dB sits between the gates", 20.0 <= st_mid["snr"] < 25.0, st_mid)
+mi = interim_mgr(mid)
+mi._register_interim()
+pi = mi.paths.get("S1")
+check("20-25 dB audio becomes the interim voice", bool(pi) and os.path.exists(pi), mi.logs[-2:])
+check("the same audio is still not a sentence reference", not RQ.is_clean(st_mid))
+check("interim decision logged with its own gate", mi.ref_log and mi.ref_log[-1].get("snr_min") == 20.0)
+mi._cands["S1"] = [(9, 4.0, clean, "x")]
+mi._register_sentences()
+check("first clean sentence reference replaces the interim voice",
+      mi.paths.get("S1") not in (None, pi) and os.path.exists(mi.paths["S1"]), mi.logs[-2:])
+bad = voice(4.0, noise_dbfs=-40.0, seed=12)               # ~12 dB: still refused
+mb = interim_mgr(bad)
+mb._register_interim()
+check(f"very noisy audio (SNR {RQ.ref_stats(bad)['snr']} dB) is refused even as interim", "S1" not in mb.paths)
 
 ok = all(RES)
 print(f"\nRESULT: {'PASS' if ok else 'FAIL'} ({sum(RES)}/{len(RES)})")

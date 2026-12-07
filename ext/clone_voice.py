@@ -445,19 +445,22 @@ class CloneVoices:
                 len(self._guard_voices), keep_s / 60.0,
                 ", ".join(os.path.basename(k) for k in self._guard_voices)))
 
-    def _ref_gate(self, pcm, kind: str, who: str, sr: int = SR) -> bool:
-        """Relative SNR (optional floor) gate for a would-be reference. Logs and counts every decision."""
+    def _ref_gate(self, pcm, kind: str, who: str, sr: int = SR, snr_db=None) -> bool:
+        """Relative SNR (optional floor) gate for a would-be reference. Logs and counts every decision.
+        snr_db: lower limit for the interim voice (RQ.interim_snr_min, user 12-07)."""
         st = RQ.ref_stats(pcm, sr)
-        ok = RQ.is_clean(st)
+        ok = RQ.is_clean(st, snr_db)
         log = self.__dict__.setdefault("ref_log", [])
         log.append(dict(kind=kind, who=who, ok=bool(ok), **(st or {})))
+        if snr_db is not None:
+            log[-1]["snr_min"] = snr_db
         if len(log) > 2000:
             del log[:1000]
         r = self.__dict__.setdefault("_reasons", {})
         k = "ref_clean" if ok else "ref_noisy"
         r[k] = r.get(k, 0) + 1
         if not ok:
-            self._log("[spk] 参考不登记（%s %s）：%s" % (kind, who, RQ.why_noisy(st)))
+            self._log("[spk] 参考不登记（%s %s）：%s" % (kind, who, RQ.why_noisy(st, snr_db)))
         return ok
 
     def _write_ref(self, path, pcm, kind: str, who: str, sr: int = SR) -> dict:
@@ -632,7 +635,10 @@ class CloneVoices:
             pcm = self.br.pcm_for_ranges(rngs, keep=buf, max_s=10.0, keep_t0=t0)
             if pcm is None or pcm.size < int(self.sv.MIN_S * SR):
                 continue
-            if not self._ref_gate(pcm, "interim", spk):
+            # user 12-07: ~21 s on the preset voice is too long - the interim voice takes a reference
+            #   at >= EXT_CLONE_REF_INTERIM_SNR_MIN_DB (20); _register_sentences replaces it with the
+            #   first clean (>= 25 dB) sentence reference (interim _ref_dur = 0 => not frozen)
+            if not self._ref_gate(pcm, "interim", spk, snr_db=RQ.interim_snr_min()):
                 continue
             self.n_reg += 1
             path = os.path.join(self.dir, "%s_%d.wav" % (spk, self.n_reg))
@@ -961,7 +967,8 @@ class CloneVoices:
             if pcm.size > int(8.0 * sr):
                 m = (pcm.size - int(8.0 * sr)) // 2
                 pcm = pcm[m:m + int(8.0 * sr)]
-        if not self._ref_gate(pcm, "self", str(seg), sr=sr):
+        # user 12-07: temporary per-sentence reference => the lower gate (registration keeps 25 dB)
+        if not self._ref_gate(pcm, "self", str(seg), sr=sr, snr_db=RQ.interim_snr_min()):
             self._reasons["self_ref_noisy"] = self._reasons.get("self_ref_noisy", 0) + 1
             return None
         path = os.path.join(self.dir, "self_%d.wav" % seg)
