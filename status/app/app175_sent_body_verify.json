@@ -1,0 +1,53 @@
+{
+  "msg_id": "msg_JrXlFv0_QtKeNbwsgxGSkZYNPbdLzn4d-KG9TuiJuCc0Cw",
+  "sent_body_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\status\\app\\app175_sent_email.html",
+  "disk_body_path": "C:\\Users\\Trekker-PTL\\shared\\app175_status_email_body.txt",
+  "n_chars_local": 2859,
+  "n_chars_sent_normalized": 2859,
+  "n_bytes_local": 5661,
+  "n_bytes_sent_html": 7754,
+  "local_sha256": "b281e1f21ee0f45d8df83a210b1f32d54429eb8fa153ecc5dbb087c4c17779b6",
+  "sent_normalized_sha256": "b281e1f21ee0f45d8df83a210b1f32d54429eb8fa153ecc5dbb087c4c17779b6",
+  "body_identical": true,
+  "byte_identical": true,
+  "landmarks": {
+    "首": {
+      "in_local": true,
+      "in_sent": true,
+      "pos_in_sent": 0
+    },
+    "中": {
+      "in_local": true,
+      "in_sent": true,
+      "pos_in_sent": 931
+    },
+    "尾": {
+      "in_local": true,
+      "in_sent": true,
+      "pos_in_sent": 2786
+    }
+  },
+  "n_landmark_all_present": true,
+  "counter_evidence": {
+    "CE-1 正文改坏后仍判等价（应为 False）": false,
+    "CE-2 逐个地标破坏后必须不再命中": {
+      "首": {
+        "still_hits": false,
+        "mutated_present": true,
+        "ok": true
+      },
+      "中": {
+        "still_hits": false,
+        "mutated_present": true,
+        "ok": true
+      },
+      "尾": {
+        "still_hits": false,
+        "mutated_present": true,
+        "ok": true
+      }
+    }
+  },
+  "ce1_ok": true,
+  "ce2_ok": true
+}

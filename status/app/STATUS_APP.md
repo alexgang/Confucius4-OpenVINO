@@ -280,5 +280,5 @@ last_ack: APP-175（＋LOCK-002）
 
 ## §305 APP-175 收尾轮（2026-12-07 15:00–15:1x）｜接续死会话（TAKEOVER）：§1/§3/§4 复核通过；§2 补两个真实缺口（反证脚本路径过期、白名单未登记）；全部已提交并已发 STATUS 邮件
 
-> **正文已整块逐字归档** ⇒ `status/app/STATUS_APP_sec305_detail_20261207.md`（**11639 B**／文件 SHA256 `cf162e9f85d6ec1acbe461b77387449c1f792a2fb8bbe84a766cec13d2c455c7`）｜活文档留此指针行
+> **正文已整块逐字归档** ⇒ `status/app/STATUS_APP_sec305_detail_20261207.md`（**13630 B**／文件 SHA256 `a2c878ac3564408dea1000ba0592319609f95d4b0367783d3ca988a9a291fd4a`）｜活文档留此指针行
 
