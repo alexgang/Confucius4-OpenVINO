@@ -1,0 +1,146 @@
+{
+ "extract": {
+  "iso": "C:\\lc122_iso",
+  "n_entries": 10927,
+  "tops": [
+   "LiveCaption_MiniMVP_v1.2.2"
+  ],
+  "wall_s": 42.9
+ },
+ "pkg": "C:\\lc122_iso\\LiveCaption_MiniMVP_v1.2.2",
+ "gates": [
+  {
+   "name": "isolated_path_no_dev_refs",
+   "pass": true,
+   "detail": "C:\\lc122_iso\\LiveCaption_MiniMVP_v1.2.2"
+  },
+  {
+   "name": "pyvenv_relative_home",
+   "pass": false,
+   "detail": "no pyvenv.cfg"
+  },
+  {
+   "name": "must_files_present",
+   "pass": true,
+   "detail": "{'missing': [], 'checked': 14}"
+  },
+  {
+   "name": "no_dev_path_leaks",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no_pyc_no_backup",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no_cuda_artifacts",
+   "pass": false,
+   "detail": "['ext\\\\bridge\\\\tts_cuda_sidecar_ext.py', 'python\\\\Lib\\\\site-packages\\\\numba\\\\cuda\\\\cudadecl.py', 'python\\\\Lib\\\\site-packages\\\\numba\\\\cuda\\\\cudaimpl.py', 'python\\\\Lib\\\\site-packages\\\\numba\\\\cuda\\\\cudamath.py', 'python\\\\Lib\\\\site-packages\\\\numba\\\\cuda\\\\cuda_fp16.h', 'python\\\\Lib\\\\site-packages\\\\numba\\\\cuda\\\\cuda_fp16.hpp', 'python\\\\Lib\\\\site-packages\\\\numba\\\\cuda\\\\cuda_paths.py', 'python\\\\Lib\\\\site-packages\\\\numba\\\\cuda\\\\tests\\\\cudadrv\\\\test_cuda_array_slicing.py']"
+  },
+  {
+   "name": "run1_rows_positive",
+   "pass": true,
+   "detail": "{'rows': 34, 'eos': 34, 'dropped': 0}"
+  },
+  {
+   "name": "run1_rc0",
+   "pass": true,
+   "detail": "{'rc': 0}"
+  },
+  {
+   "name": "run1_no_drop",
+   "pass": true,
+   "detail": "{'dropped': 0, 'error': 0}"
+  },
+  {
+   "name": "run2_rows_positive",
+   "pass": true,
+   "detail": "{'rows': 34, 'eos': 34, 'dropped': 0}"
+  },
+  {
+   "name": "run2_rc0",
+   "pass": true,
+   "detail": "{'rc': 0}"
+  },
+  {
+   "name": "run2_no_drop",
+   "pass": true,
+   "detail": "{'dropped': 0, 'error': 0}"
+  },
+  {
+   "name": "run3_rows_positive",
+   "pass": true,
+   "detail": "{'rows': 34, 'eos': 34, 'dropped': 0}"
+  },
+  {
+   "name": "run3_rc0",
+   "pass": true,
+   "detail": "{'rc': 0}"
+  },
+  {
+   "name": "run3_no_drop",
+   "pass": true,
+   "detail": "{'dropped': 0, 'error': 0}"
+  }
+ ],
+ "runs": [
+  {
+   "tag": "run1_app",
+   "rc": 0,
+   "wall_s": 173.08,
+   "rows": 34,
+   "log_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\three_runs\\run1_app\\tts.log",
+   "jsonl_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\three_runs\\run1_app\\tts.jsonl",
+   "final_stat": null,
+   "dropped": 0,
+   "error": 0,
+   "eos": 34,
+   "nan_inf": 0,
+   "resynth": 0,
+   "resynth_failed": 0,
+   "runaway_text": 0,
+   "silence": 0,
+   "cli_out": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\three_runs\\run1_app\\cli.txt"
+  },
+  {
+   "tag": "run2_app",
+   "rc": 0,
+   "wall_s": 142.4,
+   "rows": 34,
+   "log_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\three_runs\\run2_app\\tts.log",
+   "jsonl_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\three_runs\\run2_app\\tts.jsonl",
+   "final_stat": null,
+   "dropped": 0,
+   "error": 0,
+   "eos": 34,
+   "nan_inf": 0,
+   "resynth": 0,
+   "resynth_failed": 0,
+   "runaway_text": 0,
+   "silence": 0,
+   "cli_out": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\three_runs\\run2_app\\cli.txt"
+  },
+  {
+   "tag": "run3_app",
+   "rc": 0,
+   "wall_s": 142.24,
+   "rows": 34,
+   "log_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\three_runs\\run3_app\\tts.log",
+   "jsonl_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\three_runs\\run3_app\\tts.jsonl",
+   "final_stat": null,
+   "dropped": 0,
+   "error": 0,
+   "eos": 34,
+   "nan_inf": 0,
+   "resynth": 0,
+   "resynth_failed": 0,
+   "runaway_text": 0,
+   "silence": 0,
+   "cli_out": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\three_runs\\run3_app\\cli.txt"
+  }
+ ],
+ "gates_pass": 13,
+ "gates_total": 15
+}

@@ -1,0 +1,41 @@
+{
+  "stage": "npu_tts",
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+  "selfcheck": {
+    "raw": "{\"map_language\": \"Chinese\", \"turbo_requested\": true, \"turbo_state\": \"{'requested': True, 'actual': False, 'reason': '未提供 ov.Core（无法探测）', 'props': {}}\", \"cp_selfcheck_report\": \"{}\"}",
+    "stderr": "",
+    "json": {
+      "map_language": "Chinese",
+      "turbo_requested": true,
+      "turbo_state": "{'requested': True, 'actual': False, 'reason': '未提供 ov.Core（无法探测）', 'props': {}}",
+      "cp_selfcheck_report": "{}"
+    }
+  },
+  "run": {
+    "rc": 0,
+    "wall_s": 30.68,
+    "nan_inf": 0,
+    "nan_text": 0,
+    "inf_text": 0,
+    "eos": 0,
+    "runaway": 0,
+    "resynth": 0,
+    "turbo_accepted": true,
+    "turbo_lines": [
+      "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+      "  [TTS] [TTS] [tts_engine_patch] NPU turbo 已生效：YES（speaker_encoder）",
+      "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+      "[实时] *******************************************. One I want.  [TTS] [TTS] [tts_engine_patch] NPU turbo 已生效：YES（talker@64）",
+      "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））"
+    ],
+    "cache_hit_evidence": [
+      "[TTS] [TTS] [tts_worker] 正在加载模型（编译缓存已存在，无需重新编译）（APP-170 §3）"
+    ]
+  },
+  "tts_jsonl_rows": 0,
+  "tts_jsonl_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_npitts_y8q3skku\\tts.jsonl",
+  "tts_jsonl_keys": [],
+  "tts_jsonl_summary": [],
+  "log_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_npitts_y8q3skku\\npu_tts.log",
+  "ov_version": "2026.4.1-22982-e213a147257-releases/2026/4"
+}

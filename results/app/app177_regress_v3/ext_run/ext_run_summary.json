@@ -1,0 +1,286 @@
+{
+ "pkg": "C:\\lc122_iso\\LiveCaption_MiniMVP_v1.2.2",
+ "cmd": [
+  "C:\\lc122_iso\\LiveCaption_MiniMVP_v1.2.2\\python\\python.exe",
+  "-m",
+  "ext.bridge",
+  "--real",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8765",
+  "--target-lang",
+  "zh"
+ ],
+ "origin": "chrome-extension://kekgmfkijphpfndbbpakjaokamkeooib",
+ "extension_id": "kekgmfkijphpfndbbpakjaokamkeooib",
+ "port": 8765,
+ "max_sec": 120.0,
+ "server_ready": true,
+ "wav": {
+  "sr": 16000,
+  "ch": 1,
+  "frame_ms": 100
+ },
+ "tasks": [
+  {
+   "id": "seg_13921930_0",
+   "dur_s": null,
+   "speech_sec": 2.08,
+   "pcm_bytes": 90764
+  },
+  {
+   "id": "seg_13921930_56000",
+   "dur_s": null,
+   "speech_sec": 4.8,
+   "pcm_bytes": 209454
+  },
+  {
+   "id": "seg_13921930_120000",
+   "dur_s": null,
+   "speech_sec": 2.96,
+   "pcm_bytes": 129164
+  },
+  {
+   "id": "seg_13921930_184000",
+   "dur_s": null,
+   "speech_sec": 3.52,
+   "pcm_bytes": 153600
+  },
+  {
+   "id": "seg_13921930_248000",
+   "dur_s": null,
+   "speech_sec": 4.56,
+   "pcm_bytes": 198982
+  },
+  {
+   "id": "seg_13921930_312000_c0",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 245760
+  },
+  {
+   "id": "seg_13921930_312000_c1",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 61440
+  },
+  {
+   "id": "seg_13921930_397760",
+   "dur_s": null,
+   "speech_sec": 4.64,
+   "pcm_bytes": 202472
+  },
+  {
+   "id": "seg_13921930_484640",
+   "dur_s": null,
+   "speech_sec": 2.8,
+   "pcm_bytes": 122182
+  },
+  {
+   "id": "seg_13921930_536000",
+   "dur_s": null,
+   "speech_sec": 3.44,
+   "pcm_bytes": 150110
+  },
+  {
+   "id": "seg_13921930_588960",
+   "dur_s": null,
+   "speech_sec": 6.16,
+   "pcm_bytes": 268800
+  },
+  {
+   "id": "seg_13921930_644800",
+   "dur_s": null,
+   "speech_sec": 4.96,
+   "pcm_bytes": 191768
+  },
+  {
+   "id": "seg_13921930_759680",
+   "dur_s": null,
+   "speech_sec": 2.4,
+   "pcm_bytes": 104728
+  },
+  {
+   "id": "seg_13921930_810080_c0",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 49920
+  },
+  {
+   "id": "seg_13921930_810080_c1",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 207360
+  },
+  {
+   "id": "seg_13921930_810080_c2",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 122880
+  },
+  {
+   "id": "seg_13921930_902720_c0",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 84480
+  },
+  {
+   "id": "seg_13921930_902720_c1",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 195840
+  },
+  {
+   "id": "seg_13921930_1003200",
+   "dur_s": null,
+   "speech_sec": 4.16,
+   "pcm_bytes": 181528
+  },
+  {
+   "id": "seg_13921930_1072000_c0",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 111360
+  },
+  {
+   "id": "seg_13921930_1072000_c1",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 192000
+  },
+  {
+   "id": "seg_13921930_1175840",
+   "dur_s": null,
+   "speech_sec": 3.2,
+   "pcm_bytes": 139636
+  },
+  {
+   "id": "seg_13921930_1226880_c0",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 111360
+  },
+  {
+   "id": "seg_13921930_1226880_c1",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 165120
+  },
+  {
+   "id": "seg_13921930_1291520",
+   "dur_s": null,
+   "speech_sec": 2.8,
+   "pcm_bytes": 121684
+  },
+  {
+   "id": "seg_13921930_1358240",
+   "dur_s": null,
+   "speech_sec": 3.12,
+   "pcm_bytes": 136146
+  },
+  {
+   "id": "seg_13921930_1409280",
+   "dur_s": null,
+   "speech_sec": 3.36,
+   "pcm_bytes": 146618
+  },
+  {
+   "id": "seg_13921930_1468640",
+   "dur_s": null,
+   "speech_sec": 4.24,
+   "pcm_bytes": 185018
+  },
+  {
+   "id": "seg_13921930_1561760",
+   "dur_s": null,
+   "speech_sec": 4.56,
+   "pcm_bytes": 198982
+  },
+  {
+   "id": "seg_13921930_1632320_c0",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 84480
+  },
+  {
+   "id": "seg_13921930_1632320_c1",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 199680
+  },
+  {
+   "id": "seg_13921930_1708800_c0",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 184320
+  },
+  {
+   "id": "seg_13921930_1708800_c1",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 80640
+  },
+  {
+   "id": "seg_13921930_1816320_c0",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 103680
+  },
+  {
+   "id": "seg_13921930_1816320_c1",
+   "dur_s": null,
+   "speech_sec": null,
+   "pcm_bytes": 145920
+  }
+ ],
+ "n_tasks": 35,
+ "frames_sent": 1200,
+ "rx_messages": 37,
+ "rx_err": null,
+ "bridge_log_bytes": 22197,
+ "asr_stream_lines": [
+  "[bridge 23:58:25] [asr-stream] 流式 ASR 预喂已启动（0.64 s 一块，句末只做收尾；默认两态 STREAMING；VAD 门控 on）"
+ ],
+ "breaker_lines": [],
+ "seed_lines": [],
+ "segment_lines": [
+  "[bridge 23:58:32] 段 seg_13921930_0 | t_start=0.000 t_end=3.500 | ASR='All right. Good morning, every…' | MT='好吧。大家早上好。' | TTS=2.08s | 耗时 asr=1.20 mt=0.36 tts=2.27 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:58:37] 段 seg_13921930_56000 | t_start=3.500 t_end=7.500 | ASR=\"Good morning. Let's get starte…\" | MT='早上好。我们开始吧。嗯。欢迎来到我们的问答环节。' | TTS=4.80s | 耗时 asr=0.22 mt=0.47 tts=4.30 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:58:40] 段 seg_13921930_120000 | t_start=7.500 t_end=11.500 | ASR='Twenty three twenty six QGS ag…' | MT='二十三二十六QGS议程主题。' | TTS=2.96s | 耗时 asr=0.23 mt=1.04 tts=2.54 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:58:44] 段 seg_13921930_184000 | t_start=11.500 t_end=15.500 | ASR=\"Today we'll talk about three. …\" | MT='今天我们要聊三个。第一，我想分享我们的……' | TTS=3.52s | 耗时 asr=0.55 mt=0.41 tts=2.94 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:58:48] 段 seg_13921930_248000 | t_start=15.500 t_end=19.500 | ASR='Engineering strategy to realiz…' | MT='工程策略，以实现Alex提到的业务增长。' | TTS=4.56s | 耗时 asr=0.32 mt=0.30 tts=3.74 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:58:55] 段 seg_13921930_312000_c0 | t_start=19.500 t_end=24.264 | ASR='In his last QGS, I will then t…' | MT='在他的最后一次QGS中，我将接着谈谈引擎优先级。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1171 | 下发到=probe",
+  "[bridge 23:58:56] 段 seg_13921930_312000_c1 | t_start=24.264 t_end=24.860 | ASR='In his last QGS, I will then t…' | MT='将军。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1171 | 下发到=probe",
+  "[bridge 23:59:00] 段 seg_13921930_397760 | t_start=24.860 t_end=30.290 | ASR='And then Lisa will join me and…' | MT='然后丽莎会和我一起，处理软件团队完成的所有工作。' | TTS=4.64s | 耗时 asr=0.73 mt=0.50 tts=4.05 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:03] 段 seg_13921930_484640 | t_start=30.290 t_end=33.500 | ASR='Who I think is probably one of…' | MT='我觉得它可能是其中最大的一个。' | TTS=2.80s | 耗时 asr=0.42 mt=0.32 tts=2.78 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:06] 段 seg_13921930_536000 | t_start=33.500 t_end=36.810 | ASR='To go enable the growth ahead …' | MT='去启用我们前方的发展，我会加以利用。' | TTS=3.44s | 耗时 asr=0.36 mt=0.50 tts=3.20 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:11] 段 seg_13921930_588960 | t_start=36.810 t_end=40.300 | ASR=\"And then at the end we'll have…\" | MT='然后最后，我们会有充足的时间进行问答环节。不过。' | TTS=6.16s | 耗时 asr=0.54 mt=0.55 tts=4.99 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:18] 段 seg_13921930_644800 | t_start=40.300 t_end=47.480 | ASR='Okay, so you recall Alex spoke…' | MT='好吧，你记得亚历克斯曾谈到客户方面的业务增长。' | TTS=4.96s | 耗时 asr=0.54 mt=0.44 tts=4.33 | 倍率=1.2415 | 下发到=probe",
+  "[bridge 23:59:20] 段 seg_13921930_759680 | t_start=47.480 t_end=50.630 | ASR='A gentic edge and physical AI.' | MT='基因化锋芒与实体AI。' | TTS=2.40s | 耗时 asr=0.21 mt=0.36 tts=2.04 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:23] 段 seg_13921930_810080_c0 | t_start=50.630 t_end=51.054 | ASR='So the goal of this slide is t…' | MT='因此，' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.4575 | 下发到=probe",
+  "[bridge 23:59:26] 段 seg_13921930_810080_c1 | t_start=51.054 t_end=54.160 | ASR='So the goal of this slide is t…' | MT='本次演示文稿的目标是在一页上阐述我们的策略：' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.4575 | 下发到=probe",
+  "[bridge 23:59:29] 段 seg_13921930_810080_c2 | t_start=54.160 t_end=56.420 | ASR='So the goal of this slide is t…' | MT='作为一家工程组织，我们是如何……' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.4575 | 下发到=probe",
+  "[bridge 23:59:30] 段 seg_13921930_902720_c0 | t_start=56.420 t_end=58.133 | ASR='Enable that growth again. We a…' | MT='再次启用那种增长。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:34] 段 seg_13921930_902720_c1 | t_start=58.133 t_end=62.700 | ASR='Enable that growth again. We a…' | MT='我们就是那个规模功能，将为所有这些业务带来增长。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:37] 段 seg_13921930_1003200 | t_start=62.700 t_end=67.000 | ASR='So the way we look at a simpli…' | MT='所以，我们看待简化堆栈的方式，只是为了描述。' | TTS=4.16s | 耗时 asr=0.22 mt=0.45 tts=3.42 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:41] 段 seg_13921930_1072000_c0 | t_start=67.000 t_end=69.462 | ASR='What are the competitive advan…' | MT='我们的竞争优势是什么，' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:44] 段 seg_13921930_1072000_c1 | t_start=69.462 t_end=73.490 | ASR='What are the competitive advan…' | MT='以及我们将通过何种策略推动业务增长？' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:47] 段 seg_13921930_1175840 | t_start=73.490 t_end=76.680 | ASR=\"It'll guide our decision makin…\" | MT='它将指导我们的决策，我们的原则。' | TTS=3.20s | 耗时 asr=0.25 mt=0.36 tts=2.91 | 倍率=1.1 | 下发到=probe",
+  "[bridge 23:59:49] 段 seg_13921930_1226880_c0 | t_start=76.680 t_end=78.078 | ASR='And then to simplified view, b…' | MT='然后进入简化视图，' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.4289 | 下发到=probe",
+  "[bridge 23:59:52] 段 seg_13921930_1226880_c1 | t_start=78.078 t_end=80.720 | ASR='And then to simplified view, b…' | MT='但有一件非常重要需要理解的事情是。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.4289 | 下发到=probe",
+  "[bridge 23:59:55] 段 seg_13921930_1291520 | t_start=80.720 t_end=84.890 | ASR=\"It's not about optimizing one …\" | MT='这并非要优先优化某一层。' | TTS=2.80s | 耗时 asr=0.27 mt=0.36 tts=2.46 | 倍率=1.1045 | 下发到=probe",
+  "[bridge 23:59:57] 段 seg_13921930_1358240 | t_start=84.890 t_end=88.080 | ASR=\"It's looking at this whole sta…\" | MT='它正在从头到尾查看这一整堆。' | TTS=3.12s | 耗时 asr=0.42 mt=0.41 tts=2.69 | 倍率=1.1 | 下发到=probe",
+  "[bridge 00:00:00] 段 seg_13921930_1409280 | t_start=88.080 t_end=91.790 | ASR='To bring a platform leadership…' | MT='以高质量实现大规模平台领导力。' | TTS=3.36s | 耗时 asr=0.33 mt=0.31 tts=2.79 | 倍率=1.1 | 下发到=probe",
+  "[bridge 00:00:06] 段 seg_13921930_1468640 | t_start=91.790 t_end=97.610 | ASR='Like as an example, silicon by…' | MT='例如，硅本身如果没有硫含量来解锁它。' | TTS=4.24s | 耗时 asr=0.23 mt=0.33 tts=3.29 | 倍率=1.1 | 下发到=probe",
+  "[bridge 00:00:11] 段 seg_13921930_1561760 | t_start=97.610 t_end=102.020 | ASR=\"It's not a good platform, righ…\" | MT='这不是个好平台，对吧？那就从底部开始。' | TTS=4.56s | 耗时 asr=0.17 mt=0.38 tts=3.84 | 倍率=1.1 | 下发到=probe",
+  "[bridge 00:00:14] 段 seg_13921930_1632320_c0 | t_start=102.020 t_end=103.167 | ASR='Process and packaging. Our str…' | MT='加工与包装。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.176 | 下发到=probe",
+  "[bridge 00:00:17] 段 seg_13921930_1632320_c1 | t_start=103.167 t_end=106.800 | ASR='Process and packaging. Our str…' | MT='我们的策略过去就是如此，现在依然如此。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.176 | 下发到=probe",
+  "[bridge 00:00:22] 段 seg_13921930_1708800_c0 | t_start=106.800 t_end=111.434 | ASR='To maximize the idea, so worki…' | MT='为了最大化这一构想，我们与TD紧密合作，' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1 | 下发到=probe",
+  "[bridge 00:00:23] 段 seg_13921930_1708800_c1 | t_start=111.434 t_end=113.520 | ASR='To maximize the idea, so worki…' | MT='探讨如何优化性能。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1 | 下发到=probe",
+  "[bridge 00:00:26] 段 seg_13921930_1816320_c0 | t_start=113.520 t_end=115.278 | ASR='For cost or power, I would say…' | MT='就成本或动力而言，' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1178 | 下发到=probe",
+  "[bridge 00:00:28] 段 seg_13921930_1816320_c1 | t_start=115.278 t_end=118.600 | ASR='For cost or power, I would say…' | MT='我想说这是一种正在大力推进的策略。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1178 | 下发到=probe"
+ ],
+ "n_segment_lines": 35,
+ "errors": []
+}

@@ -1,0 +1,53 @@
+{
+ "pkg": "C:\\lc122_iso\\LiveCaption_MiniMVP_v1.2.2",
+ "gates": [
+  {
+   "name": "isolated_path_no_dev_refs",
+   "pass": true,
+   "detail": "C:\\lc122_iso\\LiveCaption_MiniMVP_v1.2.2"
+  },
+  {
+   "name": "pyvenv_relative_home",
+   "pass": true,
+   "detail": "嵌入式 python（无 pyvenv.cfg）⇒ 天然不含绝对路径"
+  },
+  {
+   "name": "must_files_present",
+   "pass": true,
+   "detail": "{'missing': [], 'checked': 14}"
+  },
+  {
+   "name": "no_dev_path_leaks",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no_pyc_no_backup",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no_cuda_runtime",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no_sensitive_artifacts",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "ext_version_consistent",
+   "pass": true,
+   "detail": "{'entries': [('ext/bridge/version.py', '0.4.32'), ('release.json', '0.4.32'), ('app/MANIFEST.json', '0.4.32')]}"
+  },
+  {
+   "name": "three_runs_all_pass",
+   "pass": true,
+   "detail": "[{'tag': 'run1_app', 'rc': 0, 'rows': 34, 'eos': 34, 'dropped': 0, 'error': 0}, {'tag': 'run2_app', 'rc': 0, 'rows': 34, 'eos': 34, 'dropped': 0, 'error': 0}, {'tag': 'run3_app', 'rc': 0, 'rows': 34, 'eos': 34, 'dropped': 0, 'error': 0}]"
+  }
+ ],
+ "gates_pass": 9,
+ "gates_total": 9,
+ "note": "v1 的两处 FAIL 是**判据过宽**，实测确认非产品缺陷：① 嵌入式 python 无 pyvenv.cfg（天然无绝对路径）；② numba/transformers 自带的 cuda 源码/头文件不是 CUDA 运行时。本版按真实口径重判。"
+}

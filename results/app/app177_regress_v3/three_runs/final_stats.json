@@ -1,0 +1,23 @@
+{
+ "run1_app": {
+  "final_stat": "提交 34  播完 34  丢弃 0  关闭作废 0  空句 0  失败 0  结尾滞后 15.12s  积压 最大 23.03s",
+  "drain_wait_s": 0.0,
+  "drain_timeout_s": 120.0,
+  "lag_s": 15.12,
+  "backlog_max_s": 23.03
+ },
+ "run2_app": {
+  "final_stat": "提交 34  播完 34  丢弃 0  关闭作废 0  空句 0  失败 0  结尾滞后 10.60s  积压 最大 19.18s",
+  "drain_wait_s": 0.0,
+  "drain_timeout_s": 120.0,
+  "lag_s": 10.6,
+  "backlog_max_s": 19.18
+ },
+ "run3_app": {
+  "final_stat": "提交 34  播完 34  丢弃 0  关闭作废 0  空句 0  失败 0  结尾滞后 10.18s  积压 最大 18.80s",
+  "drain_wait_s": 0.0,
+  "drain_timeout_s": 120.0,
+  "lag_s": 10.18,
+  "backlog_max_s": 18.8
+ }
+}

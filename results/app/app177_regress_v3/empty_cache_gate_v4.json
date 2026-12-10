@@ -1,0 +1,94 @@
+{
+  "suite": "APP-179 §3 empty-cache gate v4 (bare worker, wait ready)",
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.candidate",
+  "cold": {
+    "tag": "cold",
+    "rc": 0,
+    "wall_s": 235.18,
+    "ready": true,
+    "load_s": 227.8,
+    "n_voiced": 1,
+    "rows": 1,
+    "log_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app179_gate4_9a7gn1uz\\log_cold.txt",
+    "jsonl_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app179_gate4_9a7gn1uz\\tts_cold.jsonl",
+    "cache_hit": false,
+    "need_compile": true,
+    "tail": [
+      "{\"kind\": \"ready\", \"device\": \"NPU\", \"voice\": \"A\"}",
+      "{\"kind\": \"synth_state\", \"synth_jid\": null, \"synth_rem_s\": 0.0, \"queue_ids\": [1], \"queue_est_s\": {\"1\": 1.44}, \"ring_backlog_s\": 0.0, \"lag_s\": 0.0, \"sec_per_char\": null, \"n_label_wait\": 0, \"label_wait_s\": 0.0, \"n_late_drop\": 0, \"late_drop_sec\": 0.0}",
+      "{\"kind\": \"synth_state\", \"synth_jid\": 1, \"synth_rem_s\": 1.44, \"queue_ids\": [], \"queue_est_s\": {}, \"ring_backlog_s\": 0.0, \"lag_s\": 0.0, \"sec_per_char\": null, \"n_label_wait\": 0, \"label_wait_s\": 0.0, \"n_late_drop\": 0, \"late_drop_sec\": 0.0}",
+      "[tts_worker] 🔴 ⇒ 已回落到预设 A（不静默）（原因：no_spk_label）",
+      "{\"kind\": \"first_packet\", \"latency_s\": 0.556, \"id\": 1, \"synth_s\": 0.556, \"t_dequeue\": 152740.5097}",
+      "[tts_worker] 合成遥测 id=1 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=74880 parts=5 peak=0.5249 rms_dbfs=-18.8 nan_inf=0 cb_delta=58 read_delta=46816 underflow_delta=13 ring=21584/72000 consumed=-",
+      "{\"kind\": \"written\", \"id\": 1, \"dur_s\": 3.12}",
+      "{\"kind\": \"synth_state\", \"synth_jid\": null, \"synth_rem_s\": 0.0, \"queue_ids\": [], \"queue_est_s\": {}, \"ring_backlog_s\": 0.899, \"lag_s\": 0.899, \"sec_per_char\": 0.26, \"n_label_wait\": 0, \"label_wait_s\": 0.0, \"n_late_drop\": 0, \"late_drop_sec\": 0.0}",
+      "[tts_worker] 遥测 id=1 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=74880 parts=5 peak=0.5249 rms_dbfs=-18.8 nan_inf=0 cb_delta=80 read_delta=68400 underflow_delta=14 ring=0/72000 consumed=True",
+      "{\"kind\": \"played\", \"id\": 1, \"dur_s\": 3.12, \"latency_s\": 0.556, \"telemetry\": {\"n_samples\": 74880, \"n_parts\": 5, \"peak\": 0.524873, \"rms_dbfs\": -18.76, \"n_nan_inf\": 0, \"cb_delta\": 80, \"read_delta\": 68400, \"underflow_delta\": 14, \"ring_level\": 0, \"ring_cap\": 72000, \"out_desc\": \"Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100）\", \"sr\": 24000, \"n_cb_total\": 80, \"n_read_total\": 68400, \"rms\": 0.115402, \"n_inf\": 0, \"consumed\": true, \"t_dequeue\": 152740.5097, \"t_first_chunk\": 152741.0655, \"t_last_chunk\": 152743.027, \"prebuffer_s\": 0.3, \"prebuffer_short\": true, \"synth_rtf\": 0.8068, \"rtf_ewma\": 0.8068, \"underflow_in_sentence\": 14, \"underflow_in_sentence_ms\": 563, \"underflow_pre_sentence\": 0, \"underflow_pre_sentence_ms\": 0, \"uf_in_sentence\": 14, \"uf_in_sentence_ms\": 563, \"uf_idle\": 0, \"uf_idle_ms\": 0, \"uf_total_ms\": 563, \"lang\": \"zh\", \"lang_src\": \"explicit\", \"n_chars\": 12, \"est_frames\": 43, \"end_reason\": \"eos\", \"max_new_tokens\": 165, \"clone_active\": false, \"clone_audio_s\": 0.0, \"voice_kind\": \"preset\", \"t_recv\": 152740.5063, \"t_enqueue\": 152740.5096, \"worker_fifo_wait_s\": 0.0032, \"worker_fifo_wait_total_s\": 0.0033, \"lead_punct_stripped\": \"\", \"lead_punct_chars\": 0, \"speed\": 1.1, \"in_dur_s\": 3.12, \"out_dur_s\": 2.85, \"speed_gain\": 1.0947, \"play_wall\": 1796914834.3371}}"
+    ]
+  },
+  "warm": {
+    "tag": "warm",
+    "rc": 0,
+    "wall_s": 16.68,
+    "ready": true,
+    "load_s": 10.7,
+    "n_voiced": 1,
+    "rows": 1,
+    "log_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app179_gate4_9a7gn1uz\\log_warm.txt",
+    "jsonl_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app179_gate4_9a7gn1uz\\tts_warm.jsonl",
+    "cache_hit": true,
+    "need_compile": false,
+    "tail": [
+      "{\"kind\": \"ready\", \"device\": \"NPU\", \"voice\": \"A\"}",
+      "{\"kind\": \"synth_state\", \"synth_jid\": null, \"synth_rem_s\": 0.0, \"queue_ids\": [1], \"queue_est_s\": {\"1\": 1.44}, \"ring_backlog_s\": 0.0, \"lag_s\": 0.0, \"sec_per_char\": null, \"n_label_wait\": 0, \"label_wait_s\": 0.0, \"n_late_drop\": 0, \"late_drop_sec\": 0.0}",
+      "{\"kind\": \"synth_state\", \"synth_jid\": 1, \"synth_rem_s\": 1.44, \"queue_ids\": [], \"queue_est_s\": {}, \"ring_backlog_s\": 0.0, \"lag_s\": 0.0, \"sec_per_char\": null, \"n_label_wait\": 0, \"label_wait_s\": 0.0, \"n_late_drop\": 0, \"late_drop_sec\": 0.0}",
+      "[tts_worker] 🔴 ⇒ 已回落到预设 A（不静默）（原因：no_spk_label）",
+      "{\"kind\": \"first_packet\", \"latency_s\": 0.763, \"id\": 1, \"synth_s\": 0.763, \"t_dequeue\": 152757.9728}",
+      "[tts_worker] 合成遥测 id=1 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=51840 parts=4 peak=0.4865 rms_dbfs=-16.4 nan_inf=0 cb_delta=45 read_delta=28384 underflow_delta=18 ring=19136/72000 consumed=-",
+      "{\"kind\": \"written\", \"id\": 1, \"dur_s\": 2.16}",
+      "{\"kind\": \"synth_state\", \"synth_jid\": null, \"synth_rem_s\": 0.0, \"queue_ids\": [], \"queue_est_s\": {}, \"ring_backlog_s\": 0.797, \"lag_s\": 0.797, \"sec_per_char\": 0.18, \"n_label_wait\": 0, \"label_wait_s\": 0.0, \"n_late_drop\": 0, \"late_drop_sec\": 0.0}",
+      "[tts_worker] 遥测 id=1 out=Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100） sr=24000 samples=51840 parts=4 peak=0.4865 rms_dbfs=-16.4 nan_inf=0 cb_delta=64 read_delta=47520 underflow_delta=19 ring=0/72000 consumed=True",
+      "{\"kind\": \"played\", \"id\": 1, \"dur_s\": 2.16, \"latency_s\": 0.763, \"telemetry\": {\"n_samples\": 51840, \"n_parts\": 4, \"peak\": 0.486461, \"rms_dbfs\": -16.42, \"n_nan_inf\": 0, \"cb_delta\": 64, \"read_delta\": 47520, \"underflow_delta\": 19, \"ring_level\": 0, \"ring_cap\": 72000, \"out_desc\": \"Speaker (Realtek(R) Audio)（hostapi=MME, ch=2, 设备默认 sr=44100）\", \"sr\": 24000, \"n_cb_total\": 64, \"n_read_total\": 47520, \"rms\": 0.150976, \"n_inf\": 0, \"consumed\": true, \"t_dequeue\": 152757.9728, \"t_first_chunk\": 152758.7362, \"t_last_chunk\": 152759.9437, \"prebuffer_s\": 0.3, \"prebuffer_short\": true, \"synth_rtf\": 0.9125, \"rtf_ewma\": 0.9125, \"underflow_in_sentence\": 19, \"underflow_in_sentence_ms\": 751, \"underflow_pre_sentence\": 0, \"underflow_pre_sentence_ms\": 0, \"uf_in_sentence\": 19, \"uf_in_sentence_ms\": 751, \"uf_idle\": 0, \"uf_idle_ms\": 0, \"uf_total_ms\": 751, \"lang\": \"zh\", \"lang_src\": \"explicit\", \"n_chars\": 12, \"est_frames\": 43, \"end_reason\": \"eos\", \"max_new_tokens\": 165, \"clone_active\": false, \"clone_audio_s\": 0.0, \"voice_kind\": \"preset\", \"t_recv\": 152757.9701, \"t_enqueue\": 152757.9727, \"worker_fifo_wait_s\": 0.0027, \"worker_fifo_wait_total_s\": 0.0027, \"lead_punct_stripped\": \"\", \"lead_punct_chars\": 0, \"speed\": 1.1, \"in_dur_s\": 2.16, \"out_dur_s\": 1.98, \"speed_gain\": 1.0909, \"play_wall\": 1796914851.2579}}"
+    ]
+  },
+  "results": [
+    {
+      "name": "isolated_outside_dev_tree",
+      "pass": true,
+      "detail": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.candidate"
+    },
+    {
+      "name": "tts_default_npu",
+      "pass": true,
+      "detail": "{'npu_mentions': 59}"
+    },
+    {
+      "name": "cold_ready_synthesized",
+      "pass": true,
+      "detail": "{'ready': True, 'load_s': 227.8, 'n_voiced': 1, 'rows': 1, 'rc': 0, 'wall_s': 235.18}"
+    },
+    {
+      "name": "cold_exit_rc0",
+      "pass": true,
+      "detail": "{'rc': 0}"
+    },
+    {
+      "name": "warm_cache_hit",
+      "pass": true,
+      "detail": "{'cache_hit': True, 'need_compile': False, 'load_s': 10.7}"
+    },
+    {
+      "name": "warm_voiced",
+      "pass": true,
+      "detail": "{'n_voiced': 1, 'rows': 1, 'rc': 0}"
+    },
+    {
+      "name": "warm_faster_or_equal",
+      "pass": true,
+      "detail": "{'cold': 227.8, 'warm': 10.7}"
+    }
+  ],
+  "pass": 7,
+  "total": 7,
+  "fix_note": "v1：synth+quit 一次性写 stdin ⇒ worker 立即 break；v2：等 ready 前发了 synth ⇒ 「没有可用的音色：A」，且改 LOCALAPPDATA 破坏了缓存路径；v3：走 CLI 路径但 --max-seconds 太短 + 同样破坏缓存路径；v4：裸 worker + 独立 --tts-cache-dir（不改 LOCALAPPDATA）+ 等 ready 后再发 synth ⇒ 等 played。NPU 冷编译实测 259.9 s 正常完成（npu_cold_probe.log）。"
+}

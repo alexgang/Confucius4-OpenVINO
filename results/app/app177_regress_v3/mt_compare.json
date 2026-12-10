@@ -1,0 +1,17 @@
+{
+  "n_compared": 20,
+  "n_identical": 19,
+  "identical_ratio": 0.95,
+  "diffs": [
+    {
+      "i": 16,
+      "len_2025": 32,
+      "len_2024": 33,
+      "dot_2025": 1,
+      "dot_2024": 1,
+      "len_delta": -1,
+      "err_2025": null,
+      "err_2024": null
+    }
+  ]
+}

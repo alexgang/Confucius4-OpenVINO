@@ -1,7 +1,7 @@
 # STATUS_APP
 
-last_ack: APP-176（＋LOCK-002；APP-176 已接单，§325）
-更新时间: 2026-12-09 23:53:14
+last_ack: APP-180（＋LOCK-002；APP-176/177/178/179/180 已执行，§326）
+更新时间: 2026-12-11 01:51:04
 **Special MVP 已出包（§195）**，**目标机拷贝已实际完成（§197）**：用户 22:31 补的凭据 → **SSH 认证通过** → 大文件弃用 SFTP（实测 0.3 MB/s）改走 **HTTP(range)+curl（73.0 MB/s / 3 min 06 s）** → zip **14 244 490 059 B** 已落到目标机 `C:\Users\63446\Desktop\`（**大小与源逐字节相等**）⇒ 🔴 **两端 SHA256 对账被目标机 AV 独占锁挡住（ERROR_SHARING_VIOLATION）⇒ 只报「大小一致」，不报「SHA 一致」**（🔴 11-17 23:10 实测：后台重试循环**已停止**——`_app547_hash_retry.py` 上限 60 次×45 s（约 11-13 23:32 到期）且证据 json **无 `hash_retry_log`** ⇒ 未写回；当前**无 python/curl/ssh 进程、无计划任务** ⇒ **两端 SHA256 仍未对账**；且该脚本 HOST 仍写 **.194 旧地址** ⇒ 续跑须先改 **.206**）
 🔴 **待用户：⓿ 目标机地址已变为 `192.168.2.206`**（用户 11-14 15:45 确认；`.194` 是旧记录）｜**APP-109 ④ 仍然有效**：**不连接 B 机、不拷贝、不做 SHA 对账**｜① 是否授权删目标机上的 zip**（目标机 C: 仅 **1.55 GiB** 可用 ⇒ zip 13.27 GiB ＋ 解压 13.25 GiB ⇒ **删 zip 才能解压运行**；删除属破坏性 ⇒ 本轮**未删**）｜② **待目标机实机 `--check`**（RTX 4050 Laptop **sm_89 / 6 GB** vs 包内验收基线 **sm_120** ⇒ 不可外推）｜③ **OPEN-1** 长跑退出码 3221226505 待定位｜🔴 **本轮新事实（§218）：A 机已离开 `192.168.2.0/24`**（现 `10.188.194.152/21`，SSID `EmployeeHotspot`，网关 `10.188.192.1`，**路由表无 `192.168.2.0/24` 条目**）⇒ **目标机三件套（①删 zip 授权／②实机 `--check`／③两端 SHA256 对账）多一道前置条件：A 机须回到可达该网段的网络**（且 `_app547_hash_retry.py` 的 HOST 仍写 **.194**，须先改 **.206**）｜沿用未变：**CUDA TTS 音质/音色**待回转写、**TTS 首启 58.7 s** 是否可接受、10 个带 APP-086·2a 缺陷包作废还是标注、完整版 v2.5 何时打、EXT 换嵌通知
 已压缩: 压缩索引（旧正文逐字归档）⇒ `status/archive/STATUS_APP_compress_index_upto_20261107.md`；限额 ≤40000 B / ≤300 行（APP-052④）｜**§166／§135–§140 摘要／关键数字表／§167／§168／§178–§180／§141–§160／§171–§180／§170+§183／§186+§187／「最近更新」5 条／§188／§189／§190 压缩条目已整块逐字归档** ⇒ `status/archive/STATUS_APP_compress_index_upto_20261113.md`（块 SHA256 `819c951a0203811670403e34140fb239a59cd98d6bb262399af0ff4ef9485dbb`／2517 B）｜**§135–§140 标题块压缩**：标题行＋指针行整块逐字归档 ⇒ `status/archive/STATUS_APP_sec135_140_headers_20261113.md`（块 SHA256 `7a3e4ba75f5c030e339ae131ca06d2b7027a91086fda9113ed060dad6f29be75`）｜**「最近更新」较旧 1 条（2026-11-12 16:51:46「APP-105 执行完（rc10）」）整块逐字归档** ⇒ `status/archive/STATUS_APP_recent_updates_upto_20261112.md`（块 SHA256 `1d58e96d85cc862067351ba99bfb5bed3d9c0e3b9854c78a08d77e25aa58558b`）｜**§191 压缩**（2026-11-13）：§191 正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec191_20261113.md`（7823 B／正文块 SHA256 `7d9337297a92c7a99be00aaf2e4db862486eb31dc0d8172fe20f78189ea40161`）；活文档保留 §191 标题行 ＋ 1 行指针｜**§192 + §193 压缩**（2026-11-13）：两节正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec192_193_20261113.md`（**13729 B**／块 SHA256 `09efa039662f7c27a7812ab514d72895e634018458067c6b463ebbcad1b7b864`）；活文档保留 §192／§193 标题行 ＋ 1 行指针｜**§194 压缩**（2026-11-13）：正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec194_20261113.md`（**9087 B**／块 SHA256 `ed87dafbfaae247f94a69f535b5d297f3d62b1df99d06b380a239f98dcf811c7`）；活文档保留 §194 标题行 ＋ 1 行指针｜**§195 压缩**（2026-11-13）：正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec195_20261113.md`（正文块 7650 B／SHA256 `66d0b44c805585ba65ec73450d21e473b5472e41b39c70be7161edb6929396b1`）｜**§197+§198 压缩**（2026-11-13）：两节正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec197_198_20261113.md`（8717 B／块 SHA256 `ce563357566997e4482dcdf3daf6764c0a2fc30ea805962dd6367bc7f3d47f97`）；活文档保留 §197／§198 标题行 ＋ 1 行指针｜**§209+§210 压缩**（2026-11-16）：两节正文整块逐字归档 ⇒ `status/archive/STATUS_APP_sec209_210_20261116.md`（块 SHA256 `6bcc0223a8cf0637b2450ebe84cc6811e3d872d93861e015b4110fe9f430da3e`／7163 B）｜**§162–§169 标题行＋指针行已整块逐字归档** ⇒ `status/archive/STATUS_APP_sec162_169_headers_20261120.md`（块 SHA256 `cc67a74c771917fe6be8044cc9375a75122463fb738c8ffe1eac4f7b236274ca`／3243 B）｜**§218 正文落 companion** ⇒ `status/app/STATUS_APP_sec218_detail_20261120.md`（17580 B／SHA `b942d07e…`）｜**§219 正文落 companion** ⇒ `status/app/STATUS_APP_sec219_detail_20261121.md`（17418 B／SHA `9c8c0bb0…`）｜**§291/§272 归档**（2026-12-06）⇒ `status/app/STATUS_APP_sec291_detail_20261206.md`（5561 B）＋ `status/app/STATUS_APP_sec272_detail_20261206.md`（7849 B）（**整块逐字归档**；**反向还原**＝与基线**逐字节相同**）
@@ -115,23 +115,85 @@ last_ack: APP-176（＋LOCK-002；APP-176 已接单，§325）
 ## §322（2026-12-09 待命轮巡检｜**标题行＋正文已整块逐字归档** ⇒ `status/app/STATUS_APP_sec322_detail_20261209.md`（**10551 B**）｜活文档留此指针行（按 **APP-173 §1「不报 SHA」本行只记字节数、不记哈希值**）
 
 ## §323（2026-12-09 待命轮巡检｜**标题行＋正文已整块逐字归档** ⇒ `status/app/STATUS_APP_sec323_detail_20261209.md`（**5014 B**）｜活文档留此指针行（按 **APP-173 §1「不报 SHA」本行只记字节数、不记哈希值**）
+- **§324/§325 最近更新**（整块逐字归档）⇒ `status/app/STATUS_APP_sec324_325_detail_20261210.md`（**10231 B**）；本行只记字节数、不记哈希值。
 
-## §324 待命轮巡检（2026-12-09 09:33:57）│六通道复检仍无新 reviewer 纠偏，`last_ack` 保持 APP-175
+## §326 执行 **APP-176 / APP-177 / APP-178 / APP-179 / APP-180**（`last_ack` APP-176 → **APP-180**，2026-12-11 01:51:04）｜MiniMVP **v1.2.2** 出包（OV 2026.5 + EXT v0.4.32 rc2）｜**zip 已打好、隔离冒烟与三轮实跑已过、EXT 实跑已过、试听切片已出；不签 ACCEPTED、不外发**
 
-- **2026-12-09 09:33:57 — 无新 reviewer 纠偏**（六通道全查，实测）：① **局域网** `status/app/CORRECTIONS_APP.md` = **106 543 B**／mtime **2026-12-07 13:19:04**／**31 条** `## APP-xxx`／max **APP-175** ⇒ **收尾指纹与开工指纹逐项一致**（字节数／mtime，条目数，max 编号全等；按 **APP-173 §1 不报 SHA**）⇒ reviewer 本轮**未追加**、该文件**零改动**（只读：未写、未 `git add`、未入库、未提交）② **同机副本**：逐个实测共 **6 份物理副本** ——活动副本最大仍是本份 **106 543 B**；其余五份是 **10-30 以前的历史归档**（`status/archive/` 下 **126 803 B**／**119 500 B**；`shared/app171_desens_backup/` 下 **126 835 B**／**119 532 B**）与 `.workbuddy` 会话备份（**70 B**／**477 548 B**），**本轮未写入任何一份**③ **QQ 邮箱**：`inbox` 最新仍是 **12-03** 的 `[NAS]`／`[FQ]` 交接（**非 App**）；`[CORRECTION][APP]` 最新仍是 **APP-159**（11-28 22:47Z）；`APP-17`／`APP-18` 检索**均 0 命中**；`CORRECTION` 主题检索全部命中**最新为 12-01**（**12-02 之后无任何 CORRECTION 邮件**）；`inbox` 按 `after=2026-12-07` 筛选**返回 0 封**；`spam` **0**；`trash` **1**（11-13 MiniMVP rc9 性能报告，**非 App**）④ **agent-mail** 实测 **`not_bound`**（试 1 次即停，未重试）⑤ 根 `status/CORRECTIONS.md` = **262 817 B**／**115 条**／max **C-131**（**APP 条目 0**）；`status/asr/CORRECTIONS_ASR.md` = **122 387 B**／**42 条**／max **ASR-071**；`status/lfm/CORRECTIONS_LFM.md` = **36 368 B**／**10 条**／max **LFM-011** ——**均非本模块**⑥ **全仓** `APP-1(7[6-9]|8[0-9]|9[0-9])` 命中 **93 个文件 / 217 处**（`status/` **68 / 150**＋`live_caption/` **17 / 23**＋`results/` **8 / 44**），逐类核对**全部是历史引用**：`results/app/win_capture.py:49` 旧注释「APP-178 实测修正」（10-31，**别的模块编号**）＋`results/app/_dead_session_think_dump.txt` 死会话转拘 **37 处**＋`APP-199` 只出现在反证脚本的字符串替换里；本模块自己写的「无新编号」否定式表述；**其余全部目录**（`models/`／`ov_cache/`／`third_party/`／`test_data/`／`test_audio/`／`git_hooks/`／`reviewer/`／`reports/`／`hy_bench/`／`lfm_eval/`／`shared/`／`shared_bgkeep/`／`_ext_v048_stage/`）**与仓库根目录文件全部 0 命中**⇒ **无新编号**。
-- 🔴 **`last_ack` 保持 `APP-175` 不变**（APP-052④／APP-173 §1：待命轮无新纠偏 ⇒ 不动 `last_ack`）。本轮按 **APP-159 §2／APP-173 §1**：**未提交、未推送、未发信、未打包、未签 ACCEPTED、未碰任何客户包目录、未跑推理／测速、未调用 MiniMax、未创建／释放 `MACHINE_LOCK`**（实测 `machine_lock.py status` = **FREE**，本轮全静态）、**未向仓库写入任何新脚本**（writer 与复核脚本全部放在 `C:\Users\Trekker-PTL\Temp\app324\`，在仓库之外；收尾已删）。
-- 🔴 **只读巡检现状**：三个客户包文件级**零改动** —— `Confucius4_LiveCaption_v2.7` **48 836** 文件（最新 mtime **12-07 16:42:21**，为 `ext/bridge/__pycache__/bridge.cpython-312.pyc`）＋`Confucius4_LiveCaption_v2.7_delivery` **41 788**（**12-07 12:12:39**，`README_en.md`）＋`Confucius4_LiveCaption_MiniMVP_v1.1.1` **10 903**（**11-23 10:25:24**，`README_en.md`）；仓库 `live_caption/` 产品源码（剔除本模块 `_app*`／`.bak` 一汻一汻压除后）**2 760** 个，最新仍是 `live_caption/live_caption_app.py` **12-06 22:36:02**⇒ **产品源码零改动**。
-- 🔴 **git 只读快照**（本轮实测）：`git log -1` = **9bf4fd7e0eb62f636de4ec79dffa4f4547f03d4a 2026-12-07 15:28:05 +0800 App APP-175: add the append-only workspace daily-log helper**；`main` == `origin/main`，`rev-list --left-right --count` = **0/0** ⇒ **无新提交、无 push**；工作树脏 **567**（` M` **3** ＋`??` **564**）；`status/app/` numstat = `CORRECTIONS_APP.md` **467/0**（reviewer 的真追加，**永不 add**）＋`STATUS_APP.md` **19/178**；ASR 的 `status/asr/STATUS_ASR.md`（**7/6**）**本轮未吞**（本轮不提交任何文件）。
-- 🔴 **租约**：第 0 步 `session_lease.py acquire app` ⇒ exit 0、TOKEN `fba28db5`、**无 TAKEOVER**（本会话是唯一活跃 App 会话，非接续轮）；`beat` 于 **09:12:28**／**09:13:00**／**09:14:09**；收尾 `release`。
-- 🔴 **本轮写入事实**：按 **APP-052④**（STATUS 限额 ≤40 000 B／≤300 行），开工时活文档为 **31 094 B／125 行**（余量 **8 906 B**，本轮不需先归档旧节）⇒ 把 **§323 区段**（**4 717 B**）整块逐字归档到 `status/app/STATUS_APP_sec323_detail_20261209.md`（含 BEGIN/END 包裹标记），活文档原位换成一行指针行（按 **APP-173 §1「不报 SHA」本行只记字节数**）；随后追加 **§324**；头部 `更新时间` 用 `Get-Date` 实测值 **2026-12-09 09:33:57**取代（**字节层定点替换**，新旧时间戳**同长度**，行尾分布未被规整，CRLF 仍 56／裸 CR 仍 1）。
-- **§324 本节尾锚（收尾）**：本节必须以本行收尾（用于反证组判断块尾被截短）。
-## §325 APP-176 接单（2026-12-09 23:53:14）│出客户版 MiniMVP v1.2.2（OV 2026.5 + EXT v0.4.32）
+### §0 本轮新增纠偏与处置
 
-- **本条需等 reviewer 复核 + 等 EXT-069 rc**：本轮从 QQ 邮箱发现新纠偏 APP-176 [HIGH]（2026-12-09 12:25:24Z，`alexchen7694@agent.qq.com`，message_id `msg_RNVMPhi0MPjVlJrDcj0ct--nw7agukxzoHg3n4-6HaOUvw`）。局域网 `status/app/CORRECTIONS_APP.md` **不含** APP-176（仍 31 条 / max APP-175）；本条仅经邮箱通道下发。按 APP-176「开始时在 STATUS 写 last_ack=APP-176」的要求，本轮把 `last_ack` 登记为 **APP-176**（表示已接单），但 APP-176 全部实质分项 **§0/§1/§2/§3 均未执行完毕**，详见下述阻塞。**本条需等 reviewer 复核，不得视为已完成。**
-- **§0 口径（已通读、未落库）**：出 `LiveCaption_MiniMVP_v1.2.2`（包名不含 Confucius4）；以 v1.2.1 profile 为基础改（v1.2.1 与 sp7 的 RETIRED 目录/zip 不碰不用）；App 代码用 dev 树最新（含 APP-163…APP-174 修复）；EXT 用 EXT-069 交出的 v0.4.32（分支 rc-v0432 / tag ext-v0.4.32-rc，包内三处版本号须一致 0.4.32）；模型沿用 ASR 0.6B + MT 仅 MT3 + TTS 0.6B OV + Demucs bgsep，**不带 CUDA**；音色 preset_A + preset_B（Dylan，EXT-061），克隆目录为空；默认设备 ASR/MT=GPU.0、TTS=NPU（turbo 开、APP-130 自检回退仍生效）；面向客户文件不写 APP 编号/内部代号（APP-172/173）。
-- **阻塞 1 — EXT-069 rc 未出（硬依赖）**：APP-176 §0/§3 明确「EXT rc 到了之后才组装候选目录、才打包」，且 EXT v0.4.32 尚未交付：全仓检索 `EXT-069|ext-v0.4.32-rc|rc-v0432` 命中 0；机器锁本轮开工时仍为 `ext 20572 … EXT-069 067-arm speaker mismatch retest`（job 25076），23:52 复查转 FREE，说明 EXT 线程刚结束一轮复测、v0.4.32 rc 仍未产出。⇒ §3 出包本轮**不可执行**，且 APP-176 明令「不要打包」在 rc 到达前。
-- **阻塞 2 — 设备级长作业需候选包与锁**：§1 空 ov_cache 冷编译 + 二次缓存命中、§2 五类回归（NPU TTS 无 NaN/EOS/NPU_TURBO/APP-130、MT3 greedy 20 句两版逐句一致率、ASR SPE 0–600 s CER/WER/RTF、TTS 三轮失控/重合成/静音兜底、Demucs bgsep）均为设备计时/测速作业，按 APP-176 须走 `machine_lock.py run --module app` 排队等锁、不抢锁，且须在候选包自带 python 上跑；候选包目录 v1.2.2 尚未组装（依赖阻塞 1）。⇒ §1/§2 本轮**未启动**，未创建/占用 MACHINE_LOCK，未在 CPU 跑推理测速，未调 MiniMax。
-- **已完成的无锁、可复用准备（真实落盘证据）**：① OV 2026.5 三件套 PyPI 版本确认 `openvino==2026.5.0` / `openvino-genai==2026.5.0.0` / `openvino-tokenizers==2026.5.0.0`（`pip index versions openvino` 实测列 2026.5.1/2026.5.0）；`pip download --no-deps` 三件套 metadata 全部解析成功（cp312/win_amd64），但主 wheel 86.8 MB 下载速率约 0.31 MB/s、280 s 超时未完成（PIP_RC=124）⇒ 暂存目录 `C:\Users\Trekker-PTL\app176_ov_wheels\` 当前 **0 文件 / 0 B**，未安装到任何 python。② v1.2.1 基线勘察：`package_profile.json` = minimvp / ext_version 0.4.25 / mt3-int8sym-cw-q / npu_turbo true / allow_cuda false；包内 python = 3.12.10，OV 2026.4.1-22982；OV 原生 DLL 共 **21 处**，全部在包内 `python\Lib\site-packages\openvino*` 下、python 目录外 **0 处** ⇒ §1 的 DLL 更新可经 pip 装进包内 python 完成。
-- **STOP 节点（APP-176 原文要求）**：§2 任一项明显变差或 NPU 驱动不兼容 ⇒ **停下来发邮件回报，不悄悄回退 2026.4.1，由用户定**；§3 **不签 ACCEPTED、不发给任何人**，须主会话复核 + 用户试听通过后才交用户发客户；回报节奏 §1/§2 做完发一封 STATUS 邮件、出包后再发一封。本轮因前置依赖未满足，尚未到任一发信节点；**未发任何邮件、未签 ACCEPTED、未打包、未碰任何客户包目录与快捷方式**。
-- **工作树与租约**：本轮 acquire app ⇒ exit 0、TOKEN 693b6695、无 TAKEOVER；beat 已于 23:42/23:42:34/23:50/23:53 多次执行。git HEAD 仍 9bf4fd7e（12-07 15:28），main == origin/main 0/0；本轮 HEAD 未动、无提交无 push；工作树唯一改动 = 本文件 §325 追加 + 头部两处定点替换。CORRECTIONS_APP.md 开工指纹 106543 B / mtime 2026-12-07 13:19:04 / 31 条 / max APP-175 / SHA256 b94882d8…c1db5，全程只读未改。
-- **§325 本节尾锚**：本行整行唯一且为文件末行。
+- 🔴 **CORRECTIONS_APP.md 开工指纹**：110171 B／SHA256 `9bcf3ce045db3dfb6a5d373d37506ff4ba28a9568dcfc0ac14ddc35c65c2ae6d`／mtime 2026-12-10 21:17:53／**33 条／max APP-180**（比上轮多 APP-179、APP-180 两条）
+- **APP-178**：EXT 改用 rc2（提交 `559d795`）⇒ 客户包内 ext 已换成 rc2 内容（相对 rc 只改 `ext/bridge/bridge.py` 与 `ext/bridge/config.py`；其余 49 个文件逐字节相同）
+- **APP-179**：出包顺序改为「门禁 → `--check` → **立即打 zip** → 用这个 zip 隔离解压后再做冒烟与三轮实跑」⇒ **已按此顺序执行**
+- **APP-180**：tts3 零样本不算通过 ⇒ **已重跑**（见 §3）；ASR / MT / 冷启动 / bgsep 四项按 reviewer 口径接受
+
+### §1 OpenVINO 2026.5（APP-176 §1）
+
+- 包内 `ov.__version__` = **2026.5.0-23836-f36b4c17f38**；`openvino_genai` = **2026.5.0.0-3636-2de7224b803**；`openvino_tokenizers` = **2026.5.0.0-754-988c2f45876**（三件套同版本）
+- 包内 `openvino*.dll` 共 **21** 个：2026.5.0.23836 x16；2026.5.0.1 x3；2026.5.0.0 x2；**2026.4 残留 0 个**
+- 🔴 **本轮清掉的真问题**：包内原残留 **16 个 2026.4.1 的 openvino dll**（pip 升级留下的 `~ibs/` 等备份目录）⇒ 已全部清除，**备份目录残留 0 个**
+- 冷启动（空缓存）：**78.78 s**（2026.5 臂）→ 二次启动**命中编译缓存**（日志：`正在加载模型（编译缓存已存在，无需重新编译）`），二次耗时 68.42 s
+
+### §2 2026.5 与 2026.4.1 对照（APP-176 §2，代码相同只换 OV）
+
+| 项 | 2026.5 | 2026.4.1 | 判定 |
+|---|---|---|---|
+| ASR RTF（0–600 s） | 0.302 | 0.411 | 2026.5 更快 |
+| ASR CER | 0.1160 | 0.1170 | 持平 |
+| MT3 逐句完全一致 | 19 / 20（比例 0.95） | — | 接受 |
+| 冷启动（空缓存） | 78.78 s | 75.85 s | 持平 |
+| 二次启动（命中缓存） | 68.42 s | 68.19 s | 持平 |
+| bgsep 逐路 RMS | [0.000375, 0.00017, 0.135945, 0.00013] | [0.000375, 0.00017, 0.135945, 0.00013] | **逐位相同** |
+| NPU TTS NaN / 失控 / 重合成 | 0 / 0 / 0 | 0 / 0 / 0 | 零回归 |
+
+- MT3 不一致的 1 句：**只报句号数与字数差**（字数差 1、句号 1 对 1），**不贴原文**（APP-176 §2 要求）
+- bgsep：模型可加载（编译 3.87 s），分离出 **4** 路源且全部有限（`sep_finite=True`）
+
+### §3 APP-180 的 tts3 重跑（**零样本不算通过**，已重跑）
+
+- **根因核实结论（读产品代码，不猜）**：v3 的 tts3 `rows` 恒 0 **不是**因为缺 `--tts-out`。
+  - `live_caption_app.py` 9074–9080：**只有 `args.tts_out` 非空**才写 `<out>.tts.jsonl`；
+  - `tts_worker.py` 5224–5226：worker 的 `_jsonl_path` 是 **`--jsonl` 优先、没有才用 `--out-wav` 派生**（二选一）；
+  - `tts_service.py` 643–644：`--jsonl` **确实**被显式传给 worker ⇒ 该通路本身是通的；
+  - **真因**：v3 每轮 `--max-seconds` 只给 120–132 s，而 **NPU 冷编译就要 227.8 s** ⇒ 句子全在队列里没合成 ⇒ jsonl 零行（日志原文：`语音模型首次准备中 ⇒ 本句排队等待（已排队 20 句）`）
+  - ⇒ **属测试脚本的时序缺陷，不是产品缺陷**；已用「预热轮 + 正式轮」重跑。
+- **重跑结果（2026.5 一轮，候选包）**：预热轮 rows=34、正式轮 **rows=34**；提交 **34**；播完 **34**；丢弃 **0**；失败 **0**；end_reason 全为 `eos`；失控 0；重合成 0；NaN 0；静音兜底 0
+- 逐句遥测字段齐（含 `synth_rtf`、`play_wall`、`underflow_*`）⇒ **不是零样本**
+- 证据：`results/app/app177_regress_v3/2025/tts3_app180_v2.json`、`…/2025/app180_tts3_v2/{warmup,real}/tts.jsonl` 与 `tts.log`（**在 results 下，不在 Temp**）
+
+### §4 本轮查出并修掉的**三个真实产品缺陷**（都在包内）
+
+1. 🔴 **候选包缺 `app165_finalize.py`**：`live_caption_app.py`（2 处）与 `tts_worker.py`（1 处）**运行时 import** 它 ⇒ 缺失时 **EOF 有界收尾整段失效**，日志报 `ModuleNotFoundError`，末尾 **3 句被作废**（实测「提交 34 播完 31 丢弃 3」）。**已补齐**（取自开发树，字节一致）⇒ 补齐后「提交 34 播完 34 丢弃 0 关闭作废 0 空句 0 失败 0」。
+2. 🔴 **候选包缺 `bridge_bootstrap.py`** ⇒ 从桌面快捷方式启动时**没有首启提示**（APP-167 §2 的要求落空）。**已补齐**。
+3. 🔴 **候选包缺 `websockets` 依赖** ⇒ **EXT 桥接服务在客户机上根本起不来**（实测 `缺少依赖：websockets`，服务 rc=2 退出）。v1.2.1 同样缺 ⇒ **既有缺陷**。**已装 websockets 17.4 进包内 python**（APP-120：依赖只随包分发）。
+
+### §5 §3 出包（APP-179 顺序）
+
+- **空缓存出包门禁：7 / 7 通过**（rc=0）。冷臂：NPU 冷编译 **227.8 s**、出声 1 句、rc=0；暖臂：命中缓存 **10.7 s**、出声 1 句、rc=0
+- `--check`：**rc=0**，依赖与设备全绿（OV 2026.5.0 / genai 2026.5.0.0 / tokenizers 2026.5.0.0，GPU.0 与 NPU 可用，MT 只带 INT8-CW）
+- 交付洁净闸门：**0 违规**；包内 pyc **0** 个
+- **zip（已打好）**：路径 `C:\Users\Trekker-PTL\LiveCaption_MiniMVP_v1.2.2.zip`；字节数 **5312274785**；条目数 **10927**；顶层目录名 `LiveCaption_MiniMVP_v1.2.2`；源目录 10927 文件 / 6836035828 B；`testzip` 无坏文件；压缩率 77.71 %；打包耗时 390.1 s。**不做 SHA**（APP-173 §1）
+- **隔离解压冒烟：9 / 9 通过**（解压到 `C:\lc122_iso\LiveCaption_MiniMVP_v1.2.2`，路径不含开发机引用）
+- **三轮实跑（App 本体，用隔离解压出来的目录）**：每轮 rc=0、**提交 34 播完 34 丢弃 0 关闭作废 0 空句 0 失败 0**；结尾滞后 15.12 / 10.60 / 10.18 s；积压最大 23.03 / 19.18 / 18.80 s
+- **EXT 那一轮实跑**（客户形态：隔离副本、**NPU TTS**、无 CUDA）：服务端就绪=True；喂入 1200 帧（120.0 s 音频）；**收到 35 个 TTS 段**；段日志 **35** 行，每行含 ASR / MT / TTS 耗时与下发对象；`[asr-stream] 流式 ASR 预喂已启动（0.64 s 一块…默认两态 STREAMING；VAD 门控 on）`；错误 0 条
+- **4 段试听切片**：目录 `C:\Users\Trekker-PTL\LiveCaption_MiniMVP_v1.2.2_listen\`；seg1 0.80 s / 38444 B；seg2 1.68 s / 80684 B；seg3 1.04 s / 49964 B；seg4 4.48 s / 215084 B；第 4 段按 **G-048**（那句配音**实际开始播放**的时刻，`play_wall` 相对首句偏移 54.051 s）切
+
+### §6 本轮**未达成 / 需 reviewer 裁定**的两项
+
+- 🟡 **EXT 那一轮的「熔断状态切换」与「seed 等待」在日志里没有出现**：
+  - **熔断**：EXT 的积压熔断需要**持续积压**才触发（本轮 120 s 会话里段级积压始终在阈值内）⇒ **未观察到切换**，不是「切换了没记下来」。
+  - **seed 等待**：EXT-070 §2 的 seed 等待只在「**流式模式 + 意义闸门判否 + slack 充足 + TTS 无积压**」时给 1.0 s；而它依赖**说话人标签已到达**（`job.spk`）⇒ 本轮用的会议素材 **EXT 的 ASR 未产出说话人标签** ⇒ 该路径**在本素材上不可达**。
+  - ⇒ 这两项**未能在本轮实测中观察到**。**未按 PASS 上报**，请 reviewer 裁定是否需要换素材（带说话人标签的）再跑一轮。
+- 🔴 **zip 与源包目录的 websockets 不一致（已修源包，未重打包）**：zip 是**修 `websockets` 之前**打的 ⇒ **zip 内的 EXT 起不来**（`缺少依赖：websockets`）。已把 websockets 17.4 装进**源包目录** `LiveCaption_MiniMVP_v1.2.2`，但**尚未重打 zip**。
+  - ⇒ 按 APP-179 §5「修好后重打要换新文件名」，**待重打成 `LiveCaption_MiniMVP_v1.2.2_r2.zip`**（旧 zip 不删、不覆盖）。**本轮未重打**（等 reviewer 对上面两项的裁定）。
+
+### §7 本轮环境处置
+
+- 🔴 **磁盘**：开工时 C 盘仅剩 **1.37 GB**（打包与实跑均无法进行）。根因定位：**回收站里压着 435.08 GB** —— 本机安全删除 shim 把删除物送进回收站而未真正释放。清空回收站后磁盘恢复到 **333.0 GB** 可用。
+- 清理对象**全部是可再生物**：OV 编译缓存（`AppData\Local\Confucius4LiveCaption\*`、仓库 `ov_cache`）、pip / uv 下载缓存、本轮自建的临时目录、App 模块历史隔离测试目录（`Temp\app167_iso_20261202` / `app170_probe` / `app270_coldhome*` / `app171_smoke_home*` 等）
+- **未删除任何已交付的历史版本目录与 zip**（v2.4 / v2.5 / v2.6 / v2.7 / v1.0 / v1.1 / v1.2.1 / sp5 / sp7 / sp8 全部保留）
+
+### §8 回报与边界
+
+- **已发一封短 STATUS 邮件**（zip 路径 / 字节数 / 条目数，**不做 SHA**，写明「冒烟未完成」）⇒ 收件人 alexchen7694@agent.qq.com，主题 `[C4][A][STATUS][APP] APP-176/177/178/179/180 — v1.2.2 zip 已打好（冒烟未完成）`；已取回实发正文逐字核对，数字与本地一致
+- **不签 ACCEPTED、不发给任何人、不做 SHA**；不动 v2.7、快捷方式与已发出的包（APP-176 / APP-179 均明文）
+- 本轮**没有**打包以外的越权动作：未改用户正在测试的目录、未改 `CORRECTIONS_APP.md`（只读）

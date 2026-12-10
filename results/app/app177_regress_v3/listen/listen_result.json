@@ -1,0 +1,80 @@
+{
+ "rows": 34,
+ "dump_wav_count": 68,
+ "dump_mapped": 34,
+ "n_segments": 34,
+ "g048": {
+  "id": 17,
+  "play_wall": 1796919030.4537,
+  "play_wall_rel": 54.051,
+  "wav_t0": 47.01,
+  "wav_t1": 51.09,
+  "first_play_wall": 1796918976.4028,
+  "n_played": 34,
+  "note": "play_wall 中位数对应句（该句实际开始播放的时刻）"
+ },
+ "clips": [
+  {
+   "name": "seg1",
+   "rule": "常规（按顺序）",
+   "id": 0,
+   "t0": 0.0,
+   "t1": 0.75,
+   "dur_s": 0.8,
+   "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen\\seg1.wav",
+   "bytes": 38444,
+   "sr": 24000,
+   "ch": 1,
+   "play_wall": null,
+   "play_wall_rel": null,
+   "src_file": "seg_0_0001.wav"
+  },
+  {
+   "name": "seg2",
+   "rule": "常规（按顺序）",
+   "id": 1,
+   "t0": 0.75,
+   "t1": 2.28,
+   "dur_s": 1.68,
+   "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen\\seg2.wav",
+   "bytes": 80684,
+   "sr": 24000,
+   "ch": 1,
+   "play_wall": null,
+   "play_wall_rel": null,
+   "src_file": "seg_1_0003.wav"
+  },
+  {
+   "name": "seg3",
+   "rule": "常规（按顺序）",
+   "id": 2,
+   "t0": 2.28,
+   "t1": 3.24,
+   "dur_s": 1.04,
+   "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen\\seg3.wav",
+   "bytes": 49964,
+   "sr": 24000,
+   "ch": 1,
+   "play_wall": null,
+   "play_wall_rel": null,
+   "src_file": "seg_2_0005.wav"
+  },
+  {
+   "name": "seg4",
+   "rule": "G-048（按那句配音实际开始播放的时刻）",
+   "id": 17,
+   "t0": 47.01,
+   "t1": 51.09,
+   "dur_s": 4.48,
+   "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen\\seg4.wav",
+   "bytes": 215084,
+   "sr": 24000,
+   "ch": 1,
+   "play_wall": 1796919030.4537,
+   "play_wall_rel": 54.051,
+   "src_file": "seg_17_0035.wav"
+  }
+ ],
+ "listen_dir": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen",
+ "verdict": "PASS"
+}

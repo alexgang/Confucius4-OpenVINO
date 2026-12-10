@@ -197,6 +197,49 @@ RESULTS_PATH_WHITELIST = {
     'results/app/app591_acceptance_app119_allnpu_run20261121-035443.json',
     # ── APP-172 §3 e：§2 **已脱敏**的结论类证据文件（逐条登记理由）──
     'results/app/app591_acceptance_app119_allnpu_run20261121-040755.json',
+
+    # ── APP-176/177/178/179/180（2026-12-10/11）：本轮回归与出包的**结论类**文件 ──
+    'results/app/app177_regress_v3/2024/asr.json',
+    'results/app/app177_regress_v3/2024/bgsep.json',
+    'results/app/app177_regress_v3/2024/cold.json',
+    'results/app/app177_regress_v3/2024/mt.json',
+    'results/app/app177_regress_v3/2024/npu_tts.json',
+    'results/app/app177_regress_v3/2024/tts3.json',
+    'results/app/app177_regress_v3/2025/asr.json',
+    'results/app/app177_regress_v3/2025/bgsep.json',
+    'results/app/app177_regress_v3/2025/cold.json',
+    'results/app/app177_regress_v3/2025/mt.json',
+    'results/app/app177_regress_v3/2025/npu_tts.json',
+    'results/app/app177_regress_v3/2025/tts3.json',
+    'results/app/app177_regress_v3/asr_compare.json',
+    'results/app/app177_regress_v3/driver_report.json',
+    'results/app/app177_regress_v3/empty_cache_gate_v4.json',
+    'results/app/app177_regress_v3/ext_run/ext_run_summary.json',
+    'results/app/app177_regress_v3/isolated_smoke.json',
+    'results/app/app177_regress_v3/listen/listen_result.json',
+    'results/app/app177_regress_v3/mt_compare.json',
+    'results/app/app177_regress_v3/scripts/app177_driver_v3.py',
+    'results/app/app177_regress_v3/scripts/app177_regress_v3.py',
+    'results/app/app177_regress_v3/scripts/app179_ext_run2.py',
+    'results/app/app177_regress_v3/scripts/app179_extract.py',
+    'results/app/app177_regress_v3/scripts/app179_gate_v4.py',
+    'results/app/app177_regress_v3/scripts/app179_listen.py',
+    'results/app/app177_regress_v3/scripts/app179_make_zip.py',
+    'results/app/app177_regress_v3/scripts/app179_smoke_fixed.py',
+    'results/app/app177_regress_v3/scripts/app180_tts3.py',
+    'results/app/app177_regress_v3/scripts/app180_tts3_v2.py',
+    'results/app/app177_regress_v3/scripts/build_status_data.py',
+    'results/app/app177_regress_v3/scripts/clean_ov_tilde_residue.py',
+    'results/app/app177_regress_v3/scripts/extract_final_stats.py',
+    'results/app/app177_regress_v3/scripts/listen_from_existing.py',
+    'results/app/app177_regress_v3/scripts/summarize_v3.py',
+    'results/app/app177_regress_v3/scripts/swap_ext_rc2.py',
+    'results/app/app177_regress_v3/scripts/write_status_326.py',
+    'results/app/app177_regress_v3/three_runs/final_stats.json',
+    'results/app/app177_regress_v3/three_runs/summary.json',
+    'results/app/app177_regress_v3/tts3_app180_summary.json',
+    'results/app/app177_regress_v3/zip_info.json',
+    'results/app/status_payload.json',
 }
 #: 白名单条目的**大小上限**（字节）⇒ 「结论类小文件」由代码强制
 _WHITELIST_MAX_BYTES = 64 * 1024
@@ -294,6 +337,90 @@ RESULTS_PATH_WHITELIST_REASONS = {
         'APP-172 §2：已脱敏的 all-NPU 验收记录（run 035443）',
     'results/app/app591_acceptance_app119_allnpu_run20261121-040755.json':
         'APP-172 §2：已脱敏的 all-NPU 验收记录（run 040755）',
+
+    # ── APP-176/177/178/179/180（2026-12-10/11）──
+    'results/app/app177_regress_v3/2024/asr.json':
+        'APP-177 §2：2024 臂 asr.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2024/bgsep.json':
+        'APP-177 §2：2024 臂 bgsep.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2024/cold.json':
+        'APP-177 §2：2024 臂 cold.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2024/mt.json':
+        'APP-177 §2：2024 臂 mt.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2024/npu_tts.json':
+        'APP-177 §2：2024 臂 npu_tts.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2024/tts3.json':
+        'APP-177 §2：2024 臂 tts3.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2025/asr.json':
+        'APP-177 §2：2025 臂 asr.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2025/bgsep.json':
+        'APP-177 §2：2025 臂 bgsep.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2025/cold.json':
+        'APP-177 §2：2025 臂 cold.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2025/mt.json':
+        'APP-177 §2：2025 臂 mt.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2025/npu_tts.json':
+        'APP-177 §2：2025 臂 npu_tts.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/2025/tts3.json':
+        'APP-177 §2：2025 臂 tts3.json 的结论（计数/耗时/字段，不含逐句原文）',
+    'results/app/app177_regress_v3/asr_compare.json':
+        'APP-177 §2：ASR 两臂 CER/WER 对照（数字）',
+    'results/app/app177_regress_v3/driver_report.json':
+        'APP-177 §2：回归总表（两臂 6 stage 的结论汇总）',
+    'results/app/app177_regress_v3/empty_cache_gate_v4.json':
+        'APP-179 §3：空缓存出包门禁 7/7 的结论（数字）',
+    'results/app/app177_regress_v3/ext_run/ext_run_summary.json':
+        'APP-179 §4：EXT 实跑结论（段数/流式/熔断/标签计数）',
+    'results/app/app177_regress_v3/isolated_smoke.json':
+        'APP-179 §4：隔离解压冒烟 9/9 的结论（数字）',
+    'results/app/app177_regress_v3/listen/listen_result.json':
+        'APP-179 §4：4 段试听切片结论（时间点/时长/字节数）',
+    'results/app/app177_regress_v3/mt_compare.json':
+        'APP-177 §2：MT3 两臂逐句一致比例（数字，不含原句）',
+    'results/app/app177_regress_v3/scripts/app177_driver_v3.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app177_regress_v3.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app179_ext_run2.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app179_extract.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app179_gate_v4.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app179_listen.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app179_make_zip.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app179_smoke_fixed.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app180_tts3.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app180_tts3_v2.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/build_status_data.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/clean_ov_tilde_residue.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/extract_final_stats.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/listen_from_existing.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/summarize_v3.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/swap_ext_rc2.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/write_status_326.py':
+        'APP-176/177/178/179/180：本轮回归与出包脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/three_runs/final_stats.json':
+        'APP-179 §4：三轮实跑的收尾最终统计（提交/播完/丢弃）',
+    'results/app/app177_regress_v3/three_runs/summary.json':
+        'APP-179 §4：三轮实跑结论（rows/submitted/played/丢弃）',
+    'results/app/app177_regress_v3/tts3_app180_summary.json':
+        'APP-180：tts3 重跑的精简结论（计数/字段，原始 jsonl 不入库）',
+    'results/app/app177_regress_v3/zip_info.json':
+        'APP-179 §3：zip 路径/字节数/条目数（不做 SHA）',
+    'results/app/status_payload.json':
+        'APP-176/177/178/179/180：STATUS §326 的全部数字来源（脱敏汇总）',
 }
 #: 白名单里**允许的工具脚本扩展名**（§3 e：只给必要的工具脚本开白名单）
 _TOOL_SCRIPT_EXTS = ('.py', '.sh', '.ps1')

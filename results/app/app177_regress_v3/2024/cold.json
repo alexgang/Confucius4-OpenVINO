@@ -1,0 +1,81 @@
+{
+  "stage": "cold",
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+  "runs": [
+    {
+      "tag": "run1_cold",
+      "rc": 0,
+      "wall_s": 75.85,
+      "localappdata": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_cold_tmr8kdh2\\la",
+      "cache_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_cold_tmr8kdh2\\cache",
+      "cache_files": [],
+      "localappdata_files": [
+        "Confucius4LiveCaption",
+        "Intel Corporation"
+      ],
+      "cache_hit_evidence": [],
+      "needs_compile_evidence": [
+        "[TTS] [TTS] [tts_worker] 首次运行需要编译模型，预计需要数分钟；已等待 0 s（APP-167 §2）",
+        "[实时] To realize the business growth that Alex spoke about in his last QGS, we'll then talk  [TTS] [TTS] [tts_worker] 首次运行编译模型进行中：已等待 30 s（APP-167 §2）",
+        "[实时] So the goal of this slide is to describe.  [TTS] [TTS] [tts_worker] 首次运行编译模型进行中：已等待 60 s（APP-167 §2）"
+      ],
+      "device_lines": [
+        "[TTS] [TTS] [tts_engine] 加载模型：device=NPU root=C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264\\models\\qwen3tts cache=C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_cold_tmr8kdh2\\la\\Confucius4LiveCaption\\tts_npu_cache"
+      ],
+      "nan_inf_hits": 0,
+      "eos_hits": 0,
+      "turbo_lines": [
+        "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "  [TTS] [TTS] [tts_engine_patch] NPU turbo 已生效：YES（speaker_encoder）",
+        "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "  [TTS] [TTS] [tts_engine_patch] NPU turbo 已生效：YES（talker@64）",
+        "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[实时] And then at the end we'll have plenty of time for Q and A, both in room and online.  [TTS] [TTS] [tts_engine_patch] NPU turbo 已生效：YES（talker@128）",
+        "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））"
+      ]
+    },
+    {
+      "tag": "run2_warm",
+      "rc": 0,
+      "wall_s": 68.19,
+      "localappdata": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_cold_tmr8kdh2\\la",
+      "cache_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_cold_tmr8kdh2\\cache",
+      "cache_files": [],
+      "localappdata_files": [
+        "Confucius4LiveCaption",
+        "Intel Corporation"
+      ],
+      "cache_hit_evidence": [
+        "[TTS] [TTS] [tts_worker] 正在加载模型（编译缓存已存在，无需重新编译）（APP-170 §3）"
+      ],
+      "needs_compile_evidence": [],
+      "device_lines": [
+        "[TTS] [TTS] [tts_engine] 加载模型：device=NPU root=C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264\\models\\qwen3tts cache=C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_cold_tmr8kdh2\\la\\Confucius4LiveCaption\\tts_npu_cache"
+      ],
+      "nan_inf_hits": 0,
+      "eos_hits": 0,
+      "turbo_lines": [
+        "[实时] 嗯。  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[实时] All right. Good morning  [TTS] [TTS] [tts_engine_patch] NPU turbo 已生效：YES（speaker_encoder）",
+        "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[实时] All right. Good morning, everyone.  [TTS] [TTS] [tts_engine_patch] NPU turbo 已生效：YES（talker@64）",
+        "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "  [TTS] [TTS] [tts_engine_patch] NPU turbo 已生效：YES（talker@128）",
+        "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））",
+        "[实时] and just general execution, and then Lisa will join me and go through all of the work that  [TTS] [TTS] [tts_engine_patch] NPU turbo 已生效：YES（talker@256）",
+        "  [TTS] [TTS] [npu_turbo] NPU_TURBO=True（已开启（NPU_TURBO=YES））"
+      ]
+    }
+  ],
+  "mt_engine_key": "gpu_int8cw",
+  "cache_hit_second_run": true,
+  "run1_needed_compile": true,
+  "run2_needed_compile": false,
+  "wall_delta_s": 7.66,
+  "base_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_cold_tmr8kdh2",
+  "log_files": {
+    "run1": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_cold_tmr8kdh2\\log_run1_cold.txt",
+    "run2": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_cold_tmr8kdh2\\log_run2_warm.txt"
+  },
+  "ov_version": "2026.4.1-22982-e213a147257-releases/2026/4"
+}

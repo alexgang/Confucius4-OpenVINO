@@ -1,0 +1,178 @@
+{
+  "started": "2026-12-10 20:28:58",
+  "stages": [
+    "cold",
+    "npu_tts",
+    "mt",
+    "asr",
+    "tts3",
+    "bgsep"
+  ],
+  "arms": {},
+  "runs": [
+    {
+      "stage": "cold",
+      "arm": "2025",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.candidate",
+      "rc": 0,
+      "wall_s": 148.16,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2025\\cold.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "cold",
+      "arm": "2024",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+      "rc": 0,
+      "wall_s": 145.11,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2024\\cold.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "npu_tts",
+      "arm": "2025",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.candidate",
+      "rc": 0,
+      "wall_s": 36.19,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2025\\npu_tts.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "npu_tts",
+      "arm": "2024",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+      "rc": 0,
+      "wall_s": 31.75,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2024\\npu_tts.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "mt",
+      "arm": "2025",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.candidate",
+      "rc": 0,
+      "wall_s": 20.13,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2025\\mt.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "mt",
+      "arm": "2024",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+      "rc": 0,
+      "wall_s": 19.26,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2024\\mt.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "asr",
+      "arm": "2025",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.candidate",
+      "rc": 0,
+      "wall_s": 610.35,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2025\\asr.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "asr",
+      "arm": "2024",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+      "rc": 0,
+      "wall_s": 612.68,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2024\\asr.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "tts3",
+      "arm": "2025",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.candidate",
+      "rc": 0,
+      "wall_s": 397.03,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2025\\tts3.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "tts3",
+      "arm": "2024",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+      "rc": 0,
+      "wall_s": 399.34,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2024\\tts3.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "bgsep",
+      "arm": "2025",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.candidate",
+      "rc": 0,
+      "wall_s": 7.51,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2025\\bgsep.json",
+      "exists": true,
+      "stderr": ""
+    },
+    {
+      "stage": "bgsep",
+      "arm": "2024",
+      "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+      "rc": 0,
+      "wall_s": 8.86,
+      "out": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\2024\\bgsep.json",
+      "exists": true,
+      "stderr": ""
+    }
+  ],
+  "mt_compare": {
+    "n_compared": 20,
+    "n_identical": 19,
+    "identical_ratio": 0.95,
+    "diffs": [
+      {
+        "i": 16,
+        "len_2025": 32,
+        "len_2024": 33,
+        "dot_2025": 1,
+        "dot_2024": 1,
+        "len_delta": -1,
+        "err_2025": null,
+        "err_2024": null
+      }
+    ]
+  },
+  "asr_compare": {
+    "ref_available": true,
+    "ref_chars": 8290,
+    "2025": {
+      "cer": 0.116043,
+      "wer": 962.0,
+      "ref_chars": 8290,
+      "hyp_chars": 7695,
+      "dist": 962,
+      "ref_units": 1,
+      "hyp_units": 1,
+      "hyp_path": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\asr_2025.asr.txt",
+      "hyp_raw_chars": 9804
+    },
+    "2024": {
+      "cer": 0.117008,
+      "wer": 970.0,
+      "ref_chars": 8290,
+      "hyp_chars": 7693,
+      "dist": 970,
+      "ref_units": 1,
+      "hyp_units": 1,
+      "hyp_path": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\asr_2024.asr.txt",
+      "hyp_raw_chars": 9798
+    }
+  },
+  "finished": "2026-12-10 21:09:53"
+}

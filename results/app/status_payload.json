@@ -1,0 +1,523 @@
+{
+ "ov": {
+  "pkg_ov": "2026.5.0-23836-f36b4c17f38",
+  "pkg_genai": "2026.5.0.0-3636-2de7224b803",
+  "pkg_tokenizers": "2026.5.0.0-754-988c2f45876",
+  "dll_total": 21,
+  "dll_versions": [
+   "2026.5.0.23836 x16",
+   "2026.5.0.1 x3",
+   "2026.5.0.0 x2"
+  ],
+  "residual_20264": 0,
+  "tilde_dirs": 0
+ },
+ "regress_2025": {
+  "cold": {
+   "run1_wall_s": 78.78,
+   "run2_wall_s": 68.42,
+   "cache_hit_second_run": true,
+   "run1_need_compile": true,
+   "run2_need_compile": false,
+   "wall_delta_s": 10.36,
+   "ov": "2026.5.0-23836-f36b4c17f38-releases/2026/5"
+  },
+  "npu_tts": {
+   "rc": 0,
+   "wall_s": 35.07,
+   "nan_inf": 0,
+   "nan_text": 0,
+   "eos": 0,
+   "runaway": 0,
+   "resynth": 0,
+   "turbo_accepted": true,
+   "turbo_lines": 5,
+   "ov": "2026.5.0-23836-f36b4c17f38-releases/2026/5"
+  },
+  "mt": {
+   "n": 20,
+   "err_count": 0,
+   "lat_p50_ms": 456.7,
+   "lat_max_ms": 701.5,
+   "ov": "2026.5.0-23836-f36b4c17f38-releases/2026/5"
+  },
+  "asr": {
+   "rc": 0,
+   "wall_s": 609.44,
+   "transcript_chars": 9804,
+   "rtf": 0.302,
+   "ov": "2026.5.0-23836-f36b4c17f38-releases/2026/5"
+  },
+  "tts3": {
+   "rounds": 3,
+   "rcs": [
+    0,
+    0,
+    0
+   ],
+   "rows_total": 34,
+   "ov": "2026.5.0-23836-f36b4c17f38-releases/2026/5"
+  },
+  "bgsep": {
+   "rc": 0,
+   "model_exists": true,
+   "compile_s": 3.87,
+   "sep_s": 0.87,
+   "sep_sources": 4,
+   "sep_rms": [
+    0.000375,
+    0.00017,
+    0.135945,
+    0.00013
+   ],
+   "sep_finite": true,
+   "ov": "2026.5.0-23836-f36b4c17f38-releases/2026/5"
+  }
+ },
+ "regress_2024": {
+  "cold": {
+   "run1_wall_s": 75.85,
+   "run2_wall_s": 68.19,
+   "cache_hit_second_run": true,
+   "run1_need_compile": true,
+   "run2_need_compile": false,
+   "wall_delta_s": 7.66,
+   "ov": "2026.4.1-22982-e213a147257-releases/2026/4"
+  },
+  "npu_tts": {
+   "rc": 0,
+   "wall_s": 30.68,
+   "nan_inf": 0,
+   "nan_text": 0,
+   "eos": 0,
+   "runaway": 0,
+   "resynth": 0,
+   "turbo_accepted": true,
+   "turbo_lines": 5,
+   "ov": "2026.4.1-22982-e213a147257-releases/2026/4"
+  },
+  "mt": {
+   "n": 20,
+   "err_count": 0,
+   "lat_p50_ms": 479.7,
+   "lat_max_ms": 728.4,
+   "ov": "2026.4.1-22982-e213a147257-releases/2026/4"
+  },
+  "asr": {
+   "rc": 0,
+   "wall_s": 611.72,
+   "transcript_chars": 9798,
+   "rtf": 0.411,
+   "ov": "2026.4.1-22982-e213a147257-releases/2026/4"
+  },
+  "tts3": {
+   "rounds": 3,
+   "rcs": [
+    0,
+    0,
+    0
+   ],
+   "rows_total": 0,
+   "ov": "2026.4.1-22982-e213a147257-releases/2026/4"
+  },
+  "bgsep": {
+   "rc": 0,
+   "model_exists": true,
+   "compile_s": 4.59,
+   "sep_s": 1.47,
+   "sep_sources": 4,
+   "sep_rms": [
+    0.000375,
+    0.00017,
+    0.135945,
+    0.00013
+   ],
+   "sep_finite": true,
+   "ov": "2026.4.1-22982-e213a147257-releases/2026/4"
+  }
+ },
+ "mt_compare": {
+  "n_compared": 20,
+  "n_identical": 19,
+  "identical_ratio": 0.95,
+  "diffs": [
+   {
+    "i": 16,
+    "len_2025": 32,
+    "len_2024": 33,
+    "dot_2025": 1,
+    "dot_2024": 1,
+    "len_delta": -1,
+    "err_2025": null,
+    "err_2024": null
+   }
+  ]
+ },
+ "asr_compare": {
+  "ref_available": true,
+  "ref_chars": 8290,
+  "2025": {
+   "cer": 0.116043,
+   "wer": 962.0,
+   "ref_chars": 8290,
+   "hyp_chars": 7695,
+   "dist": 962,
+   "ref_units": 1,
+   "hyp_units": 1,
+   "hyp_path": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\asr_2025.asr.txt",
+   "hyp_raw_chars": 9804
+  },
+  "2024": {
+   "cer": 0.117008,
+   "wer": 970.0,
+   "ref_chars": 8290,
+   "hyp_chars": 7693,
+   "dist": 970,
+   "ref_units": 1,
+   "hyp_units": 1,
+   "hyp_path": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\asr_2024.asr.txt",
+   "hyp_raw_chars": 9798
+  }
+ },
+ "tts3_app180": {
+  "warmup_rows": 34,
+  "real_rows": 34,
+  "real_rc": 0,
+  "judge": {
+   "submitted": 34,
+   "played": "NO-PLAYED-FIELD",
+   "nan_inf": 0,
+   "n_resynth_triggered": 0,
+   "n_resynth_failed": 0,
+   "runaway_text": 0,
+   "silence_fallback": 0,
+   "rows_with_play_wall": 34,
+   "rows_with_synth_rtf": 34,
+   "dropped_total": 0,
+   "error_total": 0,
+   "end_reasons": [
+    "eos"
+   ],
+   "keys": [
+    "cb_delta",
+    "clone_active",
+    "clone_audio_s",
+    "consumed",
+    "dropped",
+    "dur_s",
+    "end_reason",
+    "error",
+    "est_frames",
+    "id",
+    "in_dur_s",
+    "label_wait_s",
+    "lang",
+    "lang_src",
+    "late_drop",
+    "late_drop_lag_s",
+    "late_drop_threshold_s",
+    "lead_punct_chars",
+    "lead_punct_stripped",
+    "max_new_tokens",
+    "n_chars",
+    "n_label_wait",
+    "n_parts",
+    "n_samples",
+    "n_speed_floor_conflict",
+    "out_dur_s",
+    "peak",
+    "play_lag_s",
+    "play_wall",
+    "prebuffer_s",
+    "prebuffer_short",
+    "queue_lag_s",
+    "queue_peak_mb",
+    "queue_peak_s",
+    "read_delta",
+    "rms",
+    "rtf_ewma",
+    "seg",
+    "speed",
+    "speed_gain",
+    "speed_lag_s",
+    "spk_label",
+    "synth_rtf",
+    "t_dequeue",
+    "t_done",
+    "t_enqueue",
+    "t_first_chunk",
+    "t_first_packet",
+    "t_last_chunk",
+    "t_recv",
+    "t_submit",
+    "target_wall",
+    "text",
+    "underflow_in_sentence",
+    "underflow_in_sentence_ms",
+    "underflow_pre_sentence",
+    "underflow_pre_sentence_ms",
+    "voice_inherited",
+    "voice_kind",
+    "voice_self_ref",
+    "worker_fifo_wait_s",
+    "worker_fifo_wait_total_s"
+   ],
+   "verdict": "PASS_ROWS_NO_PLAYED_FIELD(落盘/无播放路径)"
+  },
+  "root_cause": "冷编译期间 --max-seconds 到点 ⇒ 句子全在队列未合成 ⇒ jsonl 零行；非产品缺陷。--tts-out 不是根因（v3 第 3 轮未传 --tts-out 仍写出 34 行）。"
+ },
+ "gate_v4": {
+  "pass": 7,
+  "total": 7,
+  "cold_load_s": 227.8,
+  "cold_n_voiced": 1,
+  "cold_wall_s": 235.18,
+  "warm_load_s": 10.7,
+  "warm_cache_hit": true,
+  "warm_n_voiced": 1,
+  "results": [
+   {
+    "name": "isolated_outside_dev_tree",
+    "pass": true
+   },
+   {
+    "name": "tts_default_npu",
+    "pass": true
+   },
+   {
+    "name": "cold_ready_synthesized",
+    "pass": true
+   },
+   {
+    "name": "cold_exit_rc0",
+    "pass": true
+   },
+   {
+    "name": "warm_cache_hit",
+    "pass": true
+   },
+   {
+    "name": "warm_voiced",
+    "pass": true
+   },
+   {
+    "name": "warm_faster_or_equal",
+    "pass": true
+   }
+  ]
+ },
+ "isolated_smoke": {
+  "pass": 9,
+  "total": 9,
+  "pkg": "C:\\lc122_iso\\LiveCaption_MiniMVP_v1.2.2",
+  "gates": [
+   {
+    "name": "isolated_path_no_dev_refs",
+    "pass": true
+   },
+   {
+    "name": "pyvenv_relative_home",
+    "pass": true
+   },
+   {
+    "name": "must_files_present",
+    "pass": true
+   },
+   {
+    "name": "no_dev_path_leaks",
+    "pass": true
+   },
+   {
+    "name": "no_pyc_no_backup",
+    "pass": true
+   },
+   {
+    "name": "no_cuda_runtime",
+    "pass": true
+   },
+   {
+    "name": "no_sensitive_artifacts",
+    "pass": true
+   },
+   {
+    "name": "ext_version_consistent",
+    "pass": true
+   },
+   {
+    "name": "three_runs_all_pass",
+    "pass": true
+   }
+  ]
+ },
+ "three_runs": {
+  "gates_pass": 13,
+  "gates_total": 15,
+  "runs": [
+   {
+    "tag": "run1_app",
+    "rc": 0,
+    "rows": 34,
+    "eos": 34,
+    "dropped": 0,
+    "error": 0,
+    "wall_s": 173.08,
+    "final_stat": null
+   },
+   {
+    "tag": "run2_app",
+    "rc": 0,
+    "rows": 34,
+    "eos": 34,
+    "dropped": 0,
+    "error": 0,
+    "wall_s": 142.4,
+    "final_stat": null
+   },
+   {
+    "tag": "run3_app",
+    "rc": 0,
+    "rows": 34,
+    "eos": 34,
+    "dropped": 0,
+    "error": 0,
+    "wall_s": 142.24,
+    "final_stat": null
+   }
+  ]
+ },
+ "final_stats": {
+  "run1_app": {
+   "final_stat": "提交 34  播完 34  丢弃 0  关闭作废 0  空句 0  失败 0  结尾滞后 15.12s  积压 最大 23.03s",
+   "drain_wait_s": 0.0,
+   "drain_timeout_s": 120.0,
+   "lag_s": 15.12,
+   "backlog_max_s": 23.03
+  },
+  "run2_app": {
+   "final_stat": "提交 34  播完 34  丢弃 0  关闭作废 0  空句 0  失败 0  结尾滞后 10.60s  积压 最大 19.18s",
+   "drain_wait_s": 0.0,
+   "drain_timeout_s": 120.0,
+   "lag_s": 10.6,
+   "backlog_max_s": 19.18
+  },
+  "run3_app": {
+   "final_stat": "提交 34  播完 34  丢弃 0  关闭作废 0  空句 0  失败 0  结尾滞后 10.18s  积压 最大 18.80s",
+   "drain_wait_s": 0.0,
+   "drain_timeout_s": 120.0,
+   "lag_s": 10.18,
+   "backlog_max_s": 18.8
+  }
+ },
+ "ext_run": {
+  "server_ready": true,
+  "n_tasks": 35,
+  "frames_sent": 1200,
+  "n_segment_lines": 35,
+  "asr_stream_lines": [
+   "[bridge 23:58:25] [asr-stream] 流式 ASR 预喂已启动（0.64 s 一块，句末只做收尾；默认两态 STREAMING；VAD 门控 on）"
+  ],
+  "breaker_lines": [],
+  "seed_lines": [],
+  "segment_lines": [
+   "[bridge 23:58:32] 段 seg_13921930_0 | t_start=0.000 t_end=3.500 | ASR='All right. Good morning, every…' | MT='好吧。大家早上好。' | TTS=2.08s | 耗时 asr=1.20 mt=0.36 tts=2.27 | 倍率=1.1 | 下发到=probe",
+   "[bridge 23:58:37] 段 seg_13921930_56000 | t_start=3.500 t_end=7.500 | ASR=\"Good morning. Let's get starte…\" | MT='早上好。我们开始吧。嗯。欢迎来到我们的问答环节。' | TTS=4.80s | 耗时 asr=0.22 mt=0.47 tts=4.30 | 倍率=1.1 | 下发到=probe",
+   "[bridge 23:58:40] 段 seg_13921930_120000 | t_start=7.500 t_end=11.500 | ASR='Twenty three twenty six QGS ag…' | MT='二十三二十六QGS议程主题。' | TTS=2.96s | 耗时 asr=0.23 mt=1.04 tts=2.54 | 倍率=1.1 | 下发到=probe",
+   "[bridge 23:58:44] 段 seg_13921930_184000 | t_start=11.500 t_end=15.500 | ASR=\"Today we'll talk about three. …\" | MT='今天我们要聊三个。第一，我想分享我们的……' | TTS=3.52s | 耗时 asr=0.55 mt=0.41 tts=2.94 | 倍率=1.1 | 下发到=probe",
+   "[bridge 23:58:48] 段 seg_13921930_248000 | t_start=15.500 t_end=19.500 | ASR='Engineering strategy to realiz…' | MT='工程策略，以实现Alex提到的业务增长。' | TTS=4.56s | 耗时 asr=0.32 mt=0.30 tts=3.74 | 倍率=1.1 | 下发到=probe",
+   "[bridge 23:58:55] 段 seg_13921930_312000_c0 | t_start=19.500 t_end=24.264 | ASR='In his last QGS, I will then t…' | MT='在他的最后一次QGS中，我将接着谈谈引擎优先级。' | TTS=0.00s | 耗时 asr=0.00 mt=0.00 tts=0.00 | 倍率=1.1171 | 下发到=probe"
+  ],
+  "errors": []
+ },
+ "zip": {
+  "zip": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.zip",
+  "bytes": 5312274785,
+  "n_entries": 10927,
+  "src_bytes": 6836035828,
+  "src_files": 10927,
+  "top": "LiveCaption_MiniMVP_v1.2.2",
+  "testzip_bad": null,
+  "compress_ratio_pct": 77.71,
+  "wall_s": 390.1
+ },
+ "listen": {
+  "rows": 34,
+  "dump_wav_count": 68,
+  "dump_mapped": 34,
+  "n_segments": 34,
+  "g048": {
+   "id": 17,
+   "play_wall": 1796919030.4537,
+   "play_wall_rel": 54.051,
+   "wav_t0": 47.01,
+   "wav_t1": 51.09,
+   "first_play_wall": 1796918976.4028,
+   "n_played": 34,
+   "note": "play_wall 中位数对应句（该句实际开始播放的时刻）"
+  },
+  "listen_dir": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen",
+  "verdict": "PASS",
+  "clips": [
+   {
+    "name": "seg1",
+    "rule": "常规（按顺序）",
+    "id": 0,
+    "t0": 0.0,
+    "t1": 0.75,
+    "dur_s": 0.8,
+    "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen\\seg1.wav",
+    "bytes": 38444,
+    "sr": 24000,
+    "ch": 1,
+    "play_wall": null,
+    "play_wall_rel": null,
+    "src_file": "seg_0_0001.wav"
+   },
+   {
+    "name": "seg2",
+    "rule": "常规（按顺序）",
+    "id": 1,
+    "t0": 0.75,
+    "t1": 2.28,
+    "dur_s": 1.68,
+    "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen\\seg2.wav",
+    "bytes": 80684,
+    "sr": 24000,
+    "ch": 1,
+    "play_wall": null,
+    "play_wall_rel": null,
+    "src_file": "seg_1_0003.wav"
+   },
+   {
+    "name": "seg3",
+    "rule": "常规（按顺序）",
+    "id": 2,
+    "t0": 2.28,
+    "t1": 3.24,
+    "dur_s": 1.04,
+    "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen\\seg3.wav",
+    "bytes": 49964,
+    "sr": 24000,
+    "ch": 1,
+    "play_wall": null,
+    "play_wall_rel": null,
+    "src_file": "seg_2_0005.wav"
+   },
+   {
+    "name": "seg4",
+    "rule": "G-048（按那句配音实际开始播放的时刻）",
+    "id": 17,
+    "t0": 47.01,
+    "t1": 51.09,
+    "dur_s": 4.48,
+    "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_listen\\seg4.wav",
+    "bytes": 215084,
+    "sr": 24000,
+    "ch": 1,
+    "play_wall": 1796919030.4537,
+    "play_wall_rel": 54.051,
+    "src_file": "seg_17_0035.wav"
+   }
+  ]
+ },
+ "disk_free_gb": 332.97
+}

@@ -1,0 +1,26 @@
+{
+  "ref_available": true,
+  "ref_chars": 8290,
+  "2025": {
+    "cer": 0.116043,
+    "wer": 962.0,
+    "ref_chars": 8290,
+    "hyp_chars": 7695,
+    "dist": 962,
+    "ref_units": 1,
+    "hyp_units": 1,
+    "hyp_path": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\asr_2025.asr.txt",
+    "hyp_raw_chars": 9804
+  },
+  "2024": {
+    "cer": 0.117008,
+    "wer": 970.0,
+    "ref_chars": 8290,
+    "hyp_chars": 7693,
+    "dist": 970,
+    "ref_units": 1,
+    "hyp_units": 1,
+    "hyp_path": "C:/Users/Trekker-PTL/confucius4-openvino/results/app/app177_regress_v3\\asr_2024.asr.txt",
+    "hyp_raw_chars": 9798
+  }
+}

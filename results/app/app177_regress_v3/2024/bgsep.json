@@ -1,0 +1,63 @@
+{
+  "stage": "bgsep",
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+  "json": {
+    "module": "ext.bridge.bg_separator",
+    "attrs": [
+      "BlockResampler",
+      "Callable",
+      "DemucsCore",
+      "HOP",
+      "List",
+      "NFFT",
+      "OVERLAP",
+      "Optional",
+      "SEG",
+      "SOURCES",
+      "SR_IN",
+      "SR_MODEL",
+      "SR_SPK",
+      "SR_VOC_HI",
+      "STRIDE",
+      "StreamingSeparator",
+      "annotations",
+      "default_model_path",
+      "math",
+      "np",
+      "os",
+      "queue",
+      "selftest_against_torch",
+      "threading",
+      "time"
+    ],
+    "model_path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264\\models\\bgsep\\htdemucs_core.xml",
+    "model_exists": true,
+    "compile_s": 4.59,
+    "device": "GPU.0",
+    "sep_s": 1.47,
+    "sep_shape": [
+      4,
+      2,
+      343980
+    ],
+    "sep_sources": 4,
+    "sep_rms": [
+      0.000375,
+      0.00017,
+      0.135945,
+      0.00013
+    ],
+    "sep_rms_nonzero": 4,
+    "sep_max_abs": 0.278793,
+    "sep_finite": true,
+    "sep_source_names": [
+      "drums",
+      "bass",
+      "other",
+      "vocals"
+    ]
+  },
+  "rc": 0,
+  "stderr": "",
+  "ov_version": "2026.4.1-22982-e213a147257-releases/2026/4"
+}

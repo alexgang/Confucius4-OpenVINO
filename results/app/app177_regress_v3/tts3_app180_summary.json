@@ -1,0 +1,36 @@
+{
+ "stage": "tts3_app180_v2",
+ "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.candidate",
+ "root_cause": "冷编译期间 --max-seconds 到点 ⇒ 句子全在队列未合成 ⇒ jsonl 零行；非产品缺陷。--tts-out 不是根因（v3 第 3 轮未传 --tts-out 仍写出 34 行）。",
+ "warmup": {
+  "rc": 0,
+  "wall_s": 142.89,
+  "rows": 34
+ },
+ "real": {
+  "rc": 0,
+  "wall_s": 138.76,
+  "rows": 34,
+  "jsonl_path": "tts.jsonl",
+  "log_path": "tts.log"
+ },
+ "judge": {
+  "submitted": 34,
+  "played": "NO-PLAYED-FIELD",
+  "nan_inf": 0,
+  "n_resynth_triggered": 0,
+  "n_resynth_failed": 0,
+  "runaway_text": 0,
+  "silence_fallback": 0,
+  "rows_with_play_wall": 34,
+  "rows_with_synth_rtf": 34,
+  "dropped_total": 0,
+  "error_total": 0,
+  "end_reasons": [
+   "eos"
+  ],
+  "verdict": "PASS_ROWS_NO_PLAYED_FIELD(落盘/无播放路径)"
+ },
+ "n_jsonl_keys": 0,
+ "note": "judge.played 字段在 jsonl 里不存在（那是 worker→app 事件流）；「播完」的权威值取产品自己的收尾统计行，见 three_runs/final_stats.json"
+}

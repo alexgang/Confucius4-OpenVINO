@@ -1,0 +1,17 @@
+{
+  "stage": "asr",
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2.baseline_ov20264",
+  "rc": 0,
+  "wall_s": 611.72,
+  "transcript_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\2024\\asr.json.asr.txt",
+  "log_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app177v2_asr_jriend7a\\asr.log",
+  "transcript_chars": 9798,
+  "rtf": 0.411,
+  "rtf_all": [
+    "0.411"
+  ],
+  "dur_hits": [
+    "600.0"
+  ],
+  "ov_version": "2026.4.1-22982-e213a147257-releases/2026/4"
+}
