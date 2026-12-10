@@ -1,0 +1,73 @@
+{
+ "rc": 0,
+ "wall_s": 0.0,
+ "src_wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\test_audio\\clip_10min_0_600.wav",
+ "src_sr": 16000,
+ "src_dur_s": 600.0,
+ "dub_sr": 24000,
+ "dub_dur_s": 298.32,
+ "mix_dur_s": 600.0,
+ "mix_peak_before_guard": 1.014,
+ "mix_gain": 0.966462,
+ "rows_tts": 81,
+ "rows_seg": 46,
+ "placed": 81,
+ "g048": "G-048：以那句配音**实际开始播放的时刻**为中心，前后各 10 s（句 id=40，中心 146.000 s，play_wall=1796935852.806）",
+ "clips": [
+  {
+   "name": "seg1",
+   "rule": "常规（开头，每段 25 s）",
+   "t0": 0.0,
+   "t1": 25.0,
+   "dur_s": 25.0,
+   "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen\\seg1.wav",
+   "bytes": 1200044,
+   "sr": 24000,
+   "ch": 1,
+   "nonzero_ratio": 0.9634,
+   "audible": true
+  },
+  {
+   "name": "seg2",
+   "rule": "常规（中段，每段 25 s）",
+   "t0": 287.5,
+   "t1": 312.5,
+   "dur_s": 25.0,
+   "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen\\seg2.wav",
+   "bytes": 1200044,
+   "sr": 24000,
+   "ch": 1,
+   "nonzero_ratio": 0.9848,
+   "audible": true
+  },
+  {
+   "name": "seg3",
+   "rule": "常规（结尾，每段 25 s）",
+   "t0": 575.0,
+   "t1": 600.0,
+   "dur_s": 25.0,
+   "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen\\seg3.wav",
+   "bytes": 1200044,
+   "sr": 24000,
+   "ch": 1,
+   "nonzero_ratio": 0.97,
+   "audible": true
+  },
+  {
+   "name": "seg4",
+   "rule": "G-048：以那句配音**实际开始播放的时刻**为中心，前后各 10 s（句 id=40，中心 146.000 s，play_wall=1796935852.806）",
+   "t0": 136.0,
+   "t1": 156.0,
+   "dur_s": 20.0,
+   "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen\\seg4.wav",
+   "bytes": 960044,
+   "sr": 24000,
+   "ch": 1,
+   "nonzero_ratio": 0.9918,
+   "audible": true
+  }
+ ],
+ "listen_dir": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen",
+ "log_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\listen_r2b\\listen2_run.log",
+ "verdict": "PASS"
+}

@@ -1,0 +1,135 @@
+{
+  "suite": "APP-181 empty-cache gate v5 post-process (same run, re-parsed)",
+  "source": "empty_cache_gate_v5.json",
+  "arms": {
+    "cold": {
+      "ready_rel_s": 270.5,
+      "ready_line": "[TTS] 就绪：NPU · 音色 A",
+      "cache_blobs": 11,
+      "real_cache_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\localappdata\\Confucius4LiveCaption\\tts_npu_cache",
+      "cache_hit_log": false,
+      "need_compile_log": true
+    },
+    "warm": {
+      "ready_rel_s": 14.8,
+      "ready_line": "[TTS] 就绪：NPU · 音色 A",
+      "cache_blobs": 11,
+      "real_cache_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\localappdata\\Confucius4LiveCaption\\tts_npu_cache",
+      "cache_hit_log": true,
+      "need_compile_log": false
+    }
+  },
+  "results": [
+    {
+      "name": "cold_ready",
+      "pass": true,
+      "detail": {
+        "ready_line": "[TTS] 就绪：NPU · 音色 A",
+        "ready_rel_s": 270.5,
+        "load_s": 268.6
+      }
+    },
+    {
+      "name": "cold_voiced",
+      "pass": true,
+      "detail": {
+        "n_played": 20,
+        "rows": 20,
+        "rc": 0
+      }
+    },
+    {
+      "name": "cold_exit_rc0",
+      "pass": true,
+      "detail": {
+        "rc": 0
+      }
+    },
+    {
+      "name": "warm_ready",
+      "pass": true,
+      "detail": {
+        "ready_line": "[TTS] 就绪：NPU · 音色 A",
+        "ready_rel_s": 14.8,
+        "load_s": 12.8
+      }
+    },
+    {
+      "name": "warm_voiced",
+      "pass": true,
+      "detail": {
+        "n_played": 20,
+        "rows": 20,
+        "rc": 0
+      }
+    },
+    {
+      "name": "warm_exit_rc0",
+      "pass": true,
+      "detail": {
+        "rc": 0
+      }
+    },
+    {
+      "name": "warm_cache_hit",
+      "pass": true,
+      "detail": {
+        "cache_hit_log": true,
+        "need_compile_log": false,
+        "cache_blobs": 11,
+        "real_cache_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\localappdata\\Confucius4LiveCaption\\tts_npu_cache"
+      }
+    },
+    {
+      "name": "warm_not_slower",
+      "pass": true,
+      "detail": {
+        "cold_load_s": 268.6,
+        "warm_load_s": 12.8
+      }
+    }
+  ],
+  "pass": 8,
+  "total": 8,
+  "cold": {
+    "tag": "cold",
+    "warm": false,
+    "rc": 0,
+    "wall_s": 335.1,
+    "ready": true,
+    "ready_rel_s": null,
+    "load_s": 268.6,
+    "cache_hit_log": false,
+    "need_compile_log": true,
+    "cache_blobs": 0,
+    "cache_hit": false,
+    "rows": 20,
+    "n_played": 20,
+    "final_stat": null,
+    "log_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\cold\\run.log",
+    "jsonl_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\cold\\tts.jsonl",
+    "cache_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\tts_npu_cache",
+    "localappdata": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\localappdata"
+  },
+  "warm": {
+    "tag": "warm",
+    "warm": true,
+    "rc": 0,
+    "wall_s": 82.06,
+    "ready": true,
+    "ready_rel_s": null,
+    "load_s": 12.8,
+    "cache_hit_log": true,
+    "need_compile_log": false,
+    "cache_blobs": 0,
+    "cache_hit": true,
+    "rows": 20,
+    "n_played": 20,
+    "final_stat": null,
+    "log_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\warm\\run.log",
+    "jsonl_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\warm\\tts.jsonl",
+    "cache_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\tts_npu_cache",
+    "localappdata": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\localappdata"
+  },
+  "note": "与首跑**同一批日志/产物**重新解析（未重跑、未重编译）；修正两处解析口径：① 就绪时刻取产品自打的那行「语音模型就绪（相对启动 +N s）」；② blob 计数查**产品真实缓存目录**`LOCALAPPDATA\\Confucius4LiveCaption\\tts_npu_cache`（产品 CLI 不传 --tts-cache-dir ⇒ 那个参数是空转的）。"
+}

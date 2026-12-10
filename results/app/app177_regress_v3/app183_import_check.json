@@ -1,0 +1,241 @@
+{
+  "suite": "APP-183 §1 source-package third-party import check",
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2",
+  "pkg_python": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\python.exe",
+  "pkg_python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "n_targets": 22,
+  "targets": [
+    "PIL",
+    "av",
+    "babelvox",
+    "backends_torch",
+    "ext",
+    "faster_qwen3_tts",
+    "fitz",
+    "librosa",
+    "numpy",
+    "openvino",
+    "openvino_genai",
+    "pypdf",
+    "qwen_asr",
+    "safetensors",
+    "scipy",
+    "soundcard",
+    "sounddevice",
+    "soundfile",
+    "torch",
+    "transformers",
+    "tts_ov",
+    "websockets"
+  ],
+  "importers": {
+    "PIL": [
+      "app\\live_caption_app.py"
+    ],
+    "av": [
+      "app\\audio_source.py"
+    ],
+    "babelvox": [
+      "app\\live_caption_app.py",
+      "app\\tts_engine.py",
+      "app\\tts_engine_patch.py",
+      "app\\tts_worker.py"
+    ],
+    "backends_torch": [
+      "app\\backends.py",
+      "app\\npu_embeds_backend.py"
+    ],
+    "ext": [
+      "ext\\bridge\\__main__.py"
+    ],
+    "faster_qwen3_tts": [
+      "app\\tts_cuda_sidecar.py",
+      "ext\\bridge\\tts_cuda_sidecar_ext.py"
+    ],
+    "fitz": [
+      "app\\offline_reader.py"
+    ],
+    "librosa": [
+      "app\\tts_engine.py"
+    ],
+    "numpy": [
+      "app\\asr06b_stateful_backend.py",
+      "app\\asr_spk\\asr052_speaker_tracker_api.py",
+      "app\\asr_spk\\asr052_spk_runtime.py",
+      "app\\asr_spk\\asr_spk_cluster_v2.py",
+      "app\\audio_check.py",
+      "app\\audio_source.py"
+    ],
+    "openvino": [
+      "app\\asr06b_stateful_backend.py",
+      "app\\asr_spk\\asr052_spk_runtime.py",
+      "app\\backends.py",
+      "app\\device_config.py",
+      "app\\npu_delivery_backend.py",
+      "app\\npu_embeds_backend.py"
+    ],
+    "openvino_genai": [
+      "app\\translator.py",
+      "ext\\bridge\\engine_runtime.py"
+    ],
+    "pypdf": [
+      "app\\offline_reader.py"
+    ],
+    "qwen_asr": [
+      "app\\backends.py"
+    ],
+    "safetensors": [
+      "app\\npu_embeds_backend.py"
+    ],
+    "scipy": [
+      "app\\tts_worker.py",
+      "ext\\bridge\\bg_separator.py",
+      "ext\\bridge\\clone_voice.py"
+    ],
+    "soundcard": [
+      "app\\audio_source.py",
+      "app\\tts_worker.py"
+    ],
+    "sounddevice": [
+      "app\\audio_check.py",
+      "app\\audio_source.py",
+      "app\\live_caption_app.py",
+      "app\\tts_worker.py"
+    ],
+    "soundfile": [
+      "app\\audio_source.py",
+      "app\\streaming_asr.py",
+      "app\\tts_worker.py",
+      "ext\\bridge\\bg_separator.py"
+    ],
+    "torch": [
+      "app\\tts_cuda_sidecar.py",
+      "ext\\bridge\\tts_cuda_sidecar_ext.py"
+    ],
+    "transformers": [
+      "app\\asr06b_stateful_backend.py",
+      "app\\backends.py",
+      "app\\npu_delivery_backend.py",
+      "app\\npu_embeds_backend.py",
+      "app\\segment_encoder_backend.py",
+      "app\\translator.py"
+    ],
+    "tts_ov": [
+      "app\\tts_worker.py"
+    ],
+    "websockets": [
+      "ext\\bridge\\bridge.py"
+    ]
+  },
+  "ok": {
+    "PIL": {
+      "ok": true,
+      "version": "12.3.0",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\PIL\\__init__.py"
+    },
+    "av": {
+      "ok": true,
+      "version": "19.0.1",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\av\\__init__.py"
+    },
+    "babelvox": {
+      "ok": true,
+      "version": "1.7.1",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\babelvox\\__init__.py"
+    },
+    "librosa": {
+      "ok": true,
+      "version": "1.0.0",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\librosa\\__init__.py"
+    },
+    "numpy": {
+      "ok": true,
+      "version": "2.4.6",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\numpy\\__init__.py"
+    },
+    "openvino": {
+      "ok": true,
+      "version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\openvino\\__init__.py"
+    },
+    "openvino_genai": {
+      "ok": true,
+      "version": "2026.5.0.0-3636-2de7224b803",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\openvino_genai\\__init__.py"
+    },
+    "safetensors": {
+      "ok": true,
+      "version": "0.8.0",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\safetensors\\__init__.py"
+    },
+    "scipy": {
+      "ok": true,
+      "version": "1.18.1",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\scipy\\__init__.py"
+    },
+    "soundcard": {
+      "ok": true,
+      "version": null,
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\soundcard\\__init__.py"
+    },
+    "sounddevice": {
+      "ok": true,
+      "version": "0.5.6",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\sounddevice.py"
+    },
+    "soundfile": {
+      "ok": true,
+      "version": "0.14.0",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\soundfile.py"
+    },
+    "transformers": {
+      "ok": true,
+      "version": "4.57.6",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\transformers\\__init__.py"
+    },
+    "websockets": {
+      "ok": true,
+      "version": "17.4",
+      "file": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\python\\Lib\\site-packages\\websockets\\__init__.py"
+    }
+  },
+  "missing": {
+    "backends_torch": {
+      "ok": false,
+      "err": "ModuleNotFoundError: No module named 'backends_torch'"
+    },
+    "ext": {
+      "ok": false,
+      "err": "ModuleNotFoundError: No module named 'ext'"
+    },
+    "faster_qwen3_tts": {
+      "ok": false,
+      "err": "ModuleNotFoundError: No module named 'faster_qwen3_tts'"
+    },
+    "fitz": {
+      "ok": false,
+      "err": "ModuleNotFoundError: No module named 'fitz'"
+    },
+    "pypdf": {
+      "ok": false,
+      "err": "ModuleNotFoundError: No module named 'pypdf'"
+    },
+    "qwen_asr": {
+      "ok": false,
+      "err": "ModuleNotFoundError: No module named 'qwen_asr'"
+    },
+    "torch": {
+      "ok": false,
+      "err": "ModuleNotFoundError: No module named 'torch'"
+    },
+    "tts_ov": {
+      "ok": false,
+      "err": "ModuleNotFoundError: No module named 'tts_ov'"
+    }
+  },
+  "pass": false,
+  "total": 22,
+  "note": "只报告不自动安装（安装由调用方按本报告执行）",
+  "rc": 0,
+  "stderr_tail": "None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.\n"
+}

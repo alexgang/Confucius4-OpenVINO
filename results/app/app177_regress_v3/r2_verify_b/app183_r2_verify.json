@@ -1,0 +1,105 @@
+{
+ "zip": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2.zip",
+ "iso": "C:\\lc122_r2_iso_b",
+ "gates": [
+  {
+   "name": "isolated_path_no_dev_refs",
+   "pass": true,
+   "detail": "C:\\lc122_r2_iso_b\\LiveCaption_MiniMVP_v1.2.2"
+  },
+  {
+   "name": "pyvenv_relative_home",
+   "pass": true,
+   "detail": "N/A：包内是嵌入式完整 python 目录（非 venv）⇒ 本就没有 pyvenv.cfg"
+  },
+  {
+   "name": "must_files_present",
+   "pass": true,
+   "detail": "{'missing': [], 'checked': 14}"
+  },
+  {
+   "name": "no_dev_path_leaks",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no_pyc_no_backup",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no_cuda_artifacts",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "websockets_present",
+   "pass": true,
+   "detail": "{'found': [], 'module': 'C:\\\\lc122_r2_iso_b\\\\LiveCaption_MiniMVP_v1.2.2\\\\python\\\\Lib\\\\site-packages\\\\websockets\\\\__init__.py'}"
+  },
+  {
+   "name": "websockets_importable",
+   "pass": true,
+   "detail": "WEBSOCKETS_OK 17.4"
+  },
+  {
+   "name": "ext_server_ready",
+   "pass": true,
+   "detail": "{'server_ready': True, 'rc': 0}"
+  },
+  {
+   "name": "ext_ws_handshake",
+   "pass": true,
+   "detail": "{'extension_id': 'kekgmfkijphpfndbbpakjaokamkeooib', 'rx_messages': 37}"
+  },
+  {
+   "name": "ext_tts_segments",
+   "pass": true,
+   "detail": "{'n_tasks': 35}"
+  },
+  {
+   "name": "app_rc0",
+   "pass": true,
+   "detail": "{'rc': 0}"
+  },
+  {
+   "name": "app_rows_positive",
+   "pass": true,
+   "detail": "{'rows': 34}"
+  },
+  {
+   "name": "app_no_drop_no_err",
+   "pass": true,
+   "detail": "{'dropped': 0, 'error': 0}"
+  }
+ ],
+ "extract": {
+  "n_entries": 10992,
+  "tops": [
+   "LiveCaption_MiniMVP_v1.2.2"
+  ],
+  "wall_s": 47.1
+ },
+ "pkg": "C:\\lc122_r2_iso_b\\LiveCaption_MiniMVP_v1.2.2",
+ "ext": {
+  "rc": 0,
+  "wall_s": 249.6,
+  "server_ready": true,
+  "n_tasks": 35,
+  "rx_messages": 37,
+  "frames_sent": 1200,
+  "summary": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\r2_verify_b\\ext_run\\ext_run_summary.json"
+ },
+ "app": {
+  "rc": 0,
+  "wall_s": 146.72,
+  "rows": 34,
+  "eos": 34,
+  "dropped": 0,
+  "error": 0,
+  "final_stat": null,
+  "log_path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app177_regress_v3\\r2_verify_b\\app_run\\tts.log"
+ },
+ "gates_pass": 14,
+ "gates_total": 14
+}

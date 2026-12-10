@@ -76,16 +76,20 @@ iso_path_ok = ('Trekker-PLT' not in pkg and 'confucius4-openvino' not in pkg)
 gate('isolated_path_no_dev_refs', iso_path_ok, pkg)
 
 # pyvenv 相对路径
-pv = os.path.join(pkg, 'python', 'pyvenv.cfg')
-pv_rel = False
+# 🔴🔴 APP-182 §一（reviewer 裁定）：「`pyvenv_relative_home`：MiniMVP 自带的是完整
+#    python 目录，不是 venv，包里本来就没有 pyvenv.cfg ⇒ 判 N/A，不算失败。
+#    门禁脚本改成『有 pyvenv.cfg 才检查』。」
+#    ⇒ 旧实现 pv_rel 初值 False ⇒ 无 pyvenv.cfg 时**恒 FAIL**（假 FAIL）。
 if os.path.isfile(pv):
     txt = open(pv, encoding='utf-8', errors='replace').read()
     home = re.search(r'^home\s*=\s*(.+)$', txt, re.M)
-    if home:
-        h = home.group(1).strip()
-        pv_rel = not os.path.isabs(h) or not h.lower().startswith('c:')
-gate('pyvenv_relative_home', pv_rel,
-     (open(pv, encoding='utf-8', errors='replace').read()[:200] if os.path.isfile(pv) else 'no pyvenv.cfg'))
+    hv = home.group(1).strip() if home else ''
+    gate('pyvenv_relative_home', (not hv) or not os.path.isabs(hv),
+         {'home': hv})
+else:
+    gate('pyvenv_relative_home', True,
+         'N/A：包内是嵌入式完整 python 目录（非 venv）⇒ 本就没有 pyvenv.cfg '
+         '⇒ 天然不含绝对路径')
 
 # 关键文件存在
 must = ['app/live_caption_app.py', 'app/tts_worker.py', 'app/app165_finalize.py',
@@ -118,11 +122,23 @@ for dp, dn, fn in os.walk(pkg):
             bad.append(os.path.relpath(os.path.join(dp, f), pkg))
 gate('no_pyc_no_backup', not bad, bad[:8])
 
-# 无 CUDA
+# 无 CUDA **运行时/边车**（真实口径）
+# 🔴🔴 APP-182 §一（reviewer 裁定）：「`no_cuda_artifacts`：命中的是
+#    `ext/bridge/tts_cuda_sidecar_ext.py`（源码，没有 cuda_env 跑不起来）、
+#    numba 的 cuda 子包（纯 python）、transformers 的通用文件。
+#    包里 0 个 CUDA 运行库、0 个 torch ⇒ 判通过。
+#    门禁改成只查 CUDA 运行库和 cuda_env 目录。」
+#    ⇒ 旧实现按「文件名含 cuda」⇒ 误命中第三方库源码 ⇒ 假 FAIL。
 cuda = []
+for rel in ('app/tts_cuda.py', 'app/tts_cuda_sidecar.py', 'cuda_env',
+            'tools/cuda_env', 'app/cuda_env'):
+    if os.path.exists(os.path.join(pkg, rel.replace('/', os.sep))):
+        cuda.append(rel)
 for dp, dn, fn in os.walk(pkg):
     for f in fn:
-        if 'cuda' in f.lower():
+        fl = f.lower()
+        if (fl.startswith('nv') and fl.endswith('.dll')) or \
+           fl.startswith(('cudnn', 'cublas', 'cudart')):
             cuda.append(os.path.relpath(os.path.join(dp, f), pkg))
 gate('no_cuda_artifacts', not cuda, cuda[:8])
 

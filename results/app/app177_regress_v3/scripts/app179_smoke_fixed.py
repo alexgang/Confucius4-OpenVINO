@@ -51,10 +51,12 @@ gate('isolated_path_no_dev_refs',
      ('Trekker-PLT' not in pkg and 'confucius4-openvino' not in pkg), pkg)
 
 # ② pyvenv：嵌入式包无 pyvenv.cfg；有则 home 必须相对
+# 🔴🔴 APP-182 §一（reviewer 裁定）：「有 pyvenv.cfg 才检查」⇒ 无则判 N/A。
 pv = os.path.join(pkg, 'python', 'pyvenv.cfg')
 if not os.path.isfile(pv):
     gate('pyvenv_relative_home', True,
-         '嵌入式 python（无 pyvenv.cfg）⇒ 天然不含绝对路径')
+         'N/A：包内是嵌入式完整 python 目录（非 venv）⇒ 本就没有 pyvenv.cfg '
+         '⇒ 天然不含绝对路径')
 else:
     txt = open(pv, encoding='utf-8', errors='replace').read()
     home = re.search(r'^home\s*=\s*(.+)$', txt, re.M)

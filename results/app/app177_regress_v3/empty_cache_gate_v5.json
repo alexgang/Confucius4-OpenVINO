@@ -1,0 +1,91 @@
+{
+  "suite": "APP-181 empty-cache gate v5 (product CLI, cold+warm)",
+  "pkg": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2",
+  "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\test_audio\\clip_10min_0_600.wav",
+  "cold": {
+    "tag": "cold",
+    "warm": false,
+    "rc": 0,
+    "wall_s": 335.1,
+    "ready": true,
+    "ready_rel_s": null,
+    "load_s": 268.6,
+    "cache_hit_log": false,
+    "need_compile_log": true,
+    "cache_blobs": 0,
+    "cache_hit": false,
+    "rows": 20,
+    "n_played": 20,
+    "final_stat": null,
+    "log_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\cold\\run.log",
+    "jsonl_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\cold\\tts.jsonl",
+    "cache_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\tts_npu_cache",
+    "localappdata": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\localappdata"
+  },
+  "warm": {
+    "tag": "warm",
+    "warm": true,
+    "rc": 0,
+    "wall_s": 82.06,
+    "ready": true,
+    "ready_rel_s": null,
+    "load_s": 12.8,
+    "cache_hit_log": true,
+    "need_compile_log": false,
+    "cache_blobs": 0,
+    "cache_hit": true,
+    "rows": 20,
+    "n_played": 20,
+    "final_stat": null,
+    "log_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\warm\\run.log",
+    "jsonl_path": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\warm\\tts.jsonl",
+    "cache_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\tts_npu_cache",
+    "localappdata": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587\\localappdata"
+  },
+  "results": [
+    {
+      "name": "cold_ready",
+      "pass": true,
+      "detail": "{'ready_rel_s': None, 'load_s': 268.6}"
+    },
+    {
+      "name": "cold_voiced",
+      "pass": true,
+      "detail": "{'n_played': 20, 'rows': 20, 'rc': 0}"
+    },
+    {
+      "name": "cold_exit_rc0",
+      "pass": true,
+      "detail": "{'rc': 0}"
+    },
+    {
+      "name": "warm_ready",
+      "pass": true,
+      "detail": "{'ready_rel_s': None, 'load_s': 12.8}"
+    },
+    {
+      "name": "warm_voiced",
+      "pass": true,
+      "detail": "{'n_played': 20, 'rows': 20, 'rc': 0}"
+    },
+    {
+      "name": "warm_exit_rc0",
+      "pass": true,
+      "detail": "{'rc': 0}"
+    },
+    {
+      "name": "warm_cache_hit",
+      "pass": true,
+      "detail": "{'cache_hit_log': True, 'need_compile_log': False, 'cache_blobs': 0}"
+    },
+    {
+      "name": "warm_not_slower",
+      "pass": true,
+      "detail": "{'cold_load_s': 268.6, 'warm_load_s': 12.8}"
+    }
+  ],
+  "pass": 8,
+  "total": 8,
+  "base_dir": "C:\\Users\\TREKKE~1\\AppData\\Local\\Temp\\app181_gate5_m03us587",
+  "fix_note": "v2 真因（实测，非产品缺陷）：门禁直接跑裸 tts_worker.py ⇒ ① 冷臂 rc=None（脚本没取 returncode）⇒ cold_exit_rc0 假 FAIL；② 暖臂 930.5 s 卡在 Player(device=None) 开音频流（warm tail 只 3 行，连「播放流已启动」都没打出来）⇒ 不是 TTS 编译慢、也不是产品热启动慢，是判据本身（裸 worker + 共享默认音频设备）不成立。本 v5 按 reviewer 要求改走**产品 CLI**，冷/热两臂共用同一缓存目录 + 同一 LOCALAPPDATA，并写出三件套：就绪时刻 / 加载耗时 / 是否命中 tts_npu_cache。"
+}

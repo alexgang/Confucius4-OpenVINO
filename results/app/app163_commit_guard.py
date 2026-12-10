@@ -240,6 +240,27 @@ RESULTS_PATH_WHITELIST = {
     'results/app/app177_regress_v3/tts3_app180_summary.json',
     'results/app/app177_regress_v3/zip_info.json',
     'results/app/status_payload.json',
+
+    # ── APP-181/183/184（2026-12-11）：本轮门禁 v5 / r2 出包与隔离实跑 / 试听 / 回收站取证的**结论类**文件 ──
+    'results/app/app177_regress_v3/app183_import_check.json',
+    'results/app/app177_regress_v3/app183_recycle_inventory.txt',
+    'results/app/app177_regress_v3/app183_zip_r2.json',
+    'results/app/app177_regress_v3/app327_body.md',
+    'results/app/app177_regress_v3/empty_cache_gate_v5.json',
+    'results/app/app177_regress_v3/empty_cache_gate_v5_final.json',
+    'results/app/app177_regress_v3/listen_r2b/listen2_result.json',
+    'results/app/app177_regress_v3/r2_verify_b/app183_r2_verify.json',
+    'results/app/app177_regress_v3/r2_verify_b/ext_run/ext_run_summary.json',
+    'results/app/app177_regress_v3/scripts/app181_gate_v5.py',
+    'results/app/app177_regress_v3/scripts/app181_gate_v5_postprocess.py',
+    'results/app/app177_regress_v3/scripts/app183_ext_run_r2.py',
+    'results/app/app177_regress_v3/scripts/app183_import_check.py',
+    'results/app/app177_regress_v3/scripts/app183_listen_mixed.py',
+    'results/app/app177_regress_v3/scripts/app183_make_zip_r2.py',
+    'results/app/app177_regress_v3/scripts/app183_r2_verify.py',
+    'results/app/app177_regress_v3/scripts/app183_recycle_inventory.py',
+    'results/app/app177_regress_v3/scripts/app327_archive_326.py',
+    'results/app/app177_regress_v3/scripts/app327_write_status.py',
 }
 #: 白名单条目的**大小上限**（字节）⇒ 「结论类小文件」由代码强制
 _WHITELIST_MAX_BYTES = 64 * 1024
@@ -421,6 +442,46 @@ RESULTS_PATH_WHITELIST_REASONS = {
         'APP-179 §3：zip 路径/字节数/条目数（不做 SHA）',
     'results/app/status_payload.json':
         'APP-176/177/178/179/180：STATUS §326 的全部数字来源（脱敏汇总）',
+
+    # ── APP-181/183/184（2026-12-11）──
+    'results/app/app177_regress_v3/app183_import_check.json':
+        'APP-183 §一：打包前 import 全量检查（22 目标 / 14 OK / 8 个定性）',
+    'results/app/app177_regress_v3/app183_recycle_inventory.txt':
+        'APP-182 §二 / APP-184 §2：回收站清单（只读取证，155 条 / 逐日分布 / 逐条点���）',
+    'results/app/app177_regress_v3/app183_zip_r2.json':
+        'APP-183 §一：r2 zip 的路径 / 字节数 / 条目数（不做 SHA）',
+    'results/app/app177_regress_v3/app327_body.md':
+        'APP-183/184：§327 的正文块（已整块逐字归档到 companion 的那份原文）',
+    'results/app/app177_regress_v3/empty_cache_gate_v5.json':
+        'APP-181：空缓存出包门禁 v5 的原始结论（冷/热两臂就绪时刻与出声句数）',
+    'results/app/app177_regress_v3/empty_cache_gate_v5_final.json':
+        'APP-181：门禁 v5 的最终结论（同一批日志重新解析，含 tts_npu_cache 命中证据）',
+    'results/app/app177_regress_v3/listen_r2b/listen2_result.json':
+        'APP-183 §二：4 段试听切片结论（时间点 / 时长 / 字节数 / 非零占比）',
+    'results/app/app177_regress_v3/r2_verify_b/app183_r2_verify.json':
+        'APP-183 §一：r2 隔离实跑结论（门禁 14/14：EXT 就绪 / WS 握手 / 35 段；App 34 行）',
+    'results/app/app177_regress_v3/r2_verify_b/ext_run/ext_run_summary.json':
+        'APP-183 §一：r2 的 EXT 实跑结论（段数 / 流式 / 熔断 / 标签计数）',
+    'results/app/app177_regress_v3/scripts/app181_gate_v5.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app181_gate_v5_postprocess.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app183_ext_run_r2.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app183_import_check.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app183_listen_mixed.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app183_make_zip_r2.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app183_r2_verify.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app183_recycle_inventory.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app327_archive_326.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+    'results/app/app177_regress_v3/scripts/app327_write_status.py':
+        'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
 }
 #: 白名单里**允许的工具脚本扩展名**（§3 e：只给必要的工具脚本开白名单）
 _TOOL_SCRIPT_EXTS = ('.py', '.sh', '.ps1')
