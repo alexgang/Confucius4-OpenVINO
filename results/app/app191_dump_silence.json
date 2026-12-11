@@ -1,0 +1,34 @@
+{
+ "dump_dir": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_run600\\run600\\dump",
+ "n_wav_files": 330,
+ "n_read_ok": 330,
+ "n_read_error": 0,
+ "total_audio_s": 1289.24,
+ "block_ms": 46.44,
+ "synthesiser_internal_silence": {
+  "total_zero_s": 389.523,
+  "n_runs_ge_one_block": 2040,
+  "s_in_runs_ge_one_block": 339.621,
+  "n_runs_ge_50ms": 1924,
+  "s_in_runs_ge_50ms": 334.018,
+  "n_bounded_by_speech": 3310,
+  "s_bounded_by_speech": 245.842,
+  "histogram": {
+   "lt_50ms": 2057,
+   "50_200ms": 1347,
+   "200_500ms": 507,
+   "500ms_1s": 69,
+   "ge_1s": 1
+  }
+ },
+ "counter": {
+  "underflow_in_sentence_events": 13957,
+  "underflow_in_sentence_ms": 595365.0,
+  "underflow_pre_sentence_events": 286793,
+  "underflow_pre_sentence_ms": 12168753.0
+ },
+ "capture_floor": {
+  "path": "results/app/_app191_capture_floor.json",
+  "fact": "环回录音在**连续音**控制实验下 99.74 % 是数字静音 ⇒ 采集侧本身会停供 ⇒ 该录音**不能**用来判定产品是否欠载"
+ }
+}

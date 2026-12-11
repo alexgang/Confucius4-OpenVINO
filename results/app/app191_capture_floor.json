@@ -1,0 +1,30 @@
+{
+ "control": "continuous 440 Hz tone, loopback recording",
+ "duration_s": 120.06,
+ "tone_len_s": 120.0,
+ "discontinuity_warnings": 0,
+ "peak": 0.522684,
+ "rms": 0.023261,
+ "n_zero_runs_ge_50ms": 4,
+ "total_silence_ms_ge_50ms": 119752.3,
+ "silence_ratio": 0.9974,
+ "note": "连续音里**每一段**数字静音都必然是采集侧失真（产品此时根本没在播）⇒ 这就是本机的采集失真地板",
+ "runs": [
+  {
+   "start_s": 0.0,
+   "dur_ms": 853.5
+  },
+  {
+   "start_s": 0.896,
+   "dur_ms": 51.7
+  },
+  {
+   "start_s": 1.17,
+   "dur_ms": 70.3
+  },
+  {
+   "start_s": 1.287,
+   "dur_ms": 118776.8
+  }
+ ]
+}

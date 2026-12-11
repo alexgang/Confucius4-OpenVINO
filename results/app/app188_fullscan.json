@@ -1,0 +1,444 @@
+{
+ "scanned_site_packages_dirs": 135,
+ "candidates_to_upgrade": {
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp5\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp7_RETIRED_BAD_20261202\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp7_RETIRED_BAD_20261202\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp7_RETIRED_BAD_20261202\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp8\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp8\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp8\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.1\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.1\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.1\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\shared\\app065_shadow\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\shared\\app065_shadow\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\shared\\app065_shadow\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\shared\\app067_shadow\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\shared\\app067_shadow\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\shared\\app067_shadow\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\shared\\app163_isolated\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp8\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\shared\\app163_isolated\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp8\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\shared\\app163_isolated\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp8\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\shared\\_rc3_superseded_build2_20261105_1101\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\shared\\_rc3_superseded_build2_20261105_1101\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\shared\\_rc3_superseded_build2_20261105_1101\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\shared\\_rc3_superseded_build_20261105_1058\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\shared\\_rc3_superseded_build_20261105_1058\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\shared\\_rc3_superseded_build_20261105_1058\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\_app_shadow\\after\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\_app_shadow\\after\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\_app_shadow\\after\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\_app_shadow\\after2\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\_app_shadow\\after2\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\_app_shadow\\after2\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\_app_shadow\\after2_pre\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\_app_shadow\\after2_pre\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\_app_shadow\\after2_pre\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\_app_shadow\\after_fix_tmp\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\_app_shadow\\after_fix_tmp\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\_app_shadow\\after_fix_tmp\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\_app_shadow\\after_split\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\_app_shadow\\after_split\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\_app_shadow\\after_split\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\_app_shadow\\after_split.old_20261110_161933\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\_app_shadow\\after_split.old_20261110_161933\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\_app_shadow\\after_split.old_20261110_161933\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\_app_shadow\\before\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\_app_shadow\\before\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\_app_shadow\\before\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\_RETIRED_sp6_bad_20261130\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\_RETIRED_sp6_bad_20261130\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\_RETIRED_sp6_bad_20261130\\Confucius4_LiveCaption_SpecialMVP_v1.0-sp6\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\_reviewer_tmp\\clone_pkg\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\_reviewer_tmp\\clone_pkg\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\_reviewer_tmp\\clone_pkg\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  }
+ },
+ "frozen_do_not_touch": {
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.0-rc11\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.0-rc11\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.0-rc11\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1.1\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1.1\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.1.1\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.2\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.2\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_MiniMVP_v1.2\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.4\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.4\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.4\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.5\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.6_RETIRED_20261204\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.6_RETIRED_20261204\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.6_RETIRED_20261204\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7_delivery\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7_delivery\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7_delivery\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\pkg_verify_v14\\Confucius4_LiveCaption_v1.4\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\pkg_verify_v14\\Confucius4_LiveCaption_v1.4\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\pkg_verify_v14\\Confucius4_LiveCaption_v1.4\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  },
+  "C:\\Users\\Trekker-PTL\\v15_clean_check\\Confucius4_LiveCaption_v1.5\\python": {
+   "site_packages": "C:\\Users\\Trekker-PTL\\v15_clean_check\\Confucius4_LiveCaption_v1.5\\python\\Lib\\site-packages",
+   "env": "C:\\Users\\Trekker-PTL\\v15_clean_check\\Confucius4_LiveCaption_v1.5\\python",
+   "ov4_dists": [
+    "openvino-2026.4.1.dist-info",
+    "openvino_genai-2026.4.1.0.dist-info",
+    "openvino_tokenizers-2026.4.1.0.dist-info"
+   ],
+   "ov4_versions": [
+    "2026.4.1",
+    "2026.4.1.0"
+   ],
+   "python": null,
+   "python_ok": false
+  }
+ },
+ "n_candidates": 18,
+ "n_frozen": 11
+}

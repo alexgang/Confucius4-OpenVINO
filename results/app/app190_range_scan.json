@@ -1,0 +1,171 @@
+{
+ "range": "1fa84159..origin/main",
+ "n_commits": "31",
+ "commits": [
+  "e0c15d7f App APP-185: record section 329 (reviewer rulings accepted, back to APP-159 standby)",
+  "c206936b App APP-181/182/183/184 收尾：§328 落库（git 补提交 + §327 companion 自洽更正 + 两项待裁定上抛）",
+  "a02d4710 App APP-181/182/183/184: r2 出包 + 隔离实跑 14/14 + 试听重切 + 历史 zip 按证据更正",
+  "66cf1a52 App APP-176/177/178/179/180: MiniMVP v1.2.2 出包（OV 2026.5 + EXT v0.4.32 rc2）",
+  "60b16d94 App APP-176: 接单出包纠偏并登记阻塞点(§325)",
+  "9bf4fd7e App APP-175: add the append-only workspace daily-log helper",
+  "6e39bd86 App APP-175: add the append-only automation-memory helper",
+  "9c8e0959 App APP-175: send the STATUS mail and verify the sent body byte-for-byte",
+  "a90894f5 App APP-175: close the G-128 pre-push hole, fix the source template, and record section 305",
+  "3b815071 App APP-174: archive the STATUS email body, subject and delivery evidence",
+  "aef54ce5 App APP-174: ship EXT v0.4.30 banner hotfix to both packages, bump three version strings",
+  "ec718863 App APP-173: record section 301 (sections 1-3 done, section 4 blocked) and archive sections 298 and 300 verbatim",
+  "8c257f93 App APP-173 sections 1 and 2: drop standby-round artefacts, slim the whitelist, and close the pre-push pass-through hole",
+  "514dcff7 App sec297: add the automation-memory append helper (append-only, verified)",
+  "58c03c12 App sec297: standby round (no new corrections, last_ack=APP-172) + EXT banner MT2/MT3 finding",
+  "dda4f63a App APP-172 wrap-up: send the missing STATUS email, fix the README_en Hy-MT2 leftover, and append STATUS section 296",
+  "3b85947b App APP-172: remove standby-round artefacts, desensitise residual fragments, fix the git hooks, and complete the delivery copy",
+  "85635d2d App: append the standby-round entry to the workspace daily log",
+  "2e65f524 App: harden the automation-memory append script and rebuild the two lost rounds",
+  "d00dde09 App standby round: send the APP-170/171 STATUS email and verify it byte-for-byte",
+  "8d675072 App APP-171: refresh the acceptance scan after the status and archive commits (still zero hits)",
+  "185ed65d App APP-170/171: STATUS sections 292 and 293, delivery-copy cleanup, archive two old sections",
+  "7f50f7b1 App APP-171: acceptance scan and out-of-package CLI smoke evidence",
+  "0aeec0c1 App APP-171: clear meeting text and temp files from main in one normal commit",
+  "e9b63fe4 App APP-170 s3: warm-start no longer falsely claims first-run model compile (cache-aware hints in worker/CLI/GUI/bridge)",
+  "fa767c92 App APP-170 s2: path gate results/** -> default block + whitelist; content gate gains Chinese reference translations",
+  "06b47eb4 App APP-170 s1: remove the 15 standby-round status scripts",
+  "dada0633 App sec291: daily-log append helper (append-only, avoids bash backtick substitution)",
+  "39ba2421 App sec291: standby round (no new corrections, last_ack=APP-169) + archive sec289-290 companion",
+  "3fcb3e76 App sec289: fix duplicated date in sec289 title line",
+  "0fd8371c App sec289: daily-log append helper (append-only, avoids bash backtick substitution)"
+ ],
+ "n_paths_touched": 319,
+ "matching_paths": {
+  ".gitignore": {
+   "bytes": 27966,
+   "counts": {
+    "hkdf": 0,
+    "oauth": 0,
+    "secret": 1
+   },
+   "verdict": "PROSE_OR_TOOL",
+   "has_mcp_oauth": false,
+   "n_hits": 1
+  },
+  "live_caption/_app175_sec3b_cred_classify.py": {
+   "bytes": 5261,
+   "counts": {
+    "hkdf": 0,
+    "oauth": 0,
+    "secret": 6
+   },
+   "verdict": "PROSE_OR_TOOL",
+   "has_mcp_oauth": false,
+   "n_hits": 6
+  },
+  "live_caption/_app175_sec3c_cred_nature.py": {
+   "bytes": 4976,
+   "counts": {
+    "hkdf": 0,
+    "oauth": 0,
+    "secret": 1
+   },
+   "verdict": "PROSE_OR_TOOL",
+   "has_mcp_oauth": false,
+   "n_hits": 1
+  },
+  "live_caption/_app175_sec3d_cred_final.py": {
+   "bytes": 7142,
+   "counts": {
+    "hkdf": 0,
+    "oauth": 0,
+    "secret": 4
+   },
+   "verdict": "PROSE_OR_TOOL",
+   "has_mcp_oauth": false,
+   "n_hits": 4
+  },
+  "live_caption/_app175_verify_sent.py": {
+   "bytes": 8022,
+   "counts": {
+    "hkdf": 2,
+    "oauth": 2,
+    "secret": 0
+   },
+   "verdict": "DECRYPT_CODE",
+   "has_mcp_oauth": true,
+   "n_hits": 4
+  },
+  "status/app/STATUS_APP_sec292_294_detail_20261206.md": {
+   "bytes": 12050,
+   "counts": {
+    "hkdf": 1,
+    "oauth": 0,
+    "secret": 0
+   },
+   "verdict": "HKDF_ONLY",
+   "has_mcp_oauth": false,
+   "n_hits": 1
+  },
+  "status/app/STATUS_APP_sec305_detail_20261207.md": {
+   "bytes": 13630,
+   "counts": {
+    "hkdf": 0,
+    "oauth": 0,
+    "secret": 1
+   },
+   "verdict": "PROSE_OR_TOOL",
+   "has_mcp_oauth": false,
+   "n_hits": 1
+  },
+  "status/archive/STATUS_APP_upto_20261030.md": {
+   "bytes": 1418797,
+   "counts": {
+    "hkdf": 0,
+    "oauth": 0,
+    "secret": 1
+   },
+   "verdict": "PROSE_OR_TOOL",
+   "has_mcp_oauth": false,
+   "n_hits": 1
+  }
+ },
+ "decrypt_like": {
+  "live_caption/_app175_verify_sent.py": {
+   "bytes": 8022,
+   "counts": {
+    "hkdf": 2,
+    "oauth": 2,
+    "secret": 0
+   },
+   "verdict": "DECRYPT_CODE",
+   "has_mcp_oauth": true,
+   "n_hits": 4
+  },
+  "status/app/STATUS_APP_sec292_294_detail_20261206.md": {
+   "bytes": 12050,
+   "counts": {
+    "hkdf": 1,
+    "oauth": 0,
+    "secret": 0
+   },
+   "verdict": "HKDF_ONLY",
+   "has_mcp_oauth": false,
+   "n_hits": 1
+  }
+ },
+ "n_decrypt_like_files": 2,
+ "decrypt_totals": {
+  "hkdf": 3,
+  "oauth": 2,
+  "secret": 0
+ },
+ "index_staged_deletions": [
+  "live_caption/_app175_verify_sent.py",
+  "results/app/_app232_fetch_sent.py",
+  "results/app/_app250_dbg_aad.py",
+  "results/app/_app250_dbg_kdf.py",
+  "results/app/_app250_direct_send.py",
+  "results/app/_app251_direct_send.py",
+  "results/app/_app253_fetch_sent_body.py",
+  "results/app/_app253_send_email.py",
+  "results/app/_app253_verify_sent.py",
+  "results/app/_app255_verify_sent_254.py"
+ ],
+ "index_modified": []
+}

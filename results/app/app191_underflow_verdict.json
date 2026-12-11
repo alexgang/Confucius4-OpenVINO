@@ -1,0 +1,52 @@
+{
+ "q1_what_is_the_counter": {
+  "answer": "「每次回调 ring 里不够一个 block」",
+  "evidence": "tts_worker.py: _cb() 取 CHUNK_SAMPLES=1024 @ SR=22050 （一块 = 46.44 ms）；ring 里的样本不够这一块时，回调**补精确零**并登记一条 _uf_events；underflow_split() 再按首块位置切成 pre / in 两段。",
+  "primary_source": "live_caption/tts_worker.py:1030-1089, 1116-1133"
+ },
+ "q2_does_it_mean_real_silence": {
+  "answer": "是 —— 计数与补的静音是同一件事（补的就是精确零）",
+  "evidence": "tts_worker.py:1057-1060 `concatenate(data, zeros(miss))`"
+ },
+ "q3_is_it_what_the_customer_hears_as_stuttering": {
+  "answer": "**不是**。计数器远小于客户实际听到的静音：同一场 165 句，合成器**自身**输出的「两侧都有语音」静音就有 **245.8 s**（3310 处），而真实播放轮的句内欠载只有 **11.5 s**。",
+  "measured": {
+   "synthesiser_own_silence_s": 245.842,
+   "synthesiser_own_silence_holes": 3310,
+   "real_playback_underflow_in_sentence_s": 11.5,
+   "ratio": 21.34
+  },
+  "consequence": "⇒ 客户的「断断续续」主要来自 **TTS 模型自身的词间静音**，不是来自 underflow；把 underflow 次数当作卡顿指标会**误判**。"
+ },
+ "q4_measurement_pitfall_found": {
+  "finding": "`--tts-out` 模式下 worker **不实时播放**（tts_worker.py:2556-2559「落盘模式下不实时播放」⇒ 在写 player 之前就 `continue`）⇒ 播放回调持续挨饿 ⇒ 计数器暴涨。",
+  "measured": {
+   "offline_run_tts_out": {
+    "events": 13957,
+    "ms": 595365.0
+   },
+   "real_playback_run": {
+    "events": 300,
+    "ms": 11519.0
+   },
+   "ratio": 51.7
+  },
+  "consequence": "⇒ **APP-191 §1 要求的「underflow 次数」必须取自真实播放轮**（本次的环回轮：300 次 / 11519.0 s），**不能**取自 `--tts-out` 轮（13957 次 / 595365.0 s）。"
+ },
+ "capture_instrument_validity": {
+  "loopback_capture_control": {
+   "silence_ratio_during_continuous_tone": 0.9974,
+   "discontinuity_warnings": 0,
+   "fact": "在**连续音**控制实验下，环回录音仍有 99.74 % 是数字静音 ⇒ 采集侧（soundcard 的 MediaFoundation 后端）本身会停供 ⇒ 该录音**不能**作为「产品是否欠载」的证据。"
+  },
+  "consequence": "⇒ 试听片段的**内容**判据（APP-187 的配音占比 30 %）在环回录音上**不可靠**（seg1 实测 0.2517 < 0.30，但该数字被采集失真污染）；⇒ 试听交付**受阻于采集能力**，不是产品缺陷。"
+ },
+ "final_verdict": {
+  "counter_nature": "ring 空块计数（会补精确零 ⇒ 是真实静音，但不是「卡顿」指标）",
+  "customer_experience": "客户听到的静音**主要**来自 TTS 模型自身的词间静音；underflow 只占其中一小部分。",
+  "no_real_stutter_proved": false,
+  "no_real_stutter_disproved": true,
+  "why": "真实播放轮里**没有**出现可判为「卡顿」的大段句内欠载（句内欠载总计仅 11.5 s / 165 句）；而产品 dump 里 245.8 s 的「两侧有声」静音**是模型自身输出**。",
+  "r2_delivery_hold": "**r2 暂不交客户**（APP-186 §2 的停止条件：试听只认环回录音，而环回录音在本机不可信）"
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "v27": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7",
+ "n_files_scanned": 29,
+ "n_tagged_2026_4": 0,
+ "n_tagged_2026_5": 22,
+ "n_unknown": 7,
+ "files": [
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\cuda_env\\Lib\\site-packages\\numba\\np\\ufunc\\tbbpool.cp312-win_amd64.pyd",
+   "bytes": 46592,
+   "mtime": 1792930996,
+   "version_tokens": null,
+   "tag": "unknown"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\numba\\np\\ufunc\\tbbpool.cp312-win_amd64.pyd",
+   "bytes": 46592,
+   "mtime": 1792728423,
+   "version_tokens": null,
+   "tag": "unknown"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\_pyopenvino.cp312-win_amd64.pyd",
+   "bytes": 4056840,
+   "mtime": 1796975401,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino.dll",
+   "bytes": 16975632,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_auto_batch_plugin.dll",
+   "bytes": 208656,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_auto_plugin.dll",
+   "bytes": 817424,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_c.dll",
+   "bytes": 234256,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_gguf_frontend.dll",
+   "bytes": 2728712,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_hetero_plugin.dll",
+   "bytes": 576776,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_cpu_plugin.dll",
+   "bytes": 46911248,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_gpu_plugin.dll",
+   "bytes": 33764624,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_npu_compiler.dll",
+   "bytes": 100582672,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_npu_compiler_loader.dll",
+   "bytes": 576784,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_npu_plugin.dll",
+   "bytes": 8748296,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_npu_vm_runtime.dll",
+   "bytes": 561936,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_ir_frontend.dll",
+   "bytes": 508680,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_jax_frontend.dll",
+   "bytes": 469768,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_onnx_frontend.dll",
+   "bytes": 5503240,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_paddle_frontend.dll",
+   "bytes": 1714448,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_pytorch_frontend.dll",
+   "bytes": 2937104,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_tensorflow_frontend.dll",
+   "bytes": 4127496,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_tensorflow_lite_frontend.dll",
+   "bytes": 1266448,
+   "mtime": 1796975402,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\tbb12.dll",
+   "bytes": 337168,
+   "mtime": 1796975402,
+   "version_tokens": null,
+   "tag": "unknown"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\tbbbind_2_5.dll",
+   "bytes": 209160,
+   "mtime": 1796975402,
+   "version_tokens": null,
+   "tag": "unknown"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\tbbmalloc.dll",
+   "bytes": 119056,
+   "mtime": 1796975402,
+   "version_tokens": null,
+   "tag": "unknown"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\tbbmalloc_proxy.dll",
+   "bytes": 41736,
+   "mtime": 1796975402,
+   "version_tokens": null,
+   "tag": "unknown"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino_genai\\openvino_genai.dll",
+   "bytes": 8768264,
+   "mtime": 1796975405,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino_genai\\py_openvino_genai.cp312-win_amd64.pyd",
+   "bytes": 2729224,
+   "mtime": 1796975405,
+   "version_tokens": null,
+   "tag": "unknown"
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino_tokenizers\\lib\\openvino_tokenizers.dll",
+   "bytes": 3474696,
+   "mtime": 1796975407,
+   "version_tokens": [
+    "2026.5.0"
+   ],
+   "tag": "2026.5"
+  }
+ ],
+ "residual_2026_4": [],
+ "gate_dll_residual_zero": true,
+ "runtime_check": {
+  "openvino_file": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\__init__.py",
+  "openvino_ver": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+  "genai_ver": "2026.5.0.0-3636-2de7224b803",
+  "tok_ver": "2026.5.0.0-754-988c2f45876",
+  "devices": [
+   "CPU",
+   "GPU.0",
+   "GPU.1",
+   "NPU"
+  ],
+  "libs_dir": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs"
+ }
+}

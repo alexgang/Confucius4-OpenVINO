@@ -1,0 +1,168 @@
+{
+  "decrypt_code": {
+    "live_caption/_app175_verify_sent.py": {
+      "bytes": 8022,
+      "counts": {
+        "hkdf": 2,
+        "oauth": 2
+      },
+      "has_decrypt": true,
+      "has_mcp_oauth": true,
+      "verdict": "DECRYPT_CODE"
+    },
+    "results/app/_app232_fetch_sent.py": {
+      "bytes": 5822,
+      "counts": {
+        "hkdf": 4,
+        "oauth": 4
+      },
+      "has_decrypt": true,
+      "has_mcp_oauth": true,
+      "verdict": "DECRYPT_CODE"
+    },
+    "results/app/_app250_dbg_aad.py": {
+      "bytes": 1775,
+      "counts": {
+        "hkdf": 2,
+        "oauth": 2
+      },
+      "has_decrypt": true,
+      "has_mcp_oauth": true,
+      "verdict": "DECRYPT_CODE"
+    },
+    "results/app/_app250_direct_send.py": {
+      "bytes": 5734,
+      "counts": {
+        "hkdf": 4,
+        "oauth": 3
+      },
+      "has_decrypt": true,
+      "has_mcp_oauth": true,
+      "verdict": "DECRYPT_CODE"
+    },
+    "results/app/_app251_direct_send.py": {
+      "bytes": 5734,
+      "counts": {
+        "hkdf": 4,
+        "oauth": 3
+      },
+      "has_decrypt": true,
+      "has_mcp_oauth": true,
+      "verdict": "DECRYPT_CODE"
+    },
+    "results/app/_app253_fetch_sent_body.py": {
+      "bytes": 4911,
+      "counts": {
+        "hkdf": 2,
+        "oauth": 2
+      },
+      "has_decrypt": true,
+      "has_mcp_oauth": true,
+      "verdict": "DECRYPT_CODE"
+    },
+    "results/app/_app253_send_email.py": {
+      "bytes": 6182,
+      "counts": {
+        "hkdf": 2,
+        "oauth": 2
+      },
+      "has_decrypt": true,
+      "has_mcp_oauth": true,
+      "verdict": "DECRYPT_CODE"
+    },
+    "results/app/_app253_verify_sent.py": {
+      "bytes": 8146,
+      "counts": {
+        "hkdf": 2,
+        "oauth": 2
+      },
+      "has_decrypt": true,
+      "has_mcp_oauth": true,
+      "verdict": "DECRYPT_CODE"
+    },
+    "results/app/_app255_verify_sent_254.py": {
+      "bytes": 10289,
+      "counts": {
+        "hkdf": 2,
+        "oauth": 2
+      },
+      "has_decrypt": true,
+      "has_mcp_oauth": true,
+      "verdict": "DECRYPT_CODE"
+    }
+  },
+  "decrypt_code_files": 9,
+  "decrypt_totals": {
+    "hkdf": 24,
+    "oauth": 22
+  },
+  "other_matching": {
+    "live_caption/_app227_MEMORY_new.md": {
+      "bytes": 17492,
+      "counts": {
+        "hkdf": 1
+      },
+      "has_aes": false,
+      "has_decrypt": false,
+      "has_kdf": true,
+      "has_mcp_oauth": false,
+      "verdict": "PROSE_OR_TOOL"
+    },
+    "results/app/_app232_compress_memory.py": {
+      "bytes": 17391,
+      "counts": {
+        "hkdf": 2
+      },
+      "has_aes": false,
+      "has_decrypt": false,
+      "has_kdf": true,
+      "has_mcp_oauth": false,
+      "verdict": "PROSE_OR_TOOL"
+    },
+    "results/app/_app236_compact_memory.py": {
+      "bytes": 18583,
+      "counts": {
+        "hkdf": 1
+      },
+      "has_aes": false,
+      "has_decrypt": false,
+      "has_kdf": true,
+      "has_mcp_oauth": false,
+      "verdict": "PROSE_OR_TOOL"
+    },
+    "results/app/_app250_dbg_kdf.py": {
+      "bytes": 1644,
+      "counts": {
+        "hkdf": 3,
+        "oauth": 1
+      },
+      "has_aes": false,
+      "has_decrypt": false,
+      "has_kdf": true,
+      "has_mcp_oauth": false,
+      "verdict": "PROSE_OR_TOOL"
+    },
+    "status/app/STATUS_APP_sec250_detail_20261128.md": {
+      "bytes": 21748,
+      "counts": {
+        "hkdf": 2
+      },
+      "has_aes": false,
+      "has_decrypt": false,
+      "has_kdf": true,
+      "has_mcp_oauth": false,
+      "verdict": "PROSE_OR_TOOL"
+    },
+    "status/app/STATUS_APP_sec292_294_detail_20261206.md": {
+      "bytes": 12050,
+      "counts": {
+        "hkdf": 1
+      },
+      "has_aes": false,
+      "has_decrypt": false,
+      "has_kdf": true,
+      "has_mcp_oauth": false,
+      "verdict": "PROSE_OR_TOOL"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+ "zip": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2.zip",
+ "iso": "C:\\lc191_iso_20261211_1510",
+ "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\test_audio\\clip_10min_0_600.wav",
+ "requested_seconds": 600.0,
+ "gates": [
+  {
+   "name": "full_600s_covered",
+   "pass": true,
+   "detail": "seg.jsonl 覆盖到 600.0 s（要求 >= 590 s）"
+  },
+  {
+   "name": "app_rc_0",
+   "pass": true,
+   "detail": "rc=0 wall=657.29"
+  },
+  {
+   "name": "sentences_present",
+   "pass": true,
+   "detail": "n_sentences=165"
+  },
+  {
+   "name": "no_dropped",
+   "pass": true,
+   "detail": "n_dropped=0"
+  },
+  {
+   "name": "no_error",
+   "pass": true,
+   "detail": "n_error=0"
+  },
+  {
+   "name": "underflow_measured",
+   "pass": true,
+   "detail": "field=underflow_in_sentence_ms n=165 total=595365.0 ms"
+  },
+  {
+   "name": "latency_measured",
+   "pass": true,
+   "detail": "field=t_done - t_dequeue p50=3.3247 p90=6.733"
+  }
+ ],
+ "extract": {
+  "n_entries": 10992,
+  "tops": [
+   "LiveCaption_MiniMVP_v1.2.2"
+  ],
+  "wall_s": 40.8
+ },
+ "pkg": "C:\\lc191_iso_20261211_1510\\LiveCaption_MiniMVP_v1.2.2",
+ "pkg_openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5 2026.5.0.0-3636-2de7224b803 2026.5.0.0-754-988c2f45876",
+ "app_run": {
+  "rc": 0,
+  "wall_s": 657.29,
+  "cmd": [
+   "C:\\lc191_iso_20261211_1510\\LiveCaption_MiniMVP_v1.2.2\\python\\python.exe",
+   "live_caption_app.py",
+   "--cli",
+   "--file",
+   "C:\\Users\\Trekker-PTL\\confucius4-openvino\\test_audio\\clip_10min_0_600.wav",
+   "--engine",
+   "gpu_int8",
+   "--translate",
+   "zh",
+   "--mt-engine",
+   "gpu_int8cw",
+   "--tts",
+   "on",
+   "--tts-device",
+   "NPU",
+   "--asr-device",
+   "GPU.0",
+   "--mt-device",
+   "GPU.0",
+   "--tts-ready-timeout",
+   "3600",
+   "--tts-drain-cap",
+   "900",
+   "--max-seconds",
+   "600.0",
+   "--tts-out",
+   "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_run600\\run600\\tts_mix",
+   "--tts-jsonl",
+   "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_run600\\run600\\tts.jsonl",
+   "--spk-seg-jsonl",
+   "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_run600\\run600\\seg.jsonl",
+   "--tts-dump-dir",
+   "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_run600\\run600\\dump",
+   "--out",
+   "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_run600\\run600\\cli.txt"
+  ],
+  "log": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_run600\\run600\\run.log"
+ },
+ "n_rows": 165,
+ "n_segs": 93,
+ "n_sentences": 165,
+ "underflow": {
+  "field": "underflow_in_sentence_ms",
+  "count_field": "underflow_in_sentence",
+  "n_sentences_with_underflow": 165,
+  "total_ms": 595365.0,
+  "n_events_total": 13957,
+  "note": "underflow_in_sentence = 回调 ring 里不够一个 block 的次数；underflow_in_sentence_ms = 累计毫秒"
+ },
+ "latency": {
+  "field": "t_done - t_dequeue",
+  "n": 165,
+  "p50_s": 3.3247,
+  "p90_s": 6.733,
+  "min_s": 0.4421,
+  "max_s": 8.656
+ },
+ "synth_rtf": {
+  "n": 165,
+  "p50": 0.8688,
+  "p90": 0.9404
+ },
+ "play_lag_s": {
+  "n": 165,
+  "p50": 19.554,
+  "p90": 29.799
+ },
+ "covered_seconds": 600.0,
+ "n_dropped": 0,
+ "n_error": 0,
+ "gates_pass": 7,
+ "gates_total": 7,
+ "verdict": "PASS"
+}

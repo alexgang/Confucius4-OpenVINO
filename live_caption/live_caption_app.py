@@ -5074,6 +5074,8 @@ class App:
                 #   ⇒ **GUI 路径的加速行为无法被离线复核**（只有 CLI 能）。
                 #   ⇒ 这里**只在显式给了路径时**才传 ⇒ 默认行为逐字不变。
                 jsonl_path=getattr(self.args, 'tts_jsonl', None),
+                # 🔴🔴🔳 APP-191 §2：编译缓存目录（GUI 路径同样要透传）
+                cache_dir=getattr(self.args, 'tts_cache_dir', None),
                 on_log=lambda m: self._ui_log(f'tts: {m}'))
             self.var_tts_note.set(f'启动中… 设备 {dev} · 精度 {prec}')
             self.var_status.set('语音输出已开启（正在加载 TTS 模型）')
@@ -7961,6 +7963,8 @@ def run_cli(args):
                     out_wav=args.tts_out,
                     dump_dir=args.tts_dump_dir,
                     jsonl_path=args.tts_jsonl,
+                    # 🔴🔴🔳 APP-191 §2：编译缓存目录（此前这一跳缺失）
+                    cache_dir=args.tts_cache_dir,
                     # 🔴🔴🔴 APP-027 V3：CLI 也要把「克隆」告诉 worker
                     clone=_want_clone,
                     on_log=lambda m: print(f'  [TTS] {m}', flush=True))
@@ -8039,6 +8043,8 @@ def run_cli(args):
                                  out_wav=args.tts_out,
                                  dump_dir=args.tts_dump_dir,
                                  jsonl_path=args.tts_jsonl,
+                                 # 🔴🔴🔳 APP-191 §2：编译缓存目录（此前这一跳缺失）
+                                 cache_dir=args.tts_cache_dir,
                                  # 🔴🔴🔴 APP-027 V3：CLI 也要把「克隆」告诉 worker
                                  #   ⇒ 否则 worker 的 `clone_mode` 恒为 False。
                                  clone=_want_clone,
@@ -9599,6 +9605,14 @@ def main():
                          '（该模式不播放 ⇒ 欠载/积压字段无意义）；'
                          '要测真实播放的欠载/积压/语音滞后，'
                          '必须用这个开关（可与 `--tts-out` 互斥使用）')
+    # 🔴🔴🔳 APP-191 §2：NPU 编译缓存目录（**修好这条链路**）
+    #   此前 `--tts-cache-dir` **只存在于 tts_worker.py 的 argparse 里**，
+    #   App 的 CLI **根本没有这个参数** ⇒ 命令行给了也**全程无效**。
+    #   ⇒ 这里补上，并一路透传到 service → worker。
+    ap.add_argument('--tts-cache-dir', default=None,
+                    help='🔴 APP-191 §2：TTS/NPU 编译缓存目录'
+                         '（不给 = 用默认 %%LOCALAPPDATA%%'
+                         '\\Confucius4LiveCaption\\tts_npu_cache）')
     ap.add_argument('--spk-seg-jsonl', default=None,
                     help='🔴 APP-067 ②：逐段「说话人 + 音频区间」JSONL 落盘路径。'
                          '每行 = {seg, t0, t1, spk, spk_conf, spk_source}，'

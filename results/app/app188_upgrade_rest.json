@@ -1,0 +1,235 @@
+[
+ {
+  "env": "C:\\Users\\Trekker-PTL\\qwen3tts_eval\\.venv-qwen3tts",
+  "label": "qwen3tts_eval/.venv-qwen3tts",
+  "wheel_tag": "cp313",
+  "started": "2026-12-11 14:42:52",
+  "before_freeze": [
+   "openvino==2026.4.1",
+   "openvino-telemetry==2025.2.0",
+   "openvino-tokenizers @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl#sha256=020adbc841f65cb52b396a84a2dc62a816fd06a4c928ef2e1ecc3e3c91c6d19c"
+  ],
+  "before_error": null,
+  "installs": [
+   {
+    "pkg": "openvino",
+    "wheel": "openvino-2026.5.0-23836-cp313-cp313-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   },
+   {
+    "pkg": "openvino-genai",
+    "wheel": "openvino_genai-2026.5.0.0-2866-cp313-cp313-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   },
+   {
+    "pkg": "openvino-tokenizers",
+    "wheel": "openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   }
+  ],
+  "after_freeze": [
+   "openvino @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino-2026.5.0-23836-cp313-cp313-win_amd64.whl#sha256=c1880df70f8ed3cd03b7daf5f6e5c7c7b4cc88f087fc6c0578111c43d35bdaa1",
+   "openvino-genai @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_genai-2026.5.0.0-2866-cp313-cp313-win_amd64.whl#sha256=7ea488eea9dcdd3135189d3f8e2ac0953f2b4d53947fc361aa6ff11f354c9565",
+   "openvino-telemetry==2025.2.0",
+   "openvino-tokenizers @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl#sha256=020adbc841f65cb52b396a84a2dc62a816fd06a4c928ef2e1ecc3e3c91c6d19c"
+  ],
+  "after_error": null,
+  "check": {
+   "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+   "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+   "openvino_tokenizers": "2026.5.0.0-754-988c2f45876",
+   "devices": [
+    "CPU",
+    "GPU.0",
+    "GPU.1",
+    "NPU"
+   ],
+   "ok": true
+  },
+  "result": "UPGRADED",
+  "finished": "2026-12-11 14:43:03"
+ },
+ {
+  "env": "C:\\Users\\Trekker-PTL\\qwen3tts_eval\\.venv-cuda",
+  "label": "qwen3tts_eval/.venv-cuda",
+  "wheel_tag": "cp313",
+  "started": "2026-12-11 14:43:03",
+  "before_freeze": [
+   "openvino==2026.4.1",
+   "openvino-telemetry==2025.2.0",
+   "openvino-tokenizers @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl#sha256=020adbc841f65cb52b396a84a2dc62a816fd06a4c928ef2e1ecc3e3c91c6d19c"
+  ],
+  "before_error": null,
+  "installs": [
+   {
+    "pkg": "openvino",
+    "wheel": "openvino-2026.5.0-23836-cp313-cp313-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   },
+   {
+    "pkg": "openvino-genai",
+    "wheel": "openvino_genai-2026.5.0.0-2866-cp313-cp313-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   },
+   {
+    "pkg": "openvino-tokenizers",
+    "wheel": "openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   }
+  ],
+  "after_freeze": [
+   "openvino @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino-2026.5.0-23836-cp313-cp313-win_amd64.whl#sha256=c1880df70f8ed3cd03b7daf5f6e5c7c7b4cc88f087fc6c0578111c43d35bdaa1",
+   "openvino-genai @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_genai-2026.5.0.0-2866-cp313-cp313-win_amd64.whl#sha256=7ea488eea9dcdd3135189d3f8e2ac0953f2b4d53947fc361aa6ff11f354c9565",
+   "openvino-telemetry==2025.2.0",
+   "openvino-tokenizers @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl#sha256=020adbc841f65cb52b396a84a2dc62a816fd06a4c928ef2e1ecc3e3c91c6d19c"
+  ],
+  "after_error": null,
+  "check": {
+   "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+   "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+   "openvino_tokenizers": "2026.5.0.0-754-988c2f45876",
+   "devices": [
+    "CPU",
+    "GPU.0",
+    "GPU.1",
+    "NPU"
+   ],
+   "ok": true
+  },
+  "result": "UPGRADED",
+  "finished": "2026-12-11 14:43:12"
+ },
+ {
+  "env": "C:\\Users\\Trekker-PTL\\.openvino\\venv\\rt-translator",
+  "label": ".openvino/venv/rt-translator",
+  "wheel_tag": "cp311",
+  "started": "2026-12-11 14:43:12",
+  "base_repair": {
+   "ok": true,
+   "note": "home repointed: C:\\Program Files\\Tencent\\Marvis\\MarvisAgent\\1.60.3000.716\\runtime\\python311 -> C:\\Users\\Trekker-PTL\\AppData\\Roaming\\uv\\python\\cpython-3.11.17-windows-x86_64-none (backup pyvenv.cfg.bak_app188)"
+  },
+  "before_freeze": [
+   "openvino==2026.4.1",
+   "openvino-genai==2026.4.1.0",
+   "openvino-telemetry==2025.2.0",
+   "openvino-tokenizers==2026.4.1.0"
+  ],
+  "before_error": null,
+  "installs": [
+   {
+    "pkg": "openvino",
+    "wheel": "openvino-2026.5.0-23836-cp311-cp311-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   },
+   {
+    "pkg": "openvino-genai",
+    "wheel": "openvino_genai-2026.5.0.0-2866-cp311-cp311-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   },
+   {
+    "pkg": "openvino-tokenizers",
+    "wheel": "openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   }
+  ],
+  "after_freeze": [
+   "openvino @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino-2026.5.0-23836-cp311-cp311-win_amd64.whl#sha256=cd08d30cc1838dbec03bd5c541a6d5edbf4f6b7ca1b5334b507d101de7ef2049",
+   "openvino-genai @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_genai-2026.5.0.0-2866-cp311-cp311-win_amd64.whl#sha256=4d3fc3e5a2f1a5054716c351bd8e2d4c5eb7abd82dd3ec4f5c9042cc8f4701e4",
+   "openvino-telemetry==2025.2.0",
+   "openvino-tokenizers @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl#sha256=020adbc841f65cb52b396a84a2dc62a816fd06a4c928ef2e1ecc3e3c91c6d19c"
+  ],
+  "after_error": null,
+  "check": {
+   "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+   "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+   "openvino_tokenizers": "2026.5.0.0-754-988c2f45876",
+   "devices": [
+    "CPU",
+    "GPU.0",
+    "GPU.1",
+    "NPU"
+   ],
+   "ok": true
+  },
+  "result": "UPGRADED",
+  "finished": "2026-12-11 14:43:27"
+ },
+ {
+  "env": "C:\\Users\\Trekker-PTL\\.openvino\\qwen3-asr\\export-venv",
+  "label": ".openvino/qwen3-asr/export-venv",
+  "wheel_tag": "cp311",
+  "started": "2026-12-11 14:43:27",
+  "base_repair": {
+   "ok": true,
+   "note": "home repointed: C:\\Program Files\\Tencent\\Marvis\\MarvisAgent\\1.60.3000.716\\runtime\\python311 -> C:\\Users\\Trekker-PTL\\AppData\\Roaming\\uv\\python\\cpython-3.11.17-windows-x86_64-none (backup pyvenv.cfg.bak_app188)"
+  },
+  "before_freeze": [
+   "openvino==2026.4.1",
+   "openvino-telemetry==2025.2.0",
+   "openvino-tokenizers==2026.4.1.0"
+  ],
+  "before_error": null,
+  "installs": [
+   {
+    "pkg": "openvino",
+    "wheel": "openvino-2026.5.0-23836-cp311-cp311-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   },
+   {
+    "pkg": "openvino-genai",
+    "wheel": "openvino_genai-2026.5.0.0-2866-cp311-cp311-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   },
+   {
+    "pkg": "openvino-tokenizers",
+    "wheel": "openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl",
+    "rc": 0,
+    "ok": true,
+    "stderr_tail": ""
+   }
+  ],
+  "after_freeze": [
+   "openvino @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino-2026.5.0-23836-cp311-cp311-win_amd64.whl#sha256=cd08d30cc1838dbec03bd5c541a6d5edbf4f6b7ca1b5334b507d101de7ef2049",
+   "openvino-genai @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_genai-2026.5.0.0-2866-cp311-cp311-win_amd64.whl#sha256=4d3fc3e5a2f1a5054716c351bd8e2d4c5eb7abd82dd3ec4f5c9042cc8f4701e4",
+   "openvino-telemetry==2025.2.0",
+   "openvino-tokenizers @ file:///C:/Users/Trekker-PTL/ov2650_wheels/openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl#sha256=020adbc841f65cb52b396a84a2dc62a816fd06a4c928ef2e1ecc3e3c91c6d19c"
+  ],
+  "after_error": null,
+  "check": {
+   "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+   "openvino_genai": "2026.5.0.0-3636-2de7224b803",
+   "openvino_tokenizers": "2026.5.0.0-754-988c2f45876",
+   "devices": [
+    "CPU",
+    "GPU.0",
+    "GPU.1",
+    "NPU"
+   ],
+   "ok": true
+  },
+  "result": "UPGRADED",
+  "finished": "2026-12-11 14:43:40"
+ }
+]

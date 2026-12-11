@@ -1,0 +1,219 @@
+{
+ "v27": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7",
+ "backup": {
+  "dir": "C:\\Users\\Trekker-PTL\\_backup_v27_ov2641_20261211",
+  "n_items": 8,
+  "items": [
+   "openvino",
+   "openvino-2026.4.1.dist-info",
+   "openvino_genai",
+   "openvino_genai-2026.4.1.0.dist-info",
+   "openvino_telemetry",
+   "openvino_telemetry-2025.2.0.dist-info",
+   "openvino_tokenizers",
+   "openvino_tokenizers-2026.4.1.0.dist-info"
+  ],
+  "n_files": 1179,
+  "bytes": 271014256,
+  "copied": [
+   {
+    "name": "openvino",
+    "n_files": 1071,
+    "bytes": 256146219
+   },
+   {
+    "name": "openvino-2026.4.1.dist-info",
+    "n_files": 11,
+    "bytes": 330675
+   },
+   {
+    "name": "openvino_genai",
+    "n_files": 6,
+    "bytes": 10140352
+   },
+   {
+    "name": "openvino_genai-2026.4.1.0.dist-info",
+    "n_files": 9,
+    "bytes": 61403
+   },
+   {
+    "name": "openvino_telemetry",
+    "n_files": 31,
+    "bytes": 124841
+   },
+   {
+    "name": "openvino_telemetry-2025.2.0.dist-info",
+    "n_files": 7,
+    "bytes": 17395
+   },
+   {
+    "name": "openvino_tokenizers",
+    "n_files": 35,
+    "bytes": 4091996
+   },
+   {
+    "name": "openvino_tokenizers-2026.4.1.0.dist-info",
+    "n_files": 9,
+    "bytes": 101375
+   }
+  ]
+ },
+ "steps": [
+  {
+   "name": "no_v27_process_running",
+   "ok": true,
+   "detail": "0 个 v2.7/App/EXT 进程"
+  },
+  {
+   "name": "backup_copied",
+   "ok": true,
+   "detail": "8 项 / 1179 文件 / 271014256 B ⇒ C:\\Users\\Trekker-PTL\\_backup_v27_ov2641_20261211"
+  },
+  {
+   "name": "install_openvino",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "name": "install_openvino-genai",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "name": "install_openvino-tokenizers",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "name": "versions_after",
+   "ok": true,
+   "detail": "2026.5.0-23836-f36b4c17f38-releases/2026/5 2026.5.0.0-3636-2de7224b803 2026.5.0.0-754-988c2f45876\n['CPU', 'GPU.0', 'GPU.1', 'NPU']"
+  },
+  {
+   "name": "openvino_dll_listed",
+   "ok": true,
+   "detail": "v2.7 内 openvino DLL/文件 23 个"
+  }
+ ],
+ "running_v27_processes": [],
+ "before_versions": "2026.4.1-22982-e213a147257-releases/2026/4 2026.4.1.0-3408-ab01d1771e4",
+ "after_versions": "2026.5.0-23836-f36b4c17f38-releases/2026/5 2026.5.0.0-3636-2de7224b803 2026.5.0.0-754-988c2f45876\n['CPU', 'GPU.0', 'GPU.1', 'NPU']",
+ "installs": [
+  {
+   "pkg": "openvino",
+   "wheel": "openvino-2026.5.0-23836-cp312-cp312-win_amd64.whl",
+   "rc": 0,
+   "ok": true,
+   "stderr_tail": "  WARNING: The scripts benchmark_app.exe and ovc.exe are installed in 'C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Scripts' which is not on PATH.\n  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.\n"
+  },
+  {
+   "pkg": "openvino-genai",
+   "wheel": "openvino_genai-2026.5.0.0-2866-cp312-cp312-win_amd64.whl",
+   "rc": 0,
+   "ok": true,
+   "stderr_tail": "  WARNING: The script genai-cli.exe is installed in 'C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Scripts' which is not on PATH.\n  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.\n"
+  },
+  {
+   "pkg": "openvino-tokenizers",
+   "wheel": "openvino_tokenizers-2026.5.0.0-py3-none-win_amd64.whl",
+   "rc": 0,
+   "ok": true,
+   "stderr_tail": "  WARNING: The scripts convert_tokenizer.exe and openvino_tokenizers.exe are installed in 'C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Scripts' which is not on PATH.\n  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.\n"
+  }
+ ],
+ "n_openvino_dlls_in_v27": 23,
+ "openvino_dlls": [
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\_pyopenvino.cp312-win_amd64.pyd",
+   "bytes": 4056840
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino.dll",
+   "bytes": 16975632
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_auto_batch_plugin.dll",
+   "bytes": 208656
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_auto_plugin.dll",
+   "bytes": 817424
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_c.dll",
+   "bytes": 234256
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_gguf_frontend.dll",
+   "bytes": 2728712
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_hetero_plugin.dll",
+   "bytes": 576776
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_cpu_plugin.dll",
+   "bytes": 46911248
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_gpu_plugin.dll",
+   "bytes": 33764624
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_npu_compiler.dll",
+   "bytes": 100582672
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_npu_compiler_loader.dll",
+   "bytes": 576784
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_npu_plugin.dll",
+   "bytes": 8748296
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_intel_npu_vm_runtime.dll",
+   "bytes": 561936
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_ir_frontend.dll",
+   "bytes": 508680
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_jax_frontend.dll",
+   "bytes": 469768
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_onnx_frontend.dll",
+   "bytes": 5503240
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_paddle_frontend.dll",
+   "bytes": 1714448
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_pytorch_frontend.dll",
+   "bytes": 2937104
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_tensorflow_frontend.dll",
+   "bytes": 4127496
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino\\libs\\openvino_tensorflow_lite_frontend.dll",
+   "bytes": 1266448
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino_genai\\openvino_genai.dll",
+   "bytes": 8768264
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino_genai\\py_openvino_genai.cp312-win_amd64.pyd",
+   "bytes": 2729224
+  },
+  {
+   "path": "C:\\Users\\Trekker-PTL\\Confucius4_LiveCaption_v2.7\\python\\Lib\\site-packages\\openvino_tokenizers\\lib\\openvino_tokenizers.dll",
+   "bytes": 3474696
+  }
+ ]
+}

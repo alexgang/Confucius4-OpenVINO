@@ -1,0 +1,176 @@
+{
+ "generated_at": "2026-12-11 15:06:45",
+ "read_only": true,
+ "section_a_sec326_deletion_targets": [
+  {
+   "label": "OV 编译缓存 (AppData)",
+   "path": "C:\\Users\\Trekker-PTL\\AppData\\Local\\Confucius4LiveCaption",
+   "kind": "dir",
+   "exists_now": true,
+   "n_files_now": 2653,
+   "bytes_now": 27282130086
+  },
+  {
+   "label": "仓库 ov_cache",
+   "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\ov_cache",
+   "kind": "dir",
+   "exists_now": false,
+   "n_files_now": 0,
+   "bytes_now": 0
+  },
+  {
+   "label": "pip 缓存",
+   "path": "C:\\Users\\Trekker-PTL\\AppData\\Local\\pip\\Cache",
+   "kind": "dir",
+   "exists_now": true,
+   "n_files_now": 51,
+   "bytes_now": 127254899
+  },
+  {
+   "label": "uv 缓存",
+   "path": "C:\\Users\\Trekker-PTL\\AppData\\Local\\uv\\cache",
+   "kind": "dir",
+   "exists_now": true,
+   "n_files_now": 0,
+   "bytes_now": 0
+  },
+  {
+   "label": "Temp app167_iso_20261202",
+   "path": "C:\\Users\\Trekker-PTL\\AppData\\Local\\Temp\\app167_iso_20261202",
+   "kind": "dir",
+   "exists_now": false,
+   "n_files_now": 0,
+   "bytes_now": 0
+  },
+  {
+   "label": "Temp app170_probe",
+   "path": "C:\\Users\\Trekker-PTL\\AppData\\Local\\Temp\\app170_probe",
+   "kind": "dir",
+   "exists_now": false,
+   "n_files_now": 0,
+   "bytes_now": 0
+  },
+  {
+   "label": "Temp app270_coldhome*",
+   "path": "C:\\Users\\Trekker-PTL\\AppData\\Local\\Temp",
+   "kind": "dir_glob:app270_coldhome",
+   "glob_hits": [],
+   "n_hits": 0,
+   "bytes_total": 0,
+   "files_total": 0,
+   "still_present": 0
+  },
+  {
+   "label": "Temp app171_smoke_home*",
+   "path": "C:\\Users\\Trekker-PTL\\AppData\\Local\\Temp",
+   "kind": "dir_glob:app171_smoke_home",
+   "glob_hits": [],
+   "n_hits": 0,
+   "bytes_total": 0,
+   "files_total": 0,
+   "still_present": 0
+  }
+ ],
+ "section_b_directory_audit": [
+  {
+   "label": "shared",
+   "path": "C:\\Users\\Trekker-PTL\\shared",
+   "exists": true,
+   "n_files": 110908,
+   "total_bytes": 217046040538,
+   "total_gib": 202.14,
+   "key_markers": {
+    "minimvp": true
+   },
+   "n_key_markers_present": 1,
+   "n_key_markers_total": 1,
+   "verdict": "COMPLETE",
+   "n_top_level_entries": 141
+  },
+  {
+   "label": "asr_baseline(as named)",
+   "path": "C:\\Users\\Trekker-PTL\\asr_baseline",
+   "exists": false,
+   "verdict": "MISSING"
+  },
+  {
+   "label": "asr_baseline(candidate qwen3asr_06b)",
+   "path": "C:\\Users\\Trekker-PTL\\qwen3asr_06b",
+   "exists": true,
+   "n_files": 62888,
+   "total_bytes": 51224606592,
+   "total_gib": 47.707,
+   "key_markers": {
+    "models": true,
+    "eval": true,
+    "tests": true,
+    "delivery": true
+   },
+   "n_key_markers_present": 4,
+   "n_key_markers_total": 4,
+   "verdict": "COMPLETE",
+   "n_top_level_entries": 20
+  },
+  {
+   "label": "hy_bench",
+   "path": "C:\\Users\\Trekker-PTL\\hy_bench",
+   "exists": true,
+   "n_files": 14165,
+   "total_bytes": 90253988854,
+   "total_gib": 84.056,
+   "key_markers": {},
+   "n_key_markers_present": 0,
+   "n_key_markers_total": 0,
+   "verdict": "COMPLETE",
+   "n_top_level_entries": 884
+  },
+  {
+   "label": "qwen3tts_eval",
+   "path": "C:\\Users\\Trekker-PTL\\qwen3tts_eval",
+   "exists": true,
+   "n_files": 129960,
+   "total_bytes": 153952691900,
+   "total_gib": 143.38,
+   "key_markers": {
+    ".venv-qwen3tts": true,
+    ".venv-cuda": true
+   },
+   "n_key_markers_present": 2,
+   "n_key_markers_total": 2,
+   "verdict": "COMPLETE",
+   "n_top_level_entries": 810
+  },
+  {
+   "label": "live_dub_ext",
+   "path": "C:\\Users\\Trekker-PTL\\live_dub_ext",
+   "exists": true,
+   "n_files": 30653,
+   "total_bytes": 8777832701,
+   "total_gib": 8.175,
+   "key_markers": {
+    "ext": true,
+    "tests": true,
+    "models": true
+   },
+   "n_key_markers_present": 3,
+   "n_key_markers_total": 3,
+   "verdict": "COMPLETE",
+   "n_top_level_entries": 39
+  },
+  {
+   "label": "pc_companion",
+   "path": "C:\\Users\\Trekker-PTL\\pc_companion",
+   "exists": true,
+   "n_files": 34109,
+   "total_bytes": 5846139187,
+   "total_gib": 5.445,
+   "key_markers": {
+    ".venv": true
+   },
+   "n_key_markers_present": 1,
+   "n_key_markers_total": 1,
+   "verdict": "COMPLETE",
+   "n_top_level_entries": 14
+  }
+ ]
+}

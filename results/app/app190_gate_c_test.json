@@ -1,0 +1,131 @@
+{
+  "all_cases_pass": true,
+  "cases": [
+    {
+      "case": "pos_decrypt_full",
+      "expect_flagged": true,
+      "flagged": true,
+      "pass": true,
+      "path": "results/app/_fake_decrypt.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "case": "pos_master_key_only",
+      "expect_flagged": true,
+      "flagged": true,
+      "pass": true,
+      "path": "results/app/_fake_mk.py",
+      "words": [
+        "master_key"
+      ]
+    },
+    {
+      "case": "neg_kw_no_store",
+      "expect_flagged": false,
+      "flagged": false,
+      "pass": true,
+      "path": "results/app/_fake_audit.py",
+      "words": []
+    },
+    {
+      "case": "neg_store_no_kw",
+      "expect_flagged": false,
+      "flagged": false,
+      "pass": true,
+      "path": "results/app/_fake_readonly.py",
+      "words": []
+    },
+    {
+      "case": "neg_guard_self",
+      "expect_flagged": false,
+      "flagged": false,
+      "pass": true,
+      "path": "results/app/app163_commit_guard.py",
+      "words": []
+    },
+    {
+      "case": "neg_doc_only",
+      "expect_flagged": false,
+      "flagged": false,
+      "pass": true,
+      "path": "status/app/STATUS_APP.md",
+      "words": []
+    }
+  ],
+  "residual": [
+    {
+      "path": "live_caption/_app175_verify_sent.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "path": "results/app/_app232_fetch_sent.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "path": "results/app/_app250_dbg_aad.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "path": "results/app/_app250_dbg_kdf.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "path": "results/app/_app250_direct_send.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "path": "results/app/_app251_direct_send.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "path": "results/app/_app253_fetch_sent_body.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "path": "results/app/_app253_send_email.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "path": "results/app/_app253_verify_sent.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    },
+    {
+      "path": "results/app/_app255_verify_sent_254.py",
+      "words": [
+        "hkdf",
+        "oauth"
+      ]
+    }
+  ],
+  "residual_flagged_files": 10
+}

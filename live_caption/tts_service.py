@@ -257,7 +257,8 @@ class TTSService:
                  precision: str = 'f32', out_wav: Optional[str] = None,
                  bigvgan_ir: Optional[str] = None,
                  dump_dir: Optional[str] = None,
-                 jsonl_path: Optional[str] = None):
+                 jsonl_path: Optional[str] = None,
+                 cache_dir: Optional[str] = None):
         self.on_log = on_log
         self.device = device
         self.voice = voice            # 'A' | 'B' | 'clone'
@@ -267,6 +268,11 @@ class TTSService:
         self.precision = precision    # OV 推理精度（f32 / f16）
         self.out_wav = out_wav        # 落盘模式（CLI 回放测试）
         self.bigvgan_ir = bigvgan_ir  # BigVGAN IR 覆盖（多相分解版 / NPU 窗口版）
+        # 🔴🔴🔳 APP-191 §2：**NPU 编译缓存目录**（None = 用 worker 默认值）
+        #   起因：`--tts-cache-dir` **只到得了 worker 自己**，
+        #   App → service 这一跳**根本没传** ⇒ 命令行参数**全程无效**。
+        #   ⇒ 这里把值存下来，由 `_start_worker()` 显式拼进 worker 命令行。
+        self.cache_dir = cache_dir
         # 🔴 APP-021⑥：逐句 wav 落盘目录（None = 不落盘）
         self.dump_dir = dump_dir
         # 🔴🔴🔴 **逐句遥测 JSONL 路径**（APP-027 V1/V2 验收用）。
@@ -634,6 +640,10 @@ class TTSService:
                 cmd += ['--out-wav', self.out_wav]
             if self.bigvgan_ir:
                 cmd += ['--bigvgan-ir', self.bigvgan_ir]
+            # 🔴🔴🔳 APP-191 §2：**把缓存目录传给 worker**
+            #   （此前这一跳**缺失** ⇒ `--tts-cache-dir` 对 App 全程无效）
+            if self.cache_dir:
+                cmd += ['--tts-cache-dir', self.cache_dir]
             # 🔴 APP-021⑥：逐句 wav 落盘目录
             if self.dump_dir:
                 cmd += ['--dump-dir', self.dump_dir]

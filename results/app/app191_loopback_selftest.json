@@ -1,0 +1,13 @@
+{
+ "loopback_mic": "<Loopback Speaker (Realtek(R) Audio) (2 channels)>",
+ "channels": 2,
+ "sr": 48000,
+ "played_via": "winsound.PlaySound",
+ "n_samples": 221184,
+ "duration_s": 4.61,
+ "peak": 0.611866,
+ "rms": 0.347965,
+ "nonzero_ratio": 0.6287,
+ "captured_audio": true,
+ "verdict": "PASS"
+}

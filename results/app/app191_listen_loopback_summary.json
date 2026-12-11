@@ -1,0 +1,88 @@
+{
+ "pkg": "C:\\lc191_iso_20261211_1510\\LiveCaption_MiniMVP_v1.2.2",
+ "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\test_audio\\clip_10min_0_600.wav",
+ "requested_seconds": 600.0,
+ "loopback_mic": {
+  "name": "Speaker (Realtek(R) Audio)",
+  "channels": 2
+ },
+ "render_speaker": {
+  "name": "Speaker (Realtek(R) Audio)",
+  "channels": 2
+ },
+ "app_run": {
+  "rc": 0,
+  "wall_s": 634.29
+ },
+ "capture": {
+  "n_chunks": 29755,
+  "n_samples": 30469120,
+  "duration_s": 634.77,
+  "sr": 48000,
+  "channels": 2
+ },
+ "capture_status": null,
+ "capture_wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_listen\\loopback_capture.wav",
+ "capture_wav_bytes": 121876524,
+ "n_sentences": 165,
+ "n_segs": 93,
+ "underflow": {
+  "n_events": 300,
+  "total_ms": 11519.0,
+  "n_sentences_with_underflow": 32
+ },
+ "global_gaps": {
+  "n_gaps": 767,
+  "threshold_abs": 0.005,
+  "threshold_rel": 0.05,
+  "gap_min_ms": 50.0
+ },
+ "capture_align_base_s": 0.5289999999804422,
+ "per_sentence_gaps": {
+  "n_sentences_analysed": 0,
+  "n_gaps_total": 0,
+  "gap_s_total": 0.0,
+  "detail": []
+ },
+ "underflow_vs_gap": {
+  "underflow_events": 300,
+  "underflow_ms": 11519.0,
+  "measured_gap_ms": 0.0,
+  "n_gaps_measured": 0,
+  "consistent": false
+ },
+ "clips": [
+  {
+   "name": "seg1",
+   "start_s": 0.0,
+   "len_s": 25.0,
+   "actual_len_s": 25.0,
+   "nonzero_ratio": 0.2517,
+   "dub_ratio_ok": false,
+   "bytes": 2400044,
+   "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_listen\\listen\\seg1.wav"
+  },
+  {
+   "name": "seg2",
+   "start_s": 287.5,
+   "len_s": 25.0,
+   "actual_len_s": 25.0,
+   "nonzero_ratio": 0.6597,
+   "dub_ratio_ok": true,
+   "bytes": 2400044,
+   "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_listen\\listen\\seg2.wav"
+  },
+  {
+   "name": "seg3",
+   "start_s": 575.0,
+   "len_s": 25.0,
+   "actual_len_s": 25.0,
+   "nonzero_ratio": 0.7368,
+   "dub_ratio_ok": true,
+   "bytes": 2400044,
+   "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_listen\\listen\\seg3.wav"
+  }
+ ],
+ "clip_dir": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_listen\\listen",
+ "verdict": "PASS"
+}

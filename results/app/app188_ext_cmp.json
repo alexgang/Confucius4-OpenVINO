@@ -1,0 +1,29 @@
+{
+ "arm_A": {
+  "openvino": "2026.4.1-22982-e213a147257-releases/2026/4 2026.4.1.0-3408-ab01d1771e4",
+  "n_suites": 69,
+  "total_pass": 2037,
+  "total_fail": 75,
+  "n_rc_nonzero": 18,
+  "ran_at": "2026-12-11 14:55:10"
+ },
+ "arm_B": {
+  "openvino": "2026.5.0-23836-f36b4c17f38-releases/2026/5 2026.5.0.0-3636-2de7224b803",
+  "n_suites": 69,
+  "total_pass": 2037,
+  "total_fail": 75,
+  "n_rc_nonzero": 18,
+  "ran_at": "2026-12-11 14:59:11"
+ },
+ "arms_really_differ": true,
+ "n_common": 69,
+ "only_in_A": [],
+ "only_in_B": [],
+ "n_changed": 0,
+ "changed": [],
+ "new_failures": [],
+ "fixed": [],
+ "zero_new_failure": true,
+ "identical": true,
+ "verdict": "PASS"
+}

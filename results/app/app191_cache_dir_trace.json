@@ -1,0 +1,51 @@
+{
+ "checks": [
+  {
+   "id": "S1_service_builds_worker_cmd",
+   "desc": "tts_service.py constructs the worker command line",
+   "ok": true,
+   "detail": "line cmd = [self._worker_python_used, _WORKER,"
+  },
+  {
+   "id": "S2_service_passes_cache_dir",
+   "desc": "tts_service.py passes --tts-cache-dir to the worker",
+   "ok": true,
+   "detail": "found"
+  },
+  {
+   "id": "S3_worker_parses_arg",
+   "desc": "tts_worker.py declares --tts-cache-dir and copies it to w.tts_cache_dir",
+   "ok": true,
+   "detail": "add_argument=True assignment=True"
+  },
+  {
+   "id": "S4_worker_passes_to_engine",
+   "desc": "tts_worker.py passes cache_dir=self.tts_cache_dir into make_engine",
+   "ok": true,
+   "detail": "cache_dir=self.tts_cache_dir found"
+  },
+  {
+   "id": "S5_engine_forwards_cache_dir",
+   "desc": "tts_engine.make_engine turns cache_dir into cdir and puts it in kwargs",
+   "ok": true,
+   "detail": "cdir=cache_dir or _cache_dir() + cache_dir=cdir"
+  },
+  {
+   "id": "S6_patch_applies_cache_dir",
+   "desc": "tts_engine_patch.py stores cache_dir and sets core CACHE_DIR",
+   "ok": true,
+   "detail": "self._cache_dir + set_property({'CACHE_DIR'})"
+  }
+ ],
+ "verdict": "OK",
+ "hardcoded_default": {
+  "cache_subdir": "tts_npu_cache",
+  "parent_dir": "Confucius4LiveCaption",
+  "full_default": "%LOCALAPPDATA%\\Confucius4LiveCaption\\tts_npu_cache"
+ },
+ "cache_key_has_ov_version": {
+  "our_code_embeds_ov_version_in_path": false,
+  "note": "缓存目录名**不含** OV 版本 ⇒ 升级到 2026.5 后，2026.4 编译出的 .blob 仍留在同一目录；OV 自身用 blob 文件名里的哈希区分模型，但**同名模型不同版本**的 blob 可能被 OV 直接复用 ⇒ 需实测/或升级时清一次目录"
+ },
+ "broken_checks": []
+}

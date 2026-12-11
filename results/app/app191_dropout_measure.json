@@ -1,0 +1,90 @@
+{
+ "capture": {
+  "sr": 48000,
+  "channels": 2,
+  "duration_s": 634.77,
+  "peak_rms": 0.39436,
+  "thr": 0.01972
+ },
+ "block_ms": 46.44,
+ "n_mid_utterance_dropouts": 208,
+ "total_mid_dropout_ms": 22860.0,
+ "ge_one_block": {
+  "n": 110,
+  "ms": 20560.0
+ },
+ "ge_50ms": {
+  "n": 110,
+  "ms": 20560.0
+ },
+ "ge_200ms": {
+  "n": 22,
+  "ms": 12890.0
+ },
+ "ge_500ms": {
+  "n": 6,
+  "ms": 8130.0
+ },
+ "duration_histogram": {
+  "lt_50ms": 98,
+  "50_200ms": 88,
+  "200_500ms": 16,
+  "500ms_1s": 3,
+  "ge_1s": 3
+ },
+ "counter": {
+  "underflow_in_sentence_events": 300,
+  "underflow_in_sentence_ms": 11519.0,
+  "underflow_pre_sentence_events": 36034,
+  "underflow_pre_sentence_ms": 1412177.0
+ },
+ "examples_top10": [
+  {
+   "start_s": 159.44,
+   "dur_ms": 2880.0
+  },
+  {
+   "start_s": 36.65,
+   "dur_ms": 1590.0
+  },
+  {
+   "start_s": 22.24,
+   "dur_ms": 1310.0
+  },
+  {
+   "start_s": 293.11,
+   "dur_ms": 910.0
+  },
+  {
+   "start_s": 29.18,
+   "dur_ms": 860.0
+  },
+  {
+   "start_s": 70.12,
+   "dur_ms": 580.0
+  },
+  {
+   "start_s": 238.62,
+   "dur_ms": 440.0
+  },
+  {
+   "start_s": 626.31,
+   "dur_ms": 420.0
+  },
+  {
+   "start_s": 289.45,
+   "dur_ms": 400.0
+  },
+  {
+   "start_s": 574.73,
+   "dur_ms": 390.0
+  }
+ ],
+ "verdict_detail": {
+  "counter_in_sentence_ms": 11519.0,
+  "measured_mid_dropout_ms": 20560.0,
+  "counter_pre_sentence_ms": 1412177.0,
+  "ratio_measured_over_counter_in": 1.7849,
+  "verdict": "UNDER_REPORTED_REAL_DROPOUTS"
+ }
+}

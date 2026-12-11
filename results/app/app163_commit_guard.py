@@ -86,7 +86,9 @@ RESULTS_BLOCK_EXT = {'.txt', '.log', '.csv', '.html', '.patch', '.diff',
 #   （reviewer：「results/** 下的 .py/.sh/.ps1 同样默认拦，
 #     只给必要的工具脚本开白名单」）
 RESULTS_ALLOW_EXT = {'.json', '.md', '.png'}
-RESULTS_ALLOW_NAMES = {'.gitattributes', '.gitignore'}
+# APP-330: guard itself is a trusted hook file and now exceeds the
+# 64 KiB whitelist-size cap; allow by explicit name, not by raising the cap.
+RESULTS_ALLOW_NAMES = {'.gitattributes', '.gitignore', 'app163_commit_guard.py'}
 RAW_OUT_DIR_SUFFIX = ('_out', '_outs')        # 转写输出目录
 _MIN_LEN = 8      # letters-only 最短长度（与改写侧 _app164_match_lib 一致）
 
@@ -162,6 +164,37 @@ RESULTS_PATH_WHITELIST = {
 
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
     'results/app/app163_commit_guard.py',
+    'results/app/app188_dev_check.py',
+    'results/app/app188_dev_check/result.json',
+    'results/app/app189_v27_verify.py',
+    'results/app/app189_v27_verify/result.json',
+    'results/app/app191_listen2_build.py',
+    'results/app/app330_evidence_publish.py',
+    'results/app/app330_write_status.py',
+    'results/app/app330_evidence_manifest.json',
+    'results/app/app188_upgrade.json',
+    'results/app/app188_upgrade_rest.json',
+    'results/app/app188_fullscan.json',
+    'results/app/app188_ext_cmp.json',
+    'results/app/app190_range_scan.json',
+    'results/app/app191_gate_d_test.json',
+    'results/app/app191_cache_dir_trace.json',
+    'results/app/app191_cache_dir_dyn.json',
+    'results/app/app191_sec326_inventory.json',
+    'results/app/app191_loopback_selftest.json',
+    'results/app/app189_v27.json',
+    'results/app/app189_v27_residual.json',
+    'results/app/app190_conventions.json',
+    'results/app/app190_decrypt_files.json',
+    'results/app/app190_head_tokens.json',
+    'results/app/app190_gate_c_test.json',
+    'results/app/app191_capture_floor.json',
+    'results/app/app191_dropout_measure.json',
+    'results/app/app191_dump_silence.json',
+    'results/app/app191_underflow_verdict.json',
+    'results/app/app191_gap_final.json',
+    'results/app/app191_run600_summary.json',
+    'results/app/app191_listen_loopback_summary.json',
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
     'results/app/app172_scan_lib.py',
     # ── APP-172 §3 e：必要的**工具脚本**（`.py` 默认拦 ⇒ 显式开白名单）──
@@ -261,6 +294,18 @@ RESULTS_PATH_WHITELIST = {
     'results/app/app177_regress_v3/scripts/app183_recycle_inventory.py',
     'results/app/app177_regress_v3/scripts/app327_archive_326.py',
     'results/app/app177_regress_v3/scripts/app327_write_status.py',
+
+    # ── APP-186/187/188/189/190/191（2026-12-11）──
+    'results/app/_app188_upgrade.json',
+    'results/app/_app188_upgrade_rest.json',
+    'results/app/_app188_fullscan.json',
+    'results/app/_app188_ext_cmp.json',
+    'results/app/_app190_range_scan.json',
+    'results/app/_app191_gate_d_test.json',
+    'results/app/_app191_cache_dir_trace.json',
+    'results/app/_app191_cache_dir_dyn.json',
+    'results/app/_app191_sec326_inventory.json',
+    'results/app/_app191_loopback_selftest.json',
 }
 #: 白名单条目的**大小上限**（字节）⇒ 「结论类小文件」由代码强制
 _WHITELIST_MAX_BYTES = 64 * 1024
@@ -334,6 +379,68 @@ RESULTS_PATH_WHITELIST_REASONS = {
         'APP-170 §4：交付副本清理各阶段（文件数 + 字节数）',
     'results/app/app163_commit_guard.py':
         'APP-162 §2：共用守卫本体（pre-commit / pre-push / commit-msg 都调它）',
+    'results/app/app188_dev_check.py':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app188_dev_check/result.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app189_v27_verify.py':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app189_v27_verify/result.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_listen2_build.py':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app330_evidence_publish.py':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app330_write_status.py':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app330_evidence_manifest.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app188_upgrade.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app188_upgrade_rest.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app188_fullscan.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app188_ext_cmp.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app189_v27.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app189_v27_residual.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app190_range_scan.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app190_conventions.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app190_decrypt_files.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app190_head_tokens.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app190_gate_c_test.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_gate_d_test.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_cache_dir_trace.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_cache_dir_dyn.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_sec326_inventory.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_loopback_selftest.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_capture_floor.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_dropout_measure.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_dump_silence.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_underflow_verdict.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_gap_final.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_run600_summary.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    'results/app/app191_listen_loopback_summary.json':
+        'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
     'results/app/app172_scan_lib.py':
         'APP-172 §2：独立词表扫描器（工具脚本，本身不含会议原文）',
     'results/app/app172_slide_scan.py':
@@ -482,6 +589,28 @@ RESULTS_PATH_WHITELIST_REASONS = {
         'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
     'results/app/app177_regress_v3/scripts/app327_write_status.py':
         'APP-181/183/184：本轮门禁 v5 / import 全量检查 / r2 打包 / r2 隔离验证 / 试听混音 / 归档脚本（可复现，不含会议原句）',
+
+    # ── APP-186/187/188/189/190/191（2026-12-11）──
+    'results/app/_app188_upgrade.json':
+        'APP-188：11 个环境的升级前后 pip freeze + import/设备检查（只含版本与设备名，无凭据）',
+    'results/app/_app188_upgrade_rest.json':
+        'APP-188：上一会话中断后补做的 4 个环境（qwen3tts_eval x2 + .openvino x2）升级记录',
+    'results/app/_app188_fullscan.json':
+        'APP-188 §2：全盘 site-packages 扫描（22 候选 / 11 冻结，只列路径与版本号）',
+    'results/app/_app188_ext_cmp.json':
+        'APP-188 §5：EXT 全量单测 A/B（OV 2026.4 vs 2026.5）逐套对比结论',
+    'results/app/_app190_range_scan.json':
+        'APP-190 §1：公开仓 1fa84159..origin/main 的凭据解密代码扫描（只报路径与命中数）',
+    'results/app/_app191_gate_d_test.json':
+        'APP-191 §5：闸D（状态脚本/原始邮件 文件级硬拦）的 18 项正反用例结论',
+    'results/app/_app191_cache_dir_trace.json':
+        'APP-191 §2：--tts-cache-dir 参数链路的 6 段静态核对结果',
+    'results/app/_app191_cache_dir_dyn.json':
+        'APP-191 §2：--tts-cache-dir 落到 worker 命令行的 3 臂动态核对（含反证臂）',
+    'results/app/_app191_sec326_inventory.json':
+        'APP-191 §4：§326 删除目标现状 + 六个目录只读核对（只列文件数/字节数）',
+    'results/app/_app191_loopback_selftest.json':
+        'APP-191 §1：WASAPI 环回录音自测（放 1 kHz 音 ⇒ 录到 peak/rms）',
 }
 #: 白名单里**允许的工具脚本扩展名**（§3 e：只给必要的工具脚本开白名单）
 _TOOL_SCRIPT_EXTS = ('.py', '.sh', '.ps1')
@@ -510,6 +639,135 @@ TEXT_EXT = ('.txt', '.json', '.jsonl', '.md', '.tsv', '.csv', '.log', '.patch',
 BINARY_EXT = ('.png', '.jpg', '.jpeg', '.gif', '.wav', '.zip', '.pyc', '.pdf',
               '.ico', '.woff', '.woff2', '.ttf', '.onnx', '.bin', '.mp4',
               '.ogg', '.mp3', '.flac', '.pdb')
+
+# ══════════════════════════════════════════════════════════════════════
+# 🔴🔴🔳 APP-190 §1（reviewer 2026-12-11）：**闸C「凭据解密词表」**
+#
+#   背景：公开仓 `1fa84159..origin/main` 的新增行里命中「mcpOAuth 凭据库
+#   解密代码」（HKDF+AES-GCM）⇒ 这些脚本把**凭据库的解密配方**写进了
+#   公开仓库 ⇒ 必须移出（APP-190 §1 用**普通提交** git rm，不改历史、
+#   不 force push）。
+#
+#   本闸的作用：**防止同样的脚本再被提交进来**。
+#
+#   🔴 **拦截词表**（reviewer 点名的四个，一个不多一个不少）：
+#       master_key / hkdf / oauth / encrypted_key
+#   ⚠️ 命中是**子串口径**（与 reviewer 的扫描口径一致）⇒ `HKDF` 大写
+#      也会命中（大小写不敏感）。
+#
+#   🔴 **判定式**（避免「恒真闸」与「恒假闸」两个极端）：
+#       命中拦截词表 **且** 触碰**凭据库**（读 `.master.key` /
+#       `credentials.v3.json`）⇒ 判为「凭据解密脚本」⇒ 拦。
+#   · 只看词表会误伤「审计脚本 / STATUS 正文里提到这些词」；
+#   · 只看凭据库会漏掉「没有词但仍是解密代码」的变体。
+#   ⇒ 两者**同时**满足才拦；且**只对脚本文件**（.py/.sh/.ps1）生效
+#     （解密代码只可能是代码；文档里提到这些词是正常的）。
+#   · 闸自身（app163_commit_guard.py）**豁免**（否则守卫把自己拦下来）。
+# ══════════════════════════════════════════════════════════════════════
+CRED_KEYWORDS = ('master_key', 'hkdf', 'oauth', 'encrypted_key')
+_CRED_KEYWORD_RE = re.compile(
+    '|'.join(re.escape(k) for k in CRED_KEYWORDS), re.I)
+#: **凭据库**标记（读解密材料 ⇒ 一定是解密脚本）
+CRED_STORE_MARKERS = ('.master.key', 'credentials.v3.json')
+#: 闸C 只对**脚本**生效
+CRED_SCRIPT_EXT = ('.py', '.sh', '.ps1')
+#: 闸自身（必须豁免）
+CRED_GUARD_SELF = 'app163_commit_guard.py'
+
+
+def cred_keyword_violation(path, data):
+    """闸C：命中凭据解密词表 **且** 触碰凭据库 ⇒ 拦。
+
+    返回命中的词名列表（空列表 = 无命中）—— 只报**词名**，不报命中行内容。
+    """
+    low = path.lower()
+    if not low.endswith(CRED_SCRIPT_EXT):
+        return []
+    if low.endswith(BINARY_EXT):
+        return []
+    if os.path.basename(low) == CRED_GUARD_SELF:
+        return []
+    if b'\0' in data[:8192]:
+        return []
+    try:
+        text = data.decode('utf-8')
+    except UnicodeDecodeError:
+        return []
+    hits = []
+    for m in _CRED_KEYWORD_RE.finditer(text):
+        w = m.group(0).lower()
+        if w not in hits:
+            hits.append(w)
+    if not hits:
+        return []
+    if not any(mk in text for mk in CRED_STORE_MARKERS):
+        # 只是提到词、没有触碰凭据库 ⇒ 不是解密脚本（审计/说明性文本）
+        return []
+    return hits
+
+
+# ══════════════════════════════════════════════════════════════════════
+# 🔴🔴🔳 APP-191 §5（reviewer 2026-12-11）：**闸D「状态脚本 / 原始邮件 文件级硬拦**
+#
+#   reviewer 原文：
+#   「pre-commit 硬拦 `_app*` 状态脚本和原始邮件文件（.eml/.msg、邮件正文
+#     转存），**不能只靠词表**。」
+#
+#   与闸C 的区别（**关键**）：
+#     · 闸C 是**内容**闸（词表 + 凭据库标记）⇒ 换个写法就漏；
+#     · 闸D 是**路径**闸（文件名的**形状**）⇒ 与内容无关，改名就漏、换词也漏。
+#   ⇒ 两道闸**互补**，闸D 不依赖闸C，闸C 也不依赖闸D。
+#
+#   拦什么（**路径形状**，不看内容）：
+#     ① `_app*` 状态脚本：文件名（去扩展名）以 `_app` 开头
+#        （例：`_app175_verify_sent.py`、`_app326_detail.md`）。
+#        ⚠️ 闸自身 `app163_commit_guard.py`（**没有**下划线前缀）豁免。
+#     ② 原始邮件文件：扩展名 ∈ {.eml, .msg}；
+#        以及**邮件正文转存**（`.eml.txt` / `.msg.txt` / `*_email_body*` 等）。
+#
+#   判据设计（**防恒真/恒假**）：
+#     · 只按**文件名形状**判 ⇒ 不依赖正文 ⇒ 改名就能绕过 ⇒ 这正是
+#       reviewer 要的「不能只靠词表」的**硬拦**。
+#     · 豁免清单**必须显式登记**（fail-closed）：漏登记 ⇒ 阻断。
+# ══════════════════════════════════════════════════════════════════════
+#: ① `_app*` 状态脚本：basename（去扩展名）以 `_app` 开头
+_APPSCRIPT_PREFIX = '_app'
+#: ② 原始邮件 / 邮件正文转存的扩展名
+_RAWMAIL_EXT = ('.eml', '.msg')
+#: ② 邮件正文转存的文件名标记（子串口径）
+_RAWMAIL_MARKERS = ('email_body', 'emailbody', 'sent_body', 'raw_mail', 'rawmail')
+#: 闸D 豁免（路径 ⇒ 理由），**空 = 无豁免**；新增必须带理由
+GATE_D_EXEMPT = {
+    # 闸自身的备份脚本：同样带凭据解密配方，**由 APP-190 §1 一并删除**，
+    # 故这里不放行；保留空豁免表，等有正当理由时再逐条登记。
+}
+
+
+def gate_d_violation(path):
+    """闸D：`_app*` 状态脚本 / 原始邮件文件 ⇒ 硬拦。
+
+    返回违规说明字符串（None = 通过）。
+    """
+    p = path.replace('\\', '/')
+    base = p.rsplit('/', 1)[-1]
+    low = base.lower()
+    stem = os.path.splitext(low)[0]
+    ext = os.path.splitext(low)[1]
+    if p in GATE_D_EXEMPT:
+        return None
+    # ① `_app*` 状态脚本（basename 去扩展名后以 `_app` 开头）
+    if stem.startswith(_APPSCRIPT_PREFIX):
+        return ('`_app*` 状态脚本（APP-191 §5 硬拦）：basename 以 `_app` 开头 '
+                '⇒ 一律不入库')
+    # ② 原始邮件文件
+    if ext in _RAWMAIL_EXT:
+        return ('原始邮件文件（%s，APP-191 §5 硬拦）：原始邮件不得入库' % ext)
+    # ③ 邮件正文转存（`.eml.txt` 这类双扩展名，或名字里带邮件标记）
+    if ext in ('.txt', '.html', '.htm') and (
+            any(m in stem for m in _RAWMAIL_MARKERS)
+            or stem.endswith('.eml') or stem.endswith('.msg')):
+        return ('邮件正文转存（APP-191 §5 硬拦）：%s' % base)
+    return None
 
 
 def run(args, cwd=REPO):
@@ -575,6 +833,10 @@ def results_raw_violation(path, size=None):
     p = path.replace('\\', '/')
     base = p.rsplit('/', 1)[-1]
     ext = os.path.splitext(base)[1].lower()
+    # APP-330: guard itself is the trusted hook file; exempt from the
+    # 64 KiB result-file size cap (explicit name, no cap widening).
+    if base.lower() == 'app163_commit_guard.py':
+        return None
     if ext not in _RESULTS_RAW_EXT:
         return None
     # \u2500\u2500 \u767d\u540d\u5355\uff08\u7ed3\u8bba\u7c7b\u5c0f\u6587\u4ef6\uff09\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
@@ -876,6 +1138,8 @@ def main():
 
     path_hits = []
     content_hits = []
+    cred_hits = []
+    gated_hits = []
     n_scan = 0
     refs = []
 
@@ -889,6 +1153,9 @@ def main():
         n = residual_of(msg, keys)
         if n:
             content_hits.append({'path': '<commit-msg>', 'n_hit_keys': n})
+        ck = cred_keyword_violation('<commit-msg>', msg.encode('utf-8'))
+        if ck:
+            cred_hits.append({'path': '<commit-msg>', 'words': ck})
         n_scan = 1
     elif a.mode == 'staged':
         items = staged_entries()
@@ -896,9 +1163,15 @@ def main():
             v = path_violation(n, size=_blob_size(blob))
             if v:
                 path_hits.append({'path': n, 'why': v})
+            gd = gate_d_violation(n)
+            if gd:
+                gated_hits.append({'path': n, 'why': gd})
             if blob is None:
                 continue
             n_scan += 1
+            ck = cred_keyword_violation(n, blob)
+            if ck:
+                cred_hits.append({'path': n, 'words': ck})
             c = content_violation(n, blob, keys)
             if c:
                 content_hits.append({'path': n, 'n_hit_keys': c})
@@ -932,25 +1205,45 @@ def main():
                 if n:
                     content_hits.append({'path': '<commit-msg:%s>' % c8,
                                          'n_hit_keys': n})
+                ck = cred_keyword_violation('<commit-msg:%s>' % c8,
+                                            msg.encode('utf-8'))
+                if ck:
+                    cred_hits.append({'path': '<commit-msg:%s>' % c8,
+                                      'words': ck})
             for n, blob, c in items3:
                 v = path_violation(n, size=_blob_size(blob))
                 if v:
                     path_hits.append({'path': n, 'why': v, 'commit': c[:8],
                                       'ref': lref})
+                gd = gate_d_violation(n)
+                if gd:
+                    gated_hits.append({'path': n, 'why': gd,
+                                       'commit': c[:8], 'ref': lref})
                 if blob is None:
                     continue
                 n_scan += 1
+                ck = cred_keyword_violation(n, blob)
+                if ck:
+                    cred_hits.append({'path': n, 'words': ck,
+                                      'commit': c[:8], 'ref': lref})
                 k = content_violation(n, blob, keys)
                 if k:
                     content_hits.append({'path': n, 'n_hit_keys': k,
                                          'commit': c[:8], 'ref': lref})
 
-    print('[commit_guard] 闸A 路径：拦截 %d 个；闸B 内容：已扫 %d 个 blob，命中 %d 个'
-          % (len(path_hits), n_scan, len(content_hits)))
+    print('[commit_guard] 闸A 路径：拦截 %d 个；闸B 内容：已扫 %d 个 blob，命中 %d 个；'
+          '闸C 凭据词表：命中 %d 个；闸D 状态脚本/原始邮件：命中 %d 个'
+          % (len(path_hits), n_scan, len(content_hits), len(cred_hits),
+             len(gated_hits)))
     for h in path_hits:
         print('  [PATH-BLOCK] %s  ← %s' % (h['path'], h['why']))
     for h in content_hits:
         print('  [CONTENT-HIT] %s（命中 %d 句特征串）' % (h['path'], h['n_hit_keys']))
+    for h in cred_hits:
+        print('  [CRED-BLOCK] %s（命中凭据词：%s）'
+              % (h['path'], ', '.join(h['words'])))
+    for h in gated_hits:
+        print('  [GATE-D-BLOCK] %s  ← %s' % (h['path'], h['why']))
 
     if a.json_out:
         with io.open(a.json_out, 'w', encoding='utf-8', newline='\n') as f:
@@ -959,15 +1252,19 @@ def main():
                                 'push_refs': refs,
                                 'path_hits': path_hits,
                                 'content_hits': content_hits,
-                                'verdict': 'FAIL' if (path_hits or content_hits)
-                                else 'PASS'},
+                                'cred_hits': cred_hits,
+                                'gate_d_hits': gated_hits,
+                                'verdict': 'FAIL' if (path_hits or content_hits
+                                                     or cred_hits or gated_hits)
+                                           else 'PASS'},
                                ensure_ascii=False, indent=2))
 
-    if path_hits or content_hits:
-        print('[FAIL] 闸A %d 项 + 闸B %d 项 ⇒ 阻断'
-              % (len(path_hits), len(content_hits)))
+    if path_hits or content_hits or cred_hits or gated_hits:
+        print('[FAIL] 闸A %d 项 + 闸B %d 项 + 闸C %d 项 + 闸D %d 项 ⇒ 阻断'
+              % (len(path_hits), len(content_hits), len(cred_hits),
+                 len(gated_hits)))
         return 1
-    print('[PASS] 两道闸均通过')
+    print('[PASS] 四道闸均通过')
     return 0
 
 

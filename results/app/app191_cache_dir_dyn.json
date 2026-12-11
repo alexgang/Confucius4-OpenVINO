@@ -1,0 +1,52 @@
+{
+ "n_cases": 3,
+ "all_pass": true,
+ "cases": [
+  {
+   "arm": "A_default_none",
+   "argv_has": true,
+   "expect_flagged": false,
+   "flagged": false,
+   "pass": true,
+   "argv_tail": [
+    "--precision",
+    "f32",
+    "--voice",
+    "A",
+    "--late-drop-sec",
+    "0.0"
+   ]
+  },
+  {
+   "arm": "B_explicit",
+   "argv_has": true,
+   "expect_flagged": true,
+   "flagged": true,
+   "pass": true,
+   "argv_tail": [
+    "--voice",
+    "A",
+    "--tts-cache-dir",
+    "D:\\my_tts_cache",
+    "--late-drop-sec",
+    "0.0"
+   ]
+  },
+  {
+   "arm": "C_counterevidence_dropped",
+   "argv_has": true,
+   "expect_flagged": false,
+   "flagged": false,
+   "pass": true,
+   "argv_tail": [
+    "--precision",
+    "f32",
+    "--voice",
+    "A",
+    "--late-drop-sec",
+    "0.0"
+   ]
+  }
+ ],
+ "target": "D:\\my_tts_cache"
+}

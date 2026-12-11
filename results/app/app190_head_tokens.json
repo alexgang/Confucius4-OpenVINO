@@ -1,0 +1,247 @@
+{
+ ".gitignore": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "live_caption/_app102_write_status.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "live_caption/_app175_sec3b_cred_classify.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 6
+ },
+ "live_caption/_app175_sec3c_cred_nature.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "live_caption/_app175_sec3d_cred_final.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 4
+ },
+ "live_caption/_app175_verify_sent.py": {
+  "hkdf": 2,
+  "oauth": 2,
+  "secret": 0
+ },
+ "live_caption/_app219_write_status.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "live_caption/_app227_MEMORY_new.md": {
+  "hkdf": 1,
+  "oauth": 0,
+  "secret": 0
+ },
+ "live_caption/_app227_verify_mail.py": {
+  "hkdf": 0,
+  "oauth": 1,
+  "secret": 0
+ },
+ "live_caption/_app236_email_body.txt": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 2
+ },
+ "pkg_exclude.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "results/app/_app232_compress_memory.py": {
+  "hkdf": 2,
+  "oauth": 0,
+  "secret": 0
+ },
+ "results/app/_app232_fetch_sent.py": {
+  "hkdf": 4,
+  "oauth": 4,
+  "secret": 0
+ },
+ "results/app/_app233_compress_status.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 2
+ },
+ "results/app/_app236_check_producers.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 7
+ },
+ "results/app/_app236_compact_memory.py": {
+  "hkdf": 1,
+  "oauth": 0,
+  "secret": 0
+ },
+ "results/app/_app236_rebuild_status.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "results/app/_app236_secret_scan.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 21
+ },
+ "results/app/_app250_dbg_aad.py": {
+  "hkdf": 2,
+  "oauth": 2,
+  "secret": 0
+ },
+ "results/app/_app250_dbg_kdf.py": {
+  "hkdf": 3,
+  "oauth": 1,
+  "secret": 0
+ },
+ "results/app/_app250_direct_send.py": {
+  "hkdf": 4,
+  "oauth": 3,
+  "secret": 0
+ },
+ "results/app/_app251_direct_send.py": {
+  "hkdf": 4,
+  "oauth": 3,
+  "secret": 0
+ },
+ "results/app/_app253_fetch_sent_body.py": {
+  "hkdf": 2,
+  "oauth": 2,
+  "secret": 0
+ },
+ "results/app/_app253_send_email.py": {
+  "hkdf": 2,
+  "oauth": 2,
+  "secret": 0
+ },
+ "results/app/_app253_verify_sent.py": {
+  "hkdf": 2,
+  "oauth": 2,
+  "secret": 0
+ },
+ "results/app/_app255_verify_sent_254.py": {
+  "hkdf": 2,
+  "oauth": 2,
+  "secret": 0
+ },
+ "results/app/_sec114_body.md": {
+  "hkdf": 0,
+  "oauth": 1,
+  "secret": 0
+ },
+ "results/app/app159_app044_spk_redaction_gate.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 12
+ },
+ "results/app/app160_app102_zip_evidence_v1.11.json": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "results/app/app160_app102_zip_evidence_v1.12.json": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "results/app/app160_app102_zip_verify.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 9
+ },
+ "results/app/app160_cited_scan.json": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 3
+ },
+ "results/app/app236_producer_readiness.json": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 6
+ },
+ "results/app/app236_secret_scan.json": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 4
+ },
+ "results/app/app254_minimvp_import_closure.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "results/app/app335_app081_blacklist_recheck.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "results/app/app336_app081_blacklist_forensics.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "results/app/app336_v23_blacklist_forensics.json": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "status/app/STATUS_APP_sec219_detail_20261121.md": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "status/app/STATUS_APP_sec236_detail_20261125.md": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 2
+ },
+ "status/app/STATUS_APP_sec250_detail_20261128.md": {
+  "hkdf": 2,
+  "oauth": 0,
+  "secret": 0
+ },
+ "status/app/STATUS_APP_sec292_294_detail_20261206.md": {
+  "hkdf": 1,
+  "oauth": 0,
+  "secret": 0
+ },
+ "status/app/STATUS_APP_sec305_detail_20261207.md": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "status/archive/STATUS_APP_recent_updates_20261125b.md": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "status/archive/STATUS_APP_sec109_114_upto_20261031.md": {
+  "hkdf": 0,
+  "oauth": 1,
+  "secret": 0
+ },
+ "status/archive/STATUS_APP_upto_20261030.md": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "third_party/Confucius4-R2T2/MODEL_LICENSE": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "third_party/Confucius4-R2T2/ws_client.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 1
+ },
+ "third_party/Confucius4-R2T2/ws_server.py": {
+  "hkdf": 0,
+  "oauth": 0,
+  "secret": 15
+ }
+}

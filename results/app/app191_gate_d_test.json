@@ -1,0 +1,166 @@
+{
+ "guard": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app163_commit_guard.py",
+ "n_cases": 18,
+ "all_pass": true,
+ "n_pos": 8,
+ "n_neg": 6,
+ "n_counter": 4,
+ "cases": [
+  {
+   "case": "pos",
+   "path": "live_caption/_app175_verify_sent.py",
+   "expect_flagged": true,
+   "flagged": true,
+   "pass": true,
+   "why": "`_app*` 状态脚本（APP-191 §5 硬拦）：basename 以 `_app` 开头 ⇒ 一律不入库"
+  },
+  {
+   "case": "pos",
+   "path": "results/app/_app326_detail.md",
+   "expect_flagged": true,
+   "flagged": true,
+   "pass": true,
+   "why": "`_app*` 状态脚本（APP-191 §5 硬拦）：basename 以 `_app` 开头 ⇒ 一律不入库"
+  },
+  {
+   "case": "pos",
+   "path": "status/app/_app190_gate_d_test.json",
+   "expect_flagged": true,
+   "flagged": true,
+   "pass": true,
+   "why": "`_app*` 状态脚本（APP-191 §5 硬拦）：basename 以 `_app` 开头 ⇒ 一律不入库"
+  },
+  {
+   "case": "pos",
+   "path": "mail.eml",
+   "expect_flagged": true,
+   "flagged": true,
+   "pass": true,
+   "why": "原始邮件文件（.eml，APP-191 §5 硬拦）：原始邮件不得入库"
+  },
+  {
+   "case": "pos",
+   "path": "mail.msg",
+   "expect_flagged": true,
+   "flagged": true,
+   "pass": true,
+   "why": "原始邮件文件（.msg，APP-191 §5 硬拦）：原始邮件不得入库"
+  },
+  {
+   "case": "pos",
+   "path": "results/app/foo_email_body_2026.txt",
+   "expect_flagged": true,
+   "flagged": true,
+   "pass": true,
+   "why": "邮件正文转存（APP-191 §5 硬拦）：foo_email_body_2026.txt"
+  },
+  {
+   "case": "pos",
+   "path": "results/app/sent_body.eml.txt",
+   "expect_flagged": true,
+   "flagged": true,
+   "pass": true,
+   "why": "邮件正文转存（APP-191 §5 硬拦）：sent_body.eml.txt"
+  },
+  {
+   "case": "pos",
+   "path": "raw_mail_dump.txt",
+   "expect_flagged": true,
+   "flagged": true,
+   "pass": true,
+   "why": "邮件正文转存（APP-191 §5 硬拦）：raw_mail_dump.txt"
+  },
+  {
+   "case": "neg",
+   "path": "results/app/app163_commit_guard.py",
+   "expect_flagged": false,
+   "flagged": false,
+   "pass": true,
+   "why": null
+  },
+  {
+   "case": "neg",
+   "path": "results/app/app175_verify_sent.py",
+   "expect_flagged": false,
+   "flagged": false,
+   "pass": true,
+   "why": null
+  },
+  {
+   "case": "neg",
+   "path": "status/app/STATUS_APP.md",
+   "expect_flagged": false,
+   "flagged": false,
+   "pass": true,
+   "why": null
+  },
+  {
+   "case": "neg",
+   "path": "results/app/app118_lang10_evidence.json",
+   "expect_flagged": false,
+   "flagged": false,
+   "pass": true,
+   "why": null
+  },
+  {
+   "case": "neg",
+   "path": "README.md",
+   "expect_flagged": false,
+   "flagged": false,
+   "pass": true,
+   "why": null
+  },
+  {
+   "case": "neg",
+   "path": "live_caption/live_caption_app.py",
+   "expect_flagged": false,
+   "flagged": false,
+   "pass": true,
+   "why": null
+  },
+  {
+   "case": "counter",
+   "path": "_app175_verify_sent.py",
+   "mutant": "app175_verify_sent.py",
+   "expect_flagged": true,
+   "flagged_a": true,
+   "flagged_b": false,
+   "pass": true,
+   "why_a": "`_app*` 状态脚本（APP-191 §5 硬拦）：basename 以 `_app` 开头 ⇒ 一律不入库",
+   "why_b": null
+  },
+  {
+   "case": "counter",
+   "path": "results/app/my_app175_verify_sent.py",
+   "mutant": "results/app/my_app175_verify_sent.py",
+   "expect_flagged": false,
+   "flagged_a": false,
+   "flagged_b": false,
+   "pass": true,
+   "why_a": null,
+   "why_b": null
+  },
+  {
+   "case": "counter",
+   "path": "notes.emlx",
+   "mutant": "notes.emlx",
+   "expect_flagged": false,
+   "flagged_a": false,
+   "flagged_b": false,
+   "pass": true,
+   "why_a": null,
+   "why_b": null
+  },
+  {
+   "case": "counter",
+   "path": "results/app/x_email_body.json",
+   "mutant": "results/app/x_email_body.json",
+   "expect_flagged": false,
+   "flagged_a": false,
+   "flagged_b": false,
+   "pass": true,
+   "why_a": null,
+   "why_b": null
+  }
+ ]
+}
