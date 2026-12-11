@@ -918,7 +918,52 @@ class Player:
         self.out_sd_device = None
         self.out_desc = ''
         self.out_is_default = True
+        # APP-192: measurement-only playback capture, default OFF.
+        # Set LIVECAP_PLAYBACK_CAPTURE_DIR to dump every block actually
+        # handed to the audio callback, with wall-clock timestamps.
+        # 🔴 本模块的 numpy **全是局部 import**（见文件头注释）⇒ 写盘处必须
+        #   局部 `import numpy as _np`；否则 `np.asarray` 抛 NameError ⇒ 被
+        #   `except Exception` 吞掉 ⇒ 抓取「只写 16 B 头就死」（APP-192 §1 实测）。
+        self._capture_fh = None
+        self._capture_path = None
+        self._capture_err = ''
+        self._capture_n_cb = 0
+        cap_dir = os.environ.get('LIVECAP_PLAYBACK_CAPTURE_DIR')
+        if cap_dir:
+            try:
+                os.makedirs(cap_dir, exist_ok=True)
+                self._capture_path = os.path.join(
+                    cap_dir, 'playback_%d_%d.bin' % (os.getpid(), int(time.time() * 1000)))
+                self._capture_fh = open(self._capture_path, 'wb')
+                # 头：magic 'LCAP' + 采样率(u32) + 回调块长(u32)
+                self._capture_fh.write(b'LCAP' + int(self.sr).to_bytes(4, 'little')
+                                       + int(CHUNK_SAMPLES).to_bytes(4, 'little'))
+                self._capture_fh.flush()
+            except Exception as e:
+                self._capture_fh = None
+                self._capture_err = repr(e)
+                log(f'[tts_worker] 🔴 播放抓取开关已打开但无法初始化：{e!r}')
         self._open_stream(device)
+        # 🔴 APP-192 §1：把**实际落到的输出端点**（设备名/索引/hostapi）落成
+        #   旁证文件 ⇒ 采集可信性的第一问「录的是不是 App 真正出声的端点」
+        #   有据可查，而不是只靠日志行。
+        if self._capture_fh is not None and self._capture_path:
+            try:
+                side = os.path.splitext(self._capture_path)[0] + '.json'
+                with open(side, 'w', encoding='utf-8', newline='\n') as f:
+                    json.dump({
+                        'capture_path': self._capture_path,
+                        'out_desc': self.out_desc,
+                        'out_sd_device': repr(self.out_sd_device),
+                        'out_is_default': bool(self.out_is_default),
+                        'out_how': self.out_how,
+                        'out_fallback': self.out_fallback,
+                        'sr': int(self.sr),
+                        'blocksize': int(CHUNK_SAMPLES),
+                        'pid': os.getpid(),
+                    }, f, ensure_ascii=False, indent=1)
+            except Exception as e:
+                self._capture_err = repr(e)
 
     # 🔴🔴🔴 APP-116 §1：**打开播放流的唯一入口**。
     #   返回 `(ok: bool, err: str|None)`。
@@ -1058,6 +1103,30 @@ class Player:
             import numpy as _np
             data = _np.concatenate((data, _np.zeros(miss, dtype=_np.float32)))
         outdata[:, 0] = data
+        # APP-192: measurement-only dump (no effect when env var is unset).
+        # 🔴🔴 根因修复（APP-192 §1）：本模块 **numpy 全部局部 import** ⇒
+        #   原来这里写的是裸 `np.asarray(...)` ⇒ 抛 `NameError: name 'np' is
+        #   not defined` ⇒ 被下面的 `except Exception` 吞掉 ⇒ 抓取只写完
+        #   16 B 头就静默死掉（实测：capture 文件恒为 16 B，0 个块）。
+        #   ⇒ 现在**局部 import numpy**，并且**不再静默**：失败时记
+        #   `_capture_err` 并**只报错一次**（避免刷屏），不拖慢播放路径。
+        if self._capture_fh is not None:
+            try:
+                import struct as _struct
+                import numpy as _np
+                _arr = _np.asarray(data, dtype='<f4')
+                # 自描述格式：ts(double) + n_samples(u32) + 样本(float32 LE)
+                # ⇒ 读取端不必假设块长，也不会因块长变化而错位。
+                self._capture_fh.write(_struct.pack('<dI', time.time(), int(_arr.size)))
+                self._capture_fh.write(_arr.tobytes())
+                self._capture_n_cb += 1
+                if self._capture_n_cb % 100 == 0:
+                    self._capture_fh.flush()
+            except Exception as e:
+                # 🔴 不静默：把原因记下来（供遥测/日志取证），并停掉抓取。
+                self._capture_err = repr(e)
+                self._capture_fh = None
+                log(f'[tts_worker] 🔴 播放抓取写入失败（已停用抓取，不影响播放）：{e!r}')
 
     # ── APP-027②：按句切分欠载事件（首块前 / 句内）────────────────────
     def underflow_split(self, first_chunk_start: int, last_chunk_end: int):
@@ -1201,6 +1270,14 @@ class Player:
                 except Exception:
                     pass
                 self._stream = None
+            # APP-192: 关掉测量用的播放抓取文件（测量开关默认关 ⇒ 通常无操作）。
+            if self._capture_fh is not None:
+                try:
+                    self._capture_fh.flush()
+                    self._capture_fh.close()
+                except Exception:
+                    pass
+                self._capture_fh = None
 
 
 def compile_cache_present(cache_dir=None):
@@ -3209,6 +3286,10 @@ class TTSWorker:
             tel['out_desc'] = p.out_desc
             tel['n_cb_total'] = p.n_cb
             tel['n_read_total'] = p.ring.n_read
+            # APP-192: 播放抓取状态（测量开关关 ⇒ 三字段全空/0，不影响遥测语义）。
+            tel['capture_path'] = p._capture_path or ''
+            tel['capture_blocks'] = int(p._capture_n_cb)
+            tel['capture_err'] = p._capture_err or ''
         except Exception:
             pass
         return tel

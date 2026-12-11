@@ -1,0 +1,41 @@
+{
+ "generated_at": "2026-12-11T19:43:40",
+ "eol": "CRLF",
+ "dev": {
+  "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\live_caption\\tts_worker.py",
+  "bytes": 304351,
+  "sha256": "0e8b781f48a7ac7841122b9dcb2b0b60d8cf516d8afc9cac422e3f75433a5b53"
+ },
+ "iso_before": {
+  "path": "C:\\lc191_iso_20261211_1510\\LiveCaption_MiniMVP_v1.2.2\\app\\tts_worker.py",
+  "bytes": 300575,
+  "sha256": "f18fe9043e50a2c52593de6f5a9af2d34e900ddf1f39b586215b4f7eedc0e415"
+ },
+ "customer_pkg": {
+  "path": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2\\app\\tts_worker.py",
+  "bytes": 299391,
+  "sha256": "7511661a6c9cac3d11a63e5b1ea56fc5a40f435c7225bc8b8d9608e3ce9c3975"
+ },
+ "customer_pkg_has_hook": false,
+ "backup": {
+  "path": "C:\\lc191_iso_20261211_1510\\LiveCaption_MiniMVP_v1.2.2\\app\\tts_worker.py.app192.bak",
+  "bytes": 300575,
+  "sha256": "f18fe9043e50a2c52593de6f5a9af2d34e900ddf1f39b586215b4f7eedc0e415"
+ },
+ "diff_hunks": 10,
+ "all_code_changes_are_hook_lines": true,
+ "n_changed_code_lines": 59,
+ "only_app192_hunks_differ": true,
+ "defect": {
+  "old_cb_bare_np_count": 1,
+  "new_cb_bare_np_count": 0,
+  "new_cb_has_local_numpy_import": true
+ },
+ "iso_after": {
+  "path": "C:\\lc191_iso_20261211_1510\\LiveCaption_MiniMVP_v1.2.2\\app\\tts_worker.py",
+  "bytes": 304351,
+  "sha256": "0e8b781f48a7ac7841122b9dcb2b0b60d8cf516d8afc9cac422e3f75433a5b53"
+ },
+ "customer_pkg_unchanged": true,
+ "verdict": "PASS"
+}

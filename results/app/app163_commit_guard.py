@@ -169,6 +169,35 @@ RESULTS_PATH_WHITELIST = {
     'results/app/app189_v27_verify.py',
     'results/app/app189_v27_verify/result.json',
     'results/app/app191_listen2_build.py',
+    # ── APP-192（2026-12-11）：环回采集改用 App 内部播放抓取 + 600 s 重录 ──
+    #   工具脚本（results/ 下的 .py 默认拦 ⇒ 显式开白名单）
+    'results/app/app192_capture_hook_test.py',
+    'results/app/app192_sync_tts_worker.py',
+    'results/app/app192_rerecord_internal2.py',
+    'results/app/app192_reanalyze_run2.py',
+    'results/app/app192_append_status331.py',
+    'results/app/app192_accounting.py',
+    'results/app/app192_gate_final.py',
+    'results/app/app192_underflow_verdict2.py',
+    'results/app/app192_gap15685_attrib.py',
+    'results/app/app192_overlap_on_track.py',
+    'results/app/app192_overlap_truth.py',
+    'results/app/app192_overlap_by_timing.py',
+    'results/app/app192_capture_fidelity.py',
+    #   结论类证据（JSON，均 ≤64 KB，不含会议原句）
+    'results/app/app192_capture_hook_test.json',
+    'results/app/app192_sync_tts_worker.json',
+    'results/app/app192_rerecord_internal2/result.json',
+    'results/app/app192_accounting.json',
+    'results/app/app192_gate_final.json',
+    'results/app/app192_underflow_verdict2.json',
+    'results/app/app192_gap15685_attrib.json',
+    'results/app/app192_overlap_on_track.json',
+    'results/app/app192_overlap_truth.json',
+    'results/app/app192_overlap_timing.json',
+    # ── 上一会话（TAKEOVER 接手）留下的证据文件 ───────────────────────
+    'results/app/app192_gap_attrib.json',
+    'results/app/app192_underflow_analysis.json',
     'results/app/app330_evidence_publish.py',
     'results/app/app330_write_status.py',
     'results/app/app330_evidence_manifest.json',
@@ -397,6 +426,57 @@ RESULTS_PATH_WHITELIST_REASONS = {
         'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
     'results/app/app188_upgrade.json':
         'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
+    # ── APP-192（2026-12-11）：环回采集 → App 内部播放抓取 + 600 s 重录 ──
+    'results/app/app192_capture_hook_test.py':
+        'APP-192 §1：抓取钩子回归测试脚本（含反证组；只有代码，无会议原句）',
+    'results/app/app192_sync_tts_worker.py':
+        'APP-192 §1：定点同步脚本（备份/surgery/断言；只有路径/计数）',
+    'results/app/app192_rerecord_internal2.py':
+        'APP-192 §3：600 s 重录 harness（只有路径/计数）',
+    'results/app/app192_reanalyze_run2.py':
+        'APP-192 §3：重录产物重分析脚本（只有路径/计数）',
+    'results/app/app192_append_status331.py':
+        'APP-192：STATUS §331 追加脚本（只有路径/字节数/SHA）',
+    'results/app/app192_accounting.py':
+        'APP-192 §1：采集可信度对账脚本（只有时长/计数）',
+    'results/app/app192_gate_final.py':
+        'APP-192 §2：门限判定脚本（只有时长/计数/判定）',
+    'results/app/app192_underflow_verdict2.py':
+        'APP-192 §2：underflow 口径脚本（只有时长/计数）',
+    'results/app/app192_gap15685_attrib.py':
+        'APP-192 §2：空洞归因脚本（只有时长/计数）',
+    'results/app/app192_overlap_on_track.py':
+        'APP-192 §3：采集轨重叠脚本（只有时长/计数）',
+    'results/app/app192_overlap_truth.py':
+        'APP-192 §3：重叠判据脚本（只有时长/计数）',
+    'results/app/app192_overlap_by_timing.py':
+        'APP-192 §3：时长对账脚本（只有时长/计数）',
+    'results/app/app192_capture_fidelity.py':
+        'APP-192 §1：采集保真度脚本（只有电平/计数）',
+    'results/app/app192_capture_hook_test.json':
+        'APP-192 §1：抓取钩子回归测试结论（块数/时间戳/反证计数，无会议原句）',
+    'results/app/app192_sync_tts_worker.json':
+        'APP-192 §1：定点同步结论（路径/字节数/SHA/改动行数，无会议原句）',
+    'results/app/app192_rerecord_internal2/result.json':
+        'APP-192 §3：600 s 重录结论（计数/时长/端点字段，无会议原句）',
+    'results/app/app192_accounting.json':
+        'APP-192 §1：采集可信度对账结论（时长/计数，无会议原句）',
+    'results/app/app192_gate_final.json':
+        'APP-192 §2：门限判定结论（时长/计数/判定，无会议原句）',
+    'results/app/app192_underflow_verdict2.json':
+        'APP-192 §2：underflow 口径结论（时长/计数，无会议原句）',
+    'results/app/app192_gap15685_attrib.json':
+        'APP-192 §2：空洞归因结论（时长/计数，无会议原句）',
+    'results/app/app192_overlap_on_track.json':
+        'APP-192 §3：采集轨重叠结论（时长/计数，无会议原句）',
+    'results/app/app192_overlap_truth.json':
+        'APP-192 §3：重叠判据结论（时长/计数，无会议原句）',
+    'results/app/app192_overlap_timing.json':
+        'APP-192 §3：时长对账结论（时长/计数，无会议原句）',
+    'results/app/app192_gap_attrib.json':
+        'APP-192 §2：空洞归因结论（时长/计数，无会议原句）',
+    'results/app/app192_underflow_analysis.json':
+        'APP-192 §2：underflow 口径结论（时长/计数，无会议原句）',
     'results/app/app188_upgrade_rest.json':
         'APP-186/188/189/190/191：本轮结论类证据（去下划线副本，闸D 不拦；只有版本/路径/计数，无会议原句与凭据）',
     'results/app/app188_fullscan.json':

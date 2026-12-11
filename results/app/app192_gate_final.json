@@ -1,0 +1,312 @@
+{
+ "generated_at": "2026-12-11T20:13:07",
+ "run": "run2 (真实播放 + App 内部抓取，采集可信)",
+ "source_tts_jsonl": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app192_rerecord_internal2\\tts.jsonl",
+ "capture_trusted": {
+  "reconciliation_verdict": "PASS（采集包含交给设备的**每一个样本**，无缺失、无截断）",
+  "capture_wall_span_s": 622.86,
+  "predicted_span_s": 622.848,
+  "diff_s": 0.012,
+  "max_silence_run_s": 1.27,
+  "n_silence_runs_ge_5s": 0,
+  "n_silence_runs_ge_15s": 0
+ },
+ "n_sentences": 165,
+ "real_playback_counters": {
+  "in_sentence_events": 276,
+  "in_sentence_ms": 10038.0,
+  "pre_sentence_events": 37234,
+  "pre_sentence_ms": 1358225.0,
+  "note": "以真实播放回调计数为准；离线 ring 补零计数只作诊断，不并列报告"
+ },
+ "gate_A_in_sentence_total_lt_1s": {
+  "measured_ms": 10038.0,
+  "threshold_ms": 1000.0,
+  "pass": false,
+  "worst_sentence_ms": 857.0,
+  "n_sentences_with_in_sentence_underflow": 41
+ },
+ "gate_B_no_in_sentence_hole_gt_300ms": {
+  "capture_max_silence_run_s": 1.27,
+  "n_runs_ge_1s": 3,
+  "n_runs_ge_5s": 0,
+  "n_runs_ge_15s": 0,
+  "n_runs_total": 4103,
+  "pass": false,
+  "note": "采集轨上最长的连续静音 **1.27 s**；若 > 0.3 s 即存在超过 300 ms 的空洞 ⇒ 判 FAIL。句间空档按裁定**不算缺陷**。"
+ },
+ "block_15_685s": {
+  "n_runs_ge_15s_on_trusted_capture": 0,
+  "max_run_s_on_trusted_capture": 1.27,
+  "origin": "不可信环回采集（app191_listen/loopback_capture.wav）",
+  "untrusted_capture_max_silence_s": 14.43,
+  "untrusted_capture_silence_ratio": 0.30754,
+  "conclusion": "**15.685 s 块在可信采集上不存在**（最大连续静音仅 1.27 s，无任何 >= 15 s 的段）⇒ 该块是**环回采集本身不可信**造成的伪影，不是产品缺陷；因此「落在哪两句之间 / 原片段有没有人说话 / 在等上游哪一段」这三个问题**在可信数据上没有对应事件**，改为给出可信采集上的真实最大空洞归属。"
+ },
+ "real_largest_holes": [
+  {
+   "start_s": 105.13,
+   "dur_s": 1.27,
+   "in_sentence_or_between": "需按句边界判定（见下）",
+   "sentence_before": {
+    "id": 29,
+    "text_len": 2,
+    "text_sha8": "17573996",
+    "text_redacted": true
+   },
+   "sentence_after": {
+    "id": 30,
+    "text_len": 34,
+    "text_sha8": "b51c25ad",
+    "text_redacted": true
+   },
+   "n_sentences_overlapping": 1,
+   "sentences_overlapping": [
+    {
+     "id": 28,
+     "text_len": 33,
+     "text_sha8": "6532fbc8",
+     "text_redacted": true
+    }
+   ],
+   "classification": "句内",
+   "upstream_wait_note": "句间空档按裁定**不算缺陷**；该洞落在句 28 附近。"
+  },
+  {
+   "start_s": 14.72,
+   "dur_s": 1.09,
+   "in_sentence_or_between": "需按句边界判定（见下）",
+   "sentence_before": {
+    "id": 7,
+    "text_len": 7,
+    "text_sha8": "c648dab1",
+    "text_redacted": true
+   },
+   "sentence_after": {
+    "id": 9,
+    "text_len": 36,
+    "text_sha8": "fac02d18",
+    "text_redacted": true
+   },
+   "n_sentences_overlapping": 1,
+   "sentences_overlapping": [
+    {
+     "id": 8,
+     "text_len": 15,
+     "text_sha8": "cccdd888",
+     "text_redacted": true
+    }
+   ],
+   "classification": "句内",
+   "upstream_wait_note": "句间空档按裁定**不算缺陷**；该洞落在句 8 附近。"
+  },
+  {
+   "start_s": 86.56,
+   "dur_s": 1.08,
+   "in_sentence_or_between": "需按句边界判定（见下）",
+   "sentence_before": {
+    "id": 22,
+    "text_len": 29,
+    "text_sha8": "739b9f18",
+    "text_redacted": true
+   },
+   "sentence_after": {
+    "id": 25,
+    "text_len": 19,
+    "text_sha8": "e4c80175",
+    "text_redacted": true
+   },
+   "n_sentences_overlapping": 2,
+   "sentences_overlapping": [
+    {
+     "id": 23,
+     "text_len": 33,
+     "text_sha8": "420ce21b",
+     "text_redacted": true
+    },
+    {
+     "id": 24,
+     "text_len": 12,
+     "text_sha8": "82307ce1",
+     "text_redacted": true
+    }
+   ],
+   "classification": "跨句",
+   "upstream_wait_note": "句间空档按裁定**不算缺陷**；该洞落在句 23 附近。"
+  },
+  {
+   "start_s": 97.85,
+   "dur_s": 0.86,
+   "in_sentence_or_between": "需按句边界判定（见下）",
+   "sentence_before": {
+    "id": 25,
+    "text_len": 19,
+    "text_sha8": "e4c80175",
+    "text_redacted": true
+   },
+   "sentence_after": {
+    "id": 28,
+    "text_len": 33,
+    "text_sha8": "6532fbc8",
+    "text_redacted": true
+   },
+   "n_sentences_overlapping": 2,
+   "sentences_overlapping": [
+    {
+     "id": 26,
+     "text_len": 23,
+     "text_sha8": "74523cba",
+     "text_redacted": true
+    },
+    {
+     "id": 27,
+     "text_len": 8,
+     "text_sha8": "f10872a6",
+     "text_redacted": true
+    }
+   ],
+   "classification": "跨句",
+   "upstream_wait_note": "句间空档按裁定**不算缺陷**；该洞落在句 26 附近。"
+  },
+  {
+   "start_s": 0.36,
+   "dur_s": 0.82,
+   "in_sentence_or_between": "需按句边界判定（见下）",
+   "sentence_before": null,
+   "sentence_after": {
+    "id": 1,
+    "text_len": 6,
+    "text_sha8": "d42db01e",
+    "text_redacted": true
+   },
+   "n_sentences_overlapping": 1,
+   "sentences_overlapping": [
+    {
+     "id": 0,
+     "text_len": 3,
+     "text_sha8": "02c27b67",
+     "text_redacted": true
+    }
+   ],
+   "classification": "句内",
+   "upstream_wait_note": "句间空档按裁定**不算缺陷**；该洞落在句 0 附近。"
+  }
+ ],
+ "synthesiser_silence_distribution": {
+  "source_dump_dir": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app192_rerecord_internal2\\dump",
+  "n_files_measured": 165,
+  "bins": {
+   "lt_200": {
+    "count": 1659,
+    "seconds": 76.106
+   },
+   "200_600": {
+    "count": 160,
+    "seconds": 55.035
+   },
+   "gt_600": {
+    "count": 9,
+    "seconds": 5.948
+   }
+  },
+  "total_count": 1828,
+  "total_seconds": 137.089,
+  "method": "与仓库既有口径一致（app192_underflow_analysis.py / app191_dump_silence.py：30 ms 合并、两端有声）"
+ },
+ "longest_gt_600ms": [
+  {
+   "file": "seg_61_0123.wav",
+   "start_s": 2.44825,
+   "dur_s": 0.771,
+   "sentence_id": 61
+  },
+  {
+   "file": "seg_105_0211.wav",
+   "start_s": 1.8759583333333334,
+   "dur_s": 0.712,
+   "sentence_id": 105
+  },
+  {
+   "file": "seg_118_0237.wav",
+   "start_s": 3.749125,
+   "dur_s": 0.684,
+   "sentence_id": 118
+  },
+  {
+   "file": "seg_69_0139.wav",
+   "start_s": 3.2696666666666667,
+   "dur_s": 0.67,
+   "sentence_id": 69
+  },
+  {
+   "file": "seg_58_0117.wav",
+   "start_s": 5.166083333333333,
+   "dur_s": 0.638,
+   "sentence_id": 58
+  },
+  {
+   "file": "seg_42_0085.wav",
+   "start_s": 3.3352083333333336,
+   "dur_s": 0.633,
+   "sentence_id": 42
+  },
+  {
+   "file": "seg_76_0153.wav",
+   "start_s": 0.9359166666666666,
+   "dur_s": 0.633,
+   "sentence_id": 76
+  },
+  {
+   "file": "seg_90_0181.wav",
+   "start_s": 2.6462083333333335,
+   "dur_s": 0.607,
+   "sentence_id": 90
+  },
+  {
+   "file": "seg_10_0021.wav",
+   "start_s": 2.7904166666666668,
+   "dur_s": 0.6,
+   "sentence_id": 10
+  }
+ ],
+ "n_gt_600ms": 9,
+ "long_pause_exports": [
+  {
+   "src": "seg_61_0123.wav",
+   "sentence_id": 61,
+   "pause_start_s": 2.44825,
+   "pause_dur_s": 0.771,
+   "export": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen3\\long_pause\\pause_seg_61_0123_ctx2s.wav",
+   "bytes": 229054,
+   "sha256": "9c037f6e7442900926458b2b67609942354c75c77e10ea87c3a2a15d72ced7e2"
+  },
+  {
+   "src": "seg_105_0211.wav",
+   "sentence_id": 105,
+   "pause_start_s": 1.8759583333333334,
+   "pause_dur_s": 0.712,
+   "export": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen3\\long_pause\\pause_seg_105_0211_ctx2s.wav",
+   "bytes": 220264,
+   "sha256": "29902400d2b7149ca7dd55e42591aefcb4b00493e1f093a9d36d646001fadc99"
+  },
+  {
+   "src": "seg_118_0237.wav",
+   "sentence_id": 118,
+   "pause_start_s": 3.749125,
+   "pause_dur_s": 0.684,
+   "export": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen3\\long_pause\\pause_seg_118_0237_ctx2s.wav",
+   "bytes": 224878,
+   "sha256": "9237cbcc181a3a793ddd830b3f0b9d52bec6f0545e16b8148441c07ebfbc296d"
+  }
+ ],
+ "long_pause_dir": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen3\\long_pause",
+ "gate_summary": {
+  "A_in_sentence_total_lt_1s": false,
+  "B_no_in_sentence_hole_gt_300ms": false,
+  "overall": "FAIL",
+  "blocking": [
+   "句内 underflow 合计 >= 1 s",
+   "采集轨存在 > 300 ms 的连续静音"
+  ]
+ }
+}

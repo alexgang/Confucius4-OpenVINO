@@ -1,0 +1,541 @@
+{
+ "generated_at": "2026-12-11T20:09:48",
+ "method": "每句的出声起点用「采集轨上距 play_wall ±1.5 s 内的第一个有声样本」锚定，长度用该句的 dur_s；两段的锚定区间相交 > 0.1 s ⇒ 判为真重叠。",
+ "capture_used": {
+  "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app192_rerecord_internal2\\capture\\playback_25440_1796990288531.bin",
+  "n_blocks": 14599,
+  "sr": 24000
+ },
+ "track": {
+  "sr": 24000,
+  "n_samples": 14400000,
+  "nonzero_ratio": 0.9254,
+  "voiced_ratio": 0.68052,
+  "peak": 1.0882
+ },
+ "n_spans": 165,
+ "n_overlaps_gt_0_1s_on_capture": 83,
+ "overlaps_gt_0_1s_on_capture": [
+  {
+   "id_before": 0,
+   "id_after": 1,
+   "overlap_s": 0.31,
+   "text_before_len": 3,
+   "text_before_sha8": "02c27b67",
+   "text_before_redacted": true,
+   "text_after_len": 6,
+   "text_after_sha8": "d42db01e",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 1,
+   "id_after": 2,
+   "overlap_s": 0.549,
+   "text_before_len": 6,
+   "text_before_sha8": "d42db01e",
+   "text_before_redacted": true,
+   "text_after_len": 4,
+   "text_after_sha8": "6fd8c45f",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 3,
+   "id_after": 4,
+   "overlap_s": 0.438,
+   "text_before_len": 6,
+   "text_before_sha8": "03259c76",
+   "text_before_redacted": true,
+   "text_after_len": 3,
+   "text_after_sha8": "725c0d74",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 5,
+   "id_after": 6,
+   "overlap_s": 1.347,
+   "text_before_len": 16,
+   "text_before_sha8": "182e7a59",
+   "text_before_redacted": true,
+   "text_after_len": 8,
+   "text_after_sha8": "76871ae2",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 10,
+   "id_after": 11,
+   "overlap_s": 6.202,
+   "text_before_len": 34,
+   "text_before_sha8": "970bddfd",
+   "text_before_redacted": true,
+   "text_after_len": 6,
+   "text_after_sha8": "62183d24",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 12,
+   "id_after": 13,
+   "overlap_s": 1.235,
+   "text_before_len": 21,
+   "text_before_sha8": "38bdd35a",
+   "text_before_redacted": true,
+   "text_after_len": 18,
+   "text_after_sha8": "9b0a1db2",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 14,
+   "id_after": 15,
+   "overlap_s": 5.504,
+   "text_before_len": 32,
+   "text_before_sha8": "a51f1b3e",
+   "text_before_redacted": true,
+   "text_after_len": 3,
+   "text_after_sha8": "092cd95e",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 16,
+   "id_after": 17,
+   "overlap_s": 1.372,
+   "text_before_len": 32,
+   "text_before_sha8": "918ecd54",
+   "text_before_redacted": true,
+   "text_after_len": 24,
+   "text_after_sha8": "8f332f05",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 17,
+   "id_after": 18,
+   "overlap_s": 1.035,
+   "text_before_len": 24,
+   "text_before_sha8": "8f332f05",
+   "text_before_redacted": true,
+   "text_after_len": 20,
+   "text_after_sha8": "2320c5ba",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 18,
+   "id_after": 19,
+   "overlap_s": 0.313,
+   "text_before_len": 20,
+   "text_before_sha8": "2320c5ba",
+   "text_before_redacted": true,
+   "text_after_len": 21,
+   "text_after_sha8": "cb8a3e6b",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 20,
+   "id_after": 21,
+   "overlap_s": 3.01,
+   "text_before_len": 23,
+   "text_before_sha8": "761938f6",
+   "text_before_redacted": true,
+   "text_after_len": 12,
+   "text_after_sha8": "2bb6b07d",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 23,
+   "id_after": 24,
+   "overlap_s": 4.059,
+   "text_before_len": 33,
+   "text_before_sha8": "420ce21b",
+   "text_before_redacted": true,
+   "text_after_len": 12,
+   "text_after_sha8": "82307ce1",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 26,
+   "id_after": 27,
+   "overlap_s": 1.784,
+   "text_before_len": 23,
+   "text_before_sha8": "74523cba",
+   "text_before_redacted": true,
+   "text_after_len": 8,
+   "text_after_sha8": "f10872a6",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 28,
+   "id_after": 29,
+   "overlap_s": 6.905,
+   "text_before_len": 33,
+   "text_before_sha8": "6532fbc8",
+   "text_before_redacted": true,
+   "text_after_len": 2,
+   "text_after_sha8": "17573996",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 30,
+   "id_after": 31,
+   "overlap_s": 0.131,
+   "text_before_len": 34,
+   "text_before_sha8": "b51c25ad",
+   "text_before_redacted": true,
+   "text_after_len": 37,
+   "text_after_sha8": "a35c5d06",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 31,
+   "id_after": 32,
+   "overlap_s": 3.651,
+   "text_before_len": 37,
+   "text_before_sha8": "a35c5d06",
+   "text_before_redacted": true,
+   "text_after_len": 26,
+   "text_after_sha8": "c134e998",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 32,
+   "id_after": 33,
+   "overlap_s": 2.277,
+   "text_before_len": 26,
+   "text_before_sha8": "c134e998",
+   "text_before_redacted": true,
+   "text_after_len": 14,
+   "text_after_sha8": "845f7fcc",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 34,
+   "id_after": 35,
+   "overlap_s": 3.2,
+   "text_before_len": 30,
+   "text_before_sha8": "2f4d85b5",
+   "text_before_redacted": true,
+   "text_after_len": 17,
+   "text_after_sha8": "e9065ca4",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 36,
+   "id_after": 37,
+   "overlap_s": 1.013,
+   "text_before_len": 27,
+   "text_before_sha8": "a9f9c37b",
+   "text_before_redacted": true,
+   "text_after_len": 27,
+   "text_after_sha8": "a9e2e212",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 38,
+   "id_after": 39,
+   "overlap_s": 2.111,
+   "text_before_len": 27,
+   "text_before_sha8": "023ae371",
+   "text_before_redacted": true,
+   "text_after_len": 20,
+   "text_after_sha8": "9c049125",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 41,
+   "id_after": 42,
+   "overlap_s": 2.654,
+   "text_before_len": 40,
+   "text_before_sha8": "c2cefbce",
+   "text_before_redacted": true,
+   "text_after_len": 33,
+   "text_after_sha8": "0fe8f394",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 42,
+   "id_after": 43,
+   "overlap_s": 5.181,
+   "text_before_len": 33,
+   "text_before_sha8": "0fe8f394",
+   "text_before_redacted": true,
+   "text_after_len": 10,
+   "text_after_sha8": "94a0bd0f",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 44,
+   "id_after": 45,
+   "overlap_s": 5.806,
+   "text_before_len": 39,
+   "text_before_sha8": "839b475b",
+   "text_before_redacted": true,
+   "text_after_len": 9,
+   "text_after_sha8": "37b21a9f",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 46,
+   "id_after": 47,
+   "overlap_s": 4.354,
+   "text_before_len": 40,
+   "text_before_sha8": "9c8e36c0",
+   "text_before_redacted": true,
+   "text_after_len": 28,
+   "text_after_sha8": "35b30a58",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 47,
+   "id_after": 48,
+   "overlap_s": 4.277,
+   "text_before_len": 28,
+   "text_before_sha8": "35b30a58",
+   "text_before_redacted": true,
+   "text_after_len": 10,
+   "text_after_sha8": "0137f5fe",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 48,
+   "id_after": 49,
+   "overlap_s": 1.849,
+   "text_before_len": 10,
+   "text_before_sha8": "0137f5fe",
+   "text_before_redacted": true,
+   "text_after_len": 3,
+   "text_after_sha8": "fcd05e36",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 50,
+   "id_after": 51,
+   "overlap_s": 0.989,
+   "text_before_len": 35,
+   "text_before_sha8": "04b41ead",
+   "text_before_redacted": true,
+   "text_after_len": 33,
+   "text_after_sha8": "edcbe3cc",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 51,
+   "id_after": 52,
+   "overlap_s": 4.786,
+   "text_before_len": 33,
+   "text_before_sha8": "edcbe3cc",
+   "text_before_redacted": true,
+   "text_after_len": 7,
+   "text_after_sha8": "00dcfd38",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 53,
+   "id_after": 54,
+   "overlap_s": 3.799,
+   "text_before_len": 39,
+   "text_before_sha8": "520dc5d1",
+   "text_before_redacted": true,
+   "text_after_len": 22,
+   "text_after_sha8": "20ceb70c",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 54,
+   "id_after": 55,
+   "overlap_s": 2.734,
+   "text_before_len": 22,
+   "text_before_sha8": "20ceb70c",
+   "text_before_redacted": true,
+   "text_after_len": 15,
+   "text_after_sha8": "7a0fb504",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 56,
+   "id_after": 57,
+   "overlap_s": 0.285,
+   "text_before_len": 34,
+   "text_before_sha8": "ffa93baf",
+   "text_before_redacted": true,
+   "text_after_len": 36,
+   "text_after_sha8": "92571e91",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 57,
+   "id_after": 58,
+   "overlap_s": 0.806,
+   "text_before_len": 36,
+   "text_before_sha8": "92571e91",
+   "text_before_redacted": true,
+   "text_after_len": 38,
+   "text_after_sha8": "0a1fbfe7",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 59,
+   "id_after": 60,
+   "overlap_s": 7.748,
+   "text_before_len": 40,
+   "text_before_sha8": "53f00474",
+   "text_before_redacted": true,
+   "text_after_len": 3,
+   "text_after_sha8": "75adccd8",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 61,
+   "id_after": 62,
+   "overlap_s": 5.238,
+   "text_before_len": 27,
+   "text_before_sha8": "5adcda0e",
+   "text_before_redacted": true,
+   "text_after_len": 4,
+   "text_after_sha8": "939fd8fe",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 63,
+   "id_after": 64,
+   "overlap_s": 5.304,
+   "text_before_len": 31,
+   "text_before_sha8": "d011aef2",
+   "text_before_redacted": true,
+   "text_after_len": 5,
+   "text_after_sha8": "b796182e",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 69,
+   "id_after": 70,
+   "overlap_s": 5.485,
+   "text_before_len": 35,
+   "text_before_sha8": "007ec858",
+   "text_before_redacted": true,
+   "text_after_len": 5,
+   "text_after_sha8": "29c1c155",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 72,
+   "id_after": 73,
+   "overlap_s": 3.337,
+   "text_before_len": 15,
+   "text_before_sha8": "68059b2a",
+   "text_before_redacted": true,
+   "text_after_len": 3,
+   "text_after_sha8": "e43f2ba6",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 74,
+   "id_after": 75,
+   "overlap_s": 0.213,
+   "text_before_len": 12,
+   "text_before_sha8": "427ff70d",
+   "text_before_redacted": true,
+   "text_after_len": 13,
+   "text_after_sha8": "30869850",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 76,
+   "id_after": 77,
+   "overlap_s": 2.375,
+   "text_before_len": 17,
+   "text_before_sha8": "00027031",
+   "text_before_redacted": true,
+   "text_after_len": 9,
+   "text_after_sha8": "8cc9d62f",
+   "text_after_redacted": true
+  },
+  {
+   "id_before": 78,
+   "id_after": 79,
+   "overlap_s": 1.187,
+   "text_before_len": 21,
+   "text_before_sha8": "ac299130",
+   "text_before_redacted": true,
+   "text_after_len": 16,
+   "text_after_sha8": "114d35b9",
+   "text_after_redacted": true
+  }
+ ],
+ "n_silence_runs": 4103,
+ "top15_silence_runs": [
+  [
+   105.13,
+   1.27
+  ],
+  [
+   14.72,
+   1.09
+  ],
+  [
+   86.56,
+   1.08
+  ],
+  [
+   97.85,
+   0.86
+  ],
+  [
+   0.36,
+   0.82
+  ],
+  [
+   83.8,
+   0.82
+  ],
+  [
+   95.62,
+   0.77
+  ],
+  [
+   112.83,
+   0.75
+  ],
+  [
+   45.99,
+   0.74
+  ],
+  [
+   35.85,
+   0.68
+  ],
+  [
+   229.31,
+   0.68
+  ],
+  [
+   263.58,
+   0.68
+  ],
+  [
+   429.02,
+   0.66
+  ],
+  [
+   10.01,
+   0.65
+  ],
+  [
+   322.32,
+   0.65
+  ]
+ ],
+ "n_runs_ge_1s": 3,
+ "n_runs_ge_5s": 0,
+ "n_runs_ge_15s": 0,
+ "max_silence_run_s": 1.27,
+ "sentence_gap_stats": {
+  "n": 164,
+  "max_gap_s": 7.293,
+  "p50_gap_s": -0.1085,
+  "p90_gap_s": 3.615600000000001,
+  "n_gaps_ge_5s": 8,
+  "n_gaps_ge_15s": 0
+ },
+ "verdict": {
+  "n_overlaps_gt_0_1s": 83,
+  "overlap_gate_pass": false,
+  "max_sentence_gap_s": 7.293,
+  "any_gap_ge_15s": false
+ }
+}

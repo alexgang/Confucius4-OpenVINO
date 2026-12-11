@@ -1,0 +1,141 @@
+{
+ "generated_at": "2026-12-11T20:13:07",
+ "underflow_real_playback": {
+  "source": "results/app/app191_listen/loopback/tts.jsonl",
+  "in_sentence_events": 300,
+  "in_sentence_ms": 11519.0,
+  "pre_sentence_events": 36034,
+  "pre_sentence_ms": 1412177.0,
+  "max_single_sentence_ms": 2743,
+  "threshold_total_in_lt_1000ms": false,
+  "threshold_no_hole_gt_300ms": false,
+  "verdict": "FAIL"
+ },
+ "offline_counter_diagnostic_only": {
+  "events": 300,
+  "ms": 11519.0
+ },
+ "big_block_attribution": {
+  "n_measured": 86,
+  "top": [
+   {
+    "sentence_id": 38,
+    "text": "在产量、性能和功率方面达到三，并不意味着我们不会使用。",
+    "gap_capture_start_s": 157.68,
+    "gap_dur_s": 2.876,
+    "mapped_original_t_s": 143.23,
+    "original_rms_around": 0.030312489718198776,
+    "original_silent": false,
+    "t_submit": 212057.4305,
+    "t_first_packet": 0.588,
+    "t_done": 212063.2933,
+    "t_dequeue": 212057.4305
+   },
+   {
+    "sentence_id": 9,
+    "text": "关于实现Alex在上一期QGS中所提到的业务增长，接下来我们将进行讨论。",
+    "gap_capture_start_s": 35.786,
+    "gap_dur_s": 1.586,
+    "mapped_original_t_s": 21.336,
+    "original_rms_around": 0.021208209916949272,
+    "original_silent": false,
+    "t_submit": 211933.3037,
+    "t_first_packet": 0.5586,
+    "t_done": 211940.5011,
+    "t_dequeue": 211933.3036
+   },
+   {
+    "sentence_id": 5,
+    "text": "欢迎来到我们的Q326 QGS。",
+    "gap_capture_start_s": 21.266,
+    "gap_dur_s": 1.283,
+    "mapped_original_t_s": 6.816,
+    "original_rms_around": 0.04192528873682022,
+    "original_silent": false,
+    "t_submit": 211922.3683,
+    "t_first_packet": 0.4576,
+    "t_done": 211926.0855,
+    "t_dequeue": 211922.3682
+   },
+   {
+    "sentence_id": 8,
+    "text": "第一，我想分享我们的工程策略。",
+    "gap_capture_start_s": 28.168,
+    "gap_dur_s": 0.866,
+    "mapped_original_t_s": 13.718,
+    "original_rms_around": 0.03375362977385521,
+    "original_silent": false,
+    "t_submit": 211929.7628,
+    "t_first_packet": 0.5261,
+    "t_done": 211932.9887,
+    "t_dequeue": 211929.7628
+   },
+   {
+    "sentence_id": 17,
+    "text": "所以，这个幻灯片的目的是在一页上描述我们的策略。",
+    "gap_capture_start_s": 69.191,
+    "gap_dur_s": 0.588,
+    "mapped_original_t_s": 54.741,
+    "original_rms_around": 0.02188018709421158,
+    "original_silent": false,
+    "t_submit": 211969.0486,
+    "t_first_packet": 0.5035,
+    "t_done": 211973.9469,
+    "t_dequeue": 211969.0486
+   },
+   {
+    "sentence_id": 16,
+    "text": "所以你记得亚历克斯谈过业务增长，谈过客户、代理优势以及实体AI。",
+    "gap_capture_start_s": 65.313,
+    "gap_dur_s": 0.588,
+    "mapped_original_t_s": 50.863,
+    "original_rms_around": 0.03446200117468834,
+    "original_silent": false,
+    "t_submit": 211962.2508,
+    "t_first_packet": 0.5758,
+    "t_done": 211969.6387,
+    "t_dequeue": 211962.2508
+   }
+  ]
+ },
+ "synthesiser_internal_silence": {
+  "source": "app191_run600/run600/dump/*.wav",
+  "bins": {
+   "lt_200": {
+    "count": 3012,
+    "seconds": 140.306
+   },
+   "200_600": {
+    "count": 283,
+    "seconds": 94.717
+   },
+   "gt_600": {
+    "count": 15,
+    "seconds": 10.82
+   }
+  },
+  "longest_top3": [
+   {
+    "file": "seg_69_0139.wav",
+    "start_s": 3.874,
+    "dur_s": 1.028,
+    "export": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen2\\long_pause\\pause_seg_69_0139_wav.wav",
+    "export_bytes": 241388
+   },
+   {
+    "file": "seg_69_0140_acc116.wav",
+    "start_s": 3.372,
+    "dur_s": 0.881,
+    "export": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen2\\long_pause\\pause_seg_69_0140_acc116_wav.wav",
+    "export_bytes": 234332
+   },
+   {
+    "file": "seg_117_0235.wav",
+    "start_s": 5.334,
+    "dur_s": 0.781,
+    "export": "C:\\Users\\Trekker-PTL\\LiveCaption_MiniMVP_v1.2.2_r2_listen2\\long_pause\\pause_seg_117_0235_wav.wav",
+    "export_bytes": 208654
+   }
+  ]
+ }
+}

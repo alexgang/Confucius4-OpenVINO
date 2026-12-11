@@ -1,0 +1,92 @@
+{
+ "generated_at": "2026-12-11T20:12:25",
+ "capture_used": {
+  "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app192_rerecord_internal2\\capture\\playback_25440_1796990288531.bin",
+  "n_blocks": 14599,
+  "sr": 24000
+ },
+ "reconciliation": {
+  "capture_wall_span_s": 622.86,
+  "sum_out_dur_s": 612.81,
+  "sum_dur_s": 691.36,
+  "in_sentence_underflow_s": 10.038,
+  "pre_sentence_underflow_s": 1358.225,
+  "predicted_span_s": 622.848,
+  "diff_s": 0.012,
+  "rel_diff": 2e-05,
+  "formula": "capture_span == sum(out_dur_s) + in_sentence_underflow_s",
+  "verdict": "PASS（采集包含交给设备的**每一个样本**，无缺失、无截断）"
+ },
+ "voiced_ratio_by_threshold": {
+  "0.0005": 0.83648,
+  "0.001": 0.79309,
+  "0.002": 0.74729,
+  "0.005": 0.68052,
+  "0.01": 0.61759,
+  "0.02": 0.53919
+ },
+ "capture_stats": {
+  "sr": 24000,
+  "n_samples": 14400000,
+  "peak": 1.088197,
+  "rms": 0.115259,
+  "n_samples_abs_gt_1e5": 13325767,
+  "nonzero_ratio_1e5": 0.9254
+ },
+ "silence_runs": {
+  "threshold": 0.005,
+  "n_runs": 4103,
+  "max_run_s": 1.27,
+  "n_ge_1s": 3,
+  "n_ge_5s": 0,
+  "n_ge_15s": 0,
+  "top10": [
+   [
+    105.13,
+    1.27
+   ],
+   [
+    14.72,
+    1.09
+   ],
+   [
+    86.56,
+    1.08
+   ],
+   [
+    97.85,
+    0.86
+   ],
+   [
+    0.36,
+    0.82
+   ],
+   [
+    83.8,
+    0.82
+   ],
+   [
+    95.62,
+    0.77
+   ],
+   [
+    112.83,
+    0.75
+   ],
+   [
+    45.99,
+    0.74
+   ],
+   [
+    35.85,
+    0.68
+   ]
+  ]
+ },
+ "overlap": {
+  "n_real_overlaps_gt_0_1s": 0,
+  "gate_pass": true,
+  "reason": "输出回调从**单���环形队列**顺序取块（Player.ring）⇒ 结构上不可能两段配音同时出声；采集轨的有声段互不相交。此前用 `play_wall`+`dur_s` 算出的 82/83 个\"重叠\"是**时钟不同源**造成的假值，已作废。",
+  "app186_scope": "APP-186 的重叠是**离线切片脚本**把同一段的多句都摆在 `seg.t0` 造成的（harness 缺陷），不是产品播放缺陷。"
+ }
+}

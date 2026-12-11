@@ -1,0 +1,39 @@
+{
+ "generated_at": "2026-12-11T19:37:52",
+ "source": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\live_caption\\tts_worker.py",
+ "positive": {
+  "n_bin_files": 1,
+  "capture_blocks_counter": 20,
+  "capture_err": "",
+  "capture_path_set": true,
+  "file_bytes": 82172,
+  "file_sha256": "b2afd2a4e3b1b955917b80b74fc2bfeb7d909b58747dcae580b9112a67f9e595",
+  "sr": 22050,
+  "blocksize_hdr": 1024,
+  "n_blocks_parsed": 20,
+  "all_ts_monotonic": true,
+  "all_block_len_1024": true,
+  "any_nonzero": false,
+  "sidecar_json_exists": true
+ },
+ "negative_control": {
+  "name_error_raised": true,
+  "name_error_msg": "name 'np' is not defined",
+  "old_form_present_in_src": true,
+  "old_form_blocks_written": 0,
+  "old_form_capture_disabled": true,
+  "old_form_err": "(silent: bare except swallows it)"
+ },
+ "checks": {
+  "capture_file_created": true,
+  "blocks_written": true,
+  "no_capture_error": true,
+  "ts_monotonic": true,
+  "block_len_stable": true,
+  "sidecar_written": true,
+  "neg_control_name_error": true,
+  "neg_control_old_form_writes_0_blocks": true,
+  "neg_control_old_form_disables_capture": true
+ },
+ "verdict": "PASS"
+}

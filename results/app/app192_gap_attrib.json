@@ -1,0 +1,187 @@
+{
+ "generated_at": "2026-12-11T17:52:54",
+ "anchor_first_audible_s": 14.45,
+ "n_big_gaps_total": 86,
+ "top": [
+  {
+   "gap_s": 2.876,
+   "sentence_id": 38,
+   "sentence_text": "在产量、性能和功率方面达到三，并不意味着我们不会使用。",
+   "capture_start_s": 157.68,
+   "original_t_s": 143.23,
+   "original_rms_in_gap": 0.037005,
+   "original_rms_2s_before": 0.015992,
+   "original_rms_2s_after": 0.021848,
+   "prev": {
+    "id": 37,
+    "text": "而这正是与英特尔代工合作、推进18A、18AP的成果。",
+    "t_done": 212058.983,
+    "play_wall": 1796974146.9312
+   },
+   "cur": {
+    "t_submit": 212057.4305,
+    "t_first_packet": 0.588,
+    "t_done": 212063.2933,
+    "play_wall": 1796974150.9164,
+    "label_wait_s": 0.0
+   },
+   "next": {
+    "id": 39,
+    "text": "外部选项，也就是我们用来增强业务的途径。",
+    "t_submit": 212065.3237,
+    "play_wall": 1796974157.9227
+   },
+   "upstream_wait_s": null
+  },
+  {
+   "gap_s": 1.586,
+   "sentence_id": 9,
+   "sentence_text": "关于实现Alex在上一期QGS中所提到的业务增长，接下来我们将进行讨论。",
+   "capture_start_s": 35.786,
+   "original_t_s": 21.336,
+   "original_rms_in_gap": 0.027088,
+   "original_rms_2s_before": 0.017039,
+   "original_rms_2s_after": 0.015676,
+   "prev": {
+    "id": 8,
+    "text": "第一，我想分享我们的工程策略。",
+    "t_done": 211932.9887,
+    "play_wall": 1796974021.4038
+   },
+   "cur": {
+    "t_submit": 211933.3037,
+    "t_first_packet": 0.5586,
+    "t_done": 211940.5011,
+    "play_wall": 1796974029.0218,
+    "label_wait_s": 0.0
+   },
+   "next": {
+    "id": 10,
+    "text": "优先事项以及整体的执行工作，之后丽莎会加入我，完成所有已完成的工作。",
+    "t_submit": 211941.5294,
+    "play_wall": 1796974036.7957
+   },
+   "upstream_wait_s": null
+  },
+  {
+   "gap_s": 1.283,
+   "sentence_id": 5,
+   "sentence_text": "欢迎来到我们的Q326 QGS。",
+   "capture_start_s": 21.266,
+   "original_t_s": 6.816,
+   "original_rms_in_gap": 0.042853,
+   "original_rms_2s_before": 0.039244,
+   "original_rms_2s_after": 0.024143,
+   "prev": {
+    "id": 4,
+    "text": "真好。",
+    "t_done": 211923.1637,
+    "play_wall": 1796974011.8679
+   },
+   "cur": {
+    "t_submit": 211922.3683,
+    "t_first_packet": 0.4576,
+    "t_done": 211926.0855,
+    "play_wall": 1796974014.5023,
+    "label_wait_s": 0.0
+   },
+   "next": {
+    "id": 6,
+    "text": "今天的议程议题。",
+    "t_submit": 211926.4816,
+    "play_wall": 1796974017.8937
+   },
+   "upstream_wait_s": null
+  },
+  {
+   "gap_s": 0.866,
+   "sentence_id": 8,
+   "sentence_text": "第一，我想分享我们的工程策略。",
+   "capture_start_s": 28.168,
+   "original_t_s": 13.718,
+   "original_rms_in_gap": 0.033031,
+   "original_rms_2s_before": 0.029472,
+   "original_rms_2s_after": 0.032941,
+   "prev": {
+    "id": 7,
+    "text": "我们来说三个。",
+    "t_done": 211930.6411,
+    "play_wall": 1796974019.2631
+   },
+   "cur": {
+    "t_submit": 211929.7628,
+    "t_first_packet": 0.5261,
+    "t_done": 211932.9887,
+    "play_wall": 1796974021.4038,
+    "label_wait_s": 0.0
+   },
+   "next": {
+    "id": 9,
+    "text": "关于实现Alex在上一期QGS中所提到的业务增长，接下来我们将进行讨论。",
+    "t_submit": 211933.3037,
+    "play_wall": 1796974029.0218
+   },
+   "upstream_wait_s": null
+  },
+  {
+   "gap_s": 0.588,
+   "sentence_id": 17,
+   "sentence_text": "所以，这个幻灯片的目的是在一页上描述我们的策略。",
+   "capture_start_s": 69.191,
+   "original_t_s": 54.741,
+   "original_rms_in_gap": 0.017904,
+   "original_rms_2s_before": 0.022717,
+   "original_rms_2s_after": 0.024123,
+   "prev": {
+    "id": 16,
+    "text": "所以你记得亚历克斯谈过业务增长，谈过客户、代理优势以及实体AI。",
+    "t_done": 211969.6387,
+    "play_wall": 1796974058.5491
+   },
+   "cur": {
+    "t_submit": 211969.0486,
+    "t_first_packet": 0.5035,
+    "t_done": 211973.9469,
+    "play_wall": 1796974062.4268,
+    "label_wait_s": 0.0
+   },
+   "next": {
+    "id": 18,
+    "text": "作为工程机构，我们如何再次实现这一增长。",
+    "t_submit": 211973.8246,
+    "play_wall": 1796974066.5256
+   },
+   "upstream_wait_s": null
+  },
+  {
+   "gap_s": 0.588,
+   "sentence_id": 16,
+   "sentence_text": "所以你记得亚历克斯谈过业务增长，谈过客户、代理优势以及实体AI。",
+   "capture_start_s": 65.313,
+   "original_t_s": 50.863,
+   "original_rms_in_gap": 0.057214,
+   "original_rms_2s_before": 0.024949,
+   "original_rms_2s_after": 0.026518,
+   "prev": {
+    "id": 15,
+    "text": "好的。",
+    "t_done": 211962.8432,
+    "play_wall": 1796974051.7511
+   },
+   "cur": {
+    "t_submit": 211962.2508,
+    "t_first_packet": 0.5758,
+    "t_done": 211969.6387,
+    "play_wall": 1796974058.5491,
+    "label_wait_s": 0.0
+   },
+   "next": {
+    "id": 17,
+    "text": "所以，这个幻灯片的目的是在一页上描述我们的策略。",
+    "t_submit": 211969.0486,
+    "play_wall": 1796974062.4268
+   },
+   "upstream_wait_s": null
+  }
+ ]
+}

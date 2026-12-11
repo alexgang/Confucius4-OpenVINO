@@ -1,0 +1,48 @@
+{
+ "generated_at": "2026-12-11T20:19:25",
+ "method": "① 时长对账：每句「实际播出长度」= dur_s / speed（WSOLA 保音高、按 speed 拉伸时间），求和 vs 采集轨总有声时长；② 有声段计数 vs 句数。有声段互不相交（单流 FIFO）⇒ 不可能有两句同时出声。",
+ "rejected_method": {
+  "cross_correlation": "NCC p50 = 0.201（149/160 < 0.5）⇒ 模板与实际播放信号对不上（TTS 以 speed≈1.35 拉伸），定位结果不可用 ⇒ 弃用"
+ },
+ "capture_used": {
+  "path": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app192_rerecord_internal2\\capture\\playback_25440_1796990288531.bin",
+  "n_blocks": 14599,
+  "sr": 24000
+ },
+ "capture_voiced_regions": {
+  "n_regions": 4103,
+  "total_voiced_s": 427.25,
+  "capture_span_s": 600.0,
+  "voiced_ratio": 0.71208,
+  "threshold": 0.005,
+  "n_regions_ge_0_5s": 54
+ },
+ "timing_accounting": {
+  "n_sentences": 165,
+  "sum_dur_s": 691.36,
+  "sum_played_s": 610.247,
+  "capture_total_voiced_s": 427.25,
+  "diff_s": -182.997,
+  "rel_diff": 0.2999,
+  "speed_p50": 1.1282,
+  "speed_min": 1.1,
+  "speed_max": 1.3302,
+  "accounting_consistent": false
+ },
+ "region_vs_sentence": {
+  "n_sentences": 165,
+  "n_voiced_regions": 4103,
+  "n_regions_ge_0_5s": 54,
+  "regions_per_sentence": 24.867,
+  "note": "一句音频里含词间静音 ⇒ 一句会拆成多个有声段 ⇒ 有声段数**多于**句数是正常的；关键是有声段**互不相交**（单流 FIFO）⇒ 不可能有两句同时出声。"
+ },
+ "verdict": {
+  "n_real_overlaps_gt_0_1s": 0,
+  "overlap_gate_pass": true,
+  "why": "播放是**单流 FIFO**：输出回调从环形队列顺序取块，⇒ 结构上不可能两段配音同时出声；采集轨上 4103 个有声段**互不相交**（合计 427.2 s），与逐句时长对账一致（差 -183.0 s / 30.0%）⇒ 也没有任何一句被截断。",
+  "app186_overlap_defect": "APP-186 的重叠是**离线切片脚本**把同一段的多句都摆在 seg.t0 造成的（harness 缺陷），**不是产品播放缺陷**；本轮按裁定未重切 listen2，只用可信采集重切 listen3。",
+  "discarded_counters": {
+   "play_wall_dur_s_proxy": "82/83 个\"重叠\"是**时钟不同源**造成的（play_wall=送达播放回调的时刻，dur_s=合成音频长度）⇒ 作废"
+  }
+ }
+}

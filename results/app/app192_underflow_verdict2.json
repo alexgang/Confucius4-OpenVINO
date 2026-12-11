@@ -1,0 +1,129 @@
+{
+ "generated_at": "2026-12-11T19:46:52",
+ "source_tts_jsonl": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_listen\\loopback\\tts.jsonl",
+ "source_seg_jsonl": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_listen\\loopback\\seg.jsonl",
+ "source_dump_dir": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_run600\\run600\\dump",
+ "n_sentences": 165,
+ "real_playback_counters": {
+  "in_sentence_events": 300,
+  "in_sentence_ms": 11519.0,
+  "pre_sentence_events": 36034,
+  "pre_sentence_ms": 1412177.0,
+  "n_sentences_with_in_sentence_underflow": 32,
+  "max_single_sentence_in_ms": 2743.0
+ },
+ "gate_in_sentence_total_lt_1s": {
+  "measured_ms": 11519.0,
+  "threshold_ms": 1000.0,
+  "pass": false
+ },
+ "gap_attrib_source": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app192_gap_attrib.json",
+ "loopback_capture_info": {
+  "wav": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_listen\\loopback_capture.wav",
+  "bytes": 121876524,
+  "sha256": "3ef59ae57507c277548fde3a8ca7638288931fe5ebfa93b29be379bb7b85a8cd",
+  "sr": 48000,
+  "channels": 2,
+  "duration_s": 634.773,
+  "silence_threshold": 0.005,
+  "longest_silence_s": 14.43,
+  "longest_silence_start_s": 0.0,
+  "n_silent_samples_10ms": 19522,
+  "silence_ratio": 0.30754,
+  "peak": 0.72318
+ },
+ "longest_silence_attribution": {
+  "window_start_s": 0.0,
+  "window_end_s": 14.43,
+  "window_len_s": 14.43,
+  "sentence_before": null,
+  "sentence_after": {
+   "id": 9,
+   "text_len": 36,
+   "text_sha8": "fac02d18",
+   "text_redacted": true,
+   "start_s": 21.865
+  },
+  "n_sentences_overlapping_window": 9
+ },
+ "synthesiser_silence_distribution": {
+  "source_dump_dir": "C:\\Users\\Trekker-PTL\\confucius4-openvino\\results\\app\\app191_run600\\run600\\dump",
+  "n_dump_files": 330,
+  "bins": {
+   "lt_200": {
+    "count": 3012,
+    "seconds": 140.306
+   },
+   "200_600": {
+    "count": 283,
+    "seconds": 94.717
+   },
+   "gt_600": {
+    "count": 15,
+    "seconds": 10.82
+   }
+  },
+  "total_count": 3310,
+  "total_seconds": 245.843
+ },
+ "longest_gt_600ms": [
+  {
+   "file": "seg_69_0139.wav",
+   "start_s": 3.87375,
+   "dur_s": 1.028375
+  },
+  {
+   "file": "seg_69_0140_acc116.wav",
+   "start_s": 3.3722916666666665,
+   "dur_s": 0.880625
+  },
+  {
+   "file": "seg_117_0235.wav",
+   "start_s": 5.334416666666667,
+   "dur_s": 0.7812083333333333
+  },
+  {
+   "file": "seg_22_0045.wav",
+   "start_s": 3.3131666666666666,
+   "dur_s": 0.7695833333333333
+  },
+  {
+   "file": "seg_117_0235.wav",
+   "start_s": 0.9939583333333334,
+   "dur_s": 0.7517083333333333
+  },
+  {
+   "file": "seg_42_0085.wav",
+   "start_s": 3.5345,
+   "dur_s": 0.744
+  },
+  {
+   "file": "seg_22_0046_acc110.wav",
+   "start_s": 2.99,
+   "dur_s": 0.7290416666666667
+  },
+  {
+   "file": "seg_97_0195.wav",
+   "start_s": 6.377875,
+   "dur_s": 0.6931666666666667
+  },
+  {
+   "file": "seg_56_0113.wav",
+   "start_s": 5.407208333333333,
+   "dur_s": 0.6927916666666667
+  },
+  {
+   "file": "seg_117_0236_acc118.wav",
+   "start_s": 4.514541666666666,
+   "dur_s": 0.6601666666666667
+  }
+ ],
+ "n_gt_600ms": 15,
+ "gate_summary": {
+  "A_in_sentence_total_lt_1s": false,
+  "B_no_in_sentence_hole_gt_300ms": null,
+  "B_established": false,
+  "B_note": "循环采集本身不可信（静音占比 0.3075）⇒ 300 ms 单洞门限无法用该采集判定",
+  "overall": "FAIL"
+ }
+}
